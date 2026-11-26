@@ -32,7 +32,7 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
 
   private static final GridCssBuilder CSS_BUILDER = new GridCssBuilder();
 
-  private MutableMatrix<GridCell> cells = MutableMatrix.createEmpty();
+  private final MutableMatrix<GridCell> cells = MutableMatrix.createEmpty();
 
   @SuppressWarnings("unused")
   private final MultiValueProxyProperty<GridCell> cellExtractor = //

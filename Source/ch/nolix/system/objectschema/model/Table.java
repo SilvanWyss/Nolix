@@ -32,7 +32,7 @@ public final class Table extends AbstractSchemaObject implements ITable {
 
   private Database parentDatabase;
 
-  private ILinkedList<Column> memberColumns = LinkedList.createEmpty();
+  private final ILinkedList<Column> memberColumns = LinkedList.createEmpty();
 
   private Table(final String id, final String name) {
     Validator.assertThat(id).thatIsNamed(LowerCaseVariableNameCatalog.ID).isNotBlank();

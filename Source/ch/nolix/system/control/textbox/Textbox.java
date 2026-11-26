@@ -45,7 +45,7 @@ public final class Textbox extends AbstractControl<ITextbox, ITextboxStyle> impl
   private final ValueProperty<String> memberText = //
   ValueProperty.forStringWithNameAndDefaultValueAndSetter(TEXT_HEADER, DEFAULT_TEXT, this::setText);
 
-  private ValueProperty<TextMode> textMode = //
+  private final ValueProperty<TextMode> textMode = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
     TEXT_MODE_HEADER,
     DEFAULT_TEXT_MODE,

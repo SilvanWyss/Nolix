@@ -21,7 +21,7 @@ import ch.nolix.baseapi.net.target.IServerTarget;
 public final class Server extends AbstractServer<Server> implements HostHolder, PortHolder {
   private static final SecurityMode SECURITY_MODE_FOR_CONNECTIONS = SecurityMode.NONE;
 
-  private ch.nolix.base.net.executoranddataproviderserver.Server internalServer;
+  private final ch.nolix.base.net.executoranddataproviderserver.Server internalServer;
 
   /**
    * Creates a new {@link Server} that will listen to net {@link AbstractClient}s

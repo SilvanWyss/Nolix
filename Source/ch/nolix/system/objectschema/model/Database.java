@@ -23,7 +23,7 @@ public final class Database extends AbstractSchemaObject implements IDatabase {
 
   private final SchemaAdapter midSchemaAdapter;
 
-  private LinkedList<ITable> tables = LinkedList.createEmpty();
+  private final LinkedList<ITable> tables = LinkedList.createEmpty();
 
   private Database(final String name, final SchemaAdapter midSchemaAdapter) {
     DATABASE_VALIDATOR.assertCanSetGivenNameToDatabase(name);

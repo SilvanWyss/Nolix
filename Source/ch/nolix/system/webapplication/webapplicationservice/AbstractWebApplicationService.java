@@ -11,7 +11,7 @@ import ch.nolix.systemapi.webapplication.webapplicationservice.WebApplicationSer
  * @author Silvan Wyss
  */
 public abstract class AbstractWebApplicationService implements WebApplicationService {
-  private Image applicationLogo;
+  private final Image applicationLogo;
 
   /**
    * Creates a new {@link AbstractWebApplicationService} with the given
