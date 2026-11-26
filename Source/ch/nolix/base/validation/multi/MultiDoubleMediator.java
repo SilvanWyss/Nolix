@@ -7,13 +7,14 @@ import ch.nolix.base.foundation.iterablemapper.SimpleIterableMapper;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
+import ch.nolix.baseapi.validation.multi.IMultiDoubleMediator;
 
 /**
  * A {@link MultiDoubleMediator} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class MultiDoubleMediator extends AbstractMultiArgumentMediator<Double> {
+public final class MultiDoubleMediator extends AbstractMultiArgumentMediator<Double> implements IMultiDoubleMediator {
   private static final SimpleIterableMapper ITERABLE_MAPPER = new SimpleIterableMapper();
 
   /**
@@ -47,11 +48,9 @@ public final class MultiDoubleMediator extends AbstractMultiArgumentMediator<Dou
   }
 
   /**
-   * @param lowerBound
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiDoubleMediator} is null or not bigger
-   *                          than the given lowerBound
+   * {@inheritDoc}
    */
+  @Override
   public void areBiggerThan(final double lowerBound) {
     var index = 1;
 
@@ -73,9 +72,9 @@ public final class MultiDoubleMediator extends AbstractMultiArgumentMediator<Dou
   }
 
   /**
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiDoubleMediator} is null or not positive
+   * {@inheritDoc}
    */
+  @Override
   public void arePositive() {
     var index = 1;
 
@@ -93,11 +92,9 @@ public final class MultiDoubleMediator extends AbstractMultiArgumentMediator<Dou
   }
 
   /**
-   * @param upperBound
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiDoubleMediator} is null or not bigger
-   *                          than the given upperBound
+   * {@inheritDoc}
    */
+  @Override
   public void areSmallerThan(final double upperBound) {
     var index = 1;
 

@@ -5,13 +5,14 @@ package ch.nolix.base.net.websocket;
 
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.net.websocket.IUnsignedByte;
 
 /**
  * A {@link UnsignedByte} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class UnsignedByte {
+public final class UnsignedByte implements IUnsignedByte {
   /**
    * A {@link UnsignedByte} stores its value in an unsigned int because for any
    * transformation it would be needed to transform the value to an int anyway.
@@ -95,18 +96,17 @@ public final class UnsignedByte {
   }
 
   /**
-   * @param index
-   * @return the bit at the given index from the current {@link UnsignedByte}
+   * {@inheritDoc}
    */
+  @Override
   public boolean getBitAt(final int index) { // NOSONAR: This method returns a bit as a boolean.
     return getBitAtAsInt(index) == 1;
   }
 
   /**
-   * @param index
-   * @return the bit at the given index from the current {@link UnsignedByte} as
-   *         int
+   * {@inheritDoc}
    */
+  @Override
   public int getBitAtAsInt(final int index) {
     Validator.assertThat(index).thatIsNamed(LowerCaseVariableNameCatalog.INDEX).isBetween(1, 8);
 
@@ -114,15 +114,17 @@ public final class UnsignedByte {
   }
 
   /**
-   * @return the current {@link UnsignedByte} as byte
+   * {@inheritDoc}
    */
+  @Override
   public byte toByte() {
     return (byte) memberByte;
   }
 
   /**
-   * @return the current {@link UnsignedByte} as int
+   * {@inheritDoc}
    */
+  @Override
   public int toInt() {
     return memberByte;
   }

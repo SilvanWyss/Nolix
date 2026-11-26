@@ -8,13 +8,15 @@ import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.document.node.Node;
+import ch.nolix.systemapi.element.multistateconfiguration.IForwardingProperty;
 
 /**
  * @author Silvan Wyss
  * @param <S> the type of the states of a {@link ForwardingProperty}.
  * @param <V> the type of the values of a {@link ForwardingProperty}.
  */
-public final class ForwardingProperty<S extends Enum<S>, V> extends AbstractProperty<S> {
+public final class ForwardingProperty<S extends Enum<S>, V> extends AbstractProperty<S>
+implements IForwardingProperty<S, V> {
   private final ExtendedIterable<AbstractMaterializedProperty<S, V>> abstractMaterializedProperties;
 
   @SafeVarargs
@@ -58,12 +60,9 @@ public final class ForwardingProperty<S extends Enum<S>, V> extends AbstractProp
   }
 
   /**
-   * Sets the given value for the given state to the properties the current
-   * {@link ForwardingProperty} forwards to.
-   * 
-   * @param state
-   * @param value
+   * {@inheritDoc}
    */
+  @Override
   public void setValueForState(final S state, final V value) {
     for (final var p : abstractMaterializedProperties) {
       p.setValueForState(state, value);

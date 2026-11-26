@@ -14,12 +14,13 @@ import ch.nolix.system.sqlmiddata.statementcreator.MultiValueStatementCreator;
 import ch.nolix.systemapi.middata.model.EntityCreationDto;
 import ch.nolix.systemapi.middata.model.EntityDeletionDto;
 import ch.nolix.systemapi.middata.model.EntityUpdateDto;
+import ch.nolix.systemapi.sqlmiddata.datawriter.IExecutiveDataWriter;
 import ch.nolix.systemapi.time.main.ITime;
 
 /**
  * @author Silvan Wyss
  */
-public final class ExecutiveDataWriter {
+public final class ExecutiveDataWriter implements IExecutiveDataWriter {
   private static final EntityStatementCreator ENTITY_STATEMENT_CREATOR = new EntityStatementCreator();
 
   private static final MultiValueStatementCreator MULTI_VALUE_STATEMENT_CREATOR = new MultiValueStatementCreator();
@@ -57,12 +58,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the given entity from the table with the given
-   * tableName.
-   * 
-   * @param tableName
-   * @param entity
+   * {@inheritDoc}
    */
+  @Override
   public void deleteEntity(final String tableName, final EntityDeletionDto entity) {
     final var deleteEntityIndexStatement = ENTITY_STATEMENT_CREATOR.createStatementToDeleteEntityIndex(entity.id());
     final var deleteEntityStatement = ENTITY_STATEMENT_CREATOR.createStatementToDeleteEntity(tableName, entity);
@@ -71,12 +69,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the entries of the multi reference column with the
-   * given multiReferenceColumnId of the entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiReferenceColumnId
+   * {@inheritDoc}
    */
+  @Override
   public void deleteEntriesFromMultiReference(
     final String entityId,
     final String multiReferenceColumnId) {
@@ -87,12 +82,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the entries of the multi value column with the given
-   * multiValueColumnId of the entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiValueColumnId
+   * {@inheritDoc}
    */
+  @Override
   public void deleteEntriesFromMultiValue(
     final String entityId,
     final String multiValueColumnId) {
@@ -103,14 +95,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the entry, that references the entity with the given
-   * referencedEntityId, from the multi reference column with the given
-   * multiReferenceColumnId of the entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiReferenceColumnId
-   * @param referencedEntityId
+   * {@inheritDoc}
    */
+  @Override
   public void deleteEntryFromMultiReference(
     final String entityId,
     final String multiReferenceColumnId,
@@ -125,14 +112,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the entry, that references back the entity with the
-   * given backReferencedEntityId, from the multi back reference column with the
-   * given multiBackReferenceColumnId of the entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiBackReferenceColumnId
-   * @param backReferencedEntityId
+   * {@inheritDoc}
    */
+  @Override
   public void deleteMultiBackReferenceEntry(
     final String entityId,
     final String multiBackReferenceColumnId,
@@ -147,13 +129,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the given value from the multi value column with the
-   * given multiValueColumnId of the entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiValueColumnId
-   * @param value
+   * {@inheritDoc}
    */
+  @Override
   public void deleteMultiValueEntry(final String entityId, final String multiValueColumnId, final String value) {
     final var statement = //
     MULTI_VALUE_STATEMENT_CREATOR.createStatementToDeleteMultiValueEntry(entityId, multiValueColumnId, value);
@@ -162,21 +140,17 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds an expectation that the database has the given schemaTimestamp.
-   * 
-   * @param schemaTimestamp
+   * {@inheritDoc}
    */
+  @Override
   public void expectGivenSchemaTimestamp(final ITime schemaTimestamp) {
     sqlCollector.addSqlStatement(ENTITY_STATEMENT_CREATOR.createStatementToExpectGivenSchemaTimestamp(schemaTimestamp));
   }
 
   /**
-   * Adds an expectation that the table with the given tableName contains the
-   * entity with the given entityId.
-   * 
-   * @param tableName
-   * @param entityId
+   * {@inheritDoc}
    */
+  @Override
   public void expectTableContainsEntity(final String tableName, final String entityId) {
     final var statement = ENTITY_STATEMENT_CREATOR.createStatementToExpectTableContainsEntity(tableName, entityId);
 
@@ -184,27 +158,25 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * @return the number of saves of the current {@link ExecutiveDataWriter}
+   * {@inheritDoc}
    */
+  @Override
   public int getSaveCount() {
     return saveCount;
   }
 
   /**
-   * @return true if the current {@link ExecutiveDataWriter} has changes, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean hasChanges() {
     return sqlCollector.containsAny();
   }
 
   /**
-   * Adds a change to insert the given newEntity into the table with the given
-   * tableName.
-   * 
-   * @param tableName
-   * @param newEntity
+   * {@inheritDoc}
    */
+  @Override
   public void insertEntity(final String tableName, final EntityCreationDto newEntity) {
     final var insertEntityIndexStatement = //
     ENTITY_STATEMENT_CREATOR.createStatementToInsertEntityIndex(tableName, newEntity.id());
@@ -215,16 +187,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to insert an entry, that references back the entity with the
-   * given backReferencedEntityId of the table with the given
-   * backReferencedEntityTableId, into the multi back reference column with the
-   * given multiBackReferenceColumnId of the entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiBackReferenceColumnId
-   * @param backReferencedEntityId
-   * @param backReferencedEntityTableId
+   * {@inheritDoc}
    */
+  @Override
   public void insertEntryIntoMultiBackReference(
     final String entityId,
     final String multiBackReferenceColumnId,
@@ -241,13 +206,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to insert the given entry into the multi value column with the
-   * given multiValueColumnId of the entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiValueColumnId
-   * @param entry
+   * {@inheritDoc}
    */
+  @Override
   public void insertEntryIntoMultiValue(
     final String entityId,
     final String multiValueColumnId,
@@ -259,16 +220,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to insert an entry, that references the entity with the given
-   * referencedEntityId of the table with the given referencedEntityTableId, into
-   * the multi reference column with the given multiReferenceColumnId of the
-   * entity with the given entityId.
-   * 
-   * @param entityId
-   * @param multiReferenceColumnId
-   * @param referencedEntityId
-   * @param referencedEntityTableId
+   * {@inheritDoc}
    */
+  @Override
   public void insertMultiReferenceEntry(
     final String entityId,
     final String multiReferenceColumnId,
@@ -285,17 +239,17 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Removes all changes and expectations of the current
-   * {@link ExecutiveDataWriter}.
+   * {@inheritDoc}
    */
+  @Override
   public void reset() {
     sqlCollector.clear();
   }
 
   /**
-   * Saves the changes of the current {@link ExecutiveDataWriter} and resets the
-   * current {@link ExecutiveDataWriter}.
+   * {@inheritDoc}
    */
+  @Override
   public void saveChangesAndReset() {
     sqlCollector.executeAndClearUsingConnection(sqlConnection);
 
@@ -303,12 +257,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to apply the given entityUpdate on the table with the given
-   * tableName.
-   * 
-   * @param tableName
-   * @param entityUpdate
+   * {@inheritDoc}
    */
+  @Override
   public void updateEntityOnTable(final String tableName, final EntityUpdateDto entityUpdate) {
     final var statement = ENTITY_STATEMENT_CREATOR.createStatementToUpdateEntityOnTable(tableName, entityUpdate);
 

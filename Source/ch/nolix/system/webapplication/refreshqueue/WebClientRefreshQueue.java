@@ -14,13 +14,14 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.chainednode.ChainedNode;
 import ch.nolix.system.webapplication.counterpartupdater.WebClientCounterpartUpdater;
 import ch.nolix.system.webapplication.counterpartupdater.WebClientPartialCounterpartUpdater;
+import ch.nolix.systemapi.webapplication.refreshqueue.IWebClientRefreshQueue;
 import ch.nolix.systemapi.webgui.main.Control;
 import ch.nolix.systemapi.webgui.main.IWebGui;
 
 /**
  * @author Silvan Wyss
  */
-public final class WebClientRefreshQueue {
+public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
   private final BooleanSupplier openStateRequestable;
 
   private final Consumer<ExtendedIterable<? extends ChainedNode>> counterpartRunner;
@@ -52,11 +53,9 @@ public final class WebClientRefreshQueue {
   }
 
   /**
-   * Enqueues an update of the given control on the counterpart.
-   * 
-   * @param control
-   * @param updateConstellationOrStyle
+   * {@inheritDoc}
    */
+  @Override
   public void updateControlOnCounterpart(
     final Control<?, ?> control,
     final boolean updateConstellationOrStyle) {
@@ -66,11 +65,9 @@ public final class WebClientRefreshQueue {
   }
 
   /**
-   * Enqueues an update of the given controls on the counterpart.
-   * 
-   * @param controls
-   * @param updateConstellationOrStyle
+   * {@inheritDoc}
    */
+  @Override
   public void updateControlsOnCounterpart(
     final ExtendedIterable<Control<?, ?>> controls,
     final boolean updateConstellationOrStyle) {
@@ -82,11 +79,9 @@ public final class WebClientRefreshQueue {
   }
 
   /**
-   * Enqueues an update of the given webGui on the counterpart.
-   * 
-   * @param webGui
-   * @param updateConstellationOrStyle
+   * {@inheritDoc}
    */
+  @Override
   public void updateWebGuiOfCounterpart(
     final IWebGui<?> webGui,
     final boolean updateConstellationOrStyle) {

@@ -5,11 +5,12 @@ package ch.nolix.base.programcontrol.authentification;
 
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.programcontrol.authentification.ICredential;
 
 /**
  * @author Silvan Wyss
  */
-public final class Credential {
+public final class Credential implements ICredential {
   private final String loginName;
 
   private final String password;
@@ -32,15 +33,17 @@ public final class Credential {
   }
 
   /**
-   * @return the login name of the current {@link Credential}
+   * {@inheritDoc}
    */
+  @Override
   public String getLoginName() {
     return loginName;
   }
 
   /**
-   * @return the password of the current {@link Credential}
+   * {@inheritDoc}
    */
+  @Override
   public String getPassword() {
     return password;
   }

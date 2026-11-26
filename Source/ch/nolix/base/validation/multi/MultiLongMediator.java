@@ -7,13 +7,14 @@ import ch.nolix.base.foundation.iterablemapper.SimpleIterableMapper;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
+import ch.nolix.baseapi.validation.multi.IMultiLongMediator;
 
 /**
  * A {@link MultiLongMediator} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class MultiLongMediator extends AbstractMultiArgumentMediator<Long> {
+public final class MultiLongMediator extends AbstractMultiArgumentMediator<Long> implements IMultiLongMediator {
   private static final SimpleIterableMapper ITERABLE_MAPPER = new SimpleIterableMapper();
 
   /**
@@ -58,9 +59,9 @@ public final class MultiLongMediator extends AbstractMultiArgumentMediator<Long>
   }
 
   /**
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiLongMediator} is null or negative
+   * {@inheritDoc}
    */
+  @Override
   public void areNotNegative() {
     var index = 1;
 
@@ -78,9 +79,9 @@ public final class MultiLongMediator extends AbstractMultiArgumentMediator<Long>
   }
 
   /**
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiLongMediator} is null or not positive
+   * {@inheritDoc}
    */
+  @Override
   public void arePositive() {
     var index = 1;
 

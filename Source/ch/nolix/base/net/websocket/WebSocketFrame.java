@@ -13,6 +13,7 @@ import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnsupportedCaseException;
+import ch.nolix.baseapi.net.websocket.IWebSocketFrame;
 import ch.nolix.baseapi.net.websocket.WebSocketFrameOpcodeMeaning;
 import ch.nolix.baseapi.net.websocket.WebSocketFramePayloadLengthType;
 import ch.nolix.baseapi.net.websocket.WebSocketFrameType;
@@ -20,7 +21,7 @@ import ch.nolix.baseapi.net.websocket.WebSocketFrameType;
 /**
  * @author Silvan Wyss
  */
-public final class WebSocketFrame {
+public final class WebSocketFrame implements IWebSocketFrame {
   private static final int MASK_LENGTH_IN_BYTES = 4;
 
   private static final ArrayTool ARRAY_TOOL = new ArrayTool();
@@ -145,11 +146,9 @@ public final class WebSocketFrame {
   }
 
   /**
-   * @return a new pong {@link WebSocketFrame} for the current
-   *         {@link WebSocketFrame}
-   * @throws RuntimeException if the current {@link WebSocketFrame} is not a ping
-   *                          frame
+   * {@inheritDoc}
    */
+  @Override
   public WebSocketFrame createPongFrame() {
     if (!isPingFrame()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not a ping frame");
@@ -159,15 +158,17 @@ public final class WebSocketFrame {
   }
 
   /**
-   * @return the FIN bit of the current {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public boolean getFinBit() { // NOSONAR: This method returns a bit as a boolean.
     return firstNibble.getFinBit();
   }
 
   /**
-   * @return the {@link WebSocketFrameType} of the current {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public WebSocketFrameType getFrameType() {
     if (isControlFrame()) {
       return WebSocketFrameType.CONTROL_FRAME;
@@ -181,8 +182,9 @@ public final class WebSocketFrame {
   }
 
   /**
-   * @return the length of the current {@link WebSocketFrame} in bytes
+   * {@inheritDoc}
    */
+  @Override
   public BigDecimal getLengthInBytes() {
     var byteRepresentationLength = BigDecimal.valueOf(2);
 
@@ -206,17 +208,17 @@ public final class WebSocketFrame {
   }
 
   /**
-   * @return the mask bit of the current {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public boolean getMaskBit() { // NOSONAR: This method returns a bit as a boolean.
     return firstNibble.getMaskBit();
   }
 
   /**
-   * @return the length of the mask of the current {@link WebSocketFrame} in
-   *         bytes, 0 if the current {@link WebSocketFrame} does not mask its
-   *         payload
+   * {@inheritDoc}
    */
+  @Override
   public int getMaskLength() {
     if (masksPayload()) {
       return MASK_LENGTH_IN_BYTES;
@@ -226,39 +228,41 @@ public final class WebSocketFrame {
   }
 
   /**
-   * @return the {@link WebSocketFrameOpcodeMeaning} of the current
-   *         {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public WebSocketFrameOpcodeMeaning getOpcodeMeaning() {
     return firstNibble.getOpcodeMeaning();
   }
 
   /**
-   * @return the payload of the current {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public byte[] getPayload() {
     return payload; // NOSONAR: A WebSocketFrame returns the original instance.
   }
 
   /**
-   * @return the length of the payload of the current {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public long getPayloadLength() {
     return payloadLength.getValue();
   }
 
   /**
-   * @return the {@link WebSocketFramePayloadLengthType} of the current
-   *         {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public WebSocketFramePayloadLengthType getPayloadLengthType() {
     return firstNibble.getPayloadLengthType();
   }
 
   /**
-   * @return true if the current {@link WebSocketFrame} is a control frame, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isControlFrame() {
     return switch (getOpcodeMeaning()) {
       case CONNECTION_CLOSE, PING, PONG ->
@@ -269,9 +273,9 @@ public final class WebSocketFrame {
   }
 
   /**
-   * @return true if the current {@link WebSocketFrame} is a data frame, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isDataFrame() {
     return switch (getOpcodeMeaning()) {
       case TEXT_FRAME, BINARY_FRAME ->
@@ -282,40 +286,41 @@ public final class WebSocketFrame {
   }
 
   /**
-   * @return true if the current {@link WebSocketFrame} is a final fragment, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isFinalFragment() {
     return getFinBit();
   }
 
   /**
-   * @return true if the current {@link WebSocketFrame} is a ping frame, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isPingFrame() {
     return getOpcodeMeaning() == WebSocketFrameOpcodeMeaning.PING;
   }
 
   /**
-   * @return true if the current {@link WebSocketFrame} is a pong frame, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isPongFrame() {
     return getOpcodeMeaning() == WebSocketFrameOpcodeMeaning.PONG;
   }
 
   /**
-   * @return true if the current {@link WebSocketFrame} masks its payload, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean masksPayload() {
     return getMaskBit();
   }
 
   /**
-   * @return the bytes of the current {@link WebSocketFrame}
+   * {@inheritDoc}
    */
+  @Override
   public byte[] toBytes() {
     final var bytes = new byte[getLengthInBytes().intValue()];
 

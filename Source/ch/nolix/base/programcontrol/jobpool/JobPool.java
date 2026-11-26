@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.baseapi.programcontrol.future.IFuture;
+import ch.nolix.baseapi.programcontrol.jobpool.IJobPool;
 
 /**
  * A {@link JobPool} runs jobs in the background. A {@link JobPool} uses an
@@ -14,7 +15,7 @@ import ch.nolix.baseapi.programcontrol.future.IFuture;
  * 
  * @author Silvan Wyss
  */
-public final class JobPool {
+public final class JobPool implements IJobPool {
   private static final int MAX_WORKER_COUNT = 100;
 
   private final LinkedList<Worker> workers = LinkedList.createEmpty();
@@ -22,20 +23,17 @@ public final class JobPool {
   private final LinkedList<JobWrapper> jobWrappers = LinkedList.createEmpty();
 
   /**
-   * @return true if the current {@link JobPool} contains waiting jobs, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean containsWaitingJobs() {
     return jobWrappers.containsMatching(JobWrapper::isFresh);
   }
 
   /**
-   * Enqueues the given job to the current {@link JobPool}.
-   * 
-   * @param job
-   * @return a {@link IFuture} for the given job
-   * @throws RuntimeException if the given job is null
+   * {@inheritDoc}
    */
+  @Override
   public IFuture enqueue(final Runnable job) {
     final var jobWrapper = JobWrapper.withJob(job);
 
@@ -46,8 +44,9 @@ public final class JobPool {
   }
 
   /**
-   * @return true if the current {@link JobPool} is idle, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isIdle() {
     return jobWrappers.containsAny();
   }

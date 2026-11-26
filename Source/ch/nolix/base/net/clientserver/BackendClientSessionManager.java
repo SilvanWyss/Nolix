@@ -9,6 +9,7 @@ import ch.nolix.base.resourcecontrol.resourcevalidator.ResourceValidator;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
+import ch.nolix.baseapi.net.clientserver.IBackendClientSessionManager;
 import ch.nolix.baseapi.net.clientserver.Session;
 
 /**
@@ -20,7 +21,8 @@ import ch.nolix.baseapi.net.clientserver.Session;
  *            {@link AbstractBackendClient} of a
  *            {@link BackendClientSessionManager}.
  */
-public final class BackendClientSessionManager<C extends AbstractBackendClient<C, S>, S> {
+public final class BackendClientSessionManager<C extends AbstractBackendClient<C, S>, S>
+implements IBackendClientSessionManager<C, S> {
   private static final int MAX_WAIT_TIME_FOR_SESSION_IN_MILLISECONDS = 10_000;
 
   private final C parentClient;
@@ -49,56 +51,49 @@ public final class BackendClientSessionManager<C extends AbstractBackendClient<C
   }
 
   /**
-   * @return true if the current {@link BackendClientSessionManager} contains a
-   *         current session, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean containsCurrentSession() {
     return currentSession != null;
   }
 
   /**
-   * @return true if the current {@link BackendClientSessionManager} contains a
-   *         session after its current session, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean containsNextSession() {
     return containsCurrentSession() && getSessionStackSize() > getCurrentSessionIndex();
   }
 
   /**
-   * @return true if the current {@link BackendClientSessionManager} contains a
-   *         session before its current session, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean containsPreviousSession() {
     return containsCurrentSession() && getCurrentSessionIndex() > 1;
   }
 
   /**
-   * @return true if the current session of the current
-   *         {@link BackendClientSessionManager} is its top session, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean currentSessionIsTopSession() {
     return containsCurrentSession() && getStoredCurrentSession() == getStoredTopSession();
   }
 
   /**
-   * @return the number of sessions on the session stack of the current
-   *         {@link BackendClientSessionManager}
+   * {@inheritDoc}
    */
+  @Override
   public int getSessionStackSize() {
     return sessionStack.getCount();
   }
 
   /**
-   * Waits a limited time until the current {@link BackendClientSessionManager}
-   * contains a current session.
-   * 
-   * @return the current session of the current
-   *         {@link BackendClientSessionManager}
-   * @throws RuntimeException if the current {@link BackendClientSessionManager}
-   *                          does not contain a current session after the waiting
-   *                          time
+   * {@inheritDoc}
    */
+  @Override
   public Session<C, S> getStoredCurrentSession() {
     FlowController
       .forMaxMilliseconds(MAX_WAIT_TIME_FOR_SESSION_IN_MILLISECONDS)
@@ -110,32 +105,27 @@ public final class BackendClientSessionManager<C extends AbstractBackendClient<C
   }
 
   /**
-   * Pops the current session of the current {@link BackendClientSessionManager}.
-   * Closes the client of the current {@link BackendClientSessionManager} or
-   * reinitializes the new current session.
+   * {@inheritDoc}
    */
+  @Override
   public void popCurrentSession() {
     popCurrentSessionFromStack();
     closeClientOrReinitializeCurrentSession();
   }
 
   /**
-   * Pops the current session of the current {@link BackendClientSessionManager}
-   * and forwards the given result to the session that has pushed it.
-   * 
-   * @param result
+   * {@inheritDoc}
    */
+  @Override
   public void popCurrentSessionAndForwardGivenResult(final Object result) {
     getStoredCurrentSession().internalSetResult(result);
     popCurrentSessionFromStack();
   }
 
   /**
-   * Pushes the given session on the current {@link BackendClientSessionManager}
-   * and initializes it.
-   * 
-   * @param session
+   * {@inheritDoc}
    */
+  @Override
   public void pushSession(final Session<C, S> session) {
     session.internalSetParentClient(parentClient);
 
@@ -146,16 +136,9 @@ public final class BackendClientSessionManager<C extends AbstractBackendClient<C
   }
 
   /**
-   * Pushes the given session on the current {@link BackendClientSessionManager}
-   * and waits until the given session has been popped.
-   * 
-   * @param session
-   * @param <R>     the type of the result of the given session
-   * @return the result of the given session
-   * @throws RuntimeException if the client of the current
-   *                          {@link BackendClientSessionManager} is closed when
-   *                          the given session has been popped
+   * {@inheritDoc}
    */
+  @Override
   @SuppressWarnings("unchecked")
   public <R> R pushSessionAndGetResult(final Session<C, S> session) {
     pushSession(session);
@@ -168,11 +151,9 @@ public final class BackendClientSessionManager<C extends AbstractBackendClient<C
   }
 
   /**
-   * Replaces the current session of the current
-   * {@link BackendClientSessionManager} by the given session.
-   * 
-   * @param session
+   * {@inheritDoc}
    */
+  @Override
   public void setCurrentSession(final Session<C, S> session) {
     popCurrentSessionFromStack();
     pushSession(session);

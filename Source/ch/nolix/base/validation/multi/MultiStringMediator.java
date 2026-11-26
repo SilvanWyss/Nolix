@@ -7,13 +7,14 @@ import ch.nolix.base.foundation.arrayiterableview.ArrayIterableView;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EmptyArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
+import ch.nolix.baseapi.validation.multi.IMultiStringMediator;
 
 /**
  * A {@link MultiStringMediator} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class MultiStringMediator extends AbstractMultiArgumentMediator<String> {
+public final class MultiStringMediator extends AbstractMultiArgumentMediator<String> implements IMultiStringMediator {
   /**
    * Creates a new {@link MultiStringMediator} for the given arguments.
    * 
@@ -45,9 +46,9 @@ public final class MultiStringMediator extends AbstractMultiArgumentMediator<Str
   }
 
   /**
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiStringMediator} is null or blank
+   * {@inheritDoc}
    */
+  @Override
   public void areNotBlank() {
     var index = 1;
 
@@ -66,9 +67,9 @@ public final class MultiStringMediator extends AbstractMultiArgumentMediator<Str
   }
 
   /**
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiStringMediator} is null or empty
+   * {@inheritDoc}
    */
+  @Override
   public void areNotEmpty() {
     var index = 1;
 

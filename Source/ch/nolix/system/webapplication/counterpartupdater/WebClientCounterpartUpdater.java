@@ -9,12 +9,13 @@ import java.util.function.Consumer;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.chainednode.ChainedNode;
+import ch.nolix.systemapi.webapplication.counterpartupdater.IWebClientCounterpartUpdater;
 import ch.nolix.systemapi.webgui.main.IWebGui;
 
 /**
  * @author Silvan Wyss
  */
-public final class WebClientCounterpartUpdater {
+public final class WebClientCounterpartUpdater implements IWebClientCounterpartUpdater {
   private static final UpdateCommandCreator UPDATE_COMMAND_CREATOR = new UpdateCommandCreator();
 
   private final BooleanSupplier openStateRequestable;
@@ -44,10 +45,9 @@ public final class WebClientCounterpartUpdater {
   }
 
   /**
-   * Updates the counterpart from the given webGui.
-   * 
-   * @param webGui
+   * {@inheritDoc}
    */
+  @Override
   public void updateCounterpartFromWebGui(final IWebGui<?> webGui) {
     webGui.applyStyleIfHasStyle();
 

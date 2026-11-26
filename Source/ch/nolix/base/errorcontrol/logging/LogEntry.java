@@ -6,11 +6,12 @@ package ch.nolix.base.errorcontrol.logging;
 import ch.nolix.base.errorcontrol.errormapping.StackTraceMapper;
 import ch.nolix.base.foundation.immutablelist.SimpleImmutableList;
 import ch.nolix.baseapi.errorcontrol.logging.HarmLevel;
+import ch.nolix.baseapi.errorcontrol.logging.ILogEntry;
 
 /**
  * @author Silvan Wyss
  */
-public final class LogEntry {
+public final class LogEntry implements ILogEntry {
   private final String message;
 
   private final HarmLevel harmLevel;
@@ -76,30 +77,33 @@ public final class LogEntry {
   }
 
   /**
-   * @return the additional info lines of the current {@link LogEntry}
+   * {@inheritDoc}
    */
+  @Override
   public SimpleImmutableList<String> getAdditionalInfoLines() {
     return additionalInfoLines;
   }
 
   /**
-   * @return the creation time of the current {@link LogEntry} in milliseconds
-   *         since 1970
+   * {@inheritDoc}
    */
+  @Override
   public long getCreationTimeInMillisecondsSince1970() {
     return creationTimeInMillisecondsSince1970;
   }
 
   /**
-   * @return the {@link HarmLevel} of the current {@link LogEntry}
+   * {@inheritDoc}
    */
+  @Override
   public HarmLevel getHarmLevel() {
     return harmLevel;
   }
 
   /**
-   * @return the message of the current {@link LogEntry}
+   * {@inheritDoc}
    */
+  @Override
   public String getMessage() {
     return message;
   }

@@ -8,11 +8,12 @@ import ch.nolix.base.environment.runningjar.RunningJar;
 import ch.nolix.base.foundation.resource.ResourcePathCatalog;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.net.clientserver.ISslServerPage;
 
 /**
  * @author Silvan Wyss
  */
-public final class SslServerPage {
+public final class SslServerPage implements ISslServerPage {
   private static final String REQUIRE_JS_SCRIPT = RunningJar.getResource(ResourcePathCatalog.REQUIRE_JS);
 
   private static final String NOLIX_SCRIPT = RunningJar.getResource(ResourcePathCatalog.NOLIX_JS);
@@ -39,15 +40,17 @@ public final class SslServerPage {
   }
 
   /**
-   * @return the domain of the current {@link SslServerPage}
+   * {@inheritDoc}
    */
+  @Override
   public String getDomain() {
     return domain;
   }
 
   /**
-   * @return the port of the current {@link SslServerPage}
+   * {@inheritDoc}
    */
+  @Override
   public int getPort() {
     return port;
   }

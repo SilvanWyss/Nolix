@@ -6,11 +6,12 @@ package ch.nolix.base.validation.primitive;
 import ch.nolix.base.validation.base.AbstractMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
+import ch.nolix.baseapi.validation.primitive.IDoubleDeviationMediator;
 
 /**
  * @author Silvan Wyss
  */
-public final class DoubleDeviationMediator extends AbstractMediator {
+public final class DoubleDeviationMediator extends AbstractMediator implements IDoubleDeviationMediator {
   private final double argument;
 
   private final double maxDeviation;
@@ -53,13 +54,9 @@ public final class DoubleDeviationMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws UnequalArgumentException if the argument of this named double
-   *                                  deviation mediator does not equal the given
-   *                                  value with a deviation that is not bigger
-   *                                  than the max deviation of this named double
-   *                                  deviation mediator
+   * {@inheritDoc}
    */
+  @Override
   public void isEqualTo(final double value) {
     if (Math.abs(value - argument) > maxDeviation) {
       throw UnequalArgumentException.forArgumentAndArgumentNameAndValue(value, getArgumentName(), argument);

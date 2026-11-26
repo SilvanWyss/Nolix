@@ -21,11 +21,12 @@ import ch.nolix.systemapi.middata.model.MultiReferenceEntryDto;
 import ch.nolix.systemapi.midschema.structure.TableIdentification;
 import ch.nolix.systemapi.midschemainfo.model.ColumnInfoDto;
 import ch.nolix.systemapi.midschemainfo.model.DatabaseInfoDto;
+import ch.nolix.systemapi.sqlmiddata.loader.IInternalDataReader;
 
 /**
  * @author Silvan Wyss
  */
-public final class InternalDataReader {
+public final class InternalDataReader implements IInternalDataReader {
   private static final EntityQueryCreator ENTITY_QUERY_CREATOR = new EntityQueryCreator();
 
   private static final MultiValueQueryCreator MULTI_VALUE_QUERY_CREATOR = new MultiValueQueryCreator();
@@ -70,16 +71,17 @@ public final class InternalDataReader {
   }
 
   /**
-   * @return the name of the database of the current {@link InternalDataReader}
+   * {@inheritDoc}
    */
+  @Override
   public String getDatabaseName() {
     return databaseName;
   }
 
   /**
-   * @param tableName
-   * @return the number of entities of the table with the given tableName
+   * {@inheritDoc}
    */
+  @Override
   public int getEntityCount(final String tableName) {
     final var query = ENTITY_QUERY_CREATOR.createQueryToCountEntities(tableName);
     final var sqlRecord = sqlConnection.getSingleRecordFromQuery(query);
@@ -88,9 +90,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @return the schema timestamp of the database of the current
-   *         {@link InternalDataReader}
+   * {@inheritDoc}
    */
+  @Override
   public Time getSchemaTimestamp() {
     return Time.fromString(
       sqlConnection
@@ -99,13 +101,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @param table
-   * @param entityId
-   * @param multiBackReferenceColumnId
-   * @return the entries of the multi back reference column with the given
-   *         multiBackReferenceColumnId of the entity with the given entityId of
-   *         the given table
+   * {@inheritDoc}
    */
+  @Override
   public ExtendedIterable<MultiBackReferenceEntryDto> loadMultiBackReferenceEntries(
     final TableIdentification table,
     final String entityId,
@@ -124,12 +122,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @param entityId
-   * @param multiBackReferenceColumnId
-   * @return the ids of the entries of the multi back reference column with the
-   *         given multiBackReferenceColumnId of the entity with the given
-   *         entityId
+   * {@inheritDoc}
    */
+  @Override
   public ExtendedIterable<String> loadMultiBackReferenceEntriesIds(
     final String entityId,
     final String multiBackReferenceColumnId) {
@@ -142,12 +137,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @param entityId
-   * @param multiReferenceColumnId
-   * @param databaseView
-   * @return the entries of the multi reference column with the given
-   *         multiReferenceColumnId of the entity with the given entityId
+   * {@inheritDoc}
    */
+  @Override
   public ExtendedIterable<MultiReferenceEntryDto> loadMultiReferenceEntries(
     final String entityId,
     final String multiReferenceColumnId,
@@ -163,11 +155,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @param entityId
-   * @param multiValueColumnView
-   * @return the entries of the multi value column of the given
-   *         multiValueColumnView of the entity with the given entityId
+   * {@inheritDoc}
    */
+  @Override
   public ExtendedIterable<Object> loadMultiValueEntries(
     final String entityId,
     final ColumnInfoDto multiValueColumnView) {
@@ -180,11 +170,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @param tableName
-   * @param id
-   * @return true if the table with the given tableName contains an entity with
-   *         the given id, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean tableContainsEntityWithGivenId(final String tableName, final String id) {
     final var entityCount = Integer.valueOf(
       sqlConnection
@@ -195,13 +183,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @param tableName
-   * @param columnView
-   * @param value
-   * @return true if the table with the given tableName contains an entity with
-   *         the given value at the column of the given columnView, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean tableContainsEntityWithGivenValueAtGivenColumn(
     final String tableName,
     final ColumnInfoDto columnView,
@@ -225,14 +209,9 @@ public final class InternalDataReader {
   }
 
   /**
-   * @param tableName
-   * @param columnView
-   * @param value
-   * @param entitiesToIgnoreIds
-   * @return true if the table with the given tableName contains an entity, that
-   *         does not have one of the given entitiesToIgnoreIds, with the given
-   *         value at the column of the given columnView, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean tableContainsEntityWithGivenValueAtGivenColumnIgnoringGivenEntities(
     final String tableName,
     final ColumnInfoDto columnView,

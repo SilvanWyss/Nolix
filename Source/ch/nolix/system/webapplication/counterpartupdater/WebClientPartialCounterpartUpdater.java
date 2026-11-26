@@ -11,12 +11,13 @@ import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.chainednode.ChainedNode;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;
+import ch.nolix.systemapi.webapplication.counterpartupdater.IWebClientPartialCounterpartUpdater;
 import ch.nolix.systemapi.webgui.main.Control;
 
 /**
  * @author Silvan Wyss
  */
-public final class WebClientPartialCounterpartUpdater {
+public final class WebClientPartialCounterpartUpdater implements IWebClientPartialCounterpartUpdater {
   private static final UpdateCommandCreator UPDATE_COMMAND_CREATOR = new UpdateCommandCreator();
 
   private final BooleanSupplier openStateRequestable;
@@ -46,11 +47,9 @@ public final class WebClientPartialCounterpartUpdater {
   }
 
   /**
-   * Updates the given control on the counterpart.
-   * 
-   * @param control
-   * @param updateConstellationOrStyle
+   * {@inheritDoc}
    */
+  @Override
   public void updateControlOnCounterpart(final Control<?, ?> control, final boolean updateConstellationOrStyle) {
     final ExtendedIterable<Control<?, ?>> controls = ImmutableList.withElements(control);
 
@@ -58,11 +57,9 @@ public final class WebClientPartialCounterpartUpdater {
   }
 
   /**
-   * Updates the given controls on the counterpart.
-   * 
-   * @param controls
-   * @param updateConstellationOrStyle
+   * {@inheritDoc}
    */
+  @Override
   public void updateControlsOnCounterpart(
     final ExtendedIterable<Control<?, ?>> controls,
     final boolean updateConstellationOrStyle) {

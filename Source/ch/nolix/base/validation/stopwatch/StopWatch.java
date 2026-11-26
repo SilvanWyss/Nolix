@@ -3,10 +3,12 @@
  */
 package ch.nolix.base.validation.stopwatch;
 
+import ch.nolix.baseapi.validation.stopwatch.IStopWatch;
+
 /**
  * @author Silvan Wyss
  */
-public final class StopWatch {
+public final class StopWatch implements IStopWatch {
   private long totalRunningTimeInMilliseconds;
 
   private boolean running;
@@ -35,9 +37,9 @@ public final class StopWatch {
   }
 
   /**
-   * @return the total running time of the current {@link StopWatch} in
-   *         milliseconds
+   * {@inheritDoc}
    */
+  @Override
   public synchronized long getTotalRunningTimeInMilliseconds() {
     if (isRunning()) {
       final var durationInMilliseconds = System.currentTimeMillis() - latestStartInMilliseconds;
@@ -49,17 +51,17 @@ public final class StopWatch {
   }
 
   /**
-   * @return true if the current {@link StopWatch} is running, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public synchronized boolean isRunning() {
     return running;
   }
 
   /**
-   * Starts the current {@link StopWatch}.
-   * 
-   * @throws RuntimeException if the current {@link StopWatch} is running already
+   * {@inheritDoc}
    */
+  @Override
   public synchronized void start() {
     assertIsNotRunning();
 
@@ -68,10 +70,9 @@ public final class StopWatch {
   }
 
   /**
-   * Stops the current {@link StopWatch}.
-   * 
-   * @throws RuntimeException if the current {@link StopWatch} is not running
+   * {@inheritDoc}
    */
+  @Override
   public synchronized void stop() {
     assertIsRunning();
 
@@ -81,12 +82,9 @@ public final class StopWatch {
   }
 
   /**
-   * Stops the current {@link StopWatch}.
-   * 
-   * @return the number of milliseconds since the latest start of the current
-   *         {@link StopWatch}
-   * @throws RuntimeException if the current {@link StopWatch} is not running
+   * {@inheritDoc}
    */
+  @Override
   public synchronized long stopAndGetMillisecondsSinceLatestStart() {
     assertIsRunning();
 
@@ -98,12 +96,9 @@ public final class StopWatch {
   }
 
   /**
-   * Stops the current {@link StopWatch}.
-   * 
-   * @return the total running time of the current {@link StopWatch} in
-   *         milliseconds
-   * @throws RuntimeException if the current {@link StopWatch} is not running
+   * {@inheritDoc}
    */
+  @Override
   public synchronized long stopAndGetTotalRunningTimeInMilliseconds() {
     assertIsRunning();
 

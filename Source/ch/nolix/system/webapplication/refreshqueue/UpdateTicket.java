@@ -7,13 +7,14 @@ import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
+import ch.nolix.systemapi.webapplication.refreshqueue.IUpdateTicket;
 import ch.nolix.systemapi.webgui.main.Control;
 import ch.nolix.systemapi.webgui.main.IWebGui;
 
 /**
  * @author Silvan Wyss
  */
-public final class UpdateTicket {
+public final class UpdateTicket implements IUpdateTicket {
   private final boolean updateConstellationOrStyle;
 
   private final IWebGui<?> webGui;
@@ -57,8 +58,9 @@ public final class UpdateTicket {
   }
 
   /**
-   * @return the controls of the current {@link UpdateTicket}
+   * {@inheritDoc}
    */
+  @Override
   public ExtendedIterable<Control<?, ?>> getStoredControls() {
     assertIsForSpecificControls();
 
@@ -66,8 +68,9 @@ public final class UpdateTicket {
   }
 
   /**
-   * @return the web GUI of the current {@link UpdateTicket}
+   * {@inheritDoc}
    */
+  @Override
   public IWebGui<?> getStoredWebGui() {
     assertIsForWholeWebGui();
 
@@ -75,25 +78,25 @@ public final class UpdateTicket {
   }
 
   /**
-   * @return true if the current {@link UpdateTicket} is for specific controls,
-   *         false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isForSpecificControls() {
     return !isForWholeWebGui();
   }
 
   /**
-   * @return true if the current {@link UpdateTicket} is for a whole web GUI,
-   *         false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isForWholeWebGui() {
     return webGui != null;
   }
 
   /**
-   * @return true if the current {@link UpdateTicket} should update the
-   *         constellation or style, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean shouldUpdateConstellationOrStyle() {
     return updateConstellationOrStyle;
   }

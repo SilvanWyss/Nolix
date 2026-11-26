@@ -13,11 +13,12 @@ import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.programcontrol.flowcontrol.IJobExecutor;
 
 /**
  * @author Silvan Wyss
  */
-public final class JobExecutor extends Thread {
+public final class JobExecutor extends Thread implements IJobExecutor {
   private static final JobTool JOB_TOOL = new JobTool();
 
   private final Runnable step;
@@ -335,20 +336,18 @@ public final class JobExecutor extends Thread {
   }
 
   /**
-   * @return true if the current {@link JobExecutor} has caught an error, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean caughtError() {
     return optionalCaughtError != null;
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * @return the error of the current {@link JobExecutor}
-   * @throws ArgumentDoesNotHaveAttributeException if the current
-   *                                               {@link JobExecutor} does not
-   *                                               have an error
+   * {@inheritDoc}
    */
+  @Override
   public Throwable getError() {
     // Asserts that the current JobRunner has an error.
     if (optionalCaughtError == null) {
@@ -359,54 +358,57 @@ public final class JobExecutor extends Thread {
   }
 
   /**
-   * @return the number of finished steps of the current {@link JobExecutor}
+   * {@inheritDoc}
    */
+  @Override
   public int getFinishedStepRunCount() {
     return finishedStepRunCount;
   }
 
   /**
-   * @return true if the current {@link JobExecutor} has a condition, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean hasCondition() {
     return optionalNextStepRunCondition != null;
   }
 
   /**
-   * @return true if the current {@link JobExecutor} has a max run count, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean hasMaxRunCount() {
     return optionalMaxStepRunCount != null;
   }
 
   /**
-   * @return true if the current {@link JobExecutor} has a time interval, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean hasTimeInterval() {
     return optionalDelayBetweenStepRunsInMilliseconds != null;
   }
 
   /**
-   * @return true if the current {@link JobExecutor} is finished, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isFinished() {
     return hasStarted() && !isRunning();
   }
 
   /**
-   * @return true if the current {@link JobExecutor} is finished successfully,
-   *         false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isFinishedSuccessfully() {
     return isFinished() && !caughtError();
   }
 
   /**
-   * @return true if the current {@link JobExecutor} is running, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isRunning() {
     return running;
   }

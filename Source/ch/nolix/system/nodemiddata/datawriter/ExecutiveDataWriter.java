@@ -13,12 +13,13 @@ import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.baseapi.programcontrol.updater.IUpdater;
 import ch.nolix.systemapi.middata.model.EntityUpdateDto;
 import ch.nolix.systemapi.midschemainfo.model.TableInfoDto;
+import ch.nolix.systemapi.nodemiddata.datawriter.IExecutiveDataWriter;
 import ch.nolix.systemapi.time.main.ITime;
 
 /**
  * @author Silvan Wyss
  */
-public final class ExecutiveDataWriter {
+public final class ExecutiveDataWriter implements IExecutiveDataWriter {
   private final IMutableNode<?> nodeDatabase;
 
   private final IUpdater<IMutableNode<?>> updater = new Updater<>();
@@ -40,14 +41,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to clear the multi reference at the given
-   * multiReferencedColumnOneBasedOrdinalIndex of the entity with the given
-   * entityId of the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiReferencedColumnOneBasedOrdinalIndex
+   * {@inheritDoc}
    */
+  @Override
   public void clearMultiReference(
     final String tableName,
     final String entityId,
@@ -60,14 +56,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to clear the multi value at the given
-   * multiValueColumnOneBasedOrdinalIndex of the entity with the given entityId of
-   * the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiValueColumnOneBasedOrdinalIndex
+   * {@inheritDoc}
    */
+  @Override
   public void clearMultiValue(
     final String tableName,
     final String entityId,
@@ -79,13 +70,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the entity with the given entityId and
-   * entitySaveStamp of the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param entitySaveStamp
+   * {@inheritDoc}
    */
+  @Override
   public void deleteEntity(
     final String tableName,
     final String entityId,
@@ -97,16 +84,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the entry with the given backReferencedEntityId from
-   * the multi back reference at the given
-   * multiBackReferenceColumnOneBasedOrdinalIndex of the entity with the given
-   * entityId of the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiBackReferenceColumnOneBasedOrdinalIndex
-   * @param backReferencedEntityId
+   * {@inheritDoc}
    */
+  @Override
   public void deleteMultiBackReferenceEntry(
     final String tableName,
     final String entityId,
@@ -125,15 +105,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the entry with the given referencedEntityId from the
-   * multi reference at the given multiReferencedColumnOneBasedOrdinalIndex of the
-   * entity with the given entityId of the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiReferencedColumnOneBasedOrdinalIndex
-   * @param referencedEntityId
+   * {@inheritDoc}
    */
+  @Override
   public void deleteMultiReferenceEntry(
     final String tableName,
     final String entityId,
@@ -152,15 +126,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to delete the given entry from the multi value at the given
-   * multiValueColumnOneBasedOrdinalIndex of the entity with the given entityId of
-   * the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiValueColumnOneBasedOrdinalIndex
-   * @param entry
+   * {@inheritDoc}
    */
+  @Override
   public void deleteMultiValueEntry(
     final String tableName,
     final String entityId,
@@ -179,10 +147,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds an expectation that the database has the given schemaTimestamp.
-   * 
-   * @param schemaTimestamp
+   * {@inheritDoc}
    */
+  @Override
   public void expectSchemaTimestamp(final ITime schemaTimestamp) {
     final Consumer<IMutableNode<?>> updateAction = //
     d -> DataWriterActionProvider.expectSchemaTimestamp(d, schemaTimestamp);
@@ -191,12 +158,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds an expectation that the table with the given tableName contains the
-   * entity with the given entityId.
-   * 
-   * @param tableName
-   * @param entityId
+   * {@inheritDoc}
    */
+  @Override
   public void expectTableContainsEntity(final String tableName, final String entityId) {
     final Consumer<IMutableNode<?>> updateAction = //
     d -> DataWriterActionProvider.expectTableContainsEntity(d, tableName, entityId);
@@ -205,30 +169,25 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * @return the number of saves of the current {@link ExecutiveDataWriter}
+   * {@inheritDoc}
    */
+  @Override
   public int getSaveCount() {
     return saveCount;
   }
 
   /**
-   * @return true if the current {@link ExecutiveDataWriter} has updates, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean hasUpdates() {
     return updater.containsAny();
   }
 
   /**
-   * Adds a change to insert the given entityNode into the table with the given
-   * tableName and the given entityIndexNode for the entity with the given
-   * entityId.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param entityIndexNode
-   * @param entityNode
+   * {@inheritDoc}
    */
+  @Override
   public void insertEntity(
     final String tableName,
     final String entityId,
@@ -241,15 +200,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to insert the given multiBackReferenceEntryNode into the multi
-   * back reference at the given multiBackReferenceColumnOneBasedOrdinalIndex of
-   * the entity with the given entityId of the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiBackReferenceColumnOneBasedOrdinalIndex
-   * @param multiBackReferenceEntryNode
+   * {@inheritDoc}
    */
+  @Override
   public void insertMultiBackReferenceEntry(
     final String tableName,
     final String entityId,
@@ -268,15 +221,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to insert the given multiReferenceEntryNode into the multi
-   * reference at the given multiReferenceColumnOneBasedOrdinalIndex of the entity
-   * with the given entityId of the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiReferenceColumnOneBasedOrdinalIndex
-   * @param multiReferenceEntryNode
+   * {@inheritDoc}
    */
+  @Override
   public void insertMultiReferenceEntry(
     final String tableName,
     final String entityId,
@@ -295,15 +242,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to insert the given value into the multi value at the given
-   * multiValueColumnOneBasedOrdinalIndex of the entity with the given entityId of
-   * the table with the given tableName.
-   * 
-   * @param tableName
-   * @param entityId
-   * @param multiValueColumnOneBasedOrdinalIndex
-   * @param value
+   * {@inheritDoc}
    */
+  @Override
   public void insertMultiValueEntry(
     final String tableName,
     final String entityId,
@@ -317,17 +258,17 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Removes all changes and expectations of the current
-   * {@link ExecutiveDataWriter}.
+   * {@inheritDoc}
    */
+  @Override
   public void reset() {
     updater.clear();
   }
 
   /**
-   * Saves the changes of the current {@link ExecutiveDataWriter} and resets the
-   * current {@link ExecutiveDataWriter}.
+   * {@inheritDoc}
    */
+  @Override
   public void saveChangesAndReset() {
     try {
       final var updatedNodeDatabase = MutableNode.fromNode(nodeDatabase);
@@ -343,11 +284,9 @@ public final class ExecutiveDataWriter {
   }
 
   /**
-   * Adds a change to apply the given entityUpdate using the given tableView.
-   * 
-   * @param entityUpdate
-   * @param tableView
+   * {@inheritDoc}
    */
+  @Override
   public void updateEntity(final EntityUpdateDto entityUpdate, final TableInfoDto tableView) {
     final Consumer<IMutableNode<?>> updateAction = //
     d -> DataWriterActionProvider.updateEntity(d, entityUpdate, tableView);

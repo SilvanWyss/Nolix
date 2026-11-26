@@ -10,11 +10,12 @@ import java.util.Base64;
 
 import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.net.websocket.IWebSocketHandShakeResponse;
 
 /**
  * @author Silvan Wyss
  */
-public final class WebSocketHandShakeResponse {
+public final class WebSocketHandShakeResponse implements IWebSocketHandShakeResponse {
   public static final String WEB_SOCKET_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 
   public static final String SEC_WEBSOCKET_ACCEPT_HEADER = "Sec-WebSocket-Accept";
@@ -52,17 +53,17 @@ public final class WebSocketHandShakeResponse {
   }
 
   /**
-   * @return the Sec-WebSocket-Accept of the current
-   *         {@link WebSocketHandShakeResponse}
+   * {@inheritDoc}
    */
+  @Override
   public String getSecWebSocketAccept() {
     return secWebSocketAccept;
   }
 
   /**
-   * @return the Sec-WebSocket-Key of the current
-   *         {@link WebSocketHandShakeResponse}
+   * {@inheritDoc}
    */
+  @Override
   public String getSecWebSocketKey() {
     return secWebSocketKey;
   }

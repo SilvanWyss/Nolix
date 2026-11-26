@@ -6,11 +6,12 @@ package ch.nolix.base.math.stochastic;
 import ch.nolix.base.math.algebra.Matrix;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.math.stochastic.IArModel;
 
 /**
  * @author Silvan Wyss
  */
-public final class ArModel extends AbstractStatisticalModel {
+public final class ArModel extends AbstractStatisticalModel implements IArModel {
   private final double constant;
 
   private final double[] pCoefficients;
@@ -58,16 +59,17 @@ public final class ArModel extends AbstractStatisticalModel {
   }
 
   /**
-   * @return the constant of this AR model
+   * {@inheritDoc}
    */
+  @Override
   public double getConstant() {
     return constant;
   }
 
   /**
-   * @param index
-   * @return the p coefficient at the given index of the current {@link ArModel}
+   * {@inheritDoc}
    */
+  @Override
   public double getPCoefficient(final int index) {
     Validator.assertThat(index).thatIsNamed(LowerCaseVariableNameCatalog.INDEX).isBetween(1, getPOrder());
 
@@ -75,8 +77,9 @@ public final class ArModel extends AbstractStatisticalModel {
   }
 
   /**
-   * @return the p-order of this AR model
+   * {@inheritDoc}
    */
+  @Override
   public int getPOrder() {
     return pCoefficients.length;
   }

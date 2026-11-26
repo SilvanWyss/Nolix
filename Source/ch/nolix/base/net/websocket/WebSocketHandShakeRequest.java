@@ -4,11 +4,12 @@
 package ch.nolix.base.net.websocket;
 
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
+import ch.nolix.baseapi.net.websocket.IWebSocketHandShakeRequest;
 
 /**
  * @author Silvan Wyss
  */
-public final class WebSocketHandShakeRequest {
+public final class WebSocketHandShakeRequest implements IWebSocketHandShakeRequest {
   private static final String SEC_WEBSOCKET_KEY_HEADER = "Sec-WebSocket-Key";
 
   private final String secWebSocketKey;
@@ -37,17 +38,17 @@ public final class WebSocketHandShakeRequest {
   }
 
   /**
-   * @return the Sec-WebSocket-Key of the current
-   *         {@link WebSocketHandShakeRequest}
+   * {@inheritDoc}
    */
+  @Override
   public String getSecWebSocketKey() {
     return secWebSocketKey;
   }
 
   /**
-   * @return a new {@link WebSocketHandShakeResponse} for the current
-   *         {@link WebSocketHandShakeRequest}
+   * {@inheritDoc}
    */
+  @Override
   public WebSocketHandShakeResponse getWebSocketHandShakeResponse() {
     return WebSocketHandShakeResponse.withSecWebSocketKey(secWebSocketKey);
   }

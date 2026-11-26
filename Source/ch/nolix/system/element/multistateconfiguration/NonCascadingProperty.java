@@ -10,13 +10,15 @@ import ch.nolix.base.document.node.ImmutableNode;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.systemapi.element.multistateconfiguration.INonCascadingProperty;
 
 /**
  * @author Silvan Wyss
  * @param <S> the type of the states of a {@link NonCascadingProperty}.
  * @param <V> the type of the values of a {@link NonCascadingProperty}.
  */
-public final class NonCascadingProperty<S extends Enum<S>, V> extends AbstractMaterializedProperty<S, V> {
+public final class NonCascadingProperty<S extends Enum<S>, V> extends AbstractMaterializedProperty<S, V>
+implements INonCascadingProperty<S, V> {
   private final V defaultValue;
 
   private NonCascadingProperty(
@@ -145,10 +147,9 @@ public final class NonCascadingProperty<S extends Enum<S>, V> extends AbstractMa
   }
 
   /**
-   * Sets the current {@link NonCascadingProperty} empty for the given state.
-   * 
-   * @param state
+   * {@inheritDoc}
    */
+  @Override
   public void setEmptyForState(final S state) {
     stateProperties[(getStateOf(state).getIndex())].setEmpty();
   }

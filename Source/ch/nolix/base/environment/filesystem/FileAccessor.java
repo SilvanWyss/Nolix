@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
+import ch.nolix.baseapi.environment.filesystem.IFileAccessor;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
@@ -23,7 +24,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * 
  * @author Silvan Wyss
  */
-public final class FileAccessor extends AbstractFileSystemItemAccessor {
+public final class FileAccessor extends AbstractFileSystemItemAccessor implements IFileAccessor {
   /**
    * Creates a new {@link FileAccessor} for the file with the given filePath.
    * 
@@ -53,19 +54,17 @@ public final class FileAccessor extends AbstractFileSystemItemAccessor {
   }
 
   /**
-   * Clears the file of this file accessor. Deletes the content of the file of
-   * this file accessor, but not the file itself.
+   * {@inheritDoc}
    */
+  @Override
   public void clearFile() {
     overwriteFile(StringCatalog.EMPTY_STRING);
   }
 
   /**
-   * Overwrites the file of this file accessor with the given bytes.
-   * 
-   * @param bytes
-   * @throws RuntimeException if an error occurs
+   * {@inheritDoc}
    */
+  @Override
   public void overwriteFile(final byte[] bytes) {
     try (final var fileOutputStream = new FileOutputStream(getInternalAccessor())) {
       fileOutputStream.write(bytes);
@@ -76,11 +75,9 @@ public final class FileAccessor extends AbstractFileSystemItemAccessor {
   }
 
   /**
-   * Overwrites the file of this file accessor with the given content.
-   * 
-   * @param content
-   * @throws RuntimeException if an error occurs
+   * {@inheritDoc}
    */
+  @Override
   public void overwriteFile(final String content) {
     try (final var printWriter = new PrintWriter(getInternalAccessor(), StandardCharsets.UTF_8)) {
       printWriter.print(content.replace("\n", "\r\n"));
@@ -91,21 +88,17 @@ public final class FileAccessor extends AbstractFileSystemItemAccessor {
   }
 
   /**
-   * Reads the content of the file of this file accessor.
-   * 
-   * @return the content of the file of this file accessor
-   * @throws RuntimeException if an error occurs
+   * {@inheritDoc}
    */
+  @Override
   public String readFile() {
     return new String(readFileToBytes(), StandardCharsets.UTF_8).replace("\r", StringCatalog.EMPTY_STRING);
   }
 
   /**
-   * Reads the content of the file of this file accessor to bytes.
-   * 
-   * @return the bytes of the file of this file accessor
-   * @throws RuntimeException if an error occurs
+   * {@inheritDoc}
    */
+  @Override
   public byte[] readFileToBytes() {
     try {
       return Files.readAllBytes(getInternalAccessor().toPath());
@@ -115,11 +108,9 @@ public final class FileAccessor extends AbstractFileSystemItemAccessor {
   }
 
   /**
-   * Reads the content of the file of this file accessor to lines.
-   * 
-   * @return the lines of the file of this file accessor
-   * @throws RuntimeException if an error occurs
+   * {@inheritDoc}
    */
+  @Override
   public ILinkedList<String> readFileToLines() {
     final ILinkedList<String> lines = LinkedList.createEmpty();
 

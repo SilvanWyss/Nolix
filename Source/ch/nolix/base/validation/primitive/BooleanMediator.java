@@ -5,11 +5,12 @@ package ch.nolix.base.validation.primitive;
 
 import ch.nolix.base.validation.base.AbstractMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
+import ch.nolix.baseapi.validation.primitive.IBooleanMediator;
 
 /**
  * @author Silvan Wyss
  */
-public final class BooleanMediator extends AbstractMediator {
+public final class BooleanMediator extends AbstractMediator implements IBooleanMediator {
   private final boolean argument;
 
   private BooleanMediator(final boolean argument) {
@@ -25,10 +26,9 @@ public final class BooleanMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link BooleanMediator} is not the given value
+   * {@inheritDoc}
    */
+  @Override
   public void is(final boolean value) { // NOSONAR: The parameter is a boolean.
     if (value) {
       isTrue();
@@ -38,9 +38,9 @@ public final class BooleanMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link BooleanMediator} is not false
+   * {@inheritDoc}
    */
+  @Override
   public void isFalse() {
     if (argument) {
       throw InvalidArgumentException.forArgument(argument);
@@ -48,9 +48,9 @@ public final class BooleanMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link BooleanMediator} is not true
+   * {@inheritDoc}
    */
+  @Override
   public void isTrue() {
     if (!argument) {
       throw InvalidArgumentException.forArgument(argument);

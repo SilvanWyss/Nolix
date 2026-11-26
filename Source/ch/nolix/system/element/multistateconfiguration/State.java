@@ -5,12 +5,13 @@ package ch.nolix.system.element.multistateconfiguration;
 
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.systemapi.element.multistateconfiguration.IState;
 
 /**
  * @author Silvan Wyss
  * @param <S> the type of the {@link Enum} representation of a {@link State}.
  */
-public final class State<S extends Enum<S>> {
+public final class State<S extends Enum<S>> implements IState<S> {
   private final String qualifyingPrefix;
 
   private final int index;
@@ -43,31 +44,33 @@ public final class State<S extends Enum<S>> {
   }
 
   /**
-   * @return the enum value of the current {@link State}
+   * {@inheritDoc}
    */
+  @Override
   public S getEnumValue() {
     return memberEnumValue;
   }
 
   /**
-   * @return the index of the current {@link State}
+   * {@inheritDoc}
    */
+  @Override
   public int getIndex() {
     return index;
   }
 
   /**
-   * @return the qualifying prefix of the current {@link State}
+   * {@inheritDoc}
    */
+  @Override
   public String getQualifyingPrefix() {
     return qualifyingPrefix;
   }
 
   /**
-   * @param enumValue
-   * @return true if the current {@link State} has the given enumValue, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean hasEnumValue(final S enumValue) {
     return getEnumValue() == enumValue;
   }
