@@ -8,7 +8,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentExc
 /**
  * @author Silvan Wyss
  */
-public interface IMatrix {
+public interface IMatrix { // NOSONAR: A IMatrix is a principal object thus it has many methods.
   /**
    * Adds the given matrix to the current {@link IMatrix}.
    * 
