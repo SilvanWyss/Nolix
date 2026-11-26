@@ -5,13 +5,15 @@ package ch.nolix.base.testing.standardtest;
 
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
+import ch.nolix.baseapi.testing.standardtest.IClosureMediator;
+import ch.nolix.baseapi.testing.standardtest.IExtendedThrownExceptionMediator;
 
 /**
  * A {@link ClosureMediator} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class ClosureMediator {
+public final class ClosureMediator implements IClosureMediator {
   private final Runnable closure;
 
   /**
@@ -40,9 +42,9 @@ public final class ClosureMediator {
   }
 
   /**
-   * Generates an error if the closure of the current {@link ClosureMediator}
-   * throws an exception.
+   * {@inheritDoc}
    */
+  @Override
   public void doesNotThrowException() {
     try {
       closure.run();
@@ -69,12 +71,10 @@ public final class ClosureMediator {
   }
 
   /**
-   * Generates an error if the closure of the current {@link ClosureMediator} does
-   * not throw an exception.
-   * 
-   * @return a new {@link ExtendedThrownExceptionMediator}
+   * {@inheritDoc}
    */
-  public ExtendedThrownExceptionMediator throwsException() {
+  @Override
+  public IExtendedThrownExceptionMediator throwsException() {
     try {
       closure.run();
       throw GeneralException.withErrorMessage("An exception was expected, but no exception was thrown.");

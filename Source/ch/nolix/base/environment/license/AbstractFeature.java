@@ -4,20 +4,14 @@
 package ch.nolix.base.environment.license;
 
 import ch.nolix.baseapi.attribute.mandatoryattribute.NameHolder;
-import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
+import ch.nolix.baseapi.environment.license.Feature;
 
 /**
  * A {@link AbstractFeature} can be required for certain functionalities.
- * 
+ *
  * @author Silvan Wyss
  */
-public abstract class AbstractFeature implements NameHolder {
-  /**
-   * @return the authorized {@link AbstractLicense} types of the current
-   *         {@link AbstractFeature}
-   */
-  public abstract ExtendedIterable<Class<?>> getAuthorizedLicenseTypes();
-
+public abstract class AbstractFeature implements Feature, NameHolder {
   /**
    * {@inheritDoc}
    */

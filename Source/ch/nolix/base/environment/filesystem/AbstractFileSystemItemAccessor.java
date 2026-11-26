@@ -6,6 +6,8 @@ package ch.nolix.base.environment.filesystem;
 import java.io.File;
 
 import ch.nolix.baseapi.commontype.stringtool.RegularExpressionPatternCatalog;
+import ch.nolix.baseapi.environment.filesystem.IFileSystemItemAccessor;
+import ch.nolix.baseapi.environment.filesystem.IFolderAccessor;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 
@@ -15,7 +17,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * 
  * @author Silvan Wyss
  */
-public abstract class AbstractFileSystemItemAccessor {
+public abstract class AbstractFileSystemItemAccessor implements IFileSystemItemAccessor {
   private final File internalAccessor;
 
   /**
@@ -40,9 +42,9 @@ public abstract class AbstractFileSystemItemAccessor {
   }
 
   /**
-   * @return the extension of the name of the file system item of the current
-   *         {@link AbstractFileSystemItemAccessor}
+   * {@inheritDoc}
    */
+  @Override
   public final String getExtension() {
     final var array = RegularExpressionPatternCatalog.DOT_PATTERN.split(getName());
 
@@ -50,9 +52,9 @@ public abstract class AbstractFileSystemItemAccessor {
   }
 
   /**
-   * @return the name of the file system item of the current
-   *         {@link AbstractFileSystemItemAccessor}
+   * {@inheritDoc}
    */
+  @Override
   public final String getName() {
     final var array = getPath().split("/");
 
@@ -60,50 +62,49 @@ public abstract class AbstractFileSystemItemAccessor {
   }
 
   /**
-   * @return a new folder accessor to the parent folder of the file system item of
-   *         this file system item accessor
+   * {@inheritDoc}
    */
-  public final FolderAccessor getParentFolderAccessor() {
+  @Override
+  public final IFolderAccessor getParentFolderAccessor() {
     return FolderAccessor.forFolderPath(internalAccessor.getParent());
   }
 
   /**
-   * @return the path of the file system item of this file system item accessor
+   * {@inheritDoc}
    */
+  @Override
   public final String getPath() {
     return internalAccessor.getAbsolutePath();
   }
 
   /**
-   * @return the size of the file system item of this file system item accessor in
-   *         bytes
+   * {@inheritDoc}
    */
+  @Override
   public final long getSizeInBytes() {
     return getInternalAccessor().length();
   }
 
   /**
-   * @param extension
-   * @return true if the file system item of the current
-   *         {@link AbstractFileSystemItemAccessor} has the given extension, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasExtension(final String extension) {
     return getExtension().equals(extension);
   }
 
   /**
-   * @return true if the file system item is a file in the file system on the
-   *         local machine, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean isFile() {
     return getInternalAccessor().isFile();
   }
 
   /**
-   * @return true if this path is a folder in the file system on the local
-   *         machine, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean isFolder() {
     return getInternalAccessor().isDirectory();
   }

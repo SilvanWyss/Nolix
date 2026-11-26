@@ -7,11 +7,12 @@ import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.testing.standardtest.IThrownExceptionMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractThrownExceptionMediator {
+public abstract class AbstractThrownExceptionMediator implements IThrownExceptionMediator {
   private final Throwable nullableException;
 
   /**
@@ -40,9 +41,9 @@ public abstract class AbstractThrownExceptionMediator {
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * Generates an error if the exception of the current
-   * {@link AbstractThrownExceptionMediator} does not have a message.
+   * {@inheritDoc}
    */
+  @Override
   public final void withMessage() {
     // Handles the case that the current thrown exception mediator has an exception.
     if (nullableException != null && nullableException.getMessage() == null) {
@@ -55,12 +56,9 @@ public abstract class AbstractThrownExceptionMediator {
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * Generates an error if the exception of the current
-   * {@link AbstractThrownExceptionMediator} does not have the given message.
-   * 
-   * @param message
-   * @throws RuntimeException if the given message is null
+   * {@inheritDoc}
    */
+  @Override
   public final void withMessage(final String message) {
     // Asserts that the given message is not null.
     if (message == null) {
@@ -94,13 +92,9 @@ public abstract class AbstractThrownExceptionMediator {
   }
 
   /**
-   * Generates an error if the exception of the current
-   * {@link AbstractThrownExceptionMediator} does not have a message that matches
-   * the given regex
-   * 
-   * @param regex
-   * @throws RuntimeException if the given regex is null
+   * {@inheritDoc}
    */
+  @Override
   public final void withMessageThatMatches(final String regex) {
     if (regex == null) {
       throw ArgumentIsNullException.forArgumentName("regex");
@@ -129,9 +123,9 @@ public abstract class AbstractThrownExceptionMediator {
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * Generates an error if the exception of the current
-   * {@link AbstractThrownExceptionMediator} has a message.
+   * {@inheritDoc}
    */
+  @Override
   public final void withoutMessage() {
     // Handles the case that the current AbstractThrownExceptionMediator has an exception.
     if (nullableException != null && nullableException.getMessage() != null) {

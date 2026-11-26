@@ -6,6 +6,7 @@ package ch.nolix.base.datastructure.linkedlist;
 import java.util.NoSuchElementException;
 
 import ch.nolix.baseapi.datastructure.copyableiterator.CopyableIterator;
+import ch.nolix.baseapi.datastructure.linkedlist.ILinkedListNode;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 
@@ -14,7 +15,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @param <E> the type of the elements of a {@link LinkedListIterator}.
  */
 final class LinkedListIterator<E> implements CopyableIterator<E> {
-  private LinkedListNode<E> nextNode;
+  private ILinkedListNode<E> nextNode;
 
   /**
    * Creates a new {@link LinkedListIterator} with the given nullableFirstNode.
@@ -22,7 +23,7 @@ final class LinkedListIterator<E> implements CopyableIterator<E> {
    * 
    * @param nullableFirstNode
    */
-  private LinkedListIterator(final LinkedListNode<E> nullableFirstNode) {
+  private LinkedListIterator(final ILinkedListNode<E> nullableFirstNode) {
     nextNode = nullableFirstNode;
   }
 
@@ -33,7 +34,7 @@ final class LinkedListIterator<E> implements CopyableIterator<E> {
    * @return a new {@link LinkedListIterator} that starts at the given
    *         nullableFirstNode
    */
-  public static <T> LinkedListIterator<T> withNullableFirstNode(final LinkedListNode<T> nullableFirstNode) {
+  public static <T> LinkedListIterator<T> withNullableFirstNode(final ILinkedListNode<T> nullableFirstNode) {
     return new LinkedListIterator<>(nullableFirstNode);
   }
 

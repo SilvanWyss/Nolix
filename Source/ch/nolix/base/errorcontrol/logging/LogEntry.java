@@ -80,7 +80,7 @@ public final class LogEntry implements ILogEntry {
    * {@inheritDoc}
    */
   @Override
-  public SimpleImmutableList<String> getAdditionalInfoLines() {
+  public Iterable<String> getAdditionalInfoLines() {
     return additionalInfoLines;
   }
 

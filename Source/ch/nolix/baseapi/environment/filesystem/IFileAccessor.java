@@ -8,7 +8,7 @@ import ch.nolix.baseapi.datastructure.list.ILinkedList;
 /**
  * @author Silvan Wyss
  */
-public interface IFileAccessor {
+public interface IFileAccessor extends IFileSystemItemAccessor {
   /**
    * Clears the file of this file accessor. Deletes the content of the file of
    * this file accessor, but not the file itself.

@@ -12,42 +12,32 @@ import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.reflection.reflectiontool.ReflectionTool;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
+import ch.nolix.baseapi.environment.license.Feature;
+import ch.nolix.baseapi.environment.license.ILicenseManagerUnit;
+import ch.nolix.baseapi.environment.license.ILongMediator;
+import ch.nolix.baseapi.environment.license.License;
 import ch.nolix.baseapi.environment.nolixenvironment.NolixDirectoryAndFileCatalog;
-import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotContainElementException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 
 /**
- * A {@link LicenseManagerUnit} contains {@link AbstractLicense}s.
+ * A {@link LicenseManagerUnit} contains {@link License}s.
  * 
  * @author Silvan Wyss
  */
-public final class LicenseManagerUnit {
+public final class LicenseManagerUnit implements ILicenseManagerUnit {
   private static final LicenseValidator LICENSE_VALIDATOR = new LicenseValidator();
 
-  private final LinkedList<AbstractLicense> abstractLicenses = LinkedList.createEmpty();
+  private final LinkedList<License> licenses = LinkedList.createEmpty();
 
   /**
-   * Creates and adds a new {@link AbstractLicense} of the given licenseType to
-   * the current {@link LicenseManagerUnit}
-   * 
-   * @param licenseType
-   * @param <L>         is the given licenseType
-   * @return the current {@link LicenseManagerUnit}
-   * @throws RuntimeException if the given licenseType is null
-   * @throws RuntimeException if if there was not found a file with the key for a
-   *                          License of the given licenseType
-   * @throws RuntimeException if the given licenseType does not contain a
-   *                          constructor with 1 {@link String} parameter
-   * @throws RuntimeException if the found key is not valid
-   * @throws RuntimeException if the current {@link LicenseManagerUnit} does
-   *                          contain already a {@link AbstractLicense} of the
-   *                          given licenseType
+   * {@inheritDoc}
    */
-  public <L extends AbstractLicense> LicenseManagerUnit addLicense(final Class<L> licenseType) {
+  @Override
+  public <L extends License> ILicenseManagerUnit addLicense(final Class<L> licenseType) {
     final var key = readKeyFromLicenseFile(licenseType);
 
-    final var license = ReflectionTool.createInstanceFromDefaultConstructorOfClass(AbstractLicense.class);
+    final var license = ReflectionTool.createInstanceFromDefaultConstructorOfClass(licenseType);
     license.activateWithKey(key);
 
     addLicense(license);
@@ -56,39 +46,30 @@ public final class LicenseManagerUnit {
   }
 
   /**
-   * Adds the given license to the current {@link LicenseManagerUnit}.
-   * 
-   * @param abstractLicense
-   * @return the current {@link LicenseManagerUnit}
-   * @throws RuntimeException if the given license is null
-   * @throws RuntimeException if the given license is not activated
-   * @throws RuntimeException if the current {@link LicenseManagerUnit} contains
-   *                          already a {@link AbstractLicense} of the type the
-   *                          given license is
+   * {@inheritDoc}
    */
-  public LicenseManagerUnit addLicense(final AbstractLicense abstractLicense) {
+  @Override
+  public ILicenseManagerUnit addLicense(final License license) {
     // Asserts that the given license is not null.
-    Validator.assertThat(abstractLicense).thatIsNamed(LowerCaseVariableNameCatalog.LICENSE).isNotNull();
+    Validator.assertThat(license).thatIsNamed(LowerCaseVariableNameCatalog.LICENSE).isNotNull();
 
     // Assets thath the given license is actiaved.
-    LICENSE_VALIDATOR.assertIsActivated(abstractLicense);
+    LICENSE_VALIDATOR.assertIsActivated(license);
 
     // Handles the case that the current LicenseManager
     // does not contain already a License of the type the given license is.
-    if (!containsLicense(abstractLicense.getClass())) {
-      abstractLicenses.addAtEnd(abstractLicense);
+    if (!containsLicense(license.getClass())) {
+      licenses.addAtEnd(license);
     }
 
     return this;
   }
 
   /**
-   * @param featureType
-   * @param <F>         is the given featureType
-   * @return true if the current {@link LicenseManagerUnit} contains a
-   *         {@link AbstractFeature} of the given featureType, false otherwise
+   * {@inheritDoc}
    */
-  public <F extends AbstractFeature> boolean containsFeature(final Class<F> featureType) {
+  @Override
+  public <F extends Feature> boolean containsFeature(final Class<F> featureType) {
     try {
       final var feature = featureType.getConstructor().newInstance();
       return feature.getAuthorizedLicenseTypes().containsAny(getLicenseTypes());
@@ -104,49 +85,34 @@ public final class LicenseManagerUnit {
   }
 
   /**
-   * @param licenseType
-   * @param <L>         is the given licenseType
-   * @return true if the current {@link LicenseManagerUnit} contains a
-   *         {@link AbstractLicense} of the given licenseType, false otherwise
+   * {@inheritDoc}
    */
-  public <L extends AbstractLicense> boolean containsLicense(final Class<L> licenseType) {
-    return abstractLicenses.containsMatching(l -> l.getClass() == licenseType);
+  @Override
+  public <L extends License> boolean containsLicense(final Class<L> licenseType) {
+    return licenses.containsMatching(l -> l.getClass() == licenseType);
   }
 
   /**
-   * @return the types of the licenses of the current {@link LicenseManagerUnit}
+   * {@inheritDoc}
    */
+  @Override
   public ExtendedIterable<Class<?>> getLicenseTypes() {
-    return abstractLicenses.to(AbstractLicense::getClass);
+    return licenses.to(License::getClass);
   }
 
   /**
-   * Removes the given license from the current {@link LicenseManagerUnit}.
-   * 
-   * @param abstractLicense
-   * @throws ArgumentDoesNotContainElementException if the current
-   *                                                {@link LicenseManagerUnit}
-   *                                                does not contain the given
-   *                                                license
+   * {@inheritDoc}
    */
-  public void removeLicense(final AbstractLicense abstractLicense) {
-    abstractLicenses.removeStrictlyFirstOccurrenceOf(abstractLicense);
+  @Override
+  public void removeLicense(final License license) {
+    licenses.removeStrictlyFirstOccurrenceOf(license);
   }
 
   /**
-   * Requires the current {@link LicenseManagerUnit} to contain a
-   * {@link AbstractFeature} of the given featureType.
-   * 
-   * @param featureType
-   * @param <F>         is the given featureType
-   * @return the current {@link LicenseManagerUnit}
-   * @throws ArgumentDoesNotHaveAttributeException if the current
-   *                                               {@link LicenseManagerUnit} does
-   *                                               not contain a
-   *                                               {@link AbstractFeature} of the
-   *                                               given featureType
+   * {@inheritDoc}
    */
-  public <F extends AbstractFeature> LicenseManagerUnit requireFeature(final Class<F> featureType) {
+  @Override
+  public <F extends Feature> ILicenseManagerUnit requireFeature(final Class<F> featureType) {
     // Asserts that the current LicenseManager contains a feature of the given
     // featureType.
     if (!containsFeature(featureType)) {
@@ -157,10 +123,10 @@ public final class LicenseManagerUnit {
   }
 
   /**
-   * @param value
-   * @return a new {@link LongMediator} for the given value
+   * {@inheritDoc}
    */
-  public LongMediator when(final long value) {
+  @Override
+  public ILongMediator when(final long value) {
     return LongMediator.forLicenseManagerAndValue(this, value);
   }
 
@@ -171,7 +137,7 @@ public final class LicenseManagerUnit {
    *         file. The license file is on the local computer
    * @throws RuntimeException if the given licenseType is null
    */
-  private <L extends AbstractLicense> String readKeyFromLicenseFile(final Class<L> licenseType) {
+  private <L extends License> String readKeyFromLicenseFile(final Class<L> licenseType) {
     // Asserts that the given licenseType is not null.
     Validator.assertThat(licenseType).thatIsNamed(LowerCaseVariableNameCatalog.TYPE).isNotNull();
 

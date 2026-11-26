@@ -22,6 +22,7 @@ import ch.nolix.systemapi.midschema.structure.TableIdentification;
 import ch.nolix.systemapi.midschemainfo.model.ColumnInfoDto;
 import ch.nolix.systemapi.midschemainfo.model.DatabaseInfoDto;
 import ch.nolix.systemapi.sqlmiddata.loader.IInternalDataReader;
+import ch.nolix.systemapi.time.main.ITime;
 
 /**
  * @author Silvan Wyss
@@ -93,7 +94,7 @@ public final class InternalDataReader implements IInternalDataReader {
    * {@inheritDoc}
    */
   @Override
-  public Time getSchemaTimestamp() {
+  public ITime getSchemaTimestamp() {
     return Time.fromString(
       sqlConnection
         .getSingleRecordFromQuery(ENTITY_QUERY_CREATOR.createQueryToLoadSchemaTimestamp())

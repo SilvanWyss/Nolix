@@ -149,7 +149,7 @@ public final class WebSocketFrame implements IWebSocketFrame {
    * {@inheritDoc}
    */
   @Override
-  public WebSocketFrame createPongFrame() {
+  public IWebSocketFrame createPongFrame() {
     if (!isPingFrame()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not a ping frame");
     }

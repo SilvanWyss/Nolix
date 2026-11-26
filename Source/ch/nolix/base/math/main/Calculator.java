@@ -4,7 +4,7 @@
 package ch.nolix.base.math.main;
 
 import ch.nolix.base.math.algebra.Matrix;
-import ch.nolix.base.math.algebra.Polynom;
+import ch.nolix.baseapi.math.algebra.IPolynom;
 import ch.nolix.base.math.basic.BasicCalculator;
 import ch.nolix.base.math.stochastic.ArModel;
 import ch.nolix.base.validation.validator.Validator;
@@ -132,7 +132,7 @@ public final class Calculator {
    * @param degree
    * @param xValues
    * @param yValues
-   * @return a new {@link Polynom} that has the given degree and fits the given
+   * @return a new {@link IPolynom} that has the given degree and fits the given
    *         values
    * @throws RuntimeException if the given degree is negative
    * @throws RuntimeException if the given degree is bigger than the count of the
@@ -140,7 +140,7 @@ public final class Calculator {
    * @throws RuntimeException if the count of the given yValues does not equal the
    *                          count of the given xValues
    */
-  public static Polynom getFittingPolynom(final int degree, final double[] xValues, final double[] yValues) {
+  public static IPolynom getFittingPolynom(final int degree, final double[] xValues, final double[] yValues) {
     // Asserts that the given degree is not negative.
     Validator.assertThat(degree).thatIsNamed(LowerCaseVariableNameCatalog.DEGREE).isNotNegative();
 

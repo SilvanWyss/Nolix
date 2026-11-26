@@ -5,6 +5,9 @@ package ch.nolix.base.environment.filesystem;
 
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
+import ch.nolix.baseapi.environment.filesystem.IFileAccessor;
+import ch.nolix.baseapi.environment.filesystem.IFileSystemItemAccessor;
+import ch.nolix.baseapi.environment.filesystem.IFolderAccessor;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 
 /**
@@ -12,7 +15,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
  * 
  * @author Silvan Wyss
  */
-public final class FolderAccessor extends AbstractFileSystemItemAccessor {
+public final class FolderAccessor extends AbstractFileSystemItemAccessor implements IFolderAccessor {
   /**
    * Creates a new {@link FolderAccessor} for the folder with the given
    * folderPath.
@@ -44,113 +47,89 @@ public final class FolderAccessor extends AbstractFileSystemItemAccessor {
   }
 
   /**
-   * @param relativePath
-   * @return true if the folder of the current {@link FolderAccessor} contains an
-   *         item with the given relative path, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean containsItem(final String relativePath) {
     return FileSystemAccessor.exists(getPath() + "/" + relativePath);
   }
 
   /**
-   * Creates a new empty file with the given relative path in the folder of the
-   * current {@link FolderAccessor}.
-   * 
-   * @param relativePath
-   * @return a new {@link FileAccessor} for the created file
-   * @throws RuntimeException if there exists already a file system item with the
-   *                          given relative path in the folder of the current
-   *                          {@link FolderAccessor}
+   * {@inheritDoc}
    */
-  public FileAccessor createFile(final String relativePath) {
+  @Override
+  public IFileAccessor createFile(final String relativePath) {
     return FileSystemAccessor.createFile(getPath() + "/" + relativePath);
   }
 
   /**
-   * Creates a new empty folder with the given relative path in the folder of the
-   * current {@link FolderAccessor}.
-   * 
-   * @param relativePath
-   * @return a new {@link FolderAccessor} for the created folder
-   * @throws RuntimeException if there exists alreay a file system item with the
-   *                          given relative path in the folder of the current
-   *                          {@link FolderAccessor}
+   * {@inheritDoc}
    */
-  public FolderAccessor createFolder(final String relativePath) {
+  @Override
+  public IFolderAccessor createFolder(final String relativePath) {
     return FileSystemAccessor.createFolder(getPath() + "/" + relativePath);
   }
 
   /**
-   * Deletes the file system item with the given relative path from the folder of
-   * the current {@link FolderAccessor} if it exists.
-   * 
-   * @param relativePath
+   * {@inheritDoc}
    */
+  @Override
   public void deleteFileSystemItem(final String relativePath) {
     FileSystemAccessor.deleteFileSystemItem(getPath() + "/" + relativePath);
   }
 
   /**
-   * @return new {@link FileAccessor}s for the files in the folder of the current
-   *         {@link FolderAccessor}
+   * {@inheritDoc}
    */
-  public ExtendedIterable<FileAccessor> getFileAccessors() {
+  @Override
+  public ExtendedIterable<IFileAccessor> getFileAccessors() {
     return FileSystemAccessor.getFileAccessors(getPath());
   }
 
   /**
-   * @param extension
-   * @return a new {@link FileAccessor}s for the files in the folder of the
-   *         current {@link FolderAccessor}, that have the given extension
+   * {@inheritDoc}
    */
-  public ExtendedIterable<FileAccessor> getFileAccessors(final String extension) {
+  @Override
+  public ExtendedIterable<IFileAccessor> getFileAccessors(final String extension) {
     return FileSystemAccessor.getFileAccessors(getPath(), extension);
   }
 
   /**
-   * @param extension
-   * @return new {@link FileAccessor} for the files in the folder of the current
-   *         {@link FolderAccessor}, that have the given extension, recursively
+   * {@inheritDoc}
    */
-  public ExtendedIterable<FileAccessor> getFileAccessorsRecursively(final String extension) {
+  @Override
+  public ExtendedIterable<IFileAccessor> getFileAccessorsRecursively(final String extension) {
     return getFileAccessorsRecursively().getStoredSelected(fa -> fa.hasExtension(extension));
   }
 
   /**
-   * @return new {@link FileAccessor} for the files in the folder of the current
-   *         {@link FolderAccessor} recursively
+   * {@inheritDoc}
    */
-  public ILinkedList<FileAccessor> getFileAccessorsRecursively() {
+  @Override
+  public ILinkedList<IFileAccessor> getFileAccessorsRecursively() {
     return FileSystemAccessor.getFileAccessorsRecursively(getPath());
   }
 
   /**
-   * @return new {@link AbstractFileSystemItemAccessor}s to the file system items
-   *         in the folder of the current {@link FolderAccessor}
+   * {@inheritDoc}
    */
-  public ExtendedIterable<AbstractFileSystemItemAccessor> getFileSystemItemAccessors() {
+  @Override
+  public ExtendedIterable<IFileSystemItemAccessor> getFileSystemItemAccessors() {
     return FileSystemAccessor.getFileSystemItemAccessors(getPath());
   }
 
   /**
-   * @param relativePath
-   * @return a new {@link FolderAccessor} for the folder with the given relative
-   *         path in the folder of the current {@link FolderAccessor}
+   * {@inheritDoc}
    */
-  public FolderAccessor getFolderAccessor(final String relativePath) {
+  @Override
+  public IFolderAccessor getFolderAccessor(final String relativePath) {
     return new FolderAccessor(getPath() + "/" + relativePath);
   }
 
   /**
-   * Reads the content of the file with the given relative path.
-   * 
-   * @param relativePath
-   * @return the content of the file with the given relative path
-   * @throws RuntimeException if there does not exist a file with the given
-   *                          relative path in the folder of the current
-   *                          {@link FolderAccessor}
-   * @throws RuntimeException if an error occurs
+   * {@inheritDoc}
    */
+  @Override
   public String readFile(final String relativePath) {
     return FileAccessor.withFilePath(getPath() + "/" + relativePath).readFile();
   }

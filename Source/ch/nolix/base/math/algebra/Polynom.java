@@ -8,6 +8,8 @@ import ch.nolix.base.foundation.math.NumberComparator;
 import ch.nolix.base.math.basic.BasicCalculator;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.math.algebra.IPolynom;
+import ch.nolix.baseapi.math.algebra.IVector;
 
 /**
  * A {@link Polynom} is not mutable.
@@ -17,7 +19,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * 
  * @author Silvan Wyss
  */
-public final class Polynom {
+public final class Polynom implements IPolynom {
   public static final Polynom EMPTY_POLYNOM = new Polynom();
 
   public static final String DEFAULT_PARAMTER_SYMBOL = "x";
@@ -75,11 +77,9 @@ public final class Polynom {
   }
 
   /**
-   * @param degree
-   * @return the coefficient for the given degree from the current {@link Polynom}
-   * @throws RuntimeException if the given degree is not between 0 and the degree
-   *                          of the current {@link Polynom}
+   * {@inheritDoc}
    */
+  @Override
   public double getCoefficientForDegree(final int degree) {
     // Asserts that the given degree is between 0 and the degree of the current
     // Polynom.
@@ -89,27 +89,26 @@ public final class Polynom {
   }
 
   /**
-   * @return the degree of the current {@link Polynom}
+   * {@inheritDoc}
    */
+  @Override
   public int getDegree() {
     return coefficients.length - 1;
   }
 
   /**
-   * @return a new {@link Polynom} that is derived from the current
-   *         {@link Polynom}
+   * {@inheritDoc}
    */
-  public Polynom getDerived() {
+  @Override
+  public IPolynom getDerived() {
     return getDerived(1);
   }
 
   /**
-   * @param deriveCount
-   * @return a new {@link Polynom} that is derived from the current
-   *         {@link Polynom} as many times as the given deriveCount says
-   * @throws RuntimeException if the given deriveCount is negative
+   * {@inheritDoc}
    */
-  public Polynom getDerived(final int deriveCount) {
+  @Override
+  public IPolynom getDerived(final int deriveCount) {
     if (deriveCount == 1) {
       if (derivedPolynom == null) {
         derivedPolynom = calculateDerived(1);
@@ -122,20 +121,18 @@ public final class Polynom {
   }
 
   /**
-   * @return a new {@link Polynom} that is the integration of the current
-   *         {@link Polynom}
+   * {@inheritDoc}
    */
-  public Polynom getIntegrated() {
+  @Override
+  public IPolynom getIntegrated() {
     return getIntegrated(1);
   }
 
   /**
-   * @param integrationCount
-   * @return a new {@link Polynom} that is the integration from the current
-   *         {@link Polynom} as many times as the given integrationCount says
-   * @throws RuntimeException if the given integrationCount is negative
+   * {@inheritDoc}
    */
-  public Polynom getIntegrated(final int integrationCount) {
+  @Override
+  public IPolynom getIntegrated(final int integrationCount) {
     Validator.assertThat(integrationCount).thatIsNamed("integration count").isNotNegative();
 
     final var degree = getDegree();
@@ -160,19 +157,17 @@ public final class Polynom {
   }
 
   /**
-   * @param x
-   * @return the slope of the current {@link Polynom} at the given x
+   * {@inheritDoc}
    */
+  @Override
   public double getSlopeAt(final double x) {
     return getDerived().getValueAt(x);
   }
 
   /**
-   * This method implements the Horner scheme to calculate the value.
-   * 
-   * @param x
-   * @return the value of the current {@link Polynom} at the given x
+   * {@inheritDoc}
    */
+  @Override
   public double getValueAt(final double x) {
     if (isZeroPolynom()) {
       return 0.0;
@@ -190,27 +185,25 @@ public final class Polynom {
   }
 
   /**
-   * @param polynom
-   * @return true if the current {@link Polynom} has the same degree as the given
-   *         polynom, false otherwise
+   * {@inheritDoc}
    */
-  public boolean hasSameDegreeAs(final Polynom polynom) {
+  @Override
+  public boolean hasSameDegreeAs(final IPolynom polynom) {
     return polynom != null && getDegree() == polynom.getDegree();
   }
 
   /**
-   * A {@link Polynom} is a zero {@link Polynom} if all its coefficients are 0.0.
-   * 
-   * @return true if the current {@link Polynom} is a zero {@link Polynom}, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isZeroPolynom() {
     return coefficients.length == 0;
   }
 
   /**
-   * @return a new array with the coefficients of the current {@link Polynom}
+   * {@inheritDoc}
    */
+  @Override
   public double[] toArray() {
     return coefficients.clone();
   }
@@ -224,11 +217,9 @@ public final class Polynom {
   }
 
   /**
-   * @param parameterSymbol
-   * @return a {@link String} representation of the current {@link Polynom} with
-   *         the given parameterSymbol
-   * @throws RuntimeException if the given parameterSymbol is null
+   * {@inheritDoc}
    */
+  @Override
   public String toString(final String parameterSymbol) {
     Validator.assertThat(parameterSymbol).thatIsNamed("parameter symbol").isNotBlank();
 
@@ -243,10 +234,10 @@ public final class Polynom {
   }
 
   /**
-   * @return a new {@link Vector} with the coefficients of the current
-   *         {@link Polynom}
+   * {@inheritDoc}
    */
-  public Vector toVector() {
+  @Override
+  public IVector toVector() {
     return Vector.withValues(coefficients);
   }
 

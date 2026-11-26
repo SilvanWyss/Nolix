@@ -10,6 +10,7 @@ import ch.nolix.base.datastructure.arraylist.ArrayList;
 import ch.nolix.base.datastructure.extendediterable.AbstractExtendedIterable;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.copyableiterator.CopyableIterator;
+import ch.nolix.baseapi.datastructure.linkedlist.ILinkedListNode;
 import ch.nolix.baseapi.datastructure.list.IArrayList;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotContainElementException;
@@ -35,9 +36,9 @@ implements ILinkedList<E> {
 
   private int elementCount;
 
-  private LinkedListNode<E> firstNode;
+  private ILinkedListNode<E> firstNode;
 
-  private LinkedListNode<E> lastNode;
+  private ILinkedListNode<E> lastNode;
 
   /**
    * Creates a new empty {@link LinkedList}.
@@ -157,9 +158,9 @@ implements ILinkedList<E> {
 
     // Handles the case that the given elements is not empty.
     if (ITERABLE_EXAMINER.containsAny(elements)) {
-      final LinkedListNode<E> newFirstNode = LinkedListNode.withElement(elements.iterator().next());
+      final ILinkedListNode<E> newFirstNode = LinkedListNode.withElement(elements.iterator().next());
 
-      LinkedListNode<E> node = null;
+      ILinkedListNode<E> node = null;
 
       for (final var e : elements) {
         if (node == null) {
@@ -596,8 +597,8 @@ implements ILinkedList<E> {
    */
   @SuppressWarnings("null")
   private void addAtBeginWhenContainsAny(final E[] elements) {
-    LinkedListNode<E> newFirstNode = null;
-    LinkedListNode<E> iteratorNode = null;
+    ILinkedListNode<E> newFirstNode = null;
+    ILinkedListNode<E> iteratorNode = null;
 
     for (final var e : elements) {
       final var newNode = LinkedListNode.withElement(e);
@@ -628,7 +629,7 @@ implements ILinkedList<E> {
    * @throws RuntimeException if one of the given elements is null
    */
   private void addAtBeginWhenIsEmpty(final E[] elements) {
-    LinkedListNode<E> iteratorNode = null;
+    ILinkedListNode<E> iteratorNode = null;
 
     for (final var e : elements) {
       final var newNode = LinkedListNode.withElement(e);
@@ -696,7 +697,7 @@ implements ILinkedList<E> {
     } else {
       var iterator = firstNode;
       while (iterator.hasNextNode()) {
-        final LinkedListNode<E> nextNode = iterator.getNextNode();
+        final ILinkedListNode<E> nextNode = iterator.getNextNode();
 
         if (selector.test(nextNode.getElement())) {
           removeNextNode(iterator);
@@ -741,7 +742,7 @@ implements ILinkedList<E> {
    * @throws ArgumentDoesNotHaveAttributeException if the given node does not have
    *                                               a next node
    */
-  private void removeNextNode(final LinkedListNode<E> node) {
+  private void removeNextNode(final ILinkedListNode<E> node) {
     // Asserts that the given node is not null.
     Validator.assertThat(node).thatIsNamed(LowerCaseVariableNameCatalog.NODE).isNotNull();
 

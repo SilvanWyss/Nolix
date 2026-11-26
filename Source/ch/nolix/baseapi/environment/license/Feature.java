@@ -12,7 +12,7 @@ public interface Feature {
   /**
    * @return the authorized {@link License} types of the current {@link Feature}
    */
-  ExtendedIterable<Class<License>> getAuthorizedLicenseTypes();
+  ExtendedIterable<Class<?>> getAuthorizedLicenseTypes();
 
   /**
    * @return the name of the current {@link Feature}

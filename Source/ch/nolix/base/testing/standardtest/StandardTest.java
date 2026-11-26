@@ -15,7 +15,11 @@ import ch.nolix.base.validation.primitive.BooleanMediator;
 import ch.nolix.base.validation.primitive.ByteMediator;
 import ch.nolix.base.validation.primitive.LongMediator;
 import ch.nolix.base.validation.primitive.NamableDoubleMediator;
+import ch.nolix.baseapi.testing.standardtest.IClosureMediator;
+import ch.nolix.baseapi.validation.multi.IMultiDoubleMediator;
+import ch.nolix.baseapi.validation.multi.IMultiLongMediator;
 import ch.nolix.baseapi.validation.object.IOptionalMediator;
+import ch.nolix.baseapi.validation.primitive.IBooleanMediator;
 
 /**
  * @author Silvan Wyss
@@ -26,7 +30,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @param argument
    * @return a new {@link BooleanMediator} for the given argument
    */
-  protected static final BooleanMediator expect(final boolean argument) {
+  protected static final IBooleanMediator expect(final boolean argument) {
     return BooleanMediator.forArgument(argument);
   }
 
@@ -135,7 +139,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @param closure
    * @return a new closure mediator that belongs for the given closure
    */
-  protected static final ClosureMediator expectRunning(final Runnable closure) {
+  protected static final IClosureMediator expectRunning(final Runnable closure) {
     return ClosureMediator.forClosure(closure);
   }
 
@@ -144,7 +148,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new multi double mediator that belongs to this test and is for the
    *         given arguments
    */
-  protected static final MultiDoubleMediator expectTheDoubles(final double... arguments) {
+  protected static final IMultiDoubleMediator expectTheDoubles(final double... arguments) {
     return MultiDoubleMediator.forArguments(arguments);
   }
 
@@ -153,7 +157,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new multi double mediator that belongs to this test and is for the
    *         given arguments
    */
-  protected static final MultiDoubleMediator expectTheDoubles(final Iterable<Double> arguments) {
+  protected static final IMultiDoubleMediator expectTheDoubles(final Iterable<Double> arguments) {
     return MultiDoubleMediator.forArguments(arguments);
   }
 
@@ -162,7 +166,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new {@link MultiLongMediator} for the given ints
    * @throws RuntimeException if the given ints is null
    */
-  protected static final MultiLongMediator expectTheInts(final int... ints) {
+  protected static final IMultiLongMediator expectTheInts(final int... ints) {
     return MultiLongMediator.forArguments(ints);
   }
 
@@ -171,7 +175,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new {@link MultiLongMediator} for the given longs
    * @throws RuntimeException if the given longs is null
    */
-  protected static final MultiLongMediator expectTheLongs(final Iterable<Long> longs) {
+  protected static final IMultiLongMediator expectTheLongs(final Iterable<Long> longs) {
     return MultiLongMediator.forArguments(longs);
   }
 
@@ -179,7 +183,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @param arguments
    * @return a new {@link MultiLongMediator} for the given arguments
    */
-  protected static final MultiLongMediator expectTheLongs(final long... arguments) {
+  protected static final IMultiLongMediator expectTheLongs(final long... arguments) {
     return MultiLongMediator.forArguments(arguments);
   }
 }

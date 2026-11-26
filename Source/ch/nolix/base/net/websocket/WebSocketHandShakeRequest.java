@@ -5,6 +5,7 @@ package ch.nolix.base.net.websocket;
 
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.net.websocket.IWebSocketHandShakeRequest;
+import ch.nolix.baseapi.net.websocket.IWebSocketHandShakeResponse;
 
 /**
  * @author Silvan Wyss
@@ -49,7 +50,7 @@ public final class WebSocketHandShakeRequest implements IWebSocketHandShakeReque
    * {@inheritDoc}
    */
   @Override
-  public WebSocketHandShakeResponse getWebSocketHandShakeResponse() {
+  public IWebSocketHandShakeResponse getWebSocketHandShakeResponse() {
     return WebSocketHandShakeResponse.withSecWebSocketKey(secWebSocketKey);
   }
 }

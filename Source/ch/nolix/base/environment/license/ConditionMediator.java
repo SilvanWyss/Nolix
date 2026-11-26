@@ -4,16 +4,20 @@
 package ch.nolix.base.environment.license;
 
 import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.environment.license.Feature;
+import ch.nolix.baseapi.environment.license.IAdditionalConditionMediator;
+import ch.nolix.baseapi.environment.license.IConditionMediator;
+import ch.nolix.baseapi.environment.license.ILicenseManagerUnit;
 
 /**
  * @author Silvan Wyss
  */
-public final class ConditionMediator {
-  private final LicenseManagerUnit parentLicenseManager;
+public final class ConditionMediator implements IConditionMediator {
+  private final ILicenseManagerUnit parentLicenseManager;
 
   private final boolean condition;
 
-  private ConditionMediator(final LicenseManagerUnit parentLicenseManager, final boolean condition) {
+  private ConditionMediator(final ILicenseManagerUnit parentLicenseManager, final boolean condition) {
     Validator.assertThat(parentLicenseManager).thatIsNamed("parent LicenseManager").isNotNull();
 
     this.parentLicenseManager = parentLicenseManager;
@@ -26,23 +30,16 @@ public final class ConditionMediator {
    * @return a new {@link ConditionMediator} for the given licenseManager and
    *         condition
    */
-  public static ConditionMediator forLicenseManagerAndCondition(final LicenseManagerUnit licenseManager,
+  public static ConditionMediator forLicenseManagerAndCondition(final ILicenseManagerUnit licenseManager,
     final boolean condition) {
     return new ConditionMediator(licenseManager, condition);
   }
 
   /**
-   * Requires the feature of the given type if the condition of the current
-   * {@link ConditionMediator} is fulfilled.
-   * 
-   * @param type
-   * @param <F>  the type of the feature
-   * @return a new {@link AdditionalConditionMediator}
-   * @throws RuntimeException if the condition of the current
-   *                          {@link ConditionMediator} is fulfilled and the
-   *                          feature of the given type is not licensed
+   * {@inheritDoc}
    */
-  public <F extends AbstractFeature> AdditionalConditionMediator thenRequireFeature(final Class<F> type) {
+  @Override
+  public <F extends Feature> IAdditionalConditionMediator thenRequireFeature(final Class<F> type) {
     if (condition) {
       parentLicenseManager.requireFeature(type);
     }

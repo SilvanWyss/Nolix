@@ -9,7 +9,6 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.resourcecontrol.closecontroller.ICloseController;
 import ch.nolix.baseapi.sql.connection.ISqlConnection;
 import ch.nolix.system.midschemainfo.modelsearcher.DatabaseInfoSearcher;
-import ch.nolix.system.time.main.Time;
 import ch.nolix.systemapi.middata.loader.IDataReader;
 import ch.nolix.systemapi.middata.model.EntityLoadingDto;
 import ch.nolix.systemapi.middata.model.MultiBackReferenceEntryDto;
@@ -19,6 +18,7 @@ import ch.nolix.systemapi.midschema.structure.TableIdentification;
 import ch.nolix.systemapi.midschemainfo.model.ColumnInfoDto;
 import ch.nolix.systemapi.midschemainfo.model.DatabaseInfoDto;
 import ch.nolix.systemapi.midschemainfo.model.TableInfoDto;
+import ch.nolix.systemapi.time.main.ITime;
 
 /**
  * @author Silvan Wyss
@@ -81,7 +81,7 @@ public final class DataReader implements IDataReader {
    * {@inheritDoc}
    */
   @Override
-  public Time getSchemaTimestamp() {
+  public ITime getSchemaTimestamp() {
     return internalDataReader.getSchemaTimestamp();
   }
 

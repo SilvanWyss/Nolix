@@ -11,8 +11,10 @@ import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.foundation.math.NumberComparator;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
+import ch.nolix.baseapi.math.algebra.IMatrix;
+import ch.nolix.baseapi.math.algebra.IPolynom;
+import ch.nolix.baseapi.math.algebra.IVector;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
-import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnrepresentingArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 
@@ -25,7 +27,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * 
  * @author Silvan Wyss
  */
-public final class Matrix { // NOSONAR: A Matrix is a principal object thus it has many methods.
+public final class Matrix implements IMatrix { // NOSONAR: A Matrix is a principal object thus it has many methods.
   private static final DoubleTool DOUBLE_TOOL = new DoubleTool();
 
   private static final Random RANDOM = new Random();
@@ -71,7 +73,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
    * @throws RuntimeException if the given length is not positive
    */
   public static Matrix createIdendityMatrixWithLength(final int length) {
-    return new Matrix(length).setDiagonalValuesTo(1.0);
+    final var matrix = new Matrix(length);
+    matrix.setDiagonalValuesTo(1.0);
+
+    return matrix;
   }
 
   /**
@@ -82,7 +87,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
    * @throws RuntimeException if the given length is not positive
    */
   public static Matrix createQuadraticMatrixWithOnesAndLength(final int length) {
-    return new Matrix(length).setAllValuesTo(1.0);
+    final var matrix = new Matrix(length);
+    matrix.setAllValuesTo(1.0);
+
+    return matrix;
   }
 
   /**
@@ -138,7 +146,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
    * @throws RuntimeException if the given columnCount is not positive
    */
   public static Matrix withOnesAndRowCountAndColumnCount(final int rowCount, final int columnCount) {
-    return new Matrix(rowCount, columnCount).setAllValuesTo(1.0);
+    final var matrix = new Matrix(rowCount, columnCount);
+    matrix.setAllValuesTo(1.0);
+
+    return matrix;
   }
 
   /**
@@ -175,16 +186,28 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Adds the given matrix to the current {@link Matrix}.
-   * 
    * @param matrix
-   * @return the current {@link Matrix}
-   * @throws UnequalArgumentException if the given matrix has not as many rows as
-   *                                  the current {@link Matrix}
-   * @throws UnequalArgumentException if the given matrix has not as many columns
-   *                                  as the current {@link Matrix}
+   * @return a new array with the values of the given matrix
    */
-  public Matrix add(final Matrix matrix) {
+  private static double[][] getValuesOf(final IMatrix matrix) {
+    final var rowCount = matrix.getRowCount();
+    final var columnCount = matrix.getColumnCount();
+    final var matrixValues = new double[rowCount][columnCount];
+
+    for (var i = 0; i < rowCount; i++) {
+      for (var j = 0; j < columnCount; j++) {
+        matrixValues[i][j] = matrix.getValue(i + 1, j + 1);
+      }
+    }
+
+    return matrixValues;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public IMatrix add(final IMatrix matrix) {
     // Asserts that the given Matrix has as many rows as the current Matrix.
     Validator
       .assertThat(matrix.getRowCount())
@@ -197,11 +220,13 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
       .thatIsNamed("number of columns of the given matrix")
       .isEqualTo(getColumnCount());
 
+    final var matrixValues = getValuesOf(matrix);
+
     // Iterates the rows of the current Matrix.
     for (var i = 0; i < getRowCount(); i++) {
       // Iterates the cells of the current row.
       for (var j = 0; j < getColumnCount(); j++) {
-        values[i][j] += matrix.values[i][j];
+        values[i][j] += matrixValues[i][j];
       }
     }
 
@@ -209,15 +234,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Appends a new row with the given row values at the bottom of the current
-   * {@link Matrix}.
-   * 
-   * @param rowValues
-   * @return the current {@link Matrix}
-   * @throws RuntimeException if not as many row values are given than the number
-   *                          of columns of the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix appendAtBottom(final double... rowValues) {
+  @Override
+  public IMatrix appendAtBottom(final double... rowValues) {
     final var rowValueCount = rowValues.length;
     Validator.assertThat(rowValueCount).thatIsNamed("number of row values").isEqualTo(getColumnCount());
 
@@ -229,20 +249,17 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Appends the given matrix at the right of the current {@link Matrix}.
-   * 
-   * @param matrix
-   * @return the current {@link Matrix}
-   * @throws UnequalArgumentException if the given matrix has not as many rows as
-   *                                  the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix appendAtRight(final Matrix matrix) {
+  @Override
+  public IMatrix appendAtRight(final IMatrix matrix) {
     // Asserts that the given Matrix has as many rows as the current Matrix.
     Validator
       .assertThat(matrix.getRowCount())
       .thatIsNamed("number of rows of the given matrix")
       .isEqualTo(getRowCount());
 
+    final var matrixValues = getValuesOf(matrix);
     final var newColumnCount = getColumnCount() + matrix.getColumnCount();
     var newValues = new double[getRowCount()][newColumnCount];
 
@@ -250,7 +267,7 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
       newValues[i] = Arrays.copyOf(values[i], newColumnCount);
 
       for (var j = 0; j < matrix.getColumnCount(); j++) {
-        newValues[i][getColumnCount() + j] = matrix.values[i][j];
+        newValues[i][getColumnCount() + j] = matrixValues[i][j];
       }
     }
 
@@ -272,27 +289,27 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return a clone of the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix getClone() {
-    final var matrix = new Matrix(1);
-    matrix.values = values;
-
-    return matrix;
+  @Override
+  public IMatrix getClone() {
+    return createClone();
   }
 
   /**
-   * @return the number of columns of the current {@link Matrix}
+   * {@inheritDoc}
    */
+  @Override
   public int getColumnCount() {
     return values[0].length;
   }
 
   /**
-   * @return the column vectors of the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Vector[] getColumnVectors() {
-    final var columns = new Vector[getColumnCount()];
+  @Override
+  public IVector[] getColumnVectors() {
+    final var columns = new IVector[getColumnCount()];
 
     for (var j = 0; j < getColumnCount(); j++) {
       var columnValues = new double[getRowCount()];
@@ -308,10 +325,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return the inverse matrix of the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} is not regular
+   * {@inheritDoc}
    */
-  public Matrix getInverse() {
+  @Override
+  public IMatrix getInverse() {
     assertIsQuadratic();
 
     final var matrix = getClone()
@@ -326,11 +343,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @param columnCount
-   * @return a matrix with the first columns of the current {@link Matrix}
-   * @throws RuntimeException if the given column count is not valid
+   * {@inheritDoc}
    */
-  public Matrix getMatrixWithFirstColumns(final int columnCount) {
+  @Override
+  public IMatrix getMatrixWithFirstColumns(final int columnCount) {
     // Asserts that the given column count is valid.
     Validator
       .assertThat(columnCount)
@@ -347,11 +363,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @param columnCount
-   * @return a matrix with the last columns of the current {@link Matrix}
-   * @throws RuntimeException if the given column count is not valid
+   * {@inheritDoc}
    */
-  public Matrix getMatrixWithLastColumns(final int columnCount) {
+  @Override
+  public IMatrix getMatrixWithLastColumns(final int columnCount) {
     // Asserts that the given column count is valid.
     Validator
       .assertThat(columnCount)
@@ -370,18 +385,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * This method implements the least squares algorithm.
-   * 
-   * @param solutionMatrix
-   * @return a matrix A so that the matrix X*A-Y is minimal. -X is the current
-   *         {@link Matrix}. -Y is the given solution matrix. The following
-   *         formula is used: A = (X_t*X)^-1*X_t*Y
-   * @throws UnequalArgumentException if the given solution matrix has not 1
-   *                                  column
-   * @throws UnequalArgumentException if the given solution matrix has not as many
-   *                                  rows as the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix getMinimalFactorMatrix(final Matrix solutionMatrix) {
+  @Override
+  public IMatrix getMinimalFactorMatrix(final IMatrix solutionMatrix) {
     // Asserts that the given solution Matrix has 1 column.
     Validator
       .assertThat(solutionMatrix.getColumnCount())
@@ -397,7 +404,7 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
 
     final var transposedMatrix = getTransposed();
     final var matrix = transposedMatrix.getProduct(this);
-    Matrix inverseMatrix = null;
+    IMatrix inverseMatrix = null;
 
     try {
       inverseMatrix = matrix.getInverse();
@@ -412,12 +419,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @param matrix
-   * @return the product of the current {@link Matrix} and the given matrix
-   * @throws UnequalArgumentException if the given matrix has not as many rows as
-   *                                  the current {@link Matrix} columns has
+   * {@inheritDoc}
    */
-  public Matrix getProduct(final Matrix matrix) {
+  @Override
+  public IMatrix getProduct(final IMatrix matrix) {
     // Asserts that the given Matrix has as many rows as the number of columns of
     // the current Matrix.
     Validator
@@ -425,12 +430,13 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
       .thatIsNamed("number of rows of the given matrix")
       .isEqualTo(getColumnCount());
 
+    final var matrixValues = getValuesOf(matrix);
     final var product = new Matrix(getRowCount(), matrix.getColumnCount());
 
     for (var i = 0; i < product.getRowCount(); i++) {
       for (var j = 0; j < product.getColumnCount(); j++) {
         for (var k = 0; k < getColumnCount(); k++) {
-          product.values[i][j] += values[i][k] * matrix.values[k][j];
+          product.values[i][j] += values[i][k] * matrixValues[k][j];
         }
       }
     }
@@ -439,10 +445,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return a pseudo inverse matrix of the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} is not quadratic
+   * {@inheritDoc}
    */
-  public Matrix getPseudoInverse() {
+  @Override
+  public IMatrix getPseudoInverse() {
     // Asserts that the current Matrix is quadratic.
     assertIsQuadratic();
 
@@ -452,9 +458,9 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return the rank of the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} is not quadratic
+   * {@inheritDoc}
    */
+  @Override
   public int getRank() {
     // Asserts that the current Matrix is quadratic.
     assertIsQuadratic();
@@ -463,17 +469,19 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return the number of rows of the current {@link Matrix}
+   * {@inheritDoc}
    */
+  @Override
   public int getRowCount() {
     return values.length;
   }
 
   /**
-   * @return the row vectors of the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Vector[] getRowVectors() {
-    final var rows = new Vector[getRowCount()];
+  @Override
+  public IVector[] getRowVectors() {
+    final var rows = new IVector[getRowCount()];
 
     for (var i = 0; i < getRowCount(); i++) {
       rows[i] = Vector.withValues(values[i]);
@@ -483,18 +491,20 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return the size of the current {@link Matrix}
+   * {@inheritDoc}
    */
+  @Override
   public int getSize() {
     return getRowCount() * getColumnCount();
   }
 
   /**
-   * @return the solution when the current {@link Matrix} is an extended matrix of
-   *         a linear equation system
+   * {@inheritDoc}
    */
+  @Override
   public double[] getSolutionAsExtendedMatrix() {
-    final var matrix = getClone().transformToEquivalentUpperLeftMatrix();
+    final var matrix = createClone();
+    matrix.transformToEquivalentUpperLeftMatrix();
 
     if (matrix.getRowCount() != getRowCount()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "does not have a regular coefficient Matrix");
@@ -516,20 +526,17 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @param matrix
-   * @return the matrix that is the sum of the current {@link Matrix} and the
-   *         given matrix
-   * @throws UnequalArgumentException if the given matrix has not the same size as
-   *                                  the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix getSum(final Matrix matrix) {
+  @Override
+  public IMatrix getSum(final IMatrix matrix) {
     return getClone().add(matrix);
   }
 
   /**
-   * @return the trace of the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} is not quadratic
+   * {@inheritDoc}
    */
+  @Override
   public double getTrace() {
     // Asserts that the current Matrix is quadratic.
     assertIsQuadratic();
@@ -543,22 +550,17 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return the transposed matrix of the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix getTransposed() {
+  @Override
+  public IMatrix getTransposed() {
     return getClone().transpose();
   }
 
   /**
-   * @param rowIndex
-   * @param columnIndex
-   * @return the value in the row with the given row index and the column with the
-   *         given column index
-   * @throws RuntimeException if the current {@link Matrix} does not contain a row
-   *                          with the given row index
-   * @throws RuntimeException if the current {@link Matrix} does not contain a
-   *                          column with the given column index
+   * {@inheritDoc}
    */
+  @Override
   public double getValue(final int rowIndex, final int columnIndex) {
     // Asserts that the current Matrix contains a row with the given row index.
     Validator
@@ -585,18 +587,17 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @param matrix
-   * @return true if the current {@link Matrix} has the same size as the given
-   *         matrix, false otherwise
+   * {@inheritDoc}
    */
-  public boolean hasSameSize(final Matrix matrix) {
+  @Override
+  public boolean hasSameSize(final IMatrix matrix) {
     return getRowCount() == matrix.getRowCount() && getColumnCount() == matrix.getColumnCount();
   }
 
   /**
-   * @return true if the current {@link Matrix} is an identity matrix, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isIdentityMatrix() {
     if (!isQuadratic()) {
       return false;
@@ -614,27 +615,26 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return true if the current {@link Matrix} is a quadratic matrix, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isQuadratic() {
     return getRowCount() == getColumnCount();
   }
 
   /**
-   * @return true if the current {@link Matrix} is regular, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isRegular() {
     return isQuadratic() && getRank() == getRowCount();
   }
 
   /**
-   * Multiplies the current {@link Matrix} with the given factor.
-   * 
-   * @param factor
-   * @return the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix multiply(final double factor) {
+  @Override
+  public IMatrix multiply(final double factor) {
     for (var i = 0; i < getRowCount(); i++) {
       for (var j = 0; j < getColumnCount(); j++) {
         values[i][j] *= factor;
@@ -645,15 +645,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Multiplies the row with the given row index with the given factor.
-   * 
-   * @param rowIndex
-   * @param factor
-   * @return the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} does not contain a row
-   *                          with the given row index
+   * {@inheritDoc}
    */
-  public Matrix multiplyRow(final int rowIndex, final double factor) {
+  @Override
+  public IMatrix multiplyRow(final int rowIndex, final double factor) {
     // Asserts that the current Matrix contains a row with the given row index.
     Validator.assertThat(rowIndex).thatIsNamed(LowerCaseVariableNameCatalog.ROW_INDEX).isBetween(1, getRowCount());
 
@@ -666,11 +661,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Removes the zero rows of the current {@link Matrix} using an epsilon
-   * 
-   * @return the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix removeZeroRows() {
+  @Override
+  public IMatrix removeZeroRows() {
     final ILinkedList<double[]> newValues = LinkedList.createEmpty();
 
     for (double[] r : values) {
@@ -697,12 +691,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Sets the values of the current {@link Matrix} to the given value.
-   * 
-   * @param value
-   * @return the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix setAllValuesTo(final double value) {
+  @Override
+  public IMatrix setAllValuesTo(final double value) {
     for (var i = 0; i < values.length; i++) {
       for (var j = 0; j < values[i].length; j++) {
         values[i][j] = value;
@@ -713,13 +705,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Sets the diagonal values of the current {@link Matrix} to the given value.
-   * 
-   * @param value
-   * @return the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} is not quadratic
+   * {@inheritDoc}
    */
-  public Matrix setDiagonalValuesTo(final double value) {
+  @Override
+  public IMatrix setDiagonalValuesTo(final double value) {
     assertIsQuadratic();
 
     for (var i = 0; i < values.length; i++) {
@@ -730,19 +719,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Sets the value in the row with the given row index and the column with the
-   * given column index.
-   * 
-   * @param rowIndex
-   * @param columnIndex
-   * @param value
-   * @return the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} does not contain a row
-   *                          with the given row index
-   * @throws RuntimeException if the current {@link Matrix} does not contain a
-   *                          column with the given column index
+   * {@inheritDoc}
    */
-  public Matrix setValue(final int rowIndex, final int columnIndex, final double value) {
+  @Override
+  public IMatrix setValue(final int rowIndex, final int columnIndex, final double value) {
     // Asserts that the current Matrix contains a row with the given row index.
     Validator
       .assertThat(rowIndex)
@@ -762,14 +742,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Sets the values of the current {@link Matrix}.
-   * 
-   * @param values
-   * @return the current {@link Matrix}
-   * @throws RuntimeException if not as many values are given as the current
-   *                          {@link Matrix} contains
+   * {@inheritDoc}
    */
-  public Matrix setValues(final double... values) {
+  @Override
+  public IMatrix setValues(final double... values) {
     // Asserts that as many values are given as the current Matrix contains.
     Validator.assertThat(values).hasElementCount(getSize());
 
@@ -785,17 +761,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Swaps the rows with the given indexes.
-   * 
-   * @param row1Index
-   * @param row2Index
-   * @return the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} does not have a row
-   *                          with the given row1 index
-   * @throws RuntimeException if the current {@link Matrix} does not have a row
-   *                          with the given row1 index
+   * {@inheritDoc}
    */
-  public Matrix swapRows(final int row1Index, final int row2Index) {
+  @Override
+  public IMatrix swapRows(final int row1Index, final int row2Index) {
     // Asserts that the current Matrix has a row with the given row 1 index.
     Validator.assertThat(row1Index).thatIsNamed(LowerCaseVariableNameCatalog.ROW_INDEX).isBetween(1, getRowCount());
 
@@ -810,11 +779,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return a polynom representation of the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} does not represent a
-   *                          {@link Polynom}
+   * {@inheritDoc}
    */
-  public Polynom toPolynom() {
+  @Override
+  public IPolynom toPolynom() {
     // Asserts that the upper left element of the current {@link Matrix} is 0.
     if (NumberComparator.isZero(values[0][0])) {
       throw UnrepresentingArgumentException.forArgumentAndType(this, Polynom.class);
@@ -870,11 +838,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * @return a vector representation of the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} does not represent a
-   *                          {@link Vector}
+   * {@inheritDoc}
    */
-  public Vector toVector() {
+  @Override
+  public IVector toVector() {
     // Handles the case that the current Matrix contains 1 row.
     if (getRowCount() == 1) {
       return Vector.withValues(values[0]);
@@ -897,16 +864,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Transforms the first part of the current {@link Matrix} to an identity
-   * matrix.
-   * 
-   * @return the current {@link Matrix}
-   * @throws RuntimeException if the current {@link Matrix} has more rows than
-   *                          columns
-   * @throws RuntimeException if the current {@link Matrix} has linear depending
-   *                          rows
+   * {@inheritDoc}
    */
-  public Matrix tranformFirstPartToIdentityMatrix() {
+  @Override
+  public IMatrix tranformFirstPartToIdentityMatrix() {
     final var rowCount = getRowCount();
 
     // Asserts that the current Matrix has not more rows than columns.
@@ -946,12 +907,11 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Transforms the current {@link Matrix} to an equivalent upper left matrix.
-   * 
-   * @return the current {@link Matrix}
+   * {@inheritDoc}
    */
+  @Override
   @SuppressWarnings("all")
-  public Matrix transformToEquivalentUpperLeftMatrix() {
+  public IMatrix transformToEquivalentUpperLeftMatrix() {
     var minColumnIndex = 0;
 
     // Iterate over rows of the current {@link Matrix}.
@@ -995,11 +955,10 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
   }
 
   /**
-   * Transposes the current {@link Matrix}.
-   * 
-   * @return the current {@link Matrix}
+   * {@inheritDoc}
    */
-  public Matrix transpose() {
+  @Override
+  public IMatrix transpose() {
     final var lValues = new double[getColumnCount()][getRowCount()];
 
     for (var i = 0; i < getRowCount(); i++) {
@@ -1044,6 +1003,21 @@ public final class Matrix { // NOSONAR: A Matrix is a principal object thus it h
     }
 
     return true;
+  }
+
+  /**
+   * @return a new {@link Matrix} with a copy of the values of the current
+   *         {@link Matrix}
+   */
+  private Matrix createClone() {
+    final var matrix = new Matrix(1);
+    matrix.values = new double[values.length][];
+
+    for (var i = 0; i < values.length; i++) {
+      matrix.values[i] = Arrays.copyOf(values[i], values[i].length);
+    }
+
+    return matrix;
   }
 
   /**

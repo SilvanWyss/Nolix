@@ -5,6 +5,7 @@ package ch.nolix.base.datastructure.linkedlist;
 
 import java.util.function.Predicate;
 
+import ch.nolix.baseapi.datastructure.linkedlist.ILinkedListNode;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
@@ -15,10 +16,10 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @author Silvan Wyss
  * @param <E> the type of the element of a {@link LinkedListNode}.
  */
-public final class LinkedListNode<E> {
+public final class LinkedListNode<E> implements ILinkedListNode<E> {
   private E memberElement;
 
-  private LinkedListNode<E> nullableNextNode;
+  private ILinkedListNode<E> nullableNextNode;
 
   /**
    * Creates a new {@link LinkedListNode} with the given element.
@@ -42,38 +43,36 @@ public final class LinkedListNode<E> {
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * @param selector
-   * @return true if the current {@link LinkedListNode} contains an element the
-   *         given selector selects, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean contains(final Predicate<E> selector) {
     return selector.test(memberElement);
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * @param element
-   * @return true if the current {@link LinkedListNode} contains the given
-   *         element, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean contains(final Object element) {
     return memberElement == element;
   }
 
   /**
-   * @return the element of the current {@link LinkedListNode}
+   * {@inheritDoc}
    */
+  @Override
   public E getElement() {
     return memberElement;
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * @return the next node of the current {@link LinkedListNode}
-   * @throws RuntimeException if the current {@link LinkedListNode} does not have
-   *                          a next node
+   * {@inheritDoc}
    */
-  public LinkedListNode<E> getNextNode() {
+  @Override
+  public ILinkedListNode<E> getNextNode() {
     if (nullableNextNode == null) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "next node");
     }
@@ -82,27 +81,26 @@ public final class LinkedListNode<E> {
   }
 
   /**
-   * @return true if the current {@link LinkedListNode} has a next node, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean hasNextNode() {
     return nullableNextNode != null;
   }
 
   /**
-   * Removes the next node of the current {@link LinkedListNode}.
+   * {@inheritDoc}
    */
+  @Override
   public void removeNextNode() {
     nullableNextNode = null;
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * Sets the element of the current {@link LinkedListNode}.
-   * 
-   * @param element
-   * @throws RuntimeException if the given element is null
+   * {@inheritDoc}
    */
+  @Override
   public void setElement(final E element) {
     if (element == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ELEMENT);
@@ -113,12 +111,10 @@ public final class LinkedListNode<E> {
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * Sets the next node of the current {@link LinkedListNode}.
-   * 
-   * @param nextNode
-   * @throws RuntimeException if the given next node is null
+   * {@inheritDoc}
    */
-  public void setNextNode(final LinkedListNode<E> nextNode) {
+  @Override
+  public void setNextNode(final ILinkedListNode<E> nextNode) {
     if (nextNode == null) {
       throw ArgumentIsNullException.forArgumentName("next node");
     }
@@ -128,13 +124,9 @@ public final class LinkedListNode<E> {
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * Swaps the element of the current {@link LinkedListNode} with the element of
-   * the next node of the current {@link LinkedListNode}.
-   * 
-   * @throws ArgumentDoesNotHaveAttributeException if the current
-   *                                               {@link LinkedListNode} does not
-   *                                               have a next node
+   * {@inheritDoc}
    */
+  @Override
   public void swapElementWithNextNode() {
     if (nullableNextNode == null) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "next node");

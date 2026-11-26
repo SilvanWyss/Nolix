@@ -15,6 +15,9 @@ import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
+import ch.nolix.baseapi.environment.filesystem.IFileAccessor;
+import ch.nolix.baseapi.environment.filesystem.IFileSystemItemAccessor;
+import ch.nolix.baseapi.environment.filesystem.IFolderAccessor;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.programcontrol.processproperty.WriteMode;
@@ -35,7 +38,7 @@ public final class FileSystemAccessor {
   /**
    * @return a new {@link FolderAccessor} to the folder of the running jar file
    */
-  public static FolderAccessor getFolderOfRunningJarFile() {
+  public static IFolderAccessor getFolderOfRunningJarFile() {
     return FolderAccessor.forFolderPath(getFolderPathOfRunningJarFile());
   }
 
@@ -60,7 +63,7 @@ public final class FileSystemAccessor {
    * @throws RuntimeException if there exists already a file system item with the
    *                          given path
    */
-  public static FileAccessor createFile(final String path) {
+  public static IFileAccessor createFile(final String path) {
     // Calls other method.
     return createFile(path, WriteMode.THROW_EXCEPTION_WHEN_TARGET_EXISTS_ALREADY);
   }
@@ -78,7 +81,7 @@ public final class FileSystemAccessor {
    *                          and there exists already a file system item with the
    *                          given path
    */
-  public static FileAccessor createFile(final String path, final WriteMode writeMode) {
+  public static IFileAccessor createFile(final String path, final WriteMode writeMode) {
     // Asserts that the if given path is not null or empty.
     Validator.assertThat(path).thatIsNamed(LowerCaseVariableNameCatalog.PATH).isNotBlank();
 
@@ -122,7 +125,7 @@ public final class FileSystemAccessor {
    *                          given path
    * @throws RuntimeException if the given content is null
    */
-  public static FileAccessor createFile(final String path, final WriteMode writeMode, final byte[] content) {
+  public static IFileAccessor createFile(final String path, final WriteMode writeMode, final byte[] content) {
     final var fileAccessor = createFile(path, writeMode);
 
     fileAccessor.overwriteFile(content);
@@ -145,7 +148,7 @@ public final class FileSystemAccessor {
    *                          given path
    * @throws RuntimeException if the given content is null
    */
-  public static FileAccessor createFile(final String path, final WriteMode writeMode, final String content) {
+  public static IFileAccessor createFile(final String path, final WriteMode writeMode, final String content) {
     final var fileAccessor = createFile(path, writeMode);
 
     fileAccessor.overwriteFile(content);
@@ -164,7 +167,7 @@ public final class FileSystemAccessor {
    * @throws RuntimeException if there exists already a file system item with the
    *                          given path
    */
-  public static FileAccessor createFile(final String path, final byte[] content) {
+  public static IFileAccessor createFile(final String path, final byte[] content) {
     final var fileAccessor = createFile(path);
 
     fileAccessor.overwriteFile(content);
@@ -183,7 +186,7 @@ public final class FileSystemAccessor {
    * @throws RuntimeException if there exists already a file system item with the
    *                          given path
    */
-  public static FileAccessor createFile(final String path, final String content) {
+  public static IFileAccessor createFile(final String path, final String content) {
     // Calls other method.
     return createFile(path, WriteMode.THROW_EXCEPTION_WHEN_TARGET_EXISTS_ALREADY, content);
   }
@@ -196,7 +199,7 @@ public final class FileSystemAccessor {
    * @throws RuntimeException if there exists already a file system item with the
    *                          given path
    */
-  public static FolderAccessor createFolder(final String path) {
+  public static IFolderAccessor createFolder(final String path) {
     // Asserts that there does not exist already a file system item with the given
     // path.
     if (exists(path)) {
@@ -240,7 +243,7 @@ public final class FileSystemAccessor {
    * @return new {@link FileAccessor}s for the files in the folder with the given
    *         path
    */
-  public static ExtendedIterable<FileAccessor> getFileAccessors(final String path) {
+  public static ExtendedIterable<IFileAccessor> getFileAccessors(final String path) {
     return //
     ExtendedIterableView.forArray(new File(path).listFiles())
       .getViewOfStoredSelected(File::isFile)
@@ -253,7 +256,7 @@ public final class FileSystemAccessor {
    * @return new {@link FileAccessor}s for the files in the folder with the given
    *         path, that have the given extension
    */
-  public static ExtendedIterable<FileAccessor> getFileAccessors(final String path, final String extension) {
+  public static ExtendedIterable<IFileAccessor> getFileAccessors(final String path, final String extension) {
     return getFileAccessors(path).getStoredSelected(fa -> fa.hasExtension(extension));
   }
 
@@ -262,8 +265,8 @@ public final class FileSystemAccessor {
    * @return new {@link FileAccessor}s for the files in the folder with the given
    *         path recursively
    */
-  public static ILinkedList<FileAccessor> getFileAccessorsRecursively(final String path) {
-    final ILinkedList<FileAccessor> fileAccessors = LinkedList.createEmpty();
+  public static ILinkedList<IFileAccessor> getFileAccessorsRecursively(final String path) {
+    final ILinkedList<IFileAccessor> fileAccessors = LinkedList.createEmpty();
 
     for (final var f : new File(path).listFiles()) {
       if (f.isFile()) {
@@ -283,7 +286,7 @@ public final class FileSystemAccessor {
    * @return new {@link AbstractFileSystemItemAccessor}s for the file system items
    *         in the folder with the given path
    */
-  public static ExtendedIterable<AbstractFileSystemItemAccessor> getFileSystemItemAccessors(final String path) {
+  public static ExtendedIterable<IFileSystemItemAccessor> getFileSystemItemAccessors(final String path) {
     return //
     ExtendedIterableView
       .forArray(new File(path).listFiles())

@@ -11,6 +11,7 @@ import ch.nolix.base.environment.filesystem.FileSystemAccessor;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.document.node.IMutableNode;
 import ch.nolix.baseapi.document.node.Node;
+import ch.nolix.baseapi.environment.filesystem.IFileAccessor;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 
 /**
@@ -21,7 +22,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 public final class FileNode extends AbstractMutableNode<FileNode> {
   private final IMutableNode<?> internalSpecification;
 
-  private final FileAccessor fileAccessor;
+  private final IFileAccessor fileAccessor;
 
   private final FileNode parentFileNode;
 

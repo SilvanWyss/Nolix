@@ -159,7 +159,7 @@ final class MatrixTest extends StandardTest {
     final var result = testUnit.getProduct(matrix);
 
     // verify
-    final Matrix expectedProduct = Matrix.withRowCountAndColumnCount(2, 2).setValues(6, 6, 12, 12);
+    final var expectedProduct = Matrix.withRowCountAndColumnCount(2, 2).setValues(6, 6, 12, 12);
     expect(result).isEqualTo(expectedProduct);
   }
 

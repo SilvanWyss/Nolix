@@ -18,6 +18,7 @@ import ch.nolix.baseapi.net.netproperty.PeerType;
 import ch.nolix.baseapi.net.netproperty.SecurityMode;
 import ch.nolix.baseapi.net.senderandreceiverserver.TargetInfoState;
 import ch.nolix.baseapi.net.senderandreceiverserverprotocol.MessageType;
+import ch.nolix.baseapi.net.websocket.IWebSocketFrame;
 import ch.nolix.baseapi.net.websocket.WebSocketFrameOpcodeMeaning;
 
 final class WebSocketEndPoint extends AbstractNetEndPoint {
@@ -156,7 +157,7 @@ final class WebSocketEndPoint extends AbstractNetEndPoint {
     }
   }
 
-  private void sendFrame(final WebSocketFrame frame) {
+  private void sendFrame(final IWebSocketFrame frame) {
     sendBytes(frame.toBytes());
   }
 

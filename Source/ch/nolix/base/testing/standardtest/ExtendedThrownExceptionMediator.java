@@ -6,13 +6,16 @@ package ch.nolix.base.testing.standardtest;
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.testing.standardtest.IExtendedThrownExceptionMediator;
+import ch.nolix.baseapi.testing.standardtest.IThrownExceptionMediator;
 
 /**
  * A {@link ExtendedThrownExceptionMediator} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class ExtendedThrownExceptionMediator extends AbstractThrownExceptionMediator {
+public final class ExtendedThrownExceptionMediator extends AbstractThrownExceptionMediator
+implements IExtendedThrownExceptionMediator {
   /**
    * Creates a new {@link ExtendedThrownExceptionMediator} for the given
    * exception.
@@ -35,17 +38,10 @@ public final class ExtendedThrownExceptionMediator extends AbstractThrownExcepti
   }
 
   /**
-   * Generates an error if the exception of the current
-   * {@link ThrownExceptionMediator} is not of the given type.
-   * 
-   * @param type
-   * @param <E>  is the given {@link Exception} type
-   * @return a new {@link ThrownExceptionMediator} that belongs to the test of the
-   *         current {@link ThrownExceptionMediator} and is for the exception of
-   *         the current {@link ThrownExceptionMediator}
-   * @throws RuntimeException if the given type is null
+   * {@inheritDoc}
    */
-  public <E extends Exception> ThrownExceptionMediator ofType(final Class<E> type) {
+  @Override
+  public <E extends Exception> IThrownExceptionMediator ofType(final Class<E> type) {
     // Asserts that the given type is not null.
     if (type == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.TYPE);

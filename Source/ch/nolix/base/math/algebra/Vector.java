@@ -8,13 +8,14 @@ import java.util.Arrays;
 import ch.nolix.base.foundation.math.NumberComparator;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
+import ch.nolix.baseapi.math.algebra.IVector;
 
 /**
  * A {@link Vector} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class Vector {
+public final class Vector implements IVector {
   public static final Vector EMPTY_VECTOR = new Vector();
 
   private final double[] values;
@@ -62,8 +63,9 @@ public final class Vector {
   }
 
   /**
-   * @return the euclid norm of the current {@link Vector}
+   * {@inheritDoc}
    */
+  @Override
   public double getEuclidNorm() {
     var sum = 0.0;
     for (final var v : values) {
@@ -74,8 +76,9 @@ public final class Vector {
   }
 
   /**
-   * @return the Manhattan norm of the current {@link Vector}
+   * {@inheritDoc}
    */
+  @Override
   public double getManhattanNorm() {
     var manhattanNorm = 0.0;
 
@@ -87,11 +90,10 @@ public final class Vector {
   }
 
   /**
-   * @param factor
-   * @return a new {@link Vector} that is the product of the current
-   *         {@link Vector} with the given factor
+   * {@inheritDoc}
    */
-  public Vector getProduct(final double factor) {
+  @Override
+  public IVector getProduct(final double factor) {
     final var size = getSize();
     final var productValues = new double[size];
 
@@ -103,18 +105,18 @@ public final class Vector {
   }
 
   /**
-   * @return the size of the current {@link Vector}
+   * {@inheritDoc}
    */
+  @Override
   public int getSize() {
     return values.length;
   }
 
   /**
-   * @param vector
-   * @return a new {@link Vector} that is the sum of the current {@link Vector}
-   *         and the given vector
+   * {@inheritDoc}
    */
-  public Vector getSum(final Vector vector) {
+  @Override
+  public IVector getSum(final IVector vector) {
     if (!vector.hasSameSizeAs(this)) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(
         vector,
@@ -126,22 +128,20 @@ public final class Vector {
     }
 
     final var size = getSize();
+    final var vectorValues = vector.toArray();
     final var sumValues = new double[size];
 
     for (var i = 0; i < size; i++) {
-      sumValues[i] = values[i] + vector.values[i];
+      sumValues[i] = values[i] + vectorValues[i];
     }
 
     return new Vector(sumValues);
   }
 
   /**
-   * @param oneBasedIndex
-   * @return the value of the current {@link Vector} at the given oneBasedIndex
-   * @throws RuntimeException if the given oneBasedIndex is not positive or the
-   *                          given oneBasedIndex is bigger than the size of the
-   *                          current {@link Vector}
+   * {@inheritDoc}
    */
+  @Override
   public double getValueAtOneBasedIndex(final int oneBasedIndex) {
     Validator.assertThat(oneBasedIndex).thatIsNamed("1-based index").isBetween(1, getSize());
 
@@ -157,17 +157,17 @@ public final class Vector {
   }
 
   /**
-   * @param vector
-   * @return true if the current {@link Vector} has the same size as the given
-   *         vector, false otherwise
+   * {@inheritDoc}
    */
-  public boolean hasSameSizeAs(final Vector vector) {
+  @Override
+  public boolean hasSameSizeAs(final IVector vector) {
     return getSize() == vector.getSize();
   }
 
   /**
-   * @return an array with the values of the current {@link Vector}
+   * {@inheritDoc}
    */
+  @Override
   public double[] toArray() {
     return Arrays.copyOf(values, values.length);
   }

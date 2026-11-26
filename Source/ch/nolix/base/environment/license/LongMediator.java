@@ -4,16 +4,19 @@
 package ch.nolix.base.environment.license;
 
 import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.environment.license.IConditionMediator;
+import ch.nolix.baseapi.environment.license.ILicenseManagerUnit;
+import ch.nolix.baseapi.environment.license.ILongMediator;
 
 /**
  * @author Silvan Wyss
  */
-public final class LongMediator {
-  private final LicenseManagerUnit parentLicenseManager;
+public final class LongMediator implements ILongMediator {
+  private final ILicenseManagerUnit parentLicenseManager;
 
   private final long memberValue;
 
-  private LongMediator(final LicenseManagerUnit parentLicenseManager, final long value) {
+  private LongMediator(final ILicenseManagerUnit parentLicenseManager, final long value) {
     Validator.assertThat(parentLicenseManager).thatIsNamed("parent LicenseManager").isNotNull();
 
     this.parentLicenseManager = parentLicenseManager;
@@ -27,17 +30,16 @@ public final class LongMediator {
    *         value
    */
   public static LongMediator forLicenseManagerAndValue(
-    final LicenseManagerUnit parentLicenseManager,
+    final ILicenseManagerUnit parentLicenseManager,
     final long value) {
     return new LongMediator(parentLicenseManager, value);
   }
 
   /**
-   * @param value
-   * @return a new {@link ConditionMediator} with the condition that the value of
-   *         the current {@link LongMediator} is bigger than the given value
+   * {@inheritDoc}
    */
-  public ConditionMediator isBiggerThan(final long value) {
+  @Override
+  public IConditionMediator isBiggerThan(final long value) {
     return ConditionMediator.forLicenseManagerAndCondition(parentLicenseManager, memberValue > value);
   }
 }

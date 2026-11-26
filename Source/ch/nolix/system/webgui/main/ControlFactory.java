@@ -58,7 +58,7 @@ public final class ControlFactory {
    */
   @SuppressWarnings("unchecked")
   public static void registerControlClasses(
-    final Class<AbstractControl<?, ?>>... controlClasses) {
+    final Class<? extends Control<?, ?>>... controlClasses) {
     CONTROL_FACTORY.registerControlClasses(controlClasses);
   }
 }
