@@ -41,7 +41,8 @@ public interface IControlFactoryUnit {
     Class<? extends Control<?, ?>> controlClass);
 
   /**
-   * Registers the given controlClasses at the current {@link IControlFactoryUnit}.
+   * Registers the given controlClasses at the current
+   * {@link IControlFactoryUnit}.
    * 
    * @param controlClasses
    */

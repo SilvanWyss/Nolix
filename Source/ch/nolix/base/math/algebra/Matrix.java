@@ -11,12 +11,12 @@ import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.foundation.math.NumberComparator;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
-import ch.nolix.baseapi.math.algebra.IMatrix;
-import ch.nolix.baseapi.math.algebra.IPolynom;
-import ch.nolix.baseapi.math.algebra.IVector;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnrepresentingArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.math.algebra.IMatrix;
+import ch.nolix.baseapi.math.algebra.IPolynom;
+import ch.nolix.baseapi.math.algebra.IVector;
 
 /**
  * A {@link Matrix} represents a mathematical matrix of doubles.

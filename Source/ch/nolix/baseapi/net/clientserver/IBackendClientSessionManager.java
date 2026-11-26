@@ -8,8 +8,7 @@ package ch.nolix.baseapi.net.clientserver;
  * @param <C> the type of the parent {@link BackendClient} of a
  *            {@link IBackendClientSessionManager}.
  * @param <S> the type of the application service of the parent
- *            {@link Application} of the parent
- *            {@link BackendClient} of a
+ *            {@link Application} of the parent {@link BackendClient} of a
  *            {@link IBackendClientSessionManager}.
  */
 public interface IBackendClientSessionManager<C extends BackendClient<C, S>, S> {

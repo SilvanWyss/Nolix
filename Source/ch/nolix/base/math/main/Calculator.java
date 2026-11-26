@@ -4,11 +4,11 @@
 package ch.nolix.base.math.main;
 
 import ch.nolix.base.math.algebra.Matrix;
-import ch.nolix.baseapi.math.algebra.IPolynom;
 import ch.nolix.base.math.basic.BasicCalculator;
 import ch.nolix.base.math.stochastic.ArModel;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.math.algebra.IPolynom;
 
 /**
  * The {@link Calculator} provides mathematical functions.

@@ -79,8 +79,8 @@ public interface IWebSocketFrame {
   boolean isDataFrame();
 
   /**
-   * @return true if the current {@link IWebSocketFrame} is a final fragment, false
-   *         otherwise
+   * @return true if the current {@link IWebSocketFrame} is a final fragment,
+   *         false otherwise
    */
   boolean isFinalFragment();
 

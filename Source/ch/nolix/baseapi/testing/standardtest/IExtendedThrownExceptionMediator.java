@@ -13,9 +13,9 @@ public interface IExtendedThrownExceptionMediator extends IThrownExceptionMediat
    * 
    * @param type
    * @param <E>  is the given {@link Exception} type
-   * @return a new {@link IThrownExceptionMediator} that belongs to the test of the
-   *         current {@link IExtendedThrownExceptionMediator} and is for the exception of
-   *         the current {@link IExtendedThrownExceptionMediator}
+   * @return a new {@link IThrownExceptionMediator} that belongs to the test of
+   *         the current {@link IExtendedThrownExceptionMediator} and is for the
+   *         exception of the current {@link IExtendedThrownExceptionMediator}
    * @throws RuntimeException if the given type is null
    */
   <E extends Exception> IThrownExceptionMediator ofType(Class<E> type);

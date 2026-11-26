@@ -28,16 +28,15 @@ public final class LicenseManager {
    * @param license
    * @throws RuntimeException if the given license is null
    * @throws RuntimeException if the {@link LicenseManager} contains already a
-   *                          {@link License} of the type the given
-   *                          license is
+   *                          {@link License} of the type the given license is
    */
   public static void addLicense(final License license) {
     LICENSE_MANAGER.addLicense(license);
   }
 
   /**
-   * Creates and adds a new {@link License} of the given licenseType to
-   * the {@link LicenseManager}.
+   * Creates and adds a new {@link License} of the given licenseType to the
+   * {@link LicenseManager}.
    * 
    * @param licenseType
    * @param <L>         is the given licenseType
@@ -55,15 +54,15 @@ public final class LicenseManager {
   }
 
   /**
-   * Requires the {@link LicenseManager} to contain a {@link Feature} of
-   * the given featureType.
+   * Requires the {@link LicenseManager} to contain a {@link Feature} of the given
+   * featureType.
    * 
    * @param featureType
    * @param <F>         is the given featureType
    * @throws ArgumentDoesNotHaveAttributeException if the {@link LicenseManager}
    *                                               does not contain a
-   *                                               {@link Feature} of the
-   *                                               given featureType
+   *                                               {@link Feature} of the given
+   *                                               featureType
    */
   public static <F extends Feature> void requireFeature(final Class<F> featureType) {
     LICENSE_MANAGER.requireFeature(featureType);

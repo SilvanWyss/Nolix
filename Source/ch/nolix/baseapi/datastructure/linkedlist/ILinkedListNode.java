@@ -70,8 +70,8 @@ public interface ILinkedListNode<E> {
    * the next node of the current {@link ILinkedListNode}.
    * 
    * @throws ArgumentDoesNotHaveAttributeException if the current
-   *                                               {@link ILinkedListNode} does not
-   *                                               have a next node
+   *                                               {@link ILinkedListNode} does
+   *                                               not have a next node
    */
   void swapElementWithNextNode();
 }

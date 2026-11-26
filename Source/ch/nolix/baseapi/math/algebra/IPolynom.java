@@ -9,7 +9,8 @@ package ch.nolix.baseapi.math.algebra;
 public interface IPolynom {
   /**
    * @param degree
-   * @return the coefficient for the given degree from the current {@link IPolynom}
+   * @return the coefficient for the given degree from the current
+   *         {@link IPolynom}
    * @throws RuntimeException if the given degree is not between 0 and the degree
    *                          of the current {@link IPolynom}
    */
@@ -70,10 +71,11 @@ public interface IPolynom {
   boolean hasSameDegreeAs(IPolynom polynom);
 
   /**
-   * A {@link IPolynom} is a zero {@link IPolynom} if all its coefficients are 0.0.
+   * A {@link IPolynom} is a zero {@link IPolynom} if all its coefficients are
+   * 0.0.
    * 
-   * @return true if the current {@link IPolynom} is a zero {@link IPolynom}, false
-   *         otherwise
+   * @return true if the current {@link IPolynom} is a zero {@link IPolynom},
+   *         false otherwise
    */
   boolean isZeroPolynom();
 

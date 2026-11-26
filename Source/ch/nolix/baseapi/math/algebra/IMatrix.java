@@ -127,8 +127,8 @@ public interface IMatrix {
   int getSize();
 
   /**
-   * @return the solution when the current {@link IMatrix} is an extended matrix of
-   *         a linear equation system
+   * @return the solution when the current {@link IMatrix} is an extended matrix
+   *         of a linear equation system
    */
   double[] getSolutionAsExtendedMatrix();
 
@@ -157,8 +157,8 @@ public interface IMatrix {
    * @param columnIndex
    * @return the value in the row with the given row index and the column with the
    *         given column index
-   * @throws RuntimeException if the current {@link IMatrix} does not contain a row
-   *                          with the given row index
+   * @throws RuntimeException if the current {@link IMatrix} does not contain a
+   *                          row with the given row index
    * @throws RuntimeException if the current {@link IMatrix} does not contain a
    *                          column with the given column index
    */
@@ -202,8 +202,8 @@ public interface IMatrix {
    * @param rowIndex
    * @param factor
    * @return the current {@link IMatrix}
-   * @throws RuntimeException if the current {@link IMatrix} does not contain a row
-   *                          with the given row index
+   * @throws RuntimeException if the current {@link IMatrix} does not contain a
+   *                          row with the given row index
    */
   IMatrix multiplyRow(int rowIndex, double factor);
 
@@ -239,8 +239,8 @@ public interface IMatrix {
    * @param columnIndex
    * @param value
    * @return the current {@link IMatrix}
-   * @throws RuntimeException if the current {@link IMatrix} does not contain a row
-   *                          with the given row index
+   * @throws RuntimeException if the current {@link IMatrix} does not contain a
+   *                          row with the given row index
    * @throws RuntimeException if the current {@link IMatrix} does not contain a
    *                          column with the given column index
    */

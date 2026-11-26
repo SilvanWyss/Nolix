@@ -15,8 +15,8 @@ public interface IStateProperty<V> {
 
   /**
    * @return the value of the current {@link IStateProperty}
-   * @throws RuntimeException if the current {@link IStateProperty} does not have a
-   *                          value
+   * @throws RuntimeException if the current {@link IStateProperty} does not have
+   *                          a value
    */
   V getValue();
 

@@ -76,8 +76,8 @@ public interface IFolderAccessor extends IFileSystemItemAccessor {
   ILinkedList<IFileAccessor> getFileAccessorsRecursively();
 
   /**
-   * @return new {@link IFileSystemItemAccessor}s to the file system items
-   *         in the folder of the current {@link IFolderAccessor}
+   * @return new {@link IFileSystemItemAccessor}s to the file system items in the
+   *         folder of the current {@link IFolderAccessor}
    */
   ExtendedIterable<IFileSystemItemAccessor> getFileSystemItemAccessors();
 

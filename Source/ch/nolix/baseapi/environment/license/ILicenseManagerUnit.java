@@ -12,8 +12,8 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHav
  */
 public interface ILicenseManagerUnit {
   /**
-   * Creates and adds a new {@link License} of the given licenseType to
-   * the current {@link ILicenseManagerUnit}
+   * Creates and adds a new {@link License} of the given licenseType to the
+   * current {@link ILicenseManagerUnit}
    * 
    * @param licenseType
    * @param <L>         is the given licenseType
@@ -25,8 +25,8 @@ public interface ILicenseManagerUnit {
    *                          constructor with 1 {@link String} parameter
    * @throws RuntimeException if the found key is not valid
    * @throws RuntimeException if the current {@link ILicenseManagerUnit} does
-   *                          contain already a {@link License} of the
-   *                          given licenseType
+   *                          contain already a {@link License} of the given
+   *                          licenseType
    */
   <L extends License> ILicenseManagerUnit addLicense(Class<L> licenseType);
 
@@ -38,8 +38,8 @@ public interface ILicenseManagerUnit {
    * @throws RuntimeException if the given license is null
    * @throws RuntimeException if the given license is not activated
    * @throws RuntimeException if the current {@link ILicenseManagerUnit} contains
-   *                          already a {@link License} of the type the
-   *                          given license is
+   *                          already a {@link License} of the type the given
+   *                          license is
    */
   ILicenseManagerUnit addLicense(License license);
 
@@ -76,17 +76,17 @@ public interface ILicenseManagerUnit {
   void removeLicense(License license);
 
   /**
-   * Requires the current {@link ILicenseManagerUnit} to contain a
-   * {@link Feature} of the given featureType.
+   * Requires the current {@link ILicenseManagerUnit} to contain a {@link Feature}
+   * of the given featureType.
    * 
    * @param featureType
    * @param <F>         is the given featureType
    * @return the current {@link ILicenseManagerUnit}
    * @throws ArgumentDoesNotHaveAttributeException if the current
-   *                                               {@link ILicenseManagerUnit} does
-   *                                               not contain a
-   *                                               {@link Feature} of the
-   *                                               given featureType
+   *                                               {@link ILicenseManagerUnit}
+   *                                               does not contain a
+   *                                               {@link Feature} of the given
+   *                                               featureType
    */
   <F extends Feature> ILicenseManagerUnit requireFeature(Class<F> featureType);
 
