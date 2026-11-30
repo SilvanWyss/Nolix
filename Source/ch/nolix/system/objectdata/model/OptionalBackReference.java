@@ -35,7 +35,7 @@ implements IOptionalBackReference<E> {
 
   private static final StandardFieldValidator FIELD_VALIDATOR = new StandardFieldValidator();
 
-  private EntityCache<E> nullableBackReferencedEntityCache;
+  private EntityCache<E> optionalBackReferencedEntityCache;
 
   private OptionalBackReference(
     final ExtendedIterable<String> backReferenceableTableNamese,
@@ -108,7 +108,7 @@ implements IOptionalBackReference<E> {
   public String getBackReferencedEntityId() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 
-    return nullableBackReferencedEntityCache.entityId();
+    return optionalBackReferencedEntityCache.entityId();
   }
 
   /**
@@ -118,7 +118,7 @@ implements IOptionalBackReference<E> {
   public String getBackReferencedTableId() {
     retrieveBackReferencedTableId();
 
-    return nullableBackReferencedEntityCache.nullableTableId();
+    return optionalBackReferencedEntityCache.optionalTableId();
   }
 
   /**
@@ -128,7 +128,7 @@ implements IOptionalBackReference<E> {
   public String getBackReferencedTableName() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 
-    final var backReferencedEntity = nullableBackReferencedEntityCache.nullableEntity();
+    final var backReferencedEntity = optionalBackReferencedEntityCache.optionalEntity();
 
     if (backReferencedEntity != null) {
       return backReferencedEntity.getParentTableName();
@@ -168,7 +168,7 @@ implements IOptionalBackReference<E> {
   @SuppressWarnings("unchecked")
   public ITable<E> getStoredBackReferencedTable() {
     // This part is not mandatory, but provides a better performance.
-    final var backReferencedEntity = nullableBackReferencedEntityCache.nullableEntity();
+    final var backReferencedEntity = optionalBackReferencedEntityCache.optionalEntity();
     if (backReferencedEntity != null && backReferencedEntity.belongsToTable()) {
       return (ITable<E>) backReferencedEntity.getStoredParentTable();
     }
@@ -177,7 +177,7 @@ implements IOptionalBackReference<E> {
       return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(getStoredParentDatabase(), getBackReferencedTableId());
     }
 
-    final var database = nullableBackReferencedEntityCache.nullableEntity().getStoredParentDatabase();
+    final var database = optionalBackReferencedEntityCache.optionalEntity().getStoredParentDatabase();
 
     return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getBackReferencedTableId());
   }
@@ -195,7 +195,7 @@ implements IOptionalBackReference<E> {
    */
   @Override
   public boolean isEmpty() {
-    return nullableBackReferencedEntityCache == null;
+    return optionalBackReferencedEntityCache == null;
   }
 
   /**
@@ -239,7 +239,7 @@ implements IOptionalBackReference<E> {
   }
 
   void clear() {
-    nullableBackReferencedEntityCache = null;
+    optionalBackReferencedEntityCache = null;
     setAsEditedAndRunPossibleUpdateAction();
   }
 
@@ -250,9 +250,9 @@ implements IOptionalBackReference<E> {
     if (entity.belongsToTable()) {
       final var table = entity.getStoredParentTable();
       final var tableId = table.getId();
-      nullableBackReferencedEntityCache = new EntityCache<>(entityId, tableId, castedEntity);
+      optionalBackReferencedEntityCache = new EntityCache<>(entityId, tableId, castedEntity);
     } else {
-      nullableBackReferencedEntityCache = new EntityCache<>(entityId, null, castedEntity);
+      optionalBackReferencedEntityCache = new EntityCache<>(entityId, null, castedEntity);
     }
     setAsEditedAndRunPossibleUpdateAction();
   }
@@ -261,36 +261,36 @@ implements IOptionalBackReference<E> {
    * {@inheritDoc}
    */
   @Override
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
 
-    final var id = (String) nullableValue;
+    final var id = (String) optionalValue;
 
     if (id == null) {
-      nullableBackReferencedEntityCache = null;
+      optionalBackReferencedEntityCache = null;
     } else {
 
-      final var tableId = nullableAdditionalValue;
+      final var tableId = optionalAdditionalValue;
 
       if (tableId == null) {
         throw ArgumentIsNullException.forArgumentName("table id");
       }
 
-      nullableBackReferencedEntityCache = new EntityCache<>(id, tableId, null);
+      optionalBackReferencedEntityCache = new EntityCache<>(id, tableId, null);
     }
   }
 
   private void retrieveBackReferencedTableId() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 
-    var backReferencedTableId = nullableBackReferencedEntityCache.nullableTableId();
+    var backReferencedTableId = optionalBackReferencedEntityCache.optionalTableId();
 
     if (backReferencedTableId == null) {
-      final var backReferencedEntityId = nullableBackReferencedEntityCache.entityId();
-      final var backReferencedEntity = nullableBackReferencedEntityCache.nullableEntity();
+      final var backReferencedEntityId = optionalBackReferencedEntityCache.entityId();
+      final var backReferencedEntity = optionalBackReferencedEntityCache.optionalEntity();
       final var backReferencedTable = backReferencedEntity.getStoredParentTable();
       backReferencedTableId = backReferencedTable.getId();
 
-      nullableBackReferencedEntityCache = //
+      optionalBackReferencedEntityCache = //
       new EntityCache<>(backReferencedEntityId, backReferencedTableId, backReferencedEntity);
     }
   }

@@ -250,7 +250,7 @@ implements IMultiBackReference<E> {
    * {@inheritDoc}
    */
   @Override
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
     // Does nothing.
   }
 

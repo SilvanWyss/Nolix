@@ -11,13 +11,13 @@ import ch.nolix.systemapi.midschemainfo.model.ColumnInfoDto;
  */
 public interface IContentFieldDtoMapper {
   /**
-   * @param nullableStringRepresentedValue
-   * @param nullableAdditionalValue
+   * @param optionalStringRepresentedValue
+   * @param optionalAdditionalValue
    * @param columnView
-   * @return a new {@link FieldDto} from the given nullableStringRepresentedValue
+   * @return a new {@link FieldDto} from the given optionalStringRepresentedValue
    */
   FieldDto mapNullableStringRepresentedValueToContentFieldDto(
-    String nullableStringRepresentedValue,
-    String nullableAdditionalValue,
+    String optionalStringRepresentedValue,
+    String optionalAdditionalValue,
     ColumnInfoDto columnView);
 }

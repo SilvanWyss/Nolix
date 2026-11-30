@@ -18,24 +18,24 @@ final class LinkedListIterator<E> implements CopyableIterator<E> {
   private ILinkedListNode<E> nextNode;
 
   /**
-   * Creates a new {@link LinkedListIterator} with the given nullableFirstNode.
-   * The given nullableFirstNode can be null.
+   * Creates a new {@link LinkedListIterator} with the given optionalFirstNode.
+   * The given optionalFirstNode can be null.
    * 
-   * @param nullableFirstNode
+   * @param optionalFirstNode
    */
-  private LinkedListIterator(final ILinkedListNode<E> nullableFirstNode) {
-    nextNode = nullableFirstNode;
+  private LinkedListIterator(final ILinkedListNode<E> optionalFirstNode) {
+    nextNode = optionalFirstNode;
   }
 
   /**
-   * @param nullableFirstNode
+   * @param optionalFirstNode
    * @param <T>               the type of the elements of the
    *                          {@link LinkedListNode}s
    * @return a new {@link LinkedListIterator} that starts at the given
-   *         nullableFirstNode
+   *         optionalFirstNode
    */
-  public static <T> LinkedListIterator<T> withNullableFirstNode(final ILinkedListNode<T> nullableFirstNode) {
-    return new LinkedListIterator<>(nullableFirstNode);
+  public static <T> LinkedListIterator<T> withNullableFirstNode(final ILinkedListNode<T> optionalFirstNode) {
+    return new LinkedListIterator<>(optionalFirstNode);
   }
 
   /**

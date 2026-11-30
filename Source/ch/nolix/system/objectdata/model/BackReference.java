@@ -34,7 +34,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
 
   private static final StandardFieldValidator FIELD_VALIDATOR = new StandardFieldValidator();
 
-  private EntityCache<E> nullableBackReferencedEntityCache;
+  private EntityCache<E> optionalBackReferencedEntityCache;
 
   private BackReference(
     final ExtendedIterable<String> backReferenceableTableNames,
@@ -106,7 +106,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
   public String getBackReferencedEntityId() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 
-    return nullableBackReferencedEntityCache.entityId();
+    return optionalBackReferencedEntityCache.entityId();
   }
 
   /**
@@ -116,7 +116,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
   public String getBackReferencedTableId() {
     retrieveBackReferencedTableId();
 
-    return nullableBackReferencedEntityCache.nullableTableId();
+    return optionalBackReferencedEntityCache.optionalTableId();
   }
 
   /**
@@ -126,7 +126,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
   public String getBackReferencedTableName() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 
-    final var backReferencedEntity = nullableBackReferencedEntityCache.nullableEntity();
+    final var backReferencedEntity = optionalBackReferencedEntityCache.optionalEntity();
 
     if (backReferencedEntity != null) {
       return backReferencedEntity.getParentTableName();
@@ -166,7 +166,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
   @SuppressWarnings("unchecked")
   public ITable<E> getStoredBackReferencedTable() {
     // This part is not mandatory, but provides a better performance.
-    final var backReferencedEntity = nullableBackReferencedEntityCache.nullableEntity();
+    final var backReferencedEntity = optionalBackReferencedEntityCache.optionalEntity();
     if (backReferencedEntity != null && backReferencedEntity.belongsToTable()) {
       return (ITable<E>) backReferencedEntity.getStoredParentTable();
     }
@@ -175,7 +175,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
       return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(getStoredParentDatabase(), getBackReferencedTableId());
     }
 
-    final var database = nullableBackReferencedEntityCache.nullableEntity().getStoredParentDatabase();
+    final var database = optionalBackReferencedEntityCache.optionalEntity().getStoredParentDatabase();
 
     return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getBackReferencedTableId());
   }
@@ -193,7 +193,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
    */
   @Override
   public boolean isEmpty() {
-    return nullableBackReferencedEntityCache == null;
+    return optionalBackReferencedEntityCache == null;
   }
 
   /**
@@ -248,7 +248,7 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
   }
 
   void clear() {
-    nullableBackReferencedEntityCache = null;
+    optionalBackReferencedEntityCache = null;
     setAsEditedAndRunPossibleUpdateAction();
   }
 
@@ -259,9 +259,9 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
     if (entity.belongsToTable()) {
       final var table = entity.getStoredParentTable();
       final var tableId = table.getId();
-      nullableBackReferencedEntityCache = new EntityCache<>(entityId, tableId, castedEntity);
+      optionalBackReferencedEntityCache = new EntityCache<>(entityId, tableId, castedEntity);
     } else {
-      nullableBackReferencedEntityCache = new EntityCache<>(entityId, null, castedEntity);
+      optionalBackReferencedEntityCache = new EntityCache<>(entityId, null, castedEntity);
     }
     setAsEditedAndRunPossibleUpdateAction();
   }
@@ -270,34 +270,34 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
    * {@inheritDoc}
    */
   @Override
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    final var id = (String) nullableValue;
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
+    final var id = (String) optionalValue;
 
     if (id == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ID);
     }
 
-    final var tableId = nullableAdditionalValue;
+    final var tableId = optionalAdditionalValue;
 
     if (tableId == null) {
       throw ArgumentIsNullException.forArgumentName("table id");
     }
 
-    nullableBackReferencedEntityCache = new EntityCache<>(id, tableId, null);
+    optionalBackReferencedEntityCache = new EntityCache<>(id, tableId, null);
   }
 
   private void retrieveBackReferencedTableId() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 
-    var backReferencedTableId = nullableBackReferencedEntityCache.nullableTableId();
+    var backReferencedTableId = optionalBackReferencedEntityCache.optionalTableId();
 
     if (backReferencedTableId == null) {
-      final var backReferencedEntityId = nullableBackReferencedEntityCache.entityId();
-      final var backReferencedEntity = nullableBackReferencedEntityCache.nullableEntity();
+      final var backReferencedEntityId = optionalBackReferencedEntityCache.entityId();
+      final var backReferencedEntity = optionalBackReferencedEntityCache.optionalEntity();
       final var backReferencedTable = backReferencedEntity.getStoredParentTable();
       backReferencedTableId = backReferencedTable.getId();
 
-      nullableBackReferencedEntityCache = //
+      optionalBackReferencedEntityCache = //
       new EntityCache<>(backReferencedEntityId, backReferencedTableId, backReferencedEntity);
     }
   }

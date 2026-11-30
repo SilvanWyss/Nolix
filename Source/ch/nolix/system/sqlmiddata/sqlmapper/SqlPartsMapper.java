@@ -22,7 +22,7 @@ public final class SqlPartsMapper implements ISqlPartsMapper {
   public ExtendedIterable<String> mapValueStringFieldDtoToColumnNames(final ValueStringFieldDto valueStringFieldDto) {
     final var columnName = valueStringFieldDto.columnName();
 
-    if (valueStringFieldDto.nullableAdditionalValue() != null) {
+    if (valueStringFieldDto.optionalAdditionalValue() != null) {
       final var additionalColumnName = columnName + "Table";
 
       return ImmutableList.withElements(columnName, additionalColumnName);
@@ -37,13 +37,13 @@ public final class SqlPartsMapper implements ISqlPartsMapper {
   @Override
   public ExtendedIterable<String> mapValueStringFieldDtoToSqlValueLiterals(
     final ValueStringFieldDto valueStringFieldDto) {
-    final var nullableValueString = valueStringFieldDto.nullableValueString();
-    final var valueSqlLiteral = SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(nullableValueString);
-    final var nullableAdditionalValue = valueStringFieldDto.nullableAdditionalValue();
+    final var optionalValueString = valueStringFieldDto.optionalValueString();
+    final var valueSqlLiteral = SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(optionalValueString);
+    final var optionalAdditionalValue = valueStringFieldDto.optionalAdditionalValue();
 
-    if (nullableAdditionalValue != null) {
+    if (optionalAdditionalValue != null) {
       final var additionalValueSqlLiteral = //
-      SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(nullableAdditionalValue);
+      SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(optionalAdditionalValue);
 
       return ImmutableList.withElements(valueSqlLiteral, additionalValueSqlLiteral);
     }

@@ -20,8 +20,8 @@ public final class ContentFieldDtoMapper implements IContentFieldDtoMapper {
    */
   @Override
   public FieldDto mapNullableStringRepresentedValueToContentFieldDto(
-    final String nullableStringRepresentedValue,
-    final String nullableAdditionalValue,
+    final String optionalStringRepresentedValue,
+    final String optionalAdditionalValue,
     final ColumnInfoDto columnView) {
     final var columnName = columnView.name();
     final var fieldType = columnView.fieldType();
@@ -29,29 +29,29 @@ public final class ContentFieldDtoMapper implements IContentFieldDtoMapper {
     switch (fieldType) {
       case VALUE_FIELD:
         final var dataType = columnView.dataType();
-        final var value = VALUE_MAPPER.mapStringToValue(nullableStringRepresentedValue, dataType);
+        final var value = VALUE_MAPPER.mapStringToValue(optionalStringRepresentedValue, dataType);
 
         return new FieldDto(columnName, value, null);
       case REFERENCE, BACK_REFERENCE:
         final var dataType2 = columnView.dataType();
-        final var value2 = VALUE_MAPPER.mapStringToValue(nullableStringRepresentedValue, dataType2);
+        final var value2 = VALUE_MAPPER.mapStringToValue(optionalStringRepresentedValue, dataType2);
 
-        return new FieldDto(columnName, value2, nullableAdditionalValue);
+        return new FieldDto(columnName, value2, optionalAdditionalValue);
       case OPTIONAL_VALUE_FIELD:
-        if (nullableStringRepresentedValue != null) {
+        if (optionalStringRepresentedValue != null) {
           final var dataType3 = columnView.dataType();
-          final var value3 = VALUE_MAPPER.mapStringToValue(nullableStringRepresentedValue, dataType3);
+          final var value3 = VALUE_MAPPER.mapStringToValue(optionalStringRepresentedValue, dataType3);
 
           return new FieldDto(columnName, value3, null);
         }
 
         return new FieldDto(columnName, null, null);
       case OPTIONAL_REFERENCE, OPTIONAL_BACK_REFERENCE:
-        if (nullableStringRepresentedValue != null) {
+        if (optionalStringRepresentedValue != null) {
           final var dataType4 = columnView.dataType();
-          final var value4 = VALUE_MAPPER.mapStringToValue(nullableStringRepresentedValue, dataType4);
+          final var value4 = VALUE_MAPPER.mapStringToValue(optionalStringRepresentedValue, dataType4);
 
-          return new FieldDto(columnName, value4, nullableAdditionalValue);
+          return new FieldDto(columnName, value4, optionalAdditionalValue);
         }
 
         return new FieldDto(columnName, null, null);

@@ -41,7 +41,7 @@ implements IOptionalReference<E> {
 
   private static final OptionalReferenceTool OPTIONAL_REFERENCE_TOOL = new OptionalReferenceTool();
 
-  private EntityCache<E> nullableReferencedEntityCache;
+  private EntityCache<E> optionalReferencedEntityCache;
 
   private OptionalReference(final ExtendedIterable<String> referenceableTableNames) {
     super(referenceableTableNames);
@@ -120,7 +120,7 @@ implements IOptionalReference<E> {
   public String getReferencedEntityId() {
     OPTIONAL_REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    return nullableReferencedEntityCache.entityId();
+    return optionalReferencedEntityCache.entityId();
   }
 
   /**
@@ -130,7 +130,7 @@ implements IOptionalReference<E> {
   public String getReferencedTableId() {
     retrieveReferencedTableId();
 
-    return nullableReferencedEntityCache.nullableTableId();
+    return optionalReferencedEntityCache.optionalTableId();
   }
 
   /**
@@ -140,7 +140,7 @@ implements IOptionalReference<E> {
   public String getReferencedTableName() {
     OPTIONAL_REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    final var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+    final var referencedEntity = optionalReferencedEntityCache.optionalEntity();
 
     if (referencedEntity != null) {
       return referencedEntity.getParentTableName();
@@ -177,7 +177,7 @@ implements IOptionalReference<E> {
   public E getStoredReferencedEntity() {
     retrieveReferencedEntity();
 
-    return nullableReferencedEntityCache.nullableEntity();
+    return optionalReferencedEntityCache.optionalEntity();
   }
 
   /**
@@ -187,7 +187,7 @@ implements IOptionalReference<E> {
   @SuppressWarnings("unchecked")
   public ITable<E> getStoredReferencedTable() {
     // This part is not mandatory, but provides a better performance.
-    final var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+    final var referencedEntity = optionalReferencedEntityCache.optionalEntity();
     if (referencedEntity != null && referencedEntity.belongsToTable()) {
       return (ITable<E>) referencedEntity.getStoredParentTable();
     }
@@ -196,7 +196,7 @@ implements IOptionalReference<E> {
       return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(getStoredParentDatabase(), getReferencedTableId());
     }
 
-    final var database = nullableReferencedEntityCache.nullableEntity().getStoredParentDatabase();
+    final var database = optionalReferencedEntityCache.optionalEntity().getStoredParentDatabase();
 
     return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getReferencedTableId());
   }
@@ -214,7 +214,7 @@ implements IOptionalReference<E> {
    */
   @Override
   public boolean isEmpty() {
-    return nullableReferencedEntityCache == null;
+    return optionalReferencedEntityCache == null;
   }
 
   /**
@@ -277,21 +277,21 @@ implements IOptionalReference<E> {
    * {@inheritDoc}
    */
   @Override
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
 
-    final var id = (String) nullableValue;
+    final var id = (String) optionalValue;
 
     if (id == null) {
-      nullableReferencedEntityCache = null;
+      optionalReferencedEntityCache = null;
     } else {
 
-      final var tableId = nullableAdditionalValue;
+      final var tableId = optionalAdditionalValue;
 
       if (tableId == null) {
         throw ArgumentIsNullException.forArgumentName("table id");
       }
 
-      nullableReferencedEntityCache = new EntityCache<>(id, tableId, null);
+      optionalReferencedEntityCache = new EntityCache<>(id, tableId, null);
     }
   }
 
@@ -332,29 +332,29 @@ implements IOptionalReference<E> {
   private void retrieveReferencedEntity() {
     OPTIONAL_REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+    var referencedEntity = optionalReferencedEntityCache.optionalEntity();
 
     if (referencedEntity == null) {
-      final var referencedEntityId = nullableReferencedEntityCache.entityId();
-      final var referencedTableId = nullableReferencedEntityCache.nullableTableId();
+      final var referencedEntityId = optionalReferencedEntityCache.entityId();
+      final var referencedTableId = optionalReferencedEntityCache.optionalTableId();
       referencedEntity = getStoredReferencedTable().getStoredEntityById(referencedEntityId);
 
-      nullableReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
+      optionalReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
     }
   }
 
   private void retrieveReferencedTableId() {
     OPTIONAL_REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    var referencedTableId = nullableReferencedEntityCache.nullableTableId();
+    var referencedTableId = optionalReferencedEntityCache.optionalTableId();
 
     if (referencedTableId == null) {
-      final var referencedEntityId = nullableReferencedEntityCache.entityId();
-      final var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+      final var referencedEntityId = optionalReferencedEntityCache.entityId();
+      final var referencedEntity = optionalReferencedEntityCache.optionalEntity();
       final var referencedTable = referencedEntity.getStoredParentTable();
       referencedTableId = referencedTable.getId();
 
-      nullableReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
+      optionalReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
     }
   }
 
@@ -405,12 +405,12 @@ implements IOptionalReference<E> {
   }
 
   private void updateStateForClear() {
-    nullableReferencedEntityCache = null;
+    optionalReferencedEntityCache = null;
   }
 
   private void updateStateForSetEntity(final E entity) {
     final var id = entity.getId();
 
-    nullableReferencedEntityCache = new EntityCache<>(id, null, entity);
+    optionalReferencedEntityCache = new EntityCache<>(id, null, entity);
   }
 }

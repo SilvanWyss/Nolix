@@ -50,13 +50,13 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
     this::setPixelArray,
     this::getPixelArraySpecification);
 
-  private String nullableBase64PngString;
+  private String optionalBase64PngString;
 
-  private String nullableBase64JpgString;
+  private String optionalBase64JpgString;
 
-  private ImmutableNode nullablePixelArraySpecification;
+  private ImmutableNode optionalPixelArraySpecification;
 
-  private BufferedImage nullableBufferedImage;
+  private BufferedImage optionalBufferedImage;
 
   private MutableImage(final MutableMatrix<IColor> pixels) {
     this.pixels = pixels;
@@ -389,11 +389,11 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
    */
   @Override
   public String toBase64Jpg() {
-    if (nullableBase64JpgString == null) {
-      nullableBase64JpgString = generateBase64JpgString();
+    if (optionalBase64JpgString == null) {
+      optionalBase64JpgString = generateBase64JpgString();
     }
 
-    return nullableBase64JpgString;
+    return optionalBase64JpgString;
   }
 
   /**
@@ -401,11 +401,11 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
    */
   @Override
   public String toBase64Png() {
-    if (nullableBase64PngString == null) {
-      nullableBase64PngString = generateBase64PngString();
+    if (optionalBase64PngString == null) {
+      optionalBase64PngString = generateBase64PngString();
     }
 
-    return nullableBase64PngString;
+    return optionalBase64PngString;
   }
 
   /**
@@ -413,11 +413,11 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
    */
   @Override
   public BufferedImage toBufferedImage() {
-    if (nullableBufferedImage == null) {
-      nullableBufferedImage = generateBufferedImage();
+    if (optionalBufferedImage == null) {
+      optionalBufferedImage = generateBufferedImage();
     }
 
-    return nullableBufferedImage;
+    return optionalBufferedImage;
   }
 
   /**
@@ -613,17 +613,17 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
   }
 
   private ImmutableNode getPixelArraySpecification() {
-    if (nullablePixelArraySpecification == null) {
-      nullablePixelArraySpecification = generatePixelArraySpecification();
+    if (optionalPixelArraySpecification == null) {
+      optionalPixelArraySpecification = generatePixelArraySpecification();
     }
 
-    return nullablePixelArraySpecification;
+    return optionalPixelArraySpecification;
   }
 
   private void removeGeneratedOutputs() {
-    nullableBase64JpgString = null;
-    nullableBase64PngString = null;
-    nullablePixelArraySpecification = null;
-    nullableBufferedImage = null;
+    optionalBase64JpgString = null;
+    optionalBase64PngString = null;
+    optionalPixelArraySpecification = null;
+    optionalBufferedImage = null;
   }
 }

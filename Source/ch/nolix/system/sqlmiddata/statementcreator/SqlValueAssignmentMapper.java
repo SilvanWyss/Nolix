@@ -22,15 +22,15 @@ public final class SqlValueAssignmentMapper implements ISqlValueAssignmentMapper
   public ExtendedIterable<String> mapValueStringFieldDtoToSqlValueAssignments(
     final ValueStringFieldDto valueStringFieldDto) {
     final var columnName = valueStringFieldDto.columnName();
-    final var nullableValueString = valueStringFieldDto.nullableValueString();
-    final var valueSqlLiteral = SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(nullableValueString);
-    final var nullableAdditionalValue = valueStringFieldDto.nullableAdditionalValue();
+    final var optionalValueString = valueStringFieldDto.optionalValueString();
+    final var valueSqlLiteral = SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(optionalValueString);
+    final var optionalAdditionalValue = valueStringFieldDto.optionalAdditionalValue();
 
-    if (nullableAdditionalValue != null) {
+    if (optionalAdditionalValue != null) {
       final var additionalColumnName = columnName + "Table";
 
       final var additionalValueSqlLiteral = //
-      SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(nullableAdditionalValue);
+      SQL_LITERAL_MAPPER.mapNullableValueStringToSqlLiteral(optionalAdditionalValue);
 
       return //
       ImmutableList.withElements(

@@ -151,7 +151,7 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
   public String getBackReferencedTableId() {
     retrieveBackReferencedTableId();
 
-    return backReferencedEntityCache.nullableTableId();
+    return backReferencedEntityCache.optionalTableId();
   }
 
   /**
@@ -179,7 +179,7 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
 
     retrieveBackReferencedEntity();
 
-    return backReferencedEntityCache.nullableEntity();
+    return backReferencedEntityCache.optionalEntity();
   }
 
   /**
@@ -189,7 +189,7 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
   @SuppressWarnings("unchecked")
   public ITable<E> getStoredBackReferencedTable() {
     // This part is not mandatory, but provides a better performance.
-    final var backReferencedEntity = backReferencedEntityCache.nullableEntity();
+    final var backReferencedEntity = backReferencedEntityCache.optionalEntity();
     if (backReferencedEntity != null && backReferencedEntity.belongsToTable()) {
       return (ITable<E>) backReferencedEntity.getStoredParentTable();
     }
@@ -200,7 +200,7 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
       return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getBackReferencedTableId());
     }
 
-    final var database = backReferencedEntityCache.nullableEntity().getStoredParentDatabase();
+    final var database = backReferencedEntityCache.optionalEntity().getStoredParentDatabase();
 
     return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getBackReferencedTableId());
   }
@@ -284,11 +284,11 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
   }
 
   private void retrieveBackReferencedEntity() {
-    var backReferencedEntity = backReferencedEntityCache.nullableEntity();
+    var backReferencedEntity = backReferencedEntityCache.optionalEntity();
 
     if (backReferencedEntity == null) {
       final var backReferencedEntityId = backReferencedEntityCache.entityId();
-      final var backReferencedTableId = backReferencedEntityCache.nullableTableId();
+      final var backReferencedTableId = backReferencedEntityCache.optionalTableId();
       backReferencedEntity = getStoredBackReferencedTable().getStoredEntityById(backReferencedEntityId);
 
       backReferencedEntityCache = //
@@ -297,11 +297,11 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
   }
 
   private void retrieveBackReferencedTableId() {
-    var backReferencedTableId = backReferencedEntityCache.nullableTableId();
+    var backReferencedTableId = backReferencedEntityCache.optionalTableId();
 
     if (backReferencedTableId == null) {
       final var backReferencedEntityId = backReferencedEntityCache.entityId();
-      final var backReferencedEntity = backReferencedEntityCache.nullableEntity();
+      final var backReferencedEntity = backReferencedEntityCache.optionalEntity();
       backReferencedTableId = backReferencedEntity.getStoredParentTable().getId();
 
       backReferencedEntityCache = //

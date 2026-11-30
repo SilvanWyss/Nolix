@@ -127,8 +127,8 @@ public final class OptionalValueField<V> extends AbstractBaseValueField<V> imple
    */
   @Override
   @SuppressWarnings("unchecked")
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    internalValue = (V) nullableValue;
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
+    internalValue = (V) optionalValue;
   }
 
   private void updateStateForSetValue(final V value) {

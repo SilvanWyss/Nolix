@@ -153,7 +153,7 @@ public final class MultiValueField<V> extends AbstractBaseValueField<V> implemen
    * {@inheritDoc}
    */
   @Override
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
     // Does nothing.
   }
 

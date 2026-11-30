@@ -8,8 +8,8 @@ package ch.nolix.baseapi.sql.sqltool;
  */
 public interface ISqlLiteralMapper {
   /**
-   * @param nullableValueString
-   * @return a SQL literal for the given nullableValueString
+   * @param optionalValueString
+   * @return a SQL literal for the given optionalValueString
    */
-  String mapNullableValueStringToSqlLiteral(String nullableValueString);
+  String mapNullableValueStringToSqlLiteral(String optionalValueString);
 }

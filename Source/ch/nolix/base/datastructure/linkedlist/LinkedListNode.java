@@ -19,7 +19,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 public final class LinkedListNode<E> implements ILinkedListNode<E> {
   private E memberElement;
 
-  private ILinkedListNode<E> nullableNextNode;
+  private ILinkedListNode<E> optionalNextNode;
 
   /**
    * Creates a new {@link LinkedListNode} with the given element.
@@ -73,11 +73,11 @@ public final class LinkedListNode<E> implements ILinkedListNode<E> {
    */
   @Override
   public ILinkedListNode<E> getNextNode() {
-    if (nullableNextNode == null) {
+    if (optionalNextNode == null) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "next node");
     }
 
-    return nullableNextNode;
+    return optionalNextNode;
   }
 
   /**
@@ -85,7 +85,7 @@ public final class LinkedListNode<E> implements ILinkedListNode<E> {
    */
   @Override
   public boolean hasNextNode() {
-    return nullableNextNode != null;
+    return optionalNextNode != null;
   }
 
   /**
@@ -93,7 +93,7 @@ public final class LinkedListNode<E> implements ILinkedListNode<E> {
    */
   @Override
   public void removeNextNode() {
-    nullableNextNode = null;
+    optionalNextNode = null;
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
@@ -119,7 +119,7 @@ public final class LinkedListNode<E> implements ILinkedListNode<E> {
       throw ArgumentIsNullException.forArgumentName("next node");
     }
 
-    nullableNextNode = nextNode;
+    optionalNextNode = nextNode;
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
@@ -128,12 +128,12 @@ public final class LinkedListNode<E> implements ILinkedListNode<E> {
    */
   @Override
   public void swapElementWithNextNode() {
-    if (nullableNextNode == null) {
+    if (optionalNextNode == null) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "next node");
     }
 
-    final var element = nullableNextNode.getElement();
-    nullableNextNode.setElement(memberElement);
+    final var element = optionalNextNode.getElement();
+    optionalNextNode.setElement(memberElement);
     setElement(element);
   }
 }

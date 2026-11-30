@@ -17,16 +17,16 @@ public final class ContentFieldNodeMapper implements IContentFieldNodeMapper {
    */
   @Override
   public Node<?> mapValueStringFieldDtoToContentFieldNode(final ValueStringFieldDto valueStringFieldDto) {
-    final var nullableValue = valueStringFieldDto.nullableValueString();
+    final var optionalValue = valueStringFieldDto.optionalValueString();
 
-    if (nullableValue != null) {
-      final var nullableAdditionalValue = valueStringFieldDto.nullableAdditionalValue();
+    if (optionalValue != null) {
+      final var optionalAdditionalValue = valueStringFieldDto.optionalAdditionalValue();
 
-      if (nullableAdditionalValue != null) {
-        return ImmutableNode.withChildNodes(nullableValue, nullableAdditionalValue);
+      if (optionalAdditionalValue != null) {
+        return ImmutableNode.withChildNodes(optionalValue, optionalAdditionalValue);
       }
 
-      return ImmutableNode.fromString(nullableValue);
+      return ImmutableNode.fromString(optionalValue);
     }
 
     return ImmutableNode.EMPTY_NODE;

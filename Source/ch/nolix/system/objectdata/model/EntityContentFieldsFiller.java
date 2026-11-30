@@ -26,7 +26,7 @@ public final class EntityContentFieldsFiller implements IEntityContentFieldsFill
     for (final var f : contentFieldDtos) {
       final var entityField = entityFields.getStoredFirst(f2 -> f2.hasName(f.columnName()));
 
-      entityField.setNullableValue(f.nullableValue(), f.nullableAdditionalValue());
+      entityField.setNullableValue(f.optionalValue(), f.optionalAdditionalValue());
     }
   }
 

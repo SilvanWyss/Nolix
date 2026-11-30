@@ -15,11 +15,11 @@ public final class SqlLiteralMapper implements ISqlLiteralMapper {
    * {@inheritDoc}
    */
   @Override
-  public String mapNullableValueStringToSqlLiteral(final String nullableValueString) {
-    if (nullableValueString == null) {
+  public String mapNullableValueStringToSqlLiteral(final String optionalValueString) {
+    if (optionalValueString == null) {
       return SqlKeywordCatalog.NULL;
     }
 
-    return StringTool.getInSingleQuotes(nullableValueString);
+    return StringTool.getInSingleQuotes(optionalValueString);
   }
 }

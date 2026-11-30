@@ -21,12 +21,12 @@ final class SqlLiteralMapperTest extends StandardTest {
   "a, '\''a'\''",
   "text, '\''text'\''"
   })
-  void testCase_whenGivenNullableValueIsNotNull(final String nullableValue, final String expectedResult) {
+  void testCase_whenGivenNullableValueIsNotNull(final String optionalValue, final String expectedResult) {
     // setup
     final var testUnit = new SqlLiteralMapper();
 
     // execute
-    final var result = testUnit.mapNullableValueStringToSqlLiteral(nullableValue);
+    final var result = testUnit.mapNullableValueStringToSqlLiteral(optionalValue);
 
     // verify
     expect(result).isEqualTo(expectedResult);

@@ -153,7 +153,7 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
   public String getReferencedTableId() {
     retrieveReferencedTableId();
 
-    return referencedEntityCache.nullableTableId();
+    return referencedEntityCache.optionalTableId();
   }
 
   /**
@@ -161,7 +161,7 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
    */
   @Override
   public String getReferencedTableName() {
-    final var referencedEntity = referencedEntityCache.nullableEntity();
+    final var referencedEntity = referencedEntityCache.optionalEntity();
 
     if (referencedEntity != null) {
       return referencedEntity.getParentTableName();
@@ -213,7 +213,7 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
 
     retrieveReferencedEntity();
 
-    return referencedEntityCache.nullableEntity();
+    return referencedEntityCache.optionalEntity();
   }
 
   /**
@@ -223,7 +223,7 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
   @SuppressWarnings("unchecked")
   public ITable<E> getStoredReferencedTable() {
     // This part is not mandatory, but provides a better performance.
-    final var referencedEntity = referencedEntityCache.nullableEntity();
+    final var referencedEntity = referencedEntityCache.optionalEntity();
     if (referencedEntity != null && referencedEntity.belongsToTable()) {
       return (ITable<E>) referencedEntity.getStoredParentTable();
     }
@@ -234,7 +234,7 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
       return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getReferencedTableId());
     }
 
-    final var database = referencedEntityCache.nullableEntity().getStoredParentDatabase();
+    final var database = referencedEntityCache.optionalEntity().getStoredParentDatabase();
 
     return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getReferencedTableId());
   }
@@ -294,11 +294,11 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
   }
 
   private void retrieveReferencedEntity() {
-    var referencedEntity = referencedEntityCache.nullableEntity();
+    var referencedEntity = referencedEntityCache.optionalEntity();
 
     if (referencedEntity == null) {
       final var referencedEntityId = referencedEntityCache.entityId();
-      final var referencedTableId = referencedEntityCache.nullableTableId();
+      final var referencedTableId = referencedEntityCache.optionalTableId();
       referencedEntity = getStoredReferencedTable().getStoredEntityById(referencedEntityId);
 
       referencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
@@ -306,11 +306,11 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
   }
 
   private void retrieveReferencedTableId() {
-    var referencedTableId = referencedEntityCache.nullableTableId();
+    var referencedTableId = referencedEntityCache.optionalTableId();
 
     if (referencedTableId == null) {
       final var referencedEntityId = referencedEntityCache.entityId();
-      final var referencedEntity = referencedEntityCache.nullableEntity();
+      final var referencedEntity = referencedEntityCache.optionalEntity();
       referencedTableId = referencedEntity.getStoredParentTable().getId();
 
       referencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);

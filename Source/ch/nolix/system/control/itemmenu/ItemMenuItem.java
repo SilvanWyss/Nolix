@@ -28,7 +28,7 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
 
   private static final String SELECTION_FLAG_HEADER = "Selected";
 
-  private AbstractItemMenu<?, ?> nullableParentMenu;
+  private AbstractItemMenu<?, ?> optionalParentMenu;
 
   private final OptionalValueProperty<String> id = //
   OptionalValueProperty.forStringWithNameAndSetter(ID_HEADER, this::setId);
@@ -42,16 +42,16 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
     DEFAULT_SELECTION_FLAG,
     this::setSelectionFlag);
 
-  private final Consumer<IItemMenuItem<?>> nullableSelectAction;
+  private final Consumer<IItemMenuItem<?>> optionalSelectAction;
 
   private ItemMenuItem() {
-    nullableSelectAction = null;
+    optionalSelectAction = null;
   }
 
   private ItemMenuItem(final Consumer<IItemMenuItem<?>> selectAction) {
     Validator.assertThat(selectAction).thatIsNamed("select action").isNotNull();
 
-    this.nullableSelectAction = selectAction;
+    this.optionalSelectAction = selectAction;
   }
 
   /**
@@ -175,7 +175,7 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
    */
   @Override
   public boolean belongsToMenu() {
-    return nullableParentMenu != null;
+    return optionalParentMenu != null;
   }
 
   /**
@@ -244,16 +244,16 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
   void setParentMenu(final AbstractItemMenu<?, ?> parentMenu) {
     Validator.assertThat(parentMenu).thatIsNamed("parent menu").isNotNull();
 
-    this.nullableParentMenu = parentMenu;
+    this.optionalParentMenu = parentMenu;
   }
 
   private boolean hasSelectAction() {
-    return nullableSelectAction != null;
+    return optionalSelectAction != null;
   }
 
   private void runOptionalSelectAction() {
     if (hasSelectAction()) {
-      nullableSelectAction.accept(this);
+      optionalSelectAction.accept(this);
     }
   }
 
@@ -263,7 +263,7 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
     selectionFlag.setValue(true);
 
     if (belongsToMenu()) {
-      nullableParentMenu.runOptionalSelectActionForItem(this);
+      optionalParentMenu.runOptionalSelectActionForItem(this);
     }
 
     runOptionalSelectAction();
@@ -289,7 +289,7 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
 
   private void unselectItemsOfOptionalParentMenu() {
     if (belongsToMenu()) {
-      nullableParentMenu.getStoredItems().forEach(IItemMenuItem::unselect);
+      optionalParentMenu.getStoredItems().forEach(IItemMenuItem::unselect);
     }
   }
 }

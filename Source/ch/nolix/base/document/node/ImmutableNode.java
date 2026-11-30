@@ -17,7 +17,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 public final class ImmutableNode extends AbstractNode<ImmutableNode> {
   public static final ImmutableNode EMPTY_NODE = new ImmutableNode();
 
-  private final String nullableHeader;
+  private final String optionalHeader;
 
   private final ImmutableList<ImmutableNode> childNodes;
 
@@ -25,7 +25,7 @@ public final class ImmutableNode extends AbstractNode<ImmutableNode> {
    * Creates a new {@link ImmutableNode}.
    */
   private ImmutableNode() {
-    this.nullableHeader = null;
+    this.optionalHeader = null;
     this.childNodes = ImmutableList.createEmpty();
   }
 
@@ -37,7 +37,7 @@ public final class ImmutableNode extends AbstractNode<ImmutableNode> {
    * @throws RuntimeException if one of the given childNodes is null
    */
   private ImmutableNode(final ExtendedIterable<ImmutableNode> childNodes) {
-    this.nullableHeader = null;
+    this.optionalHeader = null;
     this.childNodes = ImmutableList.fromIterable(childNodes);
   }
 
@@ -50,7 +50,7 @@ public final class ImmutableNode extends AbstractNode<ImmutableNode> {
   private ImmutableNode(final String header) {
     Validator.assertThat(header).thatIsNamed(LowerCaseVariableNameCatalog.HEADER).isNotBlank();
 
-    this.nullableHeader = header;
+    this.optionalHeader = header;
     this.childNodes = ImmutableList.createEmpty();
   }
 
@@ -66,7 +66,7 @@ public final class ImmutableNode extends AbstractNode<ImmutableNode> {
   private ImmutableNode(final String header, final ExtendedIterable<ImmutableNode> childNodes) {
     Validator.assertThat(header).thatIsNamed(LowerCaseVariableNameCatalog.HEADER).isNotBlank();
 
-    this.nullableHeader = header;
+    this.optionalHeader = header;
     this.childNodes = ImmutableList.fromIterable(childNodes);
   }
 
@@ -376,12 +376,12 @@ public final class ImmutableNode extends AbstractNode<ImmutableNode> {
    */
   @Override
   public String getHeader() {
-    if (nullableHeader == null) {
+    if (optionalHeader == null) {
       throw //
       ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, LowerCaseVariableNameCatalog.HEADER);
     }
 
-    return nullableHeader;
+    return optionalHeader;
   }
 
   /**
@@ -397,7 +397,7 @@ public final class ImmutableNode extends AbstractNode<ImmutableNode> {
    */
   @Override
   public boolean hasHeader() {
-    return nullableHeader != null;
+    return optionalHeader != null;
   }
 
   /**

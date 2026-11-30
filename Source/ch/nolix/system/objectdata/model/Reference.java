@@ -37,7 +37,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
 
   private static final ReferenceValidator REFERENCE_VALIDATOR = new ReferenceValidator();
 
-  private EntityCache<E> nullableReferencedEntityCache;
+  private EntityCache<E> optionalReferencedEntityCache;
 
   private Reference(final ExtendedIterable<String> referenceableTableNames) {
     super(referenceableTableNames);
@@ -105,7 +105,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   public String getReferencedEntityId() {
     REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    return nullableReferencedEntityCache.entityId();
+    return optionalReferencedEntityCache.entityId();
   }
 
   /**
@@ -115,7 +115,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   public String getReferencedTableId() {
     retrieveReferencedTableId();
 
-    return nullableReferencedEntityCache.nullableTableId();
+    return optionalReferencedEntityCache.optionalTableId();
   }
 
   /**
@@ -125,7 +125,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   public String getReferencedTableName() {
     REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    final var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+    final var referencedEntity = optionalReferencedEntityCache.optionalEntity();
 
     if (referencedEntity != null) {
       return referencedEntity.getParentTableName();
@@ -162,7 +162,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   public E getStoredReferencedEntity() {
     retrieveReferencedEntity();
 
-    return nullableReferencedEntityCache.nullableEntity();
+    return optionalReferencedEntityCache.optionalEntity();
   }
 
   /**
@@ -172,7 +172,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   @SuppressWarnings("unchecked")
   public ITable<E> getStoredReferencedTable() {
     // This part is not mandatory, but provides a better performance.
-    final var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+    final var referencedEntity = optionalReferencedEntityCache.optionalEntity();
     if (referencedEntity != null && referencedEntity.belongsToTable()) {
       return (ITable<E>) referencedEntity.getStoredParentTable();
     }
@@ -181,7 +181,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
       return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(getStoredParentDatabase(), getReferencedTableId());
     }
 
-    final var database = nullableReferencedEntityCache.nullableEntity().getStoredParentDatabase();
+    final var database = optionalReferencedEntityCache.optionalEntity().getStoredParentDatabase();
 
     return (ITable<E>) DATABASE_SEARCHER.getStoredTableById(database, getReferencedTableId());
   }
@@ -199,7 +199,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
    */
   @Override
   public boolean isEmpty() {
-    return nullableReferencedEntityCache == null;
+    return optionalReferencedEntityCache == null;
   }
 
   /**
@@ -256,8 +256,8 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   @Override
   protected void noteInsertIntoDatabase() {
     if (containsAny()) {
-      final var id = nullableReferencedEntityCache.entityId();
-      final var entity = nullableReferencedEntityCache.nullableEntity();
+      final var id = optionalReferencedEntityCache.entityId();
+      final var entity = optionalReferencedEntityCache.optionalEntity();
       final var tableName = entity.getParentTableName();
 
       final var tableId = //
@@ -266,7 +266,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
         .getStoredTableByName(tableName)
         .getId();
 
-      nullableReferencedEntityCache = new EntityCache<>(id, tableId, entity);
+      optionalReferencedEntityCache = new EntityCache<>(id, tableId, entity);
       updateProbableBackReferenceForSetOrAddedEntity(getStoredReferencedEntity());
     }
   }
@@ -276,9 +276,9 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
    * {@inheritDoc}
    */
   @Override
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    nullableReferencedEntityCache = //
-    ReferenceHelper.createEntityCacheFromIdAndTableId(nullableValue, nullableAdditionalValue);
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
+    optionalReferencedEntityCache = //
+    ReferenceHelper.createEntityCacheFromIdAndTableId(optionalValue, optionalAdditionalValue);
   }
 
   private void clear() {
@@ -314,29 +314,29 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   private void retrieveReferencedEntity() {
     REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+    var referencedEntity = optionalReferencedEntityCache.optionalEntity();
 
     if (referencedEntity == null) {
-      final var referencedEntityId = nullableReferencedEntityCache.entityId();
-      final var referencedTableId = nullableReferencedEntityCache.nullableTableId();
+      final var referencedEntityId = optionalReferencedEntityCache.entityId();
+      final var referencedTableId = optionalReferencedEntityCache.optionalTableId();
       referencedEntity = getStoredReferencedTable().getStoredEntityById(referencedEntityId);
 
-      nullableReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
+      optionalReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
     }
   }
 
   private void retrieveReferencedTableId() {
     REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
-    var referencedTableId = nullableReferencedEntityCache.nullableTableId();
+    var referencedTableId = optionalReferencedEntityCache.optionalTableId();
 
     if (referencedTableId == null) {
-      final var referencedEntityId = nullableReferencedEntityCache.entityId();
-      final var referencedEntity = nullableReferencedEntityCache.nullableEntity();
+      final var referencedEntityId = optionalReferencedEntityCache.entityId();
+      final var referencedEntity = optionalReferencedEntityCache.optionalEntity();
       final var referencedTable = referencedEntity.getStoredParentTable();
       referencedTableId = referencedTable.getId();
 
-      nullableReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
+      optionalReferencedEntityCache = new EntityCache<>(referencedEntityId, referencedTableId, referencedEntity);
     }
   }
 
@@ -382,12 +382,12 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   }
 
   private void updateStateForClear() {
-    nullableReferencedEntityCache = null;
+    optionalReferencedEntityCache = null;
   }
 
   private void updateStateForSetEntity(final E entity) {
     final var id = entity.getId();
 
-    nullableReferencedEntityCache = new EntityCache<>(id, null, entity);
+    optionalReferencedEntityCache = new EntityCache<>(id, null, entity);
   }
 }

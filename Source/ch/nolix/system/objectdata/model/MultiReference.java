@@ -269,7 +269,7 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
    * {@inheritDoc}
    */
   @Override
-  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+  void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
     // Does nothing.
   }
 

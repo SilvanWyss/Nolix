@@ -48,7 +48,7 @@ public final class StatementCreatorHelper {
   }
 
   private static String getDataTypeAsSql(final DataTypeDto dataType) {
-    final var parameter = dataType.nullableParameter();
+    final var parameter = dataType.optionalParameter();
 
     if (parameter != null) {
       return dataType.name() + "(" + parameter + ")";

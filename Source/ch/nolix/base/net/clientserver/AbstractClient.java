@@ -22,7 +22,7 @@ import ch.nolix.baseapi.resourcecontrol.closecontroller.ICloseController;
 public abstract class AbstractClient implements Client {
   private final ICloseController closeController = CloseController.forElement(this);
 
-  private EndPoint nullableEndPoint;
+  private EndPoint optionalEndPoint;
 
   /**
    * {@inheritDoc}
@@ -140,7 +140,7 @@ public abstract class AbstractClient implements Client {
 
     assertIsNotConnected();
 
-    this.nullableEndPoint = endPoint;
+    this.optionalEndPoint = endPoint;
 
     createCloseDependencyTo(endPoint);
 
@@ -177,7 +177,7 @@ public abstract class AbstractClient implements Client {
   private EndPoint getStoredEndPoint() {
     assertIsConnected();
 
-    return nullableEndPoint;
+    return optionalEndPoint;
   }
 
   /**
@@ -185,6 +185,6 @@ public abstract class AbstractClient implements Client {
    *         otherwise
    */
   private boolean isConnected() {
-    return nullableEndPoint != null;
+    return optionalEndPoint != null;
   }
 }

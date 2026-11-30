@@ -218,13 +218,13 @@ public abstract class AbstractField implements Field {
   protected abstract void noteInsertIntoDatabase();
 
   /**
-   * Sets the given nullableValue and nullableAdditionalValue to the current
+   * Sets the given optionalValue and optionalAdditionalValue to the current
    * {@link AbstractField}.
    *
-   * @param nullableValue
-   * @param nullableAdditionalValue
+   * @param optionalValue
+   * @param optionalAdditionalValue
    */
-  abstract void setNullableValue(Object nullableValue, String nullableAdditionalValue);
+  abstract void setNullableValue(Object optionalValue, String optionalAdditionalValue);
 
   /**
    * Sets the given parentColumn to the current {@link AbstractField}.
