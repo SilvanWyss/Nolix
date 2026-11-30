@@ -55,7 +55,7 @@ final class SslServerChannelInboundHandler extends SimpleChannelInboundHandler<W
       final var rawMessage = ((TextWebSocketFrame) webSocketFrame).text();
       parentWebSocketServerEndPoint.receiveRawMessage(rawMessage);
 
-      parentWebSocketServer.internalTakeBackendEndPoint(parentWebSocketServerEndPoint);
+      parentWebSocketServer.takeBackendEndPoint(parentWebSocketServerEndPoint);
     } else if (webSocketFrame instanceof final TextWebSocketFrame textWebSocketFrame) {
       final var rawMessage = textWebSocketFrame.text();
 

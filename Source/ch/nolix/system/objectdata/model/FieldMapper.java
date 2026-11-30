@@ -20,7 +20,7 @@ public final class FieldMapper {
   public static AbstractField mapColumnToField(final IColumn column) {
     final var field = mapColumnToUnlinkedField(column);
 
-    field.internalSetParentColumn(column);
+    field.setParentColumn(column);
 
     return field;
   }

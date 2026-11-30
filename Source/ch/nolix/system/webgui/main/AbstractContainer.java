@@ -1,7 +1,7 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.system.control.container;
+package ch.nolix.system.webgui.main;
 
 import java.util.Optional;
 
@@ -10,8 +10,6 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
-import ch.nolix.system.webgui.main.AbstractControl;
-import ch.nolix.system.webgui.main.ControlParent;
 import ch.nolix.systemapi.control.container.Container;
 import ch.nolix.systemapi.control.container.ContainerRole;
 import ch.nolix.systemapi.webgui.controlstyle.ControlStyle;
@@ -112,7 +110,7 @@ extends AbstractControl<C, S> implements Container<C, S> {
   protected final void registerChildControl(final Control<?, ?> childControl) {
     final var controlParent = ControlParent.forControl(this);
 
-    childControl.internalSetControlParent(controlParent);
+    childControl.setControlParent(controlParent);
   }
 
   /**
@@ -135,6 +133,8 @@ extends AbstractControl<C, S> implements Container<C, S> {
    * {@link AbstractContainer}.
    * 
    * @param childControl
+   * @throws RuntimeException if the given childControl is null or is not of the
+   *                          required implementation type
    * @throws RuntimeException if the given childControl does not belong to the
    *                          current {@link AbstractContainer}
    */
@@ -148,6 +148,8 @@ extends AbstractControl<C, S> implements Container<C, S> {
         "does not belong to the current Control");
     }
 
-    childControl.internalRemoveControlParent();
+    final var localChildControl = (AbstractControl<?, ?>) childControl;
+
+    localChildControl.removeControlParent();
   }
 }

@@ -57,6 +57,6 @@ final class SenderAndReplierSlot implements Slot {
    */
   @Override
   public void takeBackendEndPoint(final ch.nolix.baseapi.net.senderandreplierserver.EndPoint backendEndPoint) {
-    parentServer.internalTakeBackendEndPoint(NetEndPoint.withInternalEndPoint(backendEndPoint));
+    parentServer.takeBackendEndPoint(NetEndPoint.withInternalEndPoint(backendEndPoint));
   }
 }

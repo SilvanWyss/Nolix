@@ -55,7 +55,7 @@ public final class TableLoader {
         table,
         ImmutableList.createEmpty());
 
-      table.internalAddColumn(column);
+      table.addColumn(column);
     }
   }
 
@@ -82,7 +82,7 @@ public final class TableLoader {
         table,
         referencableTables);
 
-      table.internalAddColumn(column);
+      table.addColumn(column);
     }
   }
 
@@ -109,7 +109,7 @@ public final class TableLoader {
         table,
         referencableTables);
 
-      table.internalAddColumn(column);
+      table.addColumn(column);
     }
   }
 

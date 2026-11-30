@@ -24,7 +24,8 @@ extends ApplicationManager<Application<?, ?>>, Clearable, GroupCloseable, Securi
    * @param <T>         the type of the application service of the given
    *                    application
    * @return the current {@link Server}
-   * @throws RuntimeException if the given application is null
+   * @throws RuntimeException if the given application is null or not of the
+   *                          required implementation type
    * @throws RuntimeException if the current {@link Server} contains already a
    *                          {@link Application} with the same name or URL name
    *                          as the given application

@@ -49,33 +49,6 @@ MandatorynessRequestable {
   FieldType getType();
 
   /**
-   * Sets the given nullableValue and nullableAdditionalValue to the current
-   * {@link Field}.
-   *
-   * @param nullableValue
-   * @param nullableAdditionalValue
-   */
-  void internalSetNullableValue(Object nullableValue, String nullableAdditionalValue);
-
-  /**
-   * Sets the given parentColumn to the current {@link Field}.
-   *
-   * @param parentColumn
-   * @throws RuntimeException if the given parentColumn is null
-   */
-  void internalSetParentColumn(IColumn parentColumn);
-
-  /**
-   * Sets the given parentEntity to the current {@link Field}.
-   *
-   * @param parentEntity
-   * @throws RuntimeException if the given parentEntity is null
-   * @throws RuntimeException if the current {@link Field} belongs already to a
-   *                          {@link Entity}
-   */
-  void internalSetParentEntity(Entity parentEntity);
-
-  /**
    * @return true if the current {@link Field} knows its parent {@link IColumn},
    *         false otherwise
    */

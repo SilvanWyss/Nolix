@@ -58,6 +58,6 @@ public final class SenderAndReceiverSlot implements Slot {
    */
   @Override
   public void takeBackendEndPoint(final EndPoint backendEndPoint) {
-    parentServer.internalTakeBackendEndPoint(NetEndPoint.withInternalEndPoint(backendEndPoint));
+    parentServer.takeBackendEndPoint(NetEndPoint.withInternalEndPoint(backendEndPoint));
   }
 }

@@ -97,14 +97,6 @@ public final class MultiValueField<V> extends AbstractBaseValueField<V> implemen
    * {@inheritDoc}
    */
   @Override
-  public void internalSetNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    // Does nothing.
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isEmpty() {
     return //
     localEntries.isEmpty()
@@ -155,6 +147,14 @@ public final class MultiValueField<V> extends AbstractBaseValueField<V> implemen
     updateStateForLoadAllPersistedValuesIfNotLoaded();
 
     updateStateForRemoveValue(value);
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+    // Does nothing.
   }
 
   private void assertCanAddValue(final V value) {

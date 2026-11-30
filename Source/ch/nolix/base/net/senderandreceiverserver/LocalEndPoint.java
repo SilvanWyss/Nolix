@@ -45,7 +45,7 @@ public final class LocalEndPoint extends AbstractEndPoint {
     getStoredCounterPart().setCustomTargetSlot(slot);
 
     // Lets the given server take the counterpart of the current LocalEndPoint.
-    server.internalTakeBackendEndPoint(getStoredCounterPart());
+    server.takeBackendEndPoint(getStoredCounterPart());
   }
 
   /**

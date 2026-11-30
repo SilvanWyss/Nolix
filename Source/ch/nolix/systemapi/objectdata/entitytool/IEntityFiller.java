@@ -15,6 +15,8 @@ public interface IEntityFiller {
    * 
    * @param entity
    * @param entityLoadingDto
+   * @throws RuntimeException if the given entity is null or not of the required
+   *                          entity type
    * @throws RuntimeException if the given entity is not valid
    * @throws RuntimeException if the given entityLoadingDto is not valid
    */

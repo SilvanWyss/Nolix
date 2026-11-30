@@ -152,7 +152,7 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
     final ILinkedList<BaseBackReference> abstractBackReferences = LinkedList.createEmpty();
 
     for (final var e : getAllStoredReferencedEntities()) {
-      final var fields = e.internalGetStoredFields();
+      final var fields = e.getStoredFields();
 
       final var abstractBackReferenceContainer = fields.getOptionalStoredFirst(f -> f.referencesBackField(this));
 
@@ -180,14 +180,6 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
   @Override
   public FieldType getType() {
     return FieldType.MULTI_REFERENCE;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void internalSetNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    // Does nothing.
   }
 
   /**
@@ -271,6 +263,14 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
         updateProbableBackReferenceForSetOrAddedEntity(e);
       }
     }
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+    // Does nothing.
   }
 
   private void addCastedEntity(final E entity) {

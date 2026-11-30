@@ -92,49 +92,49 @@ implements ICookieManager {
 
   protected abstract void runHereOnBaseBackendWebClient(ChainedNode command);
 
-  final ExtendedIterable<byte[]> internalGetFilesFromClipboardOfCounterpart() {
+  final ExtendedIterable<byte[]> getFilesFromClipboardOfCounterpart() {
     throw ArgumentDoesNotSupportMethodException.forArgumentAndMethodName(this, "getFilesFromClipboard");
   }
 
-  final String internalGetTextFromClipboardOfCounterpart() {
+  final String getTextFromClipboardOfCounterpart() {
     final var getTextFromClipBoardCommand = RequestCreator.createGetTextFromClipboardRequest();
 
     return getDataFromCounterpart(getTextFromClipBoardCommand).getHeader();
   }
 
-  final void internalOpenNewTabOnCounterpartWithUrl(final String url) {
+  final void openNewTabOnCounterpartWithUrl(final String url) {
     final var openNewTabCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createOpenNewTabCommand(url);
 
     runOnCounterpart(openNewTabCommand);
   }
 
-  final Optional<byte[]> internalReadOptionalFileFromCounterpart() {
+  final Optional<byte[]> readOptionalFileFromCounterpart() {
     return fileReader.readOptionalFileFromCounterpart();
   }
 
-  final void internalRedirectCounterpartTo(final IApplicationTarget applicationTarget) {
+  final void redirectCounterpartTo(final IApplicationTarget applicationTarget) {
     final var redirectCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createRedirectCommand(applicationTarget);
 
     runOnCounterpart(redirectCommand);
   }
 
-  final void internalRedirectCounterpartToUrl(final String url) {
+  final void redirectCounterpartToUrl(final String url) {
     final var redirectToUrlCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createRedirectCommand(url);
 
     runOnCounterpart(redirectToUrlCommand);
   }
 
-  final void internalRunOnCounterpart(final ImmutableChainedNode command) {
-    runOnCounterpart(command);
+  final void runOnCounterpart(final ImmutableChainedNode command) {
+    super.runOnCounterpart(command);
   }
 
-  final void internalSaveFileOnCounterpart(final byte[] bytes) {
+  final void saveFileOnCounterpart(final byte[] bytes) {
     final var saveFileCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createSaveFileCommand(bytes);
 
     runOnCounterpart(saveFileCommand);
   }
 
-  final void internalWriteTextToClipboardOfCounterpart(final String text) {
+  final void writeTextToClipboardOfCounterpart(final String text) {
     final var writeTextToClipboardCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createWriteTextToClipBoardCommand(text);
 
     runOnCounterpart(writeTextToClipboardCommand);

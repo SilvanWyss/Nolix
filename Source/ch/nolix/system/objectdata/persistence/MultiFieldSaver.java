@@ -55,13 +55,13 @@ public final class MultiFieldSaver implements IMultiFieldSaver {
 
     switch (entityState) {
       case NEW, DELETED:
-        for (final var f : entity.internalGetStoredFields()) {
+        for (final var f : entity.getStoredFields()) {
           saveFieldChangesIfIsMultiField(f, dataAndSchemaAdapter);
         }
 
         break;
       case EDITED:
-        for (final var f : entity.internalGetStoredFields()) {
+        for (final var f : entity.getStoredFields()) {
           saveFieldChangesIfIsNewOrEditedMultiField(f, dataAndSchemaAdapter);
         }
 

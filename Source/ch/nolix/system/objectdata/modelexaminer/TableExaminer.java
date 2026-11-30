@@ -20,7 +20,7 @@ public final class TableExaminer extends AbstractDatabaseObjectExaminer<ITable<E
   @Override
   public boolean allNewAndEditedMandatoryFieldsAreSet(final ITable<?> table) {
     return table
-      .internalGetStoredEntitiesInLocalData()
+      .getStoredEntitiesInLocalData()
       .containsMatchingOnly(
         e -> ENTITY_EXAMINER.allNewAndEditedMandatoryFieldsAreSet(e) // NOSONAR: A method reference will rise a BootstrapMethodError.
       );
@@ -49,7 +49,7 @@ public final class TableExaminer extends AbstractDatabaseObjectExaminer<ITable<E
    */
   @Override
   public boolean containsEntityWithGivenIdInLocalData(final ITable<?> table, final String id) {
-    return table.internalGetStoredEntitiesInLocalData().containsMatching(e -> e.hasId(id));
+    return table.getStoredEntitiesInLocalData().containsMatching(e -> e.hasId(id));
   }
 
   /**

@@ -75,6 +75,6 @@ public final class SslServer extends AbstractServer {
    */
   @Override
   public void noteClose() {
-    sslServerWorker.internalStop();
+    sslServerWorker.stop();
   }
 }

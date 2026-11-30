@@ -3,7 +3,6 @@
  */
 package ch.nolix.baseapi.net.clientserver;
 
-import ch.nolix.base.net.clientserver.AbstractSession;
 import ch.nolix.baseapi.generalstate.staterequest.AlivenessRequestable;
 import ch.nolix.baseapi.objectcomposition.applicationcomponent.ClientComponent;
 import ch.nolix.baseapi.programcontrol.refresh.Refreshable;
@@ -39,42 +38,6 @@ extends AlivenessRequestable, ClientComponent<C>, Refreshable {
    *         false otherwise
    */
   boolean hasFrameSession();
-
-  /**
-   * Initializes the current {@link AbstractSession} fully.
-   */
-  void internalFullInitialize();
-
-  /**
-   * @return the result of the current {@link Session}
-   * @throws RuntimeException if the current {@link Session} does not have a
-   *                          result
-   */
-  Object internalGetStoredResult();
-
-  /**
-   * Removes the parent client from the current {@link Session} if the current
-   * {@link Session} has a parent client.
-   */
-  void internalRemoveParentClient();
-
-  /**
-   * Sets the parent {@link BackendClient} of the current {@link Session}.
-   * 
-   * @param parentClient
-   * @throws RuntimeException if the given parentClient is null
-   * @throws RuntimeException if the current {@link Session} belongs already to a
-   *                          {@link BackendClient}
-   */
-  void internalSetParentClient(C parentClient);
-
-  /**
-   * Sets the result of the current {@link Session}.
-   * 
-   * @param result
-   * @throws RuntimeException if the given result is null
-   */
-  void internalSetResult(Object result);
 
   /**
    * Pops the current {@link Session} from its parent {@link BackendClient}.

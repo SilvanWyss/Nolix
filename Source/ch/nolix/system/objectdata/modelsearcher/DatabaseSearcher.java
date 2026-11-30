@@ -23,7 +23,7 @@ public final class DatabaseSearcher implements IDatabaseSearcher {
       return ImmutableList.createEmpty();
     }
 
-    return database.getStoredTables().toMultiples(ITable::internalGetStoredEntitiesInLocalData);
+    return database.getStoredTables().toMultiples(ITable::getStoredEntitiesInLocalData);
   }
 
   /**

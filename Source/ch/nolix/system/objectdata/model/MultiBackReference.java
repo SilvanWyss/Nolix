@@ -169,14 +169,6 @@ implements IMultiBackReference<E> {
    * {@inheritDoc}
    */
   @Override
-  public void internalSetNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    // Does nothing.
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isEmpty() {
     return localEntries.isEmpty()
     && isEmptyWhenDoesNotHaveLocalEntries();
@@ -236,7 +228,7 @@ implements IMultiBackReference<E> {
     && referencesBackEntity(field.getStoredParentEntity());
   }
 
-  void internalAddBackReferencedEntity(final Entity backReferencedEntity) {
+  void addBackReferencedEntity(final Entity backReferencedEntity) {
     @SuppressWarnings("unchecked")
     final var newEntry = //
     MultiBackReferenceEntry.createNewEntryForMultiBackReferenceAndBackReferencedEntity(
@@ -252,6 +244,14 @@ implements IMultiBackReference<E> {
 
     entry.setDeleted();
     setAsEditedAndRunPossibleUpdateAction();
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+    // Does nothing.
   }
 
   private boolean isEmptyWhenDoesNotHaveLocalEntries() {

@@ -24,7 +24,7 @@ public final class Database implements IDatabase {
 
   private final ITime schemaTimestamp;
 
-  private final ExtendedIterable<? extends ITable<Entity>> tables;
+  private final ExtendedIterable<Table<Entity>> tables;
 
   private final DataAdapterAndSchemaReader midDataAdapterAndSchemaReader;
 
@@ -210,8 +210,8 @@ public final class Database implements IDatabase {
    */
   @Override
   public void noteClose() {
-    for (final var t : getStoredTables()) {
-      t.internalClose();
+    for (final var t : tables) {
+      t.close();
     }
 
     midDataAdapterAndSchemaReader.close();

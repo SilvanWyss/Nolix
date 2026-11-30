@@ -55,7 +55,7 @@ implements ResourcePool<W> {
 
   protected abstract W createWrapperResourceWithResource(R resource);
 
-  final synchronized void internalTakeBackResource(final R resource) {
+  final synchronized void takeBackResource(final R resource) {
     if (resource.isOpen()) {
       availableResources.addAtEnd(resource);
     }
@@ -64,7 +64,7 @@ implements ResourcePool<W> {
   private W createWrapperResourceWithCurrentResourcePoolAndResource(final R resource) {
     final var wrapperResource = createWrapperResourceWithResource(resource);
 
-    wrapperResource.internalSetParentResourcePool(this);
+    wrapperResource.setParentResourcePool(this);
 
     return wrapperResource;
   }

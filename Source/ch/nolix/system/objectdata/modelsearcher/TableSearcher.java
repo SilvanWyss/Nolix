@@ -28,7 +28,7 @@ public final class TableSearcher implements ITableSearcher {
       return ImmutableList.createEmpty();
     }
 
-    return table.internalGetStoredEntitiesInLocalData().getViewOfStoredSelected(Entity::isDeleted).to(Entity::getId);
+    return table.getStoredEntitiesInLocalData().getViewOfStoredSelected(Entity::isDeleted).to(Entity::getId);
   }
 
   /**

@@ -4,7 +4,6 @@
 package ch.nolix.template.webgui.shapemode;
 
 import ch.nolix.system.control.button.Button;
-import ch.nolix.system.control.container.AbstractContainer;
 import ch.nolix.system.control.dropdownmenu.DropdownMenu;
 import ch.nolix.system.control.grid.Grid;
 import ch.nolix.system.control.horizontalstack.HorizontalStack;
@@ -13,6 +12,7 @@ import ch.nolix.system.control.linearcontainer.AbstractLinearContainer;
 import ch.nolix.system.control.textbox.Textbox;
 import ch.nolix.system.control.verticalstack.VerticalStack;
 import ch.nolix.system.style.model.DeepSelectingStyle;
+import ch.nolix.system.webgui.main.AbstractContainer;
 import ch.nolix.system.webgui.main.Layer;
 import ch.nolix.systemapi.control.container.ContainerRole;
 import ch.nolix.systemapi.control.label.LabelRole;

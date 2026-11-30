@@ -30,7 +30,7 @@ final class FrontendWriter implements IFrontEndWriter {
    */
   @Override
   public void openNewTabWithUrl(final String url) {
-    parentBackendWebClient.internalOpenNewTabOnCounterpartWithUrl(url);
+    parentBackendWebClient.openNewTabOnCounterpartWithUrl(url);
   }
 
   /**
@@ -38,7 +38,7 @@ final class FrontendWriter implements IFrontEndWriter {
    */
   @Override
   public void redirectTo(final IApplicationTarget applicationTarget) {
-    parentBackendWebClient.internalRedirectCounterpartTo(applicationTarget);
+    parentBackendWebClient.redirectCounterpartTo(applicationTarget);
   }
 
   /**
@@ -46,7 +46,7 @@ final class FrontendWriter implements IFrontEndWriter {
    */
   @Override
   public void redirectToUrl(final String url) {
-    parentBackendWebClient.internalRedirectCounterpartToUrl(url);
+    parentBackendWebClient.redirectCounterpartToUrl(url);
   }
 
   /**
@@ -54,7 +54,7 @@ final class FrontendWriter implements IFrontEndWriter {
    */
   @Override
   public void saveFile(final byte[] bytes) {
-    parentBackendWebClient.internalSaveFileOnCounterpart(bytes);
+    parentBackendWebClient.saveFileOnCounterpart(bytes);
   }
 
   /**
@@ -62,6 +62,6 @@ final class FrontendWriter implements IFrontEndWriter {
    */
   @Override
   public void writeTextToClipboard(final String text) {
-    parentBackendWebClient.internalWriteTextToClipboardOfCounterpart(text);
+    parentBackendWebClient.writeTextToClipboardOfCounterpart(text);
   }
 }

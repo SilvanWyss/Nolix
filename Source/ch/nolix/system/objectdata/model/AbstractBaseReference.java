@@ -64,7 +64,7 @@ public abstract class AbstractBaseReference<E extends Entity> extends AbstractFi
   }
 
   protected final void updateProbableBackReferenceForSetOrAddedEntity(final E entity) {
-    for (final var p : entity.internalGetStoredFields()) {
+    for (final var p : entity.getStoredFields()) {
       switch (p.getType()) {
         case BACK_REFERENCE:
           final var backReference = (BackReference<?>) p;

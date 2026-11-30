@@ -98,16 +98,6 @@ public final class Uploader extends AbstractControl<IUploader, IUploaderStyle> i
    * {@inheritDoc}
    */
   @Override
-  public void internalSetFile(final byte[] file) {
-    Validator.assertThat(file).thatIsNamed(LowerCaseVariableNameCatalog.FILE).isNotNull();
-
-    memberFile = file; // NOSONAR: A Uploader operates on the original input.
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public void registerHtmlElementEventsAt(final ILinkedList<IHtmlElementEvent> list) {
     // Does nothing.
   }
@@ -126,6 +116,16 @@ public final class Uploader extends AbstractControl<IUploader, IUploaderStyle> i
   @Override
   public IUploader setUserInput(final String userInput) {
     throw ArgumentDoesNotSupportMethodException.forArgumentAndMethodName(this, "setUserInput");
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void setFile(final byte[] file) {
+    Validator.assertThat(file).thatIsNamed(LowerCaseVariableNameCatalog.FILE).isNotNull();
+
+    memberFile = file; // NOSONAR: A Uploader operates on the original input.
   }
 
   /**

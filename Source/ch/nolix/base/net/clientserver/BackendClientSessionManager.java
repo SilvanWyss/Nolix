@@ -27,9 +27,9 @@ implements IBackendClientSessionManager<C, S> {
 
   private final C parentClient;
 
-  private Session<C, S> currentSession;
+  private AbstractSession<C, S> currentSession;
 
-  private final LinkedList<Session<C, S>> sessionStack = LinkedList.createEmpty();
+  private final LinkedList<AbstractSession<C, S>> sessionStack = LinkedList.createEmpty();
 
   private BackendClientSessionManager(final C parentClient) {
     // Asserts that the given parentClient is not null.
@@ -94,7 +94,7 @@ implements IBackendClientSessionManager<C, S> {
    * {@inheritDoc}
    */
   @Override
-  public Session<C, S> getStoredCurrentSession() {
+  public AbstractSession<C, S> getStoredCurrentSession() {
     FlowController
       .forMaxMilliseconds(MAX_WAIT_TIME_FOR_SESSION_IN_MILLISECONDS)
       .waitUntil(this::containsCurrentSession);
@@ -118,7 +118,7 @@ implements IBackendClientSessionManager<C, S> {
    */
   @Override
   public void popCurrentSessionAndForwardGivenResult(final Object result) {
-    getStoredCurrentSession().internalSetResult(result);
+    getStoredCurrentSession().setResult(result);
     popCurrentSessionFromStack();
   }
 
@@ -127,11 +127,11 @@ implements IBackendClientSessionManager<C, S> {
    */
   @Override
   public void pushSession(final Session<C, S> session) {
-    session.internalSetParentClient(parentClient);
+    final var localSession = (AbstractSession<C, S>) session;
 
-    sessionStack.addAtEnd(session);
-    currentSession = session;
-
+    localSession.setParentClient(parentClient);
+    sessionStack.addAtEnd(localSession);
+    currentSession = localSession;
     initializeSession(session);
   }
 
@@ -147,7 +147,9 @@ implements IBackendClientSessionManager<C, S> {
 
     ResourceValidator.assertIsOpen(parentClient);
 
-    return (R) session.internalGetStoredResult();
+    final var localSession = (AbstractSession<C, S>) session;
+
+    return (R) localSession.getStoredResult();
   }
 
   /**
@@ -196,7 +198,9 @@ implements IBackendClientSessionManager<C, S> {
   private void initializeSession(final Session<C, S> session) {
     // Check if the parentClient is open because it could be closed before.
     if (parentClient.isOpen()) {
-      session.internalFullInitialize();
+      final var localSession = (AbstractSession<C, S>) session;
+
+      localSession.fullInitialize();
     }
 
     /*
@@ -223,7 +227,7 @@ implements IBackendClientSessionManager<C, S> {
   private void popTopSessionFromSessionStackWhenContainsCurrentSessionAsTopSession() {
     final var topSession = sessionStack.removeAndGetStoredLast();
 
-    topSession.internalRemoveParentClient();
+    topSession.removeParentClient();
   }
 
   private void setOrClearCurrentSessionAccordingToSessionStack() {

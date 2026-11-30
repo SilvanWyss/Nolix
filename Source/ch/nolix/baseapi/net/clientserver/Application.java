@@ -42,15 +42,6 @@ public interface Application<C extends BackendClient<C, S>, S> extends ClientMan
   boolean hasClientConnected();
 
   /**
-   * Sets the parent {@link Server} of the current {@link Application}.
-   * 
-   * @param parentServer
-   * @throws RuntimeException if the current {@link Application} belongs already
-   *                          to a {@link Server}
-   */
-  void internalSetParentServer(final Server<?> parentServer);
-
-  /**
    * Takes the given backendClient.
    * 
    * @param backendClient

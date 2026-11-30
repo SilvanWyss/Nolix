@@ -150,18 +150,6 @@ public final class TabContainerTab extends AbstractMutableElementWithProperties 
    * {@inheritDoc}
    */
   @Override
-  public void internalSetParentTabContainer(final ITabContainer tabContainer) {
-    Validator.assertThat(tabContainer).thatIsNamed("tab container").isNotNull();
-
-    assertDoesNotBelongToTabContainer();
-
-    optionalParentTabContainer = tabContainer;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isEmpty() {
     return memberRootControl.isEmpty();
   }
@@ -214,7 +202,7 @@ public final class TabContainerTab extends AbstractMutableElementWithProperties 
     if (belongsToTabContainer()) {
       final var controlParent = ControlParent.forControl(getStoredParentTabContainer());
 
-      rootControl.internalSetControlParent(controlParent);
+      rootControl.setControlParent(controlParent);
     }
 
     memberRootControl.setValue(rootControl);
@@ -230,6 +218,20 @@ public final class TabContainerTab extends AbstractMutableElementWithProperties 
     if (isSelected()) {
       unselectWhenIsSelected();
     }
+  }
+
+  /**
+   * Sets the given tabContainer as parent {@link ITabContainer} to the current
+   * {@link TabContainerTab}.
+   * 
+   * @param tabContainer
+   */
+  void setParentTabContainer(final ITabContainer tabContainer) {
+    Validator.assertThat(tabContainer).thatIsNamed("tab container").isNotNull();
+
+    assertDoesNotBelongToTabContainer();
+
+    optionalParentTabContainer = tabContainer;
   }
 
   /**

@@ -85,15 +85,6 @@ public final class OptionalValueField<V> extends AbstractBaseValueField<V> imple
    * {@inheritDoc}
    */
   @Override
-  @SuppressWarnings("unchecked")
-  public void internalSetNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    internalValue = (V) nullableValue;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isEmpty() {
     return internalValue == null;
   }
@@ -129,6 +120,15 @@ public final class OptionalValueField<V> extends AbstractBaseValueField<V> imple
     final var value = (V) VALUE_MAPPER.mapStringToValue(string, dataType);
 
     setValue(value);
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  @SuppressWarnings("unchecked")
+  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+    internalValue = (V) nullableValue;
   }
 
   private void updateStateForSetValue(final V value) {

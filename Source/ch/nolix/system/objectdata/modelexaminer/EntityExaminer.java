@@ -24,7 +24,7 @@ public final class EntityExaminer extends AbstractDatabaseObjectExaminer<Entity>
   public boolean allNewAndEditedMandatoryFieldsAreSet(final Entity entity) {
     if (isNewOrEdited(entity)) {
       return //
-      entity.internalGetStoredFields().containsMatchingOnly(FIELD_EXAMINER::isSetForCaseWhenIsMandatoryAndNewOrEdited);
+      entity.getStoredFields().containsMatchingOnly(FIELD_EXAMINER::isSetForCaseWhenIsMandatoryAndNewOrEdited);
     }
 
     return true;
@@ -94,7 +94,7 @@ public final class EntityExaminer extends AbstractDatabaseObjectExaminer<Entity>
       final var tables = entity.getStoredParentDatabase().getStoredTables();
 
       for (final var t : tables) {
-        if (t.internalGetStoredEntitiesInLocalData().containsMatching(e -> !e.isDeleted()
+        if (t.getStoredEntitiesInLocalData().containsMatching(e -> !e.isDeleted()
         && referencesGivenEntity(e, entity))) {
           return true;
         }
@@ -124,6 +124,6 @@ public final class EntityExaminer extends AbstractDatabaseObjectExaminer<Entity>
    */
   @Override
   public boolean referencesGivenEntity(final Entity sourceEntity, final Entity entity) {
-    return sourceEntity.internalGetStoredFields().containsMatching(p -> p.referencesEntity(entity));
+    return sourceEntity.getStoredFields().containsMatching(p -> p.referencesEntity(entity));
   }
 }

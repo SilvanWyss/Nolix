@@ -55,7 +55,7 @@ public final class BaseReferenceUpdater {
         break;
       case MULTI_BACK_REFERENCE:
         final var multiBackReference = (MultiBackReference<?>) baseBackReference;
-        multiBackReference.internalAddBackReferencedEntity(entity);
+        multiBackReference.addBackReferencedEntity(entity);
         break;
       default:
         throw InvalidArgumentException.forArgument(type);

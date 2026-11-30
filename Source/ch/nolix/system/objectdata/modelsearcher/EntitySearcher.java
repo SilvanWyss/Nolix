@@ -28,7 +28,7 @@ public final class EntitySearcher implements IEntitySearcher {
     final Entity entity,
     final BaseReference baseReference) {
     if (entity != null && baseReference != null) {
-      for (final var f : entity.internalGetStoredFields()) {
+      for (final var f : entity.getStoredFields()) {
         if (FIELD_EXAMINER.canReferenceBackBaseReference(f, baseReference)) {
           return Optional.of((BaseBackReference) f);
         }
@@ -44,7 +44,7 @@ public final class EntitySearcher implements IEntitySearcher {
   @Override
   public ExtendedIterable<BaseBackReference> getStoredBaseBackReferencesThatReferenceBackEntity(
     final Entity entity) {
-    final var fields = entity.internalGetStoredFields();
+    final var fields = entity.getStoredFields();
 
     return fields.toMultiples(Field::getStoredBaseBackReferencesWhoReferencesBackThis);
   }
@@ -54,7 +54,7 @@ public final class EntitySearcher implements IEntitySearcher {
    */
   @Override
   public ExtendedIterable<? extends Field> getStoredEditedFields(final Entity entity) {
-    return entity.internalGetStoredFields().getStoredSelected(Field::isEdited);
+    return entity.getStoredFields().getStoredSelected(Field::isEdited);
   }
 
   /**
@@ -62,7 +62,7 @@ public final class EntitySearcher implements IEntitySearcher {
    */
   @Override
   public Field getStoredFieldByName(final Entity entity, final String name) {
-    final var fields = entity.internalGetStoredFields();
+    final var fields = entity.getStoredFields();
 
     return fields.getStoredFirst(f -> f.hasName(name));
   }
@@ -72,7 +72,7 @@ public final class EntitySearcher implements IEntitySearcher {
    */
   @Override
   public ExtendedIterable<BaseReference> getStoredFieldsWhoAreBackReferencedFromEntity(final Entity entity) {
-    final var fields = entity.internalGetStoredFields();
+    final var fields = entity.getStoredFields();
 
     return fields.toMultiples(Field::getStoredBackReferencedBaseReferences);
   }

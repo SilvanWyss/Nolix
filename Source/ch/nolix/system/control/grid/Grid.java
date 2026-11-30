@@ -10,9 +10,9 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
-import ch.nolix.system.control.container.AbstractContainer;
 import ch.nolix.system.control.label.Label;
 import ch.nolix.system.element.proxyproperty.MultiValueProxyProperty;
+import ch.nolix.system.webgui.main.AbstractContainer;
 import ch.nolix.system.webgui.main.ControlParent;
 import ch.nolix.systemapi.control.grid.IGrid;
 import ch.nolix.systemapi.control.grid.IGridStyle;
@@ -129,7 +129,7 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
 
     cell.setControl(control);
     addCell(cell);
-    cell.getStoredControl().internalSetControlParent(controlParent);
+    cell.getStoredControl().setControlParent(controlParent);
 
     return this;
   }

@@ -21,7 +21,7 @@ public final class EntityExaminerHelper implements IEntityExaminerHelper {
     return //
     database
       .getStoredTables()
-      .toMultiples(ITable::internalGetStoredEntitiesInLocalData)
+      .toMultiples(ITable::getStoredEntitiesInLocalData)
       .getViewOfStoredSelected(Entity::isDeleted)
       .to(Entity::getId);
   }

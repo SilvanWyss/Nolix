@@ -134,7 +134,7 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
   public Optional<? extends Field> getOptionalStoredBaseBackReferenceWhoReferencesBackTheParentMultiReferenceOfThis() {
     return //
     getStoredReferencedEntity()
-      .internalGetStoredFields()
+      .getStoredFields()
       .getOptionalStoredFirst(p -> p.referencesBackField(getStoredParentMultiReference()));
   }
 

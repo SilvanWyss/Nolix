@@ -158,7 +158,7 @@ implements IOptionalReference<E> {
       return ImmutableList.createEmpty();
     }
 
-    final var fields = getStoredReferencedEntity().internalGetStoredFields();
+    final var fields = getStoredReferencedEntity().getStoredFields();
     final var abstractBackReferenceContainer = fields.getOptionalStoredFirst(f -> f.referencesBackField(this));
 
     if (abstractBackReferenceContainer.isPresent()) {
@@ -207,28 +207,6 @@ implements IOptionalReference<E> {
   @Override
   public FieldType getType() {
     return FieldType.OPTIONAL_REFERENCE;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void internalSetNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-
-    final var id = (String) nullableValue;
-
-    if (id == null) {
-      nullableReferencedEntityCache = null;
-    } else {
-
-      final var tableId = nullableAdditionalValue;
-
-      if (tableId == null) {
-        throw ArgumentIsNullException.forArgumentName("table id");
-      }
-
-      nullableReferencedEntityCache = new EntityCache<>(id, tableId, null);
-    }
   }
 
   /**
@@ -292,6 +270,28 @@ implements IOptionalReference<E> {
   protected void noteInsertIntoDatabase() {
     if (containsAny()) {
       updateProbableBackReferenceForSetOrAddedEntity(getStoredReferencedEntity());
+    }
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+
+    final var id = (String) nullableValue;
+
+    if (id == null) {
+      nullableReferencedEntityCache = null;
+    } else {
+
+      final var tableId = nullableAdditionalValue;
+
+      if (tableId == null) {
+        throw ArgumentIsNullException.forArgumentName("table id");
+      }
+
+      nullableReferencedEntityCache = new EntityCache<>(id, tableId, null);
     }
   }
 

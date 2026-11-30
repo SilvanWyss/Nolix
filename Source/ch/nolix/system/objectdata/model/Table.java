@@ -11,7 +11,6 @@ import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.system.objectdata.entitytool.EntityCreator;
-import ch.nolix.system.objectdata.entitytool.EntityFiller;
 import ch.nolix.system.objectdata.modelexaminer.EntityExaminer;
 import ch.nolix.system.objectdata.modelexaminer.TableExaminer;
 import ch.nolix.system.objectdata.modelsearcher.TableSearcher;
@@ -105,7 +104,7 @@ public final class Table<E extends Entity> implements ITable<E> {
   public int getEntityCount() {
     var entityCount = getStoredMidDataDataAdapterAndSchemaReader().getEntityCount(getName());
 
-    for (final var e : internalGetStoredEntitiesInLocalData()) {
+    for (final var e : getStoredEntitiesInLocalData()) {
       if (e.isNew()) {
         entityCount++;
       } else if // NOSONAR: When an Entity is new it is not deleted.
@@ -146,7 +145,7 @@ public final class Table<E extends Entity> implements ITable<E> {
    */
   @Override
   public Optional<E> getOptionalStoredEntityById(final String id) {
-    final var entity = internalGetStoredEntitiesInLocalData().getOptionalStoredFirst(e -> e.hasId(id));
+    final var entity = getStoredEntitiesInLocalData().getOptionalStoredFirst(e -> e.hasId(id));
 
     if (entity.isEmpty()) {
       if (getStoredMidDataDataAdapterAndSchemaReader().tableContainsEntity(getName(), id)) {
@@ -170,7 +169,7 @@ public final class Table<E extends Entity> implements ITable<E> {
       return DatabaseObjectState.CLOSED;
     }
 
-    if (internalGetStoredEntitiesInLocalData().containsMatching(ENTITY_EXAMINER::isNewOrEditedOrDeleted)) {
+    if (getStoredEntitiesInLocalData().containsMatching(ENTITY_EXAMINER::isNewOrEditedOrDeleted)) {
       return DatabaseObjectState.EDITED;
     }
 
@@ -207,8 +206,16 @@ public final class Table<E extends Entity> implements ITable<E> {
    * {@inheritDoc}
    */
   @Override
+  public ExtendedIterable<E> getStoredEntitiesInLocalData() {
+    return entitiesInLocalData;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
   public E getStoredEntityById(final String id) {
-    final var entity = internalGetStoredEntitiesInLocalData().getOptionalStoredFirst(e -> e.hasId(id));
+    final var entity = getStoredEntitiesInLocalData().getOptionalStoredFirst(e -> e.hasId(id));
 
     if (entity.isEmpty()) {
       addEntityWithIdWhenIsNotAdded(id);
@@ -232,32 +239,16 @@ public final class Table<E extends Entity> implements ITable<E> {
    */
   @Override
   public ITable<E> insertEntity(final E entity) {
-    // The Entity must know its Table that it can be inserted into the Table.
-    entity.internalSetParentTable(this);
+    final var baseEntity = (AbstractBaseEntity) entity;
 
-    TABLE_VALIDATOR.assertCanInsertEntity(this, entity);
+    // The Entity must know its Table that it can be inserted into the Table.
+    baseEntity.setParentTable(this);
+
+    TABLE_VALIDATOR.assertCanInsertEntity(this, baseEntity);
 
     executeInsertEntity(entity);
 
     return this;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void internalClose() {
-    for (final var e : internalGetStoredEntitiesInLocalData()) {
-      e.internalClose();
-    }
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public ExtendedIterable<E> internalGetStoredEntitiesInLocalData() {
-    return entitiesInLocalData;
   }
 
   /**
@@ -308,12 +299,23 @@ public final class Table<E extends Entity> implements ITable<E> {
     return false;
   }
 
-  DataAdapterAndSchemaReader getStoredMidDataDataAdapterAndSchemaReader() {
-    return parentDatabase.getStoredMidDataAdapterAndSchemaReader();
+  void addColumn(final IColumn column) {
+    memberColumns.addAtEnd(column);
   }
 
-  void internalAddColumn(final IColumn column) {
-    memberColumns.addAtEnd(column);
+  /**
+   * Closes the current {@link Table}.
+   */
+  void close() {
+    for (final var e : getStoredEntitiesInLocalData()) {
+      final var baseEntity = (AbstractBaseEntity) e;
+
+      baseEntity.close();
+    }
+  }
+
+  DataAdapterAndSchemaReader getStoredMidDataDataAdapterAndSchemaReader() {
+    return parentDatabase.getStoredMidDataAdapterAndSchemaReader();
   }
 
   private void addEntityWithIdWhenIsNotAdded(final String id) {
@@ -329,14 +331,15 @@ public final class Table<E extends Entity> implements ITable<E> {
   }
 
   private E getStoredEntityByIdWhenIsInLocalData(final String id) {
-    return internalGetStoredEntitiesInLocalData().getStoredFirst(e -> e.hasId(id));
+    return getStoredEntitiesInLocalData().getStoredFirst(e -> e.hasId(id));
   }
 
   private void insertEntityFromGivenLoadedEntityDtoInLocalDataIfNotInserted(final EntityLoadingDto loadedEntity) {
     if (!TABLE_EXAMINER.containsEntityWithGivenIdInLocalData(this, loadedEntity.id())) {
       final var entity = ENTITY_CREATOR.createEmptyEntityForEntityType(getEntityType());
+      final var baseEntity = (AbstractBaseEntity) entity;
 
-      entity.internalSetParentTable(this);
+      baseEntity.setParentTable(this);
 
       ENTITY_FILLER.fillUpEntityFromEntityLoadingDto(entity, loadedEntity);
 

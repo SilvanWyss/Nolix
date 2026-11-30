@@ -160,7 +160,7 @@ public final class Server extends AbstractServer {
   /**
    * @return the {@link ServerSocket} of the current {@link Server}
    */
-  ServerSocket internalGetStoredServerSocket() {
+  ServerSocket getStoredServerSocket() {
     return serverSocket;
   }
 

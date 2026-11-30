@@ -103,25 +103,15 @@ implements Application<C, S> {
    * {@inheritDoc}
    */
   @Override
-  public final void internalSetParentServer(final ch.nolix.baseapi.net.clientserver.Server<?> parentServer) {
-    Validator.assertThat(parentServer).thatIsNamed("parent server").isNotNull();
-    assertDoesNotBelongToServer();
-
-    memberParentServer = parentServer;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public final void takeBackendClient(final BackendClient<?, ?> backendClient) {
     @SuppressWarnings("unchecked")
     final var castedBackendClient = (C) backendClient;
+    final var abstractBackendClient = (AbstractBackendClient<?, ?>) backendClient;
     final var initialSession = createInitialSession();
 
-    castedBackendClient.internalSetParentApplication(this);
+    abstractBackendClient.setParentApplication(this);
     clients.addAtEnd(castedBackendClient);
-    FlowController.runInBackground(() -> castedBackendClient.internalPushSession(initialSession));
+    FlowController.runInBackground(() -> abstractBackendClient.pushSession(initialSession));
   }
 
   /**
@@ -139,6 +129,20 @@ implements Application<C, S> {
    *         {@link AbstractApplication}
    */
   protected abstract Class<?> getInitialSessionClass();
+
+  /**
+   * Sets the parent {@link Server} of the current {@link AbstractApplication}.
+   * 
+   * @param parentServer
+   * @throws RuntimeException if the current {@link AbstractApplication} belongs
+   *                          already to a {@link Server}
+   */
+  final void setParentServer(final ch.nolix.baseapi.net.clientserver.Server<?> parentServer) {
+    Validator.assertThat(parentServer).thatIsNamed("parent server").isNotNull();
+    assertDoesNotBelongToServer();
+
+    memberParentServer = parentServer;
+  }
 
   /**
    * @throws RuntimeException if the current {@link AbstractApplication} does not

@@ -42,14 +42,14 @@ implements GroupCloseable {
    */
   @Override
   public final void noteClose() {
-    memberParentResourcePool.internalTakeBackResource(resource);
+    memberParentResourcePool.takeBackResource(resource);
   }
 
   protected final R getStoredResource() {
     return resource;
   }
 
-  final void internalSetParentResourcePool(final AbstractResourcePool<W, R> parentResourcePool) {
+  final void setParentResourcePool(final AbstractResourcePool<W, R> parentResourcePool) {
     Validator
       .assertThat(parentResourcePool)
       .thatIsNamed("parent resource pool")

@@ -24,7 +24,7 @@ public final class MultiValueProxyProperty<V> implements IMultiValueProxyPropert
 
   private final Consumer<V> adder;
 
-  private final Supplier<ExtendedIterable<V>> getter;
+  private final Supplier<ExtendedIterable<? extends V>> getter;
 
   private final Function<Node<?>, V> valueMapper;
 
@@ -48,7 +48,7 @@ public final class MultiValueProxyProperty<V> implements IMultiValueProxyPropert
   private MultiValueProxyProperty(
     final String name,
     final Consumer<V> adder,
-    final Supplier<ExtendedIterable<V>> getter,
+    final Supplier<ExtendedIterable<? extends V>> getter,
     final Function<Node<?>, V> valueMapper,
     final Function<V, Node<?>> specificationMapper) {
     Validator.assertThat(name).thatIsNamed(PascalCaseVariableNameCatalog.NAME).isNotBlank();
@@ -83,7 +83,7 @@ public final class MultiValueProxyProperty<V> implements IMultiValueProxyPropert
   public static <T> MultiValueProxyProperty<T> withNameAndAdderAndGetterAndValueMapperAndSpecificationMapper(
     final String name,
     final Consumer<T> adder,
-    final Supplier<ExtendedIterable<T>> getter,
+    final Supplier<ExtendedIterable<? extends T>> getter,
     final Function<Node<?>, T> valueMapper,
     final Function<T, Node<?>> specificationMapper) {
     return new MultiValueProxyProperty<>(name, adder, getter, valueMapper, specificationMapper);

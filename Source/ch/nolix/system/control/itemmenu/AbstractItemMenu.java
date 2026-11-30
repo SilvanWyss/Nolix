@@ -56,7 +56,9 @@ extends AbstractControl<M, S> implements IItemMenu<M, S> {
   public final M addItem(final IItemMenuItem<?> item) {
     ITEM_MENU_VALIDATOR.assertCanAddItem(this, item);
 
-    item.internalSetParentMenu(this);
+    final var localItem = (ItemMenuItem) item;
+
+    localItem.setParentMenu(this);
     memberItems.addValue(item);
 
     return asConcrete();
@@ -255,16 +257,6 @@ extends AbstractControl<M, S> implements IItemMenu<M, S> {
    * {@inheritDoc}
    */
   @Override
-  public final void internalRunOptionalSelectActionForItem(final IItemMenuItem<?> item) {
-    if (hasSelectAction()) {
-      memberSelectAction.accept(item);
-    }
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public final boolean isEmpty() {
     return getStoredItems().isEmpty();
   }
@@ -379,6 +371,18 @@ extends AbstractControl<M, S> implements IItemMenu<M, S> {
     removeSelectAction();
 
     setCursorIcon(CursorIcon.HAND);
+  }
+
+  /**
+   * Runs the select action of the current {@link AbstractItemMenu} for the given
+   * item if the current {@link AbstractItemMenu} has a select action.
+   * 
+   * @param item
+   */
+  final void runOptionalSelectActionForItem(final IItemMenuItem<?> item) {
+    if (hasSelectAction()) {
+      memberSelectAction.accept(item);
+    }
   }
 
   private boolean hasSelectAction() {

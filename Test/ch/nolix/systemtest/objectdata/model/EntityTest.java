@@ -28,7 +28,7 @@ final class EntityTest extends StandardTest {
 
     // verify part 2: attributes
     expect(result.getId()).hasLength(10);
-    expect(result.internalGetStoredFields()).isEmpty();
+    expect(result.getStoredFields()).isEmpty();
     expect(result.hasSaveStamp()).isFalse();
 
     // verify part 3: state

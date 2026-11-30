@@ -35,7 +35,9 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
    */
   @Override
   public final <C extends BackendClient<C, T>, T> S addApplication(final Application<C, T> application) {
-    application.internalSetParentServer(this);
+    final var localApplication = (AbstractApplication<C, T>) application;
+
+    localApplication.setParentServer(this);
     addApplicationToList(application);
     noteAddedApplication(application);
 
@@ -113,7 +115,7 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
   public <C extends BackendClient<C, T>, T> S addDefaultApplication(final Application<C, T> defaultApplication) {
     final var localDefaultApplication = (AbstractApplication<?, ?>) defaultApplication;
 
-    localDefaultApplication.internalSetParentServer(this);
+    localDefaultApplication.setParentServer(this);
 
     addApplicationToList(localDefaultApplication);
     memberDefaultApplication = localDefaultApplication;

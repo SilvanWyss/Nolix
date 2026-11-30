@@ -4,7 +4,6 @@
 package ch.nolix.system.objectdata.model;
 
 import ch.nolix.system.objectdata.entitytool.EntityCreator;
-import ch.nolix.system.objectdata.entitytool.EntityFiller;
 import ch.nolix.systemapi.middata.loader.IDataReader;
 import ch.nolix.systemapi.objectdata.model.Entity;
 import ch.nolix.systemapi.objectdata.model.ITable;
@@ -27,6 +26,8 @@ public final class EntityLoader {
    * @param <E>        the type of the {@link Entity}s of the given table
    * @return a new {@link Entity} of the given table, loaded with the given
    *         dataReader, with the given id
+   * @throws RuntimeException if the given entity is null or not of the required
+   *                          implementation type
    * @throws RuntimeException if the given dataReader cannot load a {@link Entity}
    *                          with the given id from the given table
    */
@@ -38,8 +39,9 @@ public final class EntityLoader {
     final var entity = ENTITY_CREATOR.createEmptyEntityForEntityType(entityType);
     final var tableName = table.getName();
     final var entityLoadingDto = dataReader.loadEntity(tableName, id);
+    final var baseEntity = (AbstractBaseEntity) entity;
 
-    entity.internalSetParentTable(table);
+    baseEntity.setParentTable(table);
     ENTITY_FILLER.fillUpEntityFromEntityLoadingDto(entity, entityLoadingDto);
 
     return entity;

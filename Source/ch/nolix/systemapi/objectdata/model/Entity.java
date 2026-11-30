@@ -35,42 +35,9 @@ TableComponent<ITable<? extends Entity>> {
   String getShortDescription();
 
   /**
-   * Closes the current {@link Entity}.
+   * @return the fields of the current {@link Entity}
    */
-  void internalClose();
-
-  /**
-   * @return the {@link Field}s of the current {@link Entity}
-   */
-  ExtendedIterable<? extends Field> internalGetStoredFields();
-
-  /**
-   * Sets the current {@link Entity} as edited.
-   *
-   * @throws RuntimeException if the current {@link Entity} is deleted or closed
-   */
-  void internalSetEdited();
-
-  /**
-   * Sets the current {@link Entity} as loaded and sets the given loadedId and
-   * saveStamp to the current {@link Entity}.
-   *
-   * @param loadedId
-   * @param saveStamp
-   * @throws RuntimeException if the current {@link Entity} is not new
-   * @throws RuntimeException if the given loadedId is null or blank
-   * @throws RuntimeException if the given saveStamp is null or blank
-   */
-  void internalSetLoadedAndIdAndSaveStamp(String loadedId, String saveStamp);
-
-  /**
-   * Sets the given parentTable to the current {@link Entity}.
-   *
-   * @param parentTable
-   * @throws RuntimeException if the current {@link Entity} cannot set the given
-   *                          parentTable
-   */
-  void internalSetParentTable(ITable<? extends Entity> parentTable);
+  ExtendedIterable<? extends Field> getStoredFields();
 
   /**
    * @return true if the current {@link Entity} is referenced in the persisted

@@ -58,6 +58,12 @@ extends DatabaseComponent<IDatabase>, DatabaseObject, IdHolder, NameHolder {
   ExtendedIterable<E> getStoredEntities();
 
   /**
+   * @return the {@link Entity}s of the current {@link ITable} that are in the
+   *         local data
+   */
+  ExtendedIterable<E> getStoredEntitiesInLocalData();
+
+  /**
    * @param id
    * @return the {@link Entity} with the given id from the current {@link ITable}
    * @throws RuntimeException if the current {@link ITable} does not contain a
@@ -70,21 +76,10 @@ extends DatabaseComponent<IDatabase>, DatabaseObject, IdHolder, NameHolder {
    *
    * @param entity
    * @return the current {@link ITable}
-   * @throws RuntimeException if the given entity is null
+   * @throws RuntimeException if the given entity is null or not of the required
+   *                          implementation type
    * @throws RuntimeException if the current {@link ITable} cannot insert the
    *                          given entity
    */
   ITable<E> insertEntity(E entity);
-
-  /**
-   * Closes the {@link Entity}s of the current {@link ITable} that are in the
-   * local data.
-   */
-  void internalClose();
-
-  /**
-   * @return the {@link Entity}s of the current {@link ITable} that are in the
-   *         local data
-   */
-  ExtendedIterable<E> internalGetStoredEntitiesInLocalData();
 }

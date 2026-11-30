@@ -12,13 +12,13 @@ import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.control.button.Button;
 import ch.nolix.system.control.button.ButtonStyle;
-import ch.nolix.system.control.container.AbstractContainer;
 import ch.nolix.system.control.horizontalstack.HorizontalStack;
 import ch.nolix.system.control.singlecontainer.SingleContainer;
 import ch.nolix.system.control.verticalstack.VerticalStack;
 import ch.nolix.system.element.valueproperty.MultiValueProperty;
 import ch.nolix.system.element.valueproperty.ValueProperty;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
+import ch.nolix.system.webgui.main.AbstractContainer;
 import ch.nolix.system.webgui.main.ControlFactory;
 import ch.nolix.system.webgui.main.ControlParent;
 import ch.nolix.systemapi.control.button.IButton;
@@ -79,7 +79,7 @@ extends AbstractContainer<ITabContainer, ITabContainerStyle> implements ITabCont
   public TabContainer() {
     final var controlParent = ControlParent.forControl(this); // NOSONAR: The TabContainer will be fully constructed on time.
 
-    rootVerticalStack.internalSetControlParent(controlParent);
+    rootVerticalStack.setControlParent(controlParent);
     rootVerticalStack.addControls(menuHorizontalStack, canvasSingleContainer);
     rootVerticalStack.setContentAlignment(HorizontalContentAlignment.LEFT);
     menuHorizontalStack.getStoredStyle().setChildControlMarginForState(ControlState.BASE, 10);
@@ -98,7 +98,9 @@ extends AbstractContainer<ITabContainer, ITabContainerStyle> implements ITabCont
    */
   @Override
   public ITabContainer addTab(final ITabContainerTab tab) {
-    tab.internalSetParentTabContainer(this);
+    final var localTab = (TabContainerTab) tab;
+
+    localTab.setParentTabContainer(this);
 
     if (isEmpty()) {
       tab.select();
@@ -196,7 +198,7 @@ extends AbstractContainer<ITabContainer, ITabContainerStyle> implements ITabCont
    */
   @Override
   public ExtendedIterable<Control<?, ?>> getStoredStructureControls() {
-    return ImmutableList.withElement(internalGetStoredRootVerticalStack());
+    return ImmutableList.withElement(getStoredRootVerticalStack());
   }
 
   /**
@@ -213,14 +215,6 @@ extends AbstractContainer<ITabContainer, ITabContainerStyle> implements ITabCont
   @Override
   public int getTabCount() {
     return getStoredTabs().getCount();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public IVerticalStack internalGetStoredRootVerticalStack() {
-    return rootVerticalStack;
   }
 
   /**
@@ -315,6 +309,13 @@ extends AbstractContainer<ITabContainer, ITabContainerStyle> implements ITabCont
   @Override
   protected void resetContainer() {
     // Does nothing.
+  }
+
+  /**
+   * @return the root {@link IVerticalStack} of the current {@link TabContainer}
+   */
+  IVerticalStack getStoredRootVerticalStack() {
+    return rootVerticalStack;
   }
 
   /**

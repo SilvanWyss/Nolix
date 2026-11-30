@@ -23,7 +23,7 @@ public final class OptionalReferenceTool implements IOptionalReferenceTool {
       final var referencedEntity = optionalReference.getStoredReferencedEntity();
 
       final var backReference = //
-      referencedEntity.internalGetStoredFields().getOptionalStoredFirst(p -> p.referencesBackField(optionalReference));
+      referencedEntity.getStoredFields().getOptionalStoredFirst(p -> p.referencesBackField(optionalReference));
 
       return backReference.map(b -> (BaseBackReference) b);
     }

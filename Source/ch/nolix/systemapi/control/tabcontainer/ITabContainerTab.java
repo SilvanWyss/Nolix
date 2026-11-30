@@ -26,12 +26,4 @@ extends FluentMutableHeaderHolder<ITabContainerTab>, MutableElement, RootControl
    *                          belong to a {@link ITabContainer}
    */
   ITabContainer getStoredParentTabContainer();
-
-  /**
-   * Sets the given tabContainer as parent {@link ITabContainer} to the current
-   * {@link ITabContainerTab}.
-   * 
-   * @param tabContainer
-   */
-  void internalSetParentTabContainer(ITabContainer tabContainer);
 }

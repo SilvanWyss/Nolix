@@ -309,33 +309,6 @@ implements Control<C, S> {
    * {@inheritDoc}
    */
   @Override
-  public final void internalRemoveControlParent() {
-    if (belongsToControl()) {
-      getStoredParentControl().getStoredStyle().removeChild(getStoredStyle());
-    }
-
-    parent = null;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final void internalSetControlParent(final IControlParent controlParent) {
-    Validator.assertThat(controlParent).thatIsNamed(IControlParent.class).isNotNull();
-    assertDoesNotBelongToParent();
-
-    parent = controlParent;
-
-    if (parent.isControl()) {
-      parent.getStoredControl().getStoredStyle().addChild(getStoredStyle());
-    }
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public final boolean isCollapsed() {
     return getPresence() == Presence.COLLAPSED;
   }
@@ -404,6 +377,21 @@ implements Control<C, S> {
     setPresence(Presence.COLLAPSED);
 
     return asConcrete();
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public final void setControlParent(final IControlParent controlParent) {
+    Validator.assertThat(controlParent).thatIsNamed(IControlParent.class).isNotNull();
+    assertDoesNotBelongToParent();
+  
+    parent = controlParent;
+  
+    if (parent.isControl()) {
+      parent.getStoredControl().getStoredStyle().addChild(getStoredStyle());
+    }
   }
 
   /**
@@ -552,6 +540,17 @@ implements Control<C, S> {
   @Override
   protected final void resetStyle() {
     getStoredStyle().reset();
+  }
+
+  /**
+   * Removes the parent of the current {@link AbstractControl}.
+   */
+  final void removeControlParent() {
+    if (belongsToControl()) {
+      getStoredParentControl().getStoredStyle().removeChild(getStoredStyle());
+    }
+
+    parent = null;
   }
 
   private void assertBelongsToParent() {

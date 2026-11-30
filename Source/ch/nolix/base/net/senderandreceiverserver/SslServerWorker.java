@@ -91,7 +91,7 @@ final class SslServerWorker extends AbstractWorker {
     }
   }
 
-  void internalStop() {
+  void stop() {
     channel.close();
     channel.parent().close();
   }

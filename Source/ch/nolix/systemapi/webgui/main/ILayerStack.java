@@ -40,7 +40,7 @@ public interface ILayerStack extends Clearable {
   /**
    * @return the {@link ILayer}s of the current {@link ILayerStack}
    */
-  ExtendedIterable<ILayer> getStoredLayers();
+  ExtendedIterable<? extends ILayer> getStoredLayers();
 
   /**
    * @return the structure {@link Control}s of the current {@link ILayerStack}
@@ -64,6 +64,8 @@ public interface ILayerStack extends Clearable {
    * 
    * @param layer
    * @return the current {@link ILayerStack}
+   * @throws RuntimeException if the given layer is null or not of the required
+   *                          implementation type
    */
   ILayerStack pushLayer(ILayer layer);
 

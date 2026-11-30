@@ -75,6 +75,8 @@ public interface IBackendClientSessionManager<C extends BackendClient<C, S>, S> 
    * and initializes it.
    * 
    * @param session
+   * @throws RuntimeException if the given session is null or not of the required
+   *                          implementation type
    */
   void pushSession(Session<C, S> session);
 
@@ -85,6 +87,8 @@ public interface IBackendClientSessionManager<C extends BackendClient<C, S>, S> 
    * @param session
    * @param <R>     the type of the result of the given session
    * @return the result of the given session
+   * @throws RuntimeException if the given session is null or not of the required
+   *                          implementation type
    * @throws RuntimeException if the client of the current
    *                          {@link IBackendClientSessionManager} is closed when
    *                          the given session has been popped

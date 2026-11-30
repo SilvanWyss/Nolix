@@ -25,7 +25,7 @@ public final class EntityDtoMapper implements IEntityDtoMapper {
   @Override
   public EntityCreationDto mapEntityToEntityCreationDto(final Entity entity) {
     final var id = entity.getId();
-    final var entityFields = entity.internalGetStoredFields();
+    final var entityFields = entity.getStoredFields();
     final var contentFields = STRING_REPRESENTED_FIELD_DTO_MAPPER.mapFieldsToStringRepresentedFieldDtos(entityFields);
 
     return new EntityCreationDto(id, contentFields);

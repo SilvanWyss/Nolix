@@ -142,7 +142,7 @@ public abstract class AbstractServer implements Server {
    *                                               name that equals the target of
    *                                               the given endPoint
    */
-  final void internalTakeBackendEndPoint(final EndPoint endPoint) {
+  final void takeBackendEndPoint(final EndPoint endPoint) {
     ResourceValidator.assertIsOpen(endPoint);
 
     if (!endPoint.hasCustomTargetSlot()) {

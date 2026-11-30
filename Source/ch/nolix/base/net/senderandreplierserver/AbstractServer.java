@@ -140,7 +140,7 @@ public abstract class AbstractServer implements Server {
    *                                               name that equals the target of
    *                                               the given endPoint
    */
-  final void internalTakeBackendEndPoint(final AbstractEndPoint abstractEndPoint) {
+  final void takeBackendEndPoint(final AbstractEndPoint abstractEndPoint) {
     abstractEndPoint.assertIsOpen();
 
     if (!abstractEndPoint.hasCustomTargetSlot()) {

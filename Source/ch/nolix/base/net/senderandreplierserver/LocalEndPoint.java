@@ -51,7 +51,7 @@ public final class LocalEndPoint extends AbstractEndPoint {
     this.counterpart = new LocalEndPoint(this, slot);
     this.target = slot;
 
-    server.internalTakeBackendEndPoint(getStoredCounterpart());
+    server.takeBackendEndPoint(getStoredCounterpart());
   }
 
   /**

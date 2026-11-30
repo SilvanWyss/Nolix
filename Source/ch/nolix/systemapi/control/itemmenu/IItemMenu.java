@@ -23,6 +23,8 @@ public interface IItemMenu<M extends IItemMenu<M, S>, S extends IItemMenuStyle<S
    * 
    * @param item
    * @return the current {@link IItemMenu}
+   * @throws RuntimeException if the given item is null or not of the required
+   *                          implementation type
    */
   M addItem(IItemMenuItem<?> item);
 
@@ -163,14 +165,6 @@ public interface IItemMenu<M extends IItemMenu<M, S>, S extends IItemMenuStyle<S
    *                          item with the given itemId
    */
   String getTextByItemId(String itemId);
-
-  /**
-   * Runs the select action of the current {@link IItemMenu} for the given item if
-   * the current {@link IItemMenu} has a select action.
-   * 
-   * @param item
-   */
-  void internalRunOptionalSelectActionForItem(IItemMenuItem<?> item);
 
   /**
    * Removes the select action of the current {@link IItemMenu}.

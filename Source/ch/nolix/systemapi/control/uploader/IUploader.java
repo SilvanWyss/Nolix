@@ -26,5 +26,5 @@ public interface IUploader extends Control<IUploader, IUploaderStyle> {
    * 
    * @param file
    */
-  void internalSetFile(byte[] file);
+  void setFile(byte[] file);
 }

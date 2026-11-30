@@ -7,7 +7,6 @@ import java.util.function.Consumer;
 
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.systemapi.control.button.IButtonStyle;
-import ch.nolix.systemapi.control.verticalstack.IVerticalStack;
 
 /**
  * @author Silvan Wyss
@@ -19,6 +18,8 @@ extends ch.nolix.systemapi.control.container.Container<ITabContainer, ITabContai
    * 
    * @param tab
    * @return the current {@link ITabContainer}
+   * @throws RuntimeException if the given tab is null or not of the required
+   *                          implementation type
    */
   ITabContainer addTab(ITabContainerTab tab);
 
@@ -27,6 +28,9 @@ extends ch.nolix.systemapi.control.container.Container<ITabContainer, ITabContai
    * 
    * @param tabs
    * @return the current {@link ITabContainer}
+   * @throws RuntimeException if the given tabs is null
+   * @throws RuntimeException if one of the given tabs is null or not of the
+   *                          required implementation type
    */
   ITabContainer addTabs(ExtendedIterable<ITabContainerTab> tabs);
 
@@ -77,11 +81,6 @@ extends ch.nolix.systemapi.control.container.Container<ITabContainer, ITabContai
    *         {@link ITabContainer}
    */
   int getTabCount();
-
-  /**
-   * @return the root {@link IVerticalStack} of the current {@link ITabContainer}
-   */
-  IVerticalStack internalGetStoredRootVerticalStack();
 
   /**
    * Lets the given menuButtonStyleEditor edit the style of the menu buttons of

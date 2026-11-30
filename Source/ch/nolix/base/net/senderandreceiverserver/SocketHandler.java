@@ -45,7 +45,7 @@ public final class SocketHandler {
     if (backendNetEndPoint.isEmpty()) {
       closeSocket(socket);
     } else {
-      server.internalTakeBackendEndPoint(backendNetEndPoint.get());
+      server.takeBackendEndPoint(backendNetEndPoint.get());
     }
   }
 

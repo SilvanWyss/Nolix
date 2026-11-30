@@ -14,7 +14,6 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNam
 import ch.nolix.system.element.mutableelement.AbstractMutableElementWithProperties;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
 import ch.nolix.system.element.valueproperty.ValueProperty;
-import ch.nolix.systemapi.control.itemmenu.IItemMenu;
 import ch.nolix.systemapi.control.itemmenu.IItemMenuItem;
 
 /**
@@ -29,7 +28,7 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
 
   private static final String SELECTION_FLAG_HEADER = "Selected";
 
-  private IItemMenu<?, ?> nullableParentMenu;
+  private AbstractItemMenu<?, ?> nullableParentMenu;
 
   private final OptionalValueProperty<String> id = //
   OptionalValueProperty.forStringWithNameAndSetter(ID_HEADER, this::setId);
@@ -199,16 +198,6 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
    * {@inheritDoc}
    */
   @Override
-  public void internalSetParentMenu(final IItemMenu<?, ?> parentMenu) {
-    Validator.assertThat(parentMenu).thatIsNamed("parent menu").isNotNull();
-
-    this.nullableParentMenu = parentMenu;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isBlank() {
     return getText().isEmpty();
   }
@@ -247,6 +236,17 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
     selectionFlag.setValue(false);
   }
 
+  /**
+   * Sets the given parentMenu to the current {@link ItemMenuItem}.
+   * 
+   * @param parentMenu
+   */
+  void setParentMenu(final AbstractItemMenu<?, ?> parentMenu) {
+    Validator.assertThat(parentMenu).thatIsNamed("parent menu").isNotNull();
+
+    this.nullableParentMenu = parentMenu;
+  }
+
   private boolean hasSelectAction() {
     return nullableSelectAction != null;
   }
@@ -263,7 +263,7 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
     selectionFlag.setValue(true);
 
     if (belongsToMenu()) {
-      nullableParentMenu.internalRunOptionalSelectActionForItem(this);
+      nullableParentMenu.runOptionalSelectActionForItem(this);
     }
 
     runOptionalSelectAction();

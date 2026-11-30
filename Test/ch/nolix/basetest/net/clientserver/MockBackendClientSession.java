@@ -21,7 +21,7 @@ public final class MockBackendClientSession extends AbstractSession<MockBackendC
    * {@inheritDoc}
    */
   @Override
-  public void internalFullInitialize() {
+  protected void fullInitialize() {
     // Does nothing.
   }
 

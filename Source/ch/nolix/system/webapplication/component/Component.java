@@ -103,7 +103,7 @@ implements IComponent {
     final var controlParent = ControlParent.forControl(this);
 
     childControl = createControl(getStoredController());
-    childControl.internalSetControlParent(controlParent);
+    childControl.setControlParent(controlParent);
   }
 
   /**

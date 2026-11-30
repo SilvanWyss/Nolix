@@ -50,7 +50,7 @@ public final class TestSession<C extends AbstractBackendClient<C, S>, S> extends
    * {@inheritDoc}
    */
   @Override
-  public void internalFullInitialize() {
+  public void refresh() {
     // Does nothing.
   }
 
@@ -58,7 +58,7 @@ public final class TestSession<C extends AbstractBackendClient<C, S>, S> extends
    * {@inheritDoc}
    */
   @Override
-  public void refresh() {
+  protected void fullInitialize() {
     // Does nothing.
   }
 }

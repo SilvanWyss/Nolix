@@ -1,7 +1,7 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.system.objectdata.entitytool;
+package ch.nolix.system.objectdata.model;
 
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.systemapi.middata.model.EntityLoadingDto;
@@ -20,12 +20,13 @@ public final class EntityContentFieldsFiller implements IEntityContentFieldsFill
   public void fillUpEntityContentFieldsFromContentFieldDtos(
     final Entity entity,
     final ExtendedIterable<FieldDto> contentFieldDtos) {
-    final var entityFields = entity.internalGetStoredFields();
+    final var localEntity = (AbstractBaseEntity) entity;
+    final var entityFields = localEntity.getStoredFields();
 
     for (final var f : contentFieldDtos) {
       final var entityField = entityFields.getStoredFirst(f2 -> f2.hasName(f.columnName()));
 
-      entityField.internalSetNullableValue(f.nullableValue(), f.nullableAdditionalValue());
+      entityField.setNullableValue(f.nullableValue(), f.nullableAdditionalValue());
     }
   }
 

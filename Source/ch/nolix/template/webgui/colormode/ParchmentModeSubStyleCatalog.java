@@ -5,7 +5,6 @@ package ch.nolix.template.webgui.colormode;
 
 import ch.nolix.base.document.node.ImmutableNode;
 import ch.nolix.system.control.button.Button;
-import ch.nolix.system.control.container.AbstractContainer;
 import ch.nolix.system.control.dropdownmenu.DropdownMenu;
 import ch.nolix.system.control.imagecontrol.ImageControl;
 import ch.nolix.system.control.label.Label;
@@ -17,6 +16,7 @@ import ch.nolix.system.graphic.image.ImmutableImage;
 import ch.nolix.system.gui.background.Background;
 import ch.nolix.system.style.model.DeepSelectingStyle;
 import ch.nolix.system.webgui.base.CornerShadow;
+import ch.nolix.system.webgui.main.AbstractContainer;
 import ch.nolix.system.webgui.main.AbstractControl;
 import ch.nolix.system.webgui.main.Layer;
 import ch.nolix.systemapi.control.container.ContainerRole;

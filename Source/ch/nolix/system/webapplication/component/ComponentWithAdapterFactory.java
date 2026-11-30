@@ -208,6 +208,6 @@ implements IComponent {
     final var controlParent = ControlParent.forControl(this);
 
     childControl = createControl(getStoredController(), adapter);
-    childControl.internalSetControlParent(controlParent);
+    childControl.setControlParent(controlParent);
   }
 }

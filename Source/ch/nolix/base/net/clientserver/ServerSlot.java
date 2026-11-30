@@ -65,8 +65,9 @@ public final class ServerSlot implements Slot {
     final var targetApplication = getTargetApplicationOfBackendEndPoint(backendEndPoint);
     final var clientClass = targetApplication.getClientClass();
     final var backendClient = ReflectionTool.createInstanceFromDefaultConstructorOfClass(clientClass);
+    final var localBackendClient = (AbstractBackendClient<?, ?>) backendClient;
 
-    backendClient.internalSetEndPoint(backendEndPoint);
+    localBackendClient.setEndPoint(backendEndPoint);
     targetApplication.takeBackendClient(backendClient);
   }
 

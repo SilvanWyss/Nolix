@@ -65,7 +65,7 @@ public interface IWebGui<G extends IWebGui<G>> extends Clearable, BackgroundMana
   /**
    * @return the {@link ILayer}s of the current {@link IWebGui}
    */
-  ExtendedIterable<ILayer> getStoredLayers();
+  ExtendedIterable<? extends ILayer> getStoredLayers();
 
   /**
    * @return the structure {@link Control}s of the current {@link IWebGui}

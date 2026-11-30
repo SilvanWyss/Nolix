@@ -267,7 +267,23 @@ public final class Column extends AbstractSchemaObject implements IColumn {
     return ((Database) getStoredParentDatabase()).getStoredMidSchemaAdapter();
   }
 
-  void internalSetContentModelToDatabase() {
+  void setContentModelAttribute(
+    final FieldType fieldType,
+    final DataType dataType,
+    final ExtendedIterable<? extends ITable> referenceableTables,
+    final ExtendedIterable<? extends IColumn> backReferenceableColumns) {
+    COLUMN_VALIDATOR.assertCanSetContentModel(this, fieldType, dataType, referenceableTables, backReferenceableColumns);
+
+    this.referenceableTables.clear();
+    this.backReferenceableColumns.clear();
+
+    this.fieldType = fieldType;
+    this.dataType = dataType;
+    this.referenceableTables.addAtEnd(referenceableTables);
+    this.backReferenceableColumns.addAtEnd(backReferenceableColumns);
+  }
+
+  void setContentModelToDatabase() {
     final var table = getStoredParentTable();
     final var tableId = table.getId();
     final var tableName = table.getName();
@@ -291,22 +307,6 @@ public final class Column extends AbstractSchemaObject implements IColumn {
 
   void setNameAttribute(final String header) {
     this.name = header;
-  }
-
-  void setContentModelAttribute(
-    final FieldType fieldType,
-    final DataType dataType,
-    final ExtendedIterable<? extends ITable> referenceableTables,
-    final ExtendedIterable<? extends IColumn> backReferenceableColumns) {
-    COLUMN_VALIDATOR.assertCanSetContentModel(this, fieldType, dataType, referenceableTables, backReferenceableColumns);
-
-    this.referenceableTables.clear();
-    this.backReferenceableColumns.clear();
-
-    this.fieldType = fieldType;
-    this.dataType = dataType;
-    this.referenceableTables.addAtEnd(referenceableTables);
-    this.backReferenceableColumns.addAtEnd(backReferenceableColumns);
   }
 
   void setParentTableAttribute(final Table parentTable) {

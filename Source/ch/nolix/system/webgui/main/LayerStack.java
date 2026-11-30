@@ -23,7 +23,7 @@ public final class LayerStack implements ILayerStack {
   private Runnable removeLayerAction;
 
   // multi-atribute
-  private final ILinkedList<ILayer> layers = LinkedList.createEmpty();
+  private final ILinkedList<Layer> layers = LinkedList.createEmpty();
 
   private LayerStack(final IWebGui<?> parentGui) {
     Validator.assertThat(parentGui).thatIsNamed("parent gui").isNotNull();
@@ -93,7 +93,7 @@ public final class LayerStack implements ILayerStack {
    * {@inheritDoc}
    */
   @Override
-  public ExtendedIterable<ILayer> getStoredLayers() {
+  public ExtendedIterable<? extends ILayer> getStoredLayers() {
     return layers;
   }
 
@@ -134,9 +134,10 @@ public final class LayerStack implements ILayerStack {
    */
   @Override
   public ILayerStack pushLayer(final ILayer layer) {
-    layer.internalSetParentGui(parentGui);
+    final var localLayer = (Layer) layer;
 
-    layers.addAtEnd(layer);
+    localLayer.setParentGui(parentGui);
+    layers.addAtEnd(localLayer);
 
     return this;
   }

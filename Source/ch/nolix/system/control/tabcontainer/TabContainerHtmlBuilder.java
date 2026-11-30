@@ -18,7 +18,8 @@ public final class TabContainerHtmlBuilder implements IControlHtmlBuilder<ITabCo
    */
   @Override
   public IHtmlElement createHtmlElementForControl(final ITabContainer control) {
-    final var rootVerticalStack = control.internalGetStoredRootVerticalStack();
+    final var tabContainer = (TabContainer) control;
+    final var rootVerticalStack = tabContainer.getStoredRootVerticalStack();
     final var rootVerticalStackHtml = rootVerticalStack.getHtml();
 
     return HtmlElement.withTypeAndChildElements(HtmlElementTypeCatalog.DIV, rootVerticalStackHtml);

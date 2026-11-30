@@ -133,28 +133,6 @@ public abstract class AbstractField implements Field {
    * {@inheritDoc}
    */
   @Override
-  public final void internalSetParentColumn(final IColumn parentColumn) {
-    Validator.assertThat(parentColumn).thatIsNamed("parent column").isNotNull();
-
-    memberParentColumn = parentColumn;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final void internalSetParentEntity(final Entity parentEntity) {
-    Validator.assertThat(parentEntity).thatIsNamed("parent entity").isNotNull();
-    FIELD_VALIDATOR.assertDoesNotBelongToEntity(this);
-
-    memberParentEntity = parentEntity;
-    setParentColumnFromParentTableIfParentEntityBelongsToTable(parentEntity);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public final boolean isClosed() {
     return //
     belongsToEntity()
@@ -229,7 +207,7 @@ public abstract class AbstractField implements Field {
 
   protected final void setAsEditedAndRunPossibleUpdateAction() {
     if (belongsToEntity()) {
-      getStoredParentEntity().internalSetEdited();
+      getStoredParentEntity().setEdited();
     }
 
     edited = true;
@@ -239,13 +217,50 @@ public abstract class AbstractField implements Field {
 
   protected abstract void noteInsertIntoDatabase();
 
+  /**
+   * Sets the given nullableValue and nullableAdditionalValue to the current
+   * {@link AbstractField}.
+   *
+   * @param nullableValue
+   * @param nullableAdditionalValue
+   */
+  abstract void setNullableValue(Object nullableValue, String nullableAdditionalValue);
+
+  /**
+   * Sets the given parentColumn to the current {@link AbstractField}.
+   *
+   * @param parentColumn
+   * @throws RuntimeException if the given parentColumn is null
+   */
+  final void setParentColumn(final IColumn parentColumn) {
+    Validator.assertThat(parentColumn).thatIsNamed("parent column").isNotNull();
+
+    memberParentColumn = parentColumn;
+  }
+
   final void setParentColumnFromParentTable() {
     final var name = getName();
 
     final var localParentColumn = //
     getStoredParentEntity().getStoredParentTable().getStoredColumns().getStoredFirst(c -> c.hasName(name));
 
-    internalSetParentColumn(localParentColumn);
+    setParentColumn(localParentColumn);
+  }
+
+  /**
+   * Sets the given parentEntity to the current {@link AbstractField}.
+   *
+   * @param parentEntity
+   * @throws RuntimeException if the given parentEntity is null
+   * @throws RuntimeException if the current {@link AbstractField} belongs already
+   *                          to a {@link Entity}
+   */
+  final void setParentEntity(final Entity parentEntity) {
+    Validator.assertThat(parentEntity).thatIsNamed("parent entity").isNotNull();
+    FIELD_VALIDATOR.assertDoesNotBelongToEntity(this);
+
+    memberParentEntity = parentEntity;
+    setParentColumnFromParentTableIfParentEntityBelongsToTable(parentEntity);
   }
 
   private DatabaseObjectState getStateWhenBelongsToEntity() {

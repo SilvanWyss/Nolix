@@ -247,7 +247,7 @@ implements IWebGui<WebGui> {
    * {@inheritDoc}
    */
   @Override
-  public ExtendedIterable<ILayer> getStoredLayers() {
+  public ExtendedIterable<? extends ILayer> getStoredLayers() {
     return layerStack.getStoredLayers();
   }
 

@@ -24,11 +24,4 @@ extends BlanknessRequestable, IdHolder, MutableElement, Selectable {
    * @return the text of the current {@link IItemMenuItem}
    */
   String getText();
-
-  /**
-   * Sets the given parentMenu to the current {@link IItemMenuItem}.
-   * 
-   * @param parentMenu
-   */
-  void internalSetParentMenu(IItemMenu<?, ?> parentMenu);
 }

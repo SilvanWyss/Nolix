@@ -32,7 +32,7 @@ final class FrontendReader implements IFrontEndReader {
    */
   @Override
   public ExtendedIterable<byte[]> getFilesFromClipboard() {
-    return parentBackendWebClient.internalGetFilesFromClipboardOfCounterpart();
+    return parentBackendWebClient.getFilesFromClipboardOfCounterpart();
   }
 
   /**
@@ -40,7 +40,7 @@ final class FrontendReader implements IFrontEndReader {
    */
   @Override
   public String getTextFromClipboard() {
-    return parentBackendWebClient.internalGetTextFromClipboardOfCounterpart();
+    return parentBackendWebClient.getTextFromClipboardOfCounterpart();
   }
 
   /**
@@ -48,6 +48,6 @@ final class FrontendReader implements IFrontEndReader {
    */
   @Override
   public Optional<byte[]> readFileToBytes() {
-    return parentBackendWebClient.internalReadOptionalFileFromCounterpart();
+    return parentBackendWebClient.readOptionalFileFromCounterpart();
   }
 }

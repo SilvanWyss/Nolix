@@ -47,22 +47,22 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
     }
   }
 
-  void internalUpdateControlOnCounterpart(final Control<?, ?> control, final boolean updateConstellationOrStyle) {
+  void runOnCounterpart(final ExtendedIterable<? extends ChainedNode> updateCommands) {
+    super.runOnCounterpart(updateCommands);
+  }
+
+  void updateControlOnCounterpart(final Control<?, ?> control, final boolean updateConstellationOrStyle) {
     refreshQueue.updateControlOnCounterpart(control, updateConstellationOrStyle);
   }
 
-  void internalUpdateControlsOnCounterpart(
+  void updateControlsOnCounterpart(
     final ExtendedIterable<Control<?, ?>> controls,
     final boolean updateConstellationOrStyle) {
     refreshQueue.updateControlsOnCounterpart(controls, updateConstellationOrStyle);
   }
 
-  void internalUpdateCounterpartFromWebGui(final IWebGui<?> webGui, final boolean updateConstellationOrStyle) {
+  void updateCounterpartFromWebGui(final IWebGui<?> webGui, final boolean updateConstellationOrStyle) {
     refreshQueue.updateWebGuiOfCounterpart(webGui, updateConstellationOrStyle);
-  }
-
-  void internalRunOnCounterpart(final ExtendedIterable<? extends ChainedNode> updateCommands) {
-    runOnCounterpart(updateCommands);
   }
 
   private void refreshCounterpartGui() {
@@ -83,7 +83,7 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
         // Important: The received fileString is a Base 64 encoded string.
         final var bytes = Base64.getDecoder().decode(fileString.substring(fileString.indexOf(',') + 1));
 
-        uploader.internalSetFile(bytes);
+        uploader.setFile(bytes);
 
         break;
       default:

@@ -1,7 +1,7 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.system.objectdata.entitytool;
+package ch.nolix.system.objectdata.model;
 
 import ch.nolix.systemapi.middata.model.EntityLoadingDto;
 import ch.nolix.systemapi.objectdata.entitytool.IEntityFiller;
@@ -17,12 +17,15 @@ public final class EntityFiller implements IEntityFiller {
    * {@inheritDoc}
    */
   @Override
-  public void fillUpEntityFromEntityLoadingDto(final Entity entity, final EntityLoadingDto entityLoadingDto) {
+  public void fillUpEntityFromEntityLoadingDto(
+    final Entity entity,
+    final EntityLoadingDto entityLoadingDto) {
     final var id = entityLoadingDto.id();
     final var saveStamp = entityLoadingDto.saveStamp();
     final var contentFields = entityLoadingDto.contentFields();
+    final var baseEntity = (AbstractBaseEntity) entity;
 
-    entity.internalSetLoadedAndIdAndSaveStamp(id, saveStamp);
+    baseEntity.setLoadedAndIdAndSaveStamp(id, saveStamp);
 
     ENTITY_CONTENT_FIELDS_FILLER.fillUpEntityContentFieldsFromContentFieldDtos(entity, contentFields);
   }

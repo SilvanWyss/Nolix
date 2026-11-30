@@ -23,7 +23,7 @@ public final class EntityExpectationAdder implements IEntityExpectationAdder {
   public void addExpectationThatNewlyReferencedEntitiesExist(
     final Entity entity,
     final DataAdapterAndSchemaReader dataAndSchemaAdapter) {
-    final var fields = entity.internalGetStoredFields();
+    final var fields = entity.getStoredFields();
 
     for (final var f : fields) {
       FIELD_EXPECTATION_ADDER.addExpectationThatNewlyReferencedEntitiesExistIfFieldIsNewOrEdited(

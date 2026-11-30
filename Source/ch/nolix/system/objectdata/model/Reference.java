@@ -143,7 +143,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
       return ImmutableList.createEmpty();
     }
 
-    final var fields = getStoredReferencedEntity().internalGetStoredFields();
+    final var fields = getStoredReferencedEntity().getStoredFields();
     final var abstractBackReferenceContainer = fields.getOptionalStoredFirst(f -> f.referencesBackField(this));
 
     if (abstractBackReferenceContainer.isPresent()) {
@@ -192,16 +192,6 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   @Override
   public FieldType getType() {
     return FieldType.REFERENCE;
-  }
-
-  // For a better performance, this implementation does not use all available comfort methods.
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void internalSetNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    nullableReferencedEntityCache = //
-    ReferenceHelper.createEntityCacheFromIdAndTableId(nullableValue, nullableAdditionalValue);
   }
 
   /**
@@ -279,6 +269,16 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
       nullableReferencedEntityCache = new EntityCache<>(id, tableId, entity);
       updateProbableBackReferenceForSetOrAddedEntity(getStoredReferencedEntity());
     }
+  }
+
+  // For a better performance, this implementation does not use all available comfort methods.
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+    nullableReferencedEntityCache = //
+    ReferenceHelper.createEntityCacheFromIdAndTableId(nullableValue, nullableAdditionalValue);
   }
 
   private void clear() {

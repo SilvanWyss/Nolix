@@ -66,7 +66,7 @@ public final class ServerListener extends AbstractWorker implements OpennessRequ
    */
   @Override
   protected void run() {
-    final var serverSocket = parentServer.internalGetStoredServerSocket();
+    final var serverSocket = parentServer.getStoredServerSocket();
 
     try {
       while (isOpen()) {

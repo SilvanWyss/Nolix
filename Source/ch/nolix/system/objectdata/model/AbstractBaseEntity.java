@@ -16,7 +16,6 @@ import ch.nolix.system.objectdata.modelvalidator.EntityValidator;
 import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
 import ch.nolix.systemapi.middata.adapter.DataAdapterAndSchemaReader;
 import ch.nolix.systemapi.objectdata.model.Entity;
-import ch.nolix.systemapi.objectdata.model.Field;
 import ch.nolix.systemapi.objectdata.model.IDatabase;
 import ch.nolix.systemapi.objectdata.model.ITable;
 import ch.nolix.systemapi.objectdata.modelflyweight.IEntityFlyWeight;
@@ -132,77 +131,18 @@ public abstract class AbstractBaseEntity implements Entity {
    * {@inheritDoc}
    */
   @Override
+  public final ExtendedIterable<AbstractField> getStoredFields() {
+    extractFieldsIfNotExtracted();
+
+    return fields;
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
   public final boolean hasSaveStamp() {
     return memberSaveStamp != null;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final void internalClose() {
-    state = DatabaseObjectState.CLOSED;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final ExtendedIterable<? extends Field> internalGetStoredFields() {
-    return getStoredFields();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final void internalSetEdited() {
-    final var localState = getState();
-
-    switch (state) {
-      case NEW:
-        // Does nothing.
-        break;
-      case UNEDITED:
-        state = DatabaseObjectState.EDITED;
-        break;
-      case EDITED:
-        // Does nothing.
-        break;
-      case DELETED:
-        throw DeletedArgumentException.forArgument(this);
-      case CLOSED:
-        throw ClosedArgumentException.forArgument(this);
-      default:
-        throw InvalidArgumentException.forArgument(localState);
-    }
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final void internalSetLoadedAndIdAndSaveStamp(final String id, final String saveStamp) {
-    ENTITY_VALIDATOR.assertIsNew(this);
-
-    Validator.assertThat(id).thatIsNamed(LowerCaseVariableNameCatalog.ID).isNotBlank();
-    Validator.assertThat(saveStamp).thatIsNamed(LowerCaseVariableNameCatalog.SAVE_STAMP).isNotBlank();
-
-    this.state = DatabaseObjectState.UNEDITED;
-    memberId = id;
-    memberSaveStamp = saveStamp;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final void internalSetParentTable(final ITable<? extends Entity> parentTable) {
-    ENTITY_VALIDATOR.assertCanSetParentTable(this, parentTable);
-
-    memberParentTable = parentTable;
-
-    getStoredFields().forEach(AbstractField::setParentColumnFromParentTable);
   }
 
   /**
@@ -291,6 +231,13 @@ public abstract class AbstractBaseEntity implements Entity {
     entityFlyweight = EntityFlyWeight.withInsertAction(insertAction);
   }
 
+  /**
+   * Closes the current {@link AbstractBaseEntity}.
+   */
+  final void close() {
+    state = DatabaseObjectState.CLOSED;
+  }
+
   abstract ExtendedIterable<AbstractField> findFields();
 
   final DataAdapterAndSchemaReader getStoredMidDataAdapterAndSchemaReader() {
@@ -301,6 +248,70 @@ public abstract class AbstractBaseEntity implements Entity {
     getStoredFields().forEach(AbstractField::noteInsertIntoDatabase);
 
     entityFlyweight.noteInsertIntoDatabase();
+  }
+
+  /**
+   * Sets the current {@link AbstractBaseEntity} as edited.
+   *
+   * @throws RuntimeException if the current {@link AbstractBaseEntity} is deleted
+   *                          or closed
+   */
+  final void setEdited() {
+    final var localState = getState();
+
+    switch (state) {
+      case NEW:
+        // Does nothing.
+        break;
+      case UNEDITED:
+        state = DatabaseObjectState.EDITED;
+        break;
+      case EDITED:
+        // Does nothing.
+        break;
+      case DELETED:
+        throw DeletedArgumentException.forArgument(this);
+      case CLOSED:
+        throw ClosedArgumentException.forArgument(this);
+      default:
+        throw InvalidArgumentException.forArgument(localState);
+    }
+  }
+
+  /**
+   * Sets the current {@link AbstractBaseEntity} as loaded and sets the given id
+   * and saveStamp to the current {@link AbstractBaseEntity}.
+   *
+   * @param id
+   * @param saveStamp
+   * @throws RuntimeException if the current {@link AbstractBaseEntity} is not new
+   * @throws RuntimeException if the given id is null or blank
+   * @throws RuntimeException if the given saveStamp is null or blank
+   */
+  final void setLoadedAndIdAndSaveStamp(final String id, final String saveStamp) {
+    ENTITY_VALIDATOR.assertIsNew(this);
+
+    Validator.assertThat(id).thatIsNamed(LowerCaseVariableNameCatalog.ID).isNotBlank();
+    Validator.assertThat(saveStamp).thatIsNamed(LowerCaseVariableNameCatalog.SAVE_STAMP).isNotBlank();
+
+    this.state = DatabaseObjectState.UNEDITED;
+    memberId = id;
+    memberSaveStamp = saveStamp;
+  }
+
+  /**
+   * Sets the given parentTable to the current {@link AbstractBaseEntity}.
+   *
+   * @param parentTable
+   * @throws RuntimeException if the current {@link AbstractBaseEntity} cannot set
+   *                          the given parentTable
+   */
+  final void setParentTable(final ITable<? extends Entity> parentTable) {
+    ENTITY_VALIDATOR.assertCanSetParentTable(this, parentTable);
+
+    memberParentTable = parentTable;
+
+    getStoredFields().forEach(AbstractField::setParentColumnFromParentTable);
   }
 
   private boolean extractedFields() {
@@ -316,13 +327,7 @@ public abstract class AbstractBaseEntity implements Entity {
   private void extractFieldsWhenNotExtracted() {
     fields = findFields();
 
-    fields.forEach(f -> f.internalSetParentEntity(this));
-  }
-
-  private ExtendedIterable<AbstractField> getStoredFields() {
-    extractFieldsIfNotExtracted();
-
-    return fields;
+    fields.forEach(f -> f.setParentEntity(this));
   }
 
   private boolean isReferencedInPersistedDataIgnoringGivenEntitiesWhenBelongsToTable(

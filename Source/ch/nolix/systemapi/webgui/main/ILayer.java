@@ -72,13 +72,6 @@ StylableElement<ILayer> {
   boolean hasRole();
 
   /**
-   * Sets the given parentGui to the current {@link ILayer}.
-   * 
-   * @param parentGui
-   */
-  void internalSetParentGui(IWebGui<?> parentGui);
-
-  /**
    * Removes the current {@link ILayer} from its GUI.
    */
   void removeSelfFromGui();

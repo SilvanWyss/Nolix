@@ -23,7 +23,7 @@ public final class ReferenceTool implements IReferenceTool {
       final var referencedEntity = reference.getStoredReferencedEntity();
 
       final var backReference = //
-      referencedEntity.internalGetStoredFields().getOptionalStoredFirst(p -> p.referencesBackField(reference));
+      referencedEntity.getStoredFields().getOptionalStoredFirst(p -> p.referencesBackField(reference));
 
       return backReference.map(b -> (BaseBackReference) b);
     }

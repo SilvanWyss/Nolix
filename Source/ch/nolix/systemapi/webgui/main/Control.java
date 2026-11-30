@@ -97,21 +97,6 @@ PresenceSettable<C> {
   boolean hasInternalId(String internalId);
 
   /**
-   * Removes the parent of the current {@link Control}.
-   */
-  void internalRemoveControlParent();
-
-  /**
-   * Sets the given controlParent to the current {@link Control}.
-   * 
-   * @param controlParent
-   * @throws RuntimeException if the given controlParent is null
-   * @throws RuntimeException if the current {@link Control} belongs already to a
-   *                          parent
-   */
-  void internalSetControlParent(IControlParent controlParent);
-
-  /**
    * Registers the {@link IHtmlElementEvent}s of the current {@link Control} at
    * the given list.
    * 
@@ -135,6 +120,16 @@ PresenceSettable<C> {
    *                          given htmlEvent
    */
   void runHtmlEvent(String htmlEvent);
+
+  /**
+   * Sets the given controlParent to the current {@link Control}.
+   * 
+   * @param controlParent
+   * @throws RuntimeException if the given controlParent is null
+   * @throws RuntimeException if the current {@link Control} belongs already to a
+   *                          parent
+   */
+  void setControlParent(final IControlParent controlParent);
 
   /**
    * Sets the given cursorIcon to the current {@link Control}.

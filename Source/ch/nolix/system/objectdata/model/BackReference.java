@@ -192,26 +192,6 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
    * {@inheritDoc}
    */
   @Override
-  public void internalSetNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
-    final var id = (String) nullableValue;
-
-    if (id == null) {
-      throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ID);
-    }
-
-    final var tableId = nullableAdditionalValue;
-
-    if (tableId == null) {
-      throw ArgumentIsNullException.forArgumentName("table id");
-    }
-
-    nullableBackReferencedEntityCache = new EntityCache<>(id, tableId, null);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isEmpty() {
     return nullableBackReferencedEntityCache == null;
   }
@@ -284,6 +264,26 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
       nullableBackReferencedEntityCache = new EntityCache<>(entityId, null, castedEntity);
     }
     setAsEditedAndRunPossibleUpdateAction();
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  void setNullableValue(final Object nullableValue, final String nullableAdditionalValue) {
+    final var id = (String) nullableValue;
+
+    if (id == null) {
+      throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ID);
+    }
+
+    final var tableId = nullableAdditionalValue;
+
+    if (tableId == null) {
+      throw ArgumentIsNullException.forArgumentName("table id");
+    }
+
+    nullableBackReferencedEntityCache = new EntityCache<>(id, tableId, null);
   }
 
   private void retrieveBackReferencedTableId() {

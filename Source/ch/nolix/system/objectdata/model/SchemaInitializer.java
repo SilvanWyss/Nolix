@@ -76,7 +76,7 @@ public final class SchemaInitializer {
 
     final var baseValuesView = //
     entity
-      .internalGetStoredFields()
+      .getStoredFields()
       .getViewOfStoredSelected(p -> p.getType().getBaseType() == BaseFieldType.BASE_VALUE_FIELD);
 
     for (final var v : baseValuesView) {
@@ -105,7 +105,7 @@ public final class SchemaInitializer {
 
     final var baseReferencesView = //
     entity
-      .internalGetStoredFields()
+      .getStoredFields()
       .getViewOfStoredSelected(p -> p.getType().getBaseType() == BaseFieldType.BASE_REFERENCE);
 
     for (final var r : baseReferencesView) {
@@ -134,7 +134,7 @@ public final class SchemaInitializer {
 
     final var baseBackReferencesView = //
     entity
-      .internalGetStoredFields()
+      .getStoredFields()
       .getViewOfStoredSelected(p -> p.getType().getBaseType() == BaseFieldType.BASE_BACK_REFERENCE);
 
     for (final var b : baseBackReferencesView) {

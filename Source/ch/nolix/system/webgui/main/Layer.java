@@ -353,17 +353,6 @@ implements ILayer {
    * {@inheritDoc}
    */
   @Override
-  public void internalSetParentGui(final IWebGui<?> parentGui) {
-    Validator.assertThat(parentGui).thatIsNamed("parent GUI").isNotNull();
-    LAYER_VALIDATOR.assertDoesNotBelongToGui(this);
-
-    memberParentGui = parentGui;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isEmpty() {
     return memberRootControl.isEmpty();
   }
@@ -476,7 +465,7 @@ implements ILayer {
   public Layer setRootControl(final Control<?, ?> rootControl) {
     final var controlParent = ControlParent.forLayer(this);
 
-    rootControl.internalSetControlParent(controlParent);
+    rootControl.setControlParent(controlParent);
     this.memberRootControl.setValue(rootControl);
 
     return this;
@@ -499,6 +488,18 @@ implements ILayer {
     setOpacity(DEFAULT_OPACITY);
     removeBackground();
     setContentAlignment(DEFAULT_CONTENT_POSITION);
+  }
+
+  /**
+   * Sets the given parentGui to the current {@link Layer}.
+   * 
+   * @param parentGui
+   */
+  void setParentGui(final IWebGui<?> parentGui) {
+    Validator.assertThat(parentGui).thatIsNamed("parent GUI").isNotNull();
+    LAYER_VALIDATOR.assertDoesNotBelongToGui(this);
+
+    memberParentGui = parentGui;
   }
 
   private void clearWhenIsNotEmpty() {
