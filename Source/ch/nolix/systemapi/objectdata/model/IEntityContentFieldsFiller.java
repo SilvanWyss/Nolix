@@ -1,12 +1,11 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.systemapi.objectdata.entitytool;
+package ch.nolix.systemapi.objectdata.model;
 
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.systemapi.middata.model.EntityLoadingDto;
 import ch.nolix.systemapi.middata.model.FieldDto;
-import ch.nolix.systemapi.objectdata.model.Entity;
 
 /**
  * @author Silvan Wyss

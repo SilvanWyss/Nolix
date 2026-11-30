@@ -6,8 +6,8 @@ package ch.nolix.system.objectdata.model;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.systemapi.middata.model.EntityLoadingDto;
 import ch.nolix.systemapi.middata.model.FieldDto;
-import ch.nolix.systemapi.objectdata.entitytool.IEntityContentFieldsFiller;
 import ch.nolix.systemapi.objectdata.model.Entity;
+import ch.nolix.systemapi.objectdata.model.IEntityContentFieldsFiller;
 
 /**
  * @author Silvan Wyss

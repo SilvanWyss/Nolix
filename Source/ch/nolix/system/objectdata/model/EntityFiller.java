@@ -4,8 +4,8 @@
 package ch.nolix.system.objectdata.model;
 
 import ch.nolix.systemapi.middata.model.EntityLoadingDto;
-import ch.nolix.systemapi.objectdata.entitytool.IEntityFiller;
 import ch.nolix.systemapi.objectdata.model.Entity;
+import ch.nolix.systemapi.objectdata.model.IEntityFiller;
 
 /**
  * @author Silvan Wyss
