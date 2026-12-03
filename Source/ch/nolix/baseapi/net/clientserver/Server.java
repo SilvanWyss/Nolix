@@ -34,49 +34,45 @@ extends ApplicationManager<Application<?, ?>>, Clearable, GroupCloseable, Securi
 
   /**
    * Adds a new {@link Application} with the given instanceName,
-   * initialSessionClass and applicationService to the current
-   * {@link Server}.
+   * initialSessionClass and applicationService to the current {@link Server}.
    * 
    * @param applicationName
    * @param initialSessionClass
    * @param applicationService
    * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link BackendClient} of
-   *                            the given initialSessionClass
+   * @param <C>                 the type of the {@link BackendClient} of the given
+   *                            initialSessionClass
    * @param <U>                 the type of the given applicationService
    * @return the current {@link Server}
    * @throws RuntimeException if the given instanceName is null
    * @throws RuntimeException if the given instanceName is blank
-   * @throws RuntimeException if the current {@link Server} contains
-   *                          already a {@link Application} with the given
-   *                          instanceName
+   * @throws RuntimeException if the current {@link Server} contains already a
+   *                          {@link Application} with the given instanceName
    * @throws RuntimeException if the given initialSessionClass is null
    */
-  <T extends Session<C, U>, C extends BackendClient<C, U>, U> S
-  addApplicationWithNameAndInitialSessionClassAndContext(
+  <T extends Session<C, U>, C extends BackendClient<C, U>, U> S addApplicationWithNameAndInitialSessionClassAndContext(
     String applicationName,
     Class<T> initialSessionClass,
     U applicationService);
 
   /**
-   * Adds a new {@link Application} with the given name,
-   * initialSessionClass and a void context to the current {@link Server}.
+   * Adds a new {@link Application} with the given name, initialSessionClass and a
+   * void context to the current {@link Server}.
    * 
    * @param name
    * @param initialSessionClass
    * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link BackendClient} of
-   *                            the given initialSessionClass
+   * @param <C>                 the type of the {@link BackendClient} of the given
+   *                            initialSessionClass
    * @return the current {@link Server}
    * @throws RuntimeException if the given name is null
    * @throws RuntimeException if the given name is blank
-   * @throws RuntimeException if the current {@link Server} contains
-   *                          already a {@link Application} with an
-   *                          instanceName that equals the given name
+   * @throws RuntimeException if the current {@link Server} contains already a
+   *                          {@link Application} with an instanceName that equals
+   *                          the given name
    * @throws RuntimeException if the given initialSessionClass is null
    */
-  <T extends Session<C, Object>, C extends BackendClient<C, Object>> S
-  addApplicationWithNameAndInitialSessionClassAndVoidContext(
+  <T extends Session<C, Object>, C extends BackendClient<C, Object>> S addApplicationWithNameAndInitialSessionClassAndVoidContext(
     String name,
     Class<T> initialSessionClass);
 
@@ -98,52 +94,47 @@ extends ApplicationManager<Application<?, ?>>, Clearable, GroupCloseable, Securi
 
   /**
    * Adds a new default {@link Application} with the given name,
-   * initialSessionClass and applicationService to the current
-   * {@link Server}.
+   * initialSessionClass and applicationService to the current {@link Server}.
    * 
    * @param name
    * @param initialSessionClass
    * @param applicationService
    * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link BackendClient} of
-   *                            the given initialSessionClass
+   * @param <C>                 the type of the {@link BackendClient} of the given
+   *                            initialSessionClass
    * @param <U>                 the type of the given applicationService
    * @return the current {@link Server}
    * @throws RuntimeException if the given instanceName is null
    * @throws RuntimeException if the given instanceName is blank
-   * @throws RuntimeException if the current {@link Server} contains
-   *                          already a default {@link Application}
-   * @throws RuntimeException if the current {@link Server} contains
-   *                          already a {@link Application} with the given
-   *                          instanceName
+   * @throws RuntimeException if the current {@link Server} contains already a
+   *                          default {@link Application}
+   * @throws RuntimeException if the current {@link Server} contains already a
+   *                          {@link Application} with the given instanceName
    * @throws RuntimeException if the given initialSessionClass is null
    */
-  <T extends Session<C, U>, C extends BackendClient<C, U>, U> S
-  addDefaultApplicationWithNameAndInitialSessionClassAndContext(
+  <T extends Session<C, U>, C extends BackendClient<C, U>, U> S addDefaultApplicationWithNameAndInitialSessionClassAndContext(
     String name,
     Class<T> initialSessionClass,
     U applicationService);
 
   /**
-   * Adds a new {@link Application} with the given name,
-   * initialSessionClass and a void context as default {@link Application}
-   * the current {@link Server}.
+   * Adds a new {@link Application} with the given name, initialSessionClass and a
+   * void context as default {@link Application} the current {@link Server}.
    * 
    * @param name
    * @param initialSessionClass
    * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link BackendClient} of
-   *                            the given initialSessionClass
+   * @param <C>                 the type of the {@link BackendClient} of the given
+   *                            initialSessionClass
    * @return the current {@link Server}
    * @throws RuntimeException if the given name is null
    * @throws RuntimeException if the given name is blank
-   * @throws RuntimeException if the current {@link Server} contains
-   *                          already a {@link Application} with an
-   *                          instanceName that equals the given name
+   * @throws RuntimeException if the current {@link Server} contains already a
+   *                          {@link Application} with an instanceName that equals
+   *                          the given name
    * @throws RuntimeException if the given initialSessionClass is null
    */
-  <T extends Session<C, Object>, C extends BackendClient<C, Object>> S
-  addDefaultApplicationWithNameAndInitialSessionClassAndVoidContext(
+  <T extends Session<C, Object>, C extends BackendClient<C, Object>> S addDefaultApplicationWithNameAndInitialSessionClassAndVoidContext(
     String name,
     Class<T> initialSessionClass);
 

@@ -15,8 +15,8 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
  */
 public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
   /**
-   * Adds a new column to the current {@link IMatrix} with the given
-   * elements. The complexity of this implementation is O(m + n) if:
+   * Adds a new column to the current {@link IMatrix} with the given elements. The
+   * complexity of this implementation is O(m + n) if:
    * 
    * -The current {@link IMatrix} contains m elements.
    * 
@@ -26,59 +26,59 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
    * @return the current {@link IMatrix}
    * @throws RuntimeException         if the given elements is null
    * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException if the current {@link IMatrix} is not
-   *                                  empty or not as many elements are given as
-   *                                  the number of rows of the current
+   * @throws UnequalArgumentException if the current {@link IMatrix} is not empty
+   *                                  or not as many elements are given as the
+   *                                  number of rows of the current
    *                                  {@link IMatrix}
    */
   @SuppressWarnings("unchecked")
   IMatrix<E> addColumn(E... elements);
 
   /**
-   * Adds a new column to the current {@link IMatrix} with the given
-   * elements. The complexity of this implementation is O(m + n) if: -The current
+   * Adds a new column to the current {@link IMatrix} with the given elements. The
+   * complexity of this implementation is O(m + n) if: -The current
    * {@link IMatrix} contains m elements. -n elements are given.
    * 
    * @param elements
    * @return the current {@link IMatrix}
    * @throws RuntimeException         if the given elements is null
    * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException if the current {@link IMatrix} is not
-   *                                  empty and if not as many elements are given
-   *                                  as the number of rows of the current
+   * @throws UnequalArgumentException if the current {@link IMatrix} is not empty
+   *                                  and if not as many elements are given as the
+   *                                  number of rows of the current
    *                                  {@link IMatrix}
    */
   IMatrix<E> addColumn(Iterable<E> elements);
 
   /**
-   * Adds a new row to the current {@link IMatrix} with the given elements.
-   * The complexity of this implementation is O(m + n) if: -The current
+   * Adds a new row to the current {@link IMatrix} with the given elements. The
+   * complexity of this implementation is O(m + n) if: -The current
    * {@link IMatrix} contains m rows. -n elements are given.
    * 
    * @param elements
    * @return the current {@link IMatrix}
    * @throws RuntimeException         if the given elements is null
    * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException the current {@link IMatrix} is not
-   *                                  empty and if not as many elements are given
-   *                                  as the number of columns of the current
+   * @throws UnequalArgumentException the current {@link IMatrix} is not empty and
+   *                                  if not as many elements are given as the
+   *                                  number of columns of the current
    *                                  {@link IMatrix}
    */
   @SuppressWarnings("unchecked")
   IMatrix<E> addRow(E... elements);
 
   /**
-   * Adds a new row to the current {@link IMatrix} with the given elements.
-   * The complexity of this implementation is O(m + n) if: -The current
+   * Adds a new row to the current {@link IMatrix} with the given elements. The
+   * complexity of this implementation is O(m + n) if: -The current
    * {@link IMatrix} contains m rows. -n elements are given.
    * 
    * @param elements
    * @return the current {@link IMatrix}
    * @throws RuntimeException         if the given elements is null
    * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException the current {@link IMatrix} is not
-   *                                  empty and if not as many elements are given
-   *                                  as the number of columns of the current
+   * @throws UnequalArgumentException the current {@link IMatrix} is not empty and
+   *                                  if not as many elements are given as the
+   *                                  number of columns of the current
    *                                  {@link IMatrix}
    */
   IMatrix<E> addRow(Iterable<E> elements);
@@ -100,8 +100,8 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
 
   /**
    * @param index
-   * @return the index of the column of the element of the current
-   *         {@link IMatrix} at the given index
+   * @return the index of the column of the element of the current {@link IMatrix}
+   *         at the given index
    * @throws RuntimeException if the given index is not positive
    * @throws RuntimeException if the given index is bigger than the number of
    *                          elements of the current {@link IMatrix}
@@ -125,8 +125,8 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
   /**
    * @param rowIndex
    * @param columnIndex
-   * @return the index of the element of the current {@link IMatrix} at the
-   *         given row index and column index
+   * @return the index of the element of the current {@link IMatrix} at the given
+   *         row index and column index
    * @throws RuntimeException if the given row index is not positive
    * @throws RuntimeException if the given row index is bigger than the number of
    *                          rows of the current {@link IMatrix}
@@ -138,8 +138,7 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
 
   /**
    * @param oneBasedRowIndex
-   * @return the row of the current {@link IMatrix} at the given
-   *         oneBasedRowIndex
+   * @return the row of the current {@link IMatrix} at the given oneBasedRowIndex
    * @throws RuntimeException if the given oneBasedRowIndex is not positive or
    *                          bigger than the number of rows of the current
    *                          {@link IMatrix}
@@ -153,8 +152,8 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
 
   /**
    * @param index
-   * @return the index of the row of the element of the current
-   *         {@link IMatrix} at the given index
+   * @return the index of the row of the element of the current {@link IMatrix} at
+   *         the given index
    * @throws RuntimeException if the given index is not positive
    * @throws RuntimeException if the given index is bigger than the number of
    *                          elements of the current {@link IMatrix}
@@ -178,8 +177,8 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
   E getStoredAtOneBasedRowIndexAndColumnIndex(int oneBasedRowIndex, int oneBasedColumnIndex);
 
   /**
-   * Sets the given element to the current {@link IMatrix} at the given
-   * index. The complexity of this implementation is O(1).
+   * Sets the given element to the current {@link IMatrix} at the given index. The
+   * complexity of this implementation is O(1).
    * 
    * @param index
    * @param element
@@ -207,8 +206,7 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
    * The time complexity of this implementation is O(n) if the current
    * {@link IMatrix} contains n elements.
    * 
-   * @return a new left rotated {@link IMatrix} of the current
-   *         {@link IMatrix}
+   * @return a new left rotated {@link IMatrix} of the current {@link IMatrix}
    */
   IMatrix<E> toLeftRotatedMatrix();
 
@@ -227,8 +225,7 @@ public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
    * The time complexity of this implementation is O(n) if the current
    * {@link IMatrix} contains n elements.
    * 
-   * @return a new right rotated {@link IMatrix} of the current
-   *         {@link IMatrix}
+   * @return a new right rotated {@link IMatrix} of the current {@link IMatrix}
    */
   IMatrix<E> toRightRotatedMatrix();
 }
