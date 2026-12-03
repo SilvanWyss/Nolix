@@ -499,7 +499,11 @@ implements Control<C, S> {
    */
   @Override
   public final C setVisibility(final boolean visible) {
-    voidSetVisibility(visible);
+    if (!visible) {
+      setInvisible();
+    } else {
+      setVisible();
+    }
 
     return asConcrete();
   }
@@ -668,19 +672,5 @@ implements Control<C, S> {
    */
   private void setPresence(final Presence presence) {
     this.presence.setValue(presence);
-  }
-
-  /**
-   * Sets the current {@link AbstractControl} visible if the given visible is
-   * true, invisible otherwise.
-   * 
-   * @param visible
-   */
-  private void voidSetVisibility(final boolean visible) {
-    if (!visible) {
-      setInvisible();
-    } else {
-      setVisible();
-    }
   }
 }
