@@ -81,7 +81,7 @@ final class ArModelTest extends StandardTest {
 
   @Test
   void testCase_constructor_6() {
-    // exection
+    // execution
     final double[] inputValues = { 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3 };
     final var arModel = ArModel.withOrderAndInputValues(4, inputValues);
 

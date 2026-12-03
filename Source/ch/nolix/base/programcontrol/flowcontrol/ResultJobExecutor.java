@@ -103,7 +103,7 @@ final class ResultJobExecutor<R> extends Thread {
    * @return true if the current {@link ResultJobExecutor} is finished
    *         successfully, false otherwise
    */
-  public boolean isFinsishedSuccessfully() {
+  public boolean isFinishedSuccessfully() {
     return //
     isFinished() &&
     !caughtError();

@@ -179,7 +179,7 @@ public abstract class AbstractDoubleMediator extends AbstractMediator implements
   }
 
   /**
-   * @return the argument of htis double mediator
+   * @return the argument of this double mediator
    */
   protected final double getArgument() {
     return argument;

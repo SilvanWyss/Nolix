@@ -16,7 +16,7 @@ import ch.nolix.systemapi.control.label.LabelRole;
  */
 final class DeepSelectingStyleTest extends StandardTest {
   @Test
-  void testCase_getSpecification_whenHasSelectorIdAndContainsAttachingeAttributes() {
+  void testCase_getSpecification_whenHasSelectorIdAndContainsAttachingAttributes() {
     // setup
     final var testUnit = //
     DeepSelectingStyle.EMPTY
@@ -33,7 +33,7 @@ final class DeepSelectingStyleTest extends StandardTest {
   }
 
   @Test
-  void testCase_getSpecification_whenHasSelectorRoleAndContainsAttachingeAttributes() {
+  void testCase_getSpecification_whenHasSelectorRoleAndContainsAttachingAttributes() {
     // setup
     final var testUnit = //
     DeepSelectingStyle.EMPTY

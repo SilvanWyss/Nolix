@@ -44,7 +44,7 @@ public final class RequestCreator {
     final String urlParameterName) {
     return //
     ImmutableChainedNode.withHeaderAndChildNode(
-      RequestProtocol.GET_URL_PARARAMETER_VALUE,
+      RequestProtocol.GET_URL_PARAMETER_VALUE,
       ImmutableChainedNode.withHeader(urlParameterName));
   }
 }

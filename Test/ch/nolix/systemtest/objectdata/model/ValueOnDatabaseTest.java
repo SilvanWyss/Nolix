@@ -58,14 +58,14 @@ final class ValueOnDatabaseTest extends StandardTest {
     nodeDataAdapter.saveChanges();
 
     // setup step 2
-    final var loaedGarfield = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
+    final var loadedGarfield = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
       .getStoredEntityById(garfield.getId());
 
     // setup verification
-    expect(loaedGarfield.getState()).is(DatabaseObjectState.UNEDITED);
+    expect(loadedGarfield.getState()).is(DatabaseObjectState.UNEDITED);
 
     // execute
-    final var result = loaedGarfield.name.getState();
+    final var result = loadedGarfield.name.getState();
 
     // verify
     expect(result).is(DatabaseObjectState.UNEDITED);

@@ -9,11 +9,11 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
  * @author Silvan Wyss
  */
 public interface FormattedStringRepresentable {
-  int DEFAULT_IDENTATION_LEVEL = 0;
+  int DEFAULT_INDENTATION_LEVEL = 0;
 
-  String DEFAULT_IDENTTATION_SYMBOL = StringCatalog.DOUBLE_SPACE;
+  String DEFAULT_INDENTATION_SYMBOL = StringCatalog.DOUBLE_SPACE;
 
-  boolean DEFAULT_START_MULTILINER_WITH_IDENTATION_FLAG = true;
+  boolean DEFAULT_START_MULTILINER_WITH_INDENTATION_FLAG = true;
 
   /**
    * @return true if a formatted {@link String} representation of the current
@@ -29,8 +29,8 @@ public interface FormattedStringRepresentable {
   default String toFormattedString() {
     return //
     toFormattedStringWithIndentationLevelAndIndentationSymbol(
-      DEFAULT_IDENTATION_LEVEL, DEFAULT_IDENTTATION_SYMBOL,
-      DEFAULT_START_MULTILINER_WITH_IDENTATION_FLAG);
+      DEFAULT_INDENTATION_LEVEL, DEFAULT_INDENTATION_SYMBOL,
+      DEFAULT_START_MULTILINER_WITH_INDENTATION_FLAG);
   }
 
   /**
@@ -43,8 +43,8 @@ public interface FormattedStringRepresentable {
     return //
     toFormattedStringWithIndentationLevelAndIndentationSymbol(
       indentationLevel,
-      DEFAULT_IDENTTATION_SYMBOL,
-      DEFAULT_START_MULTILINER_WITH_IDENTATION_FLAG);
+      DEFAULT_INDENTATION_SYMBOL,
+      DEFAULT_START_MULTILINER_WITH_INDENTATION_FLAG);
   }
 
   /**
@@ -63,7 +63,7 @@ public interface FormattedStringRepresentable {
     toFormattedStringWithIndentationLevelAndIndentationSymbol(
       indentationLevel,
       indentationSymbol,
-      DEFAULT_START_MULTILINER_WITH_IDENTATION_FLAG);
+      DEFAULT_START_MULTILINER_WITH_INDENTATION_FLAG);
   }
 
   /**

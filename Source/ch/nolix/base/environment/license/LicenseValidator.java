@@ -22,7 +22,7 @@ public final class LicenseValidator implements ILicenseValidator {
     Validator.assertThat(license).thatIsNamed(License.class).isNotNull();
 
     if (!license.isActivated()) {
-      throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not actiaved");
+      throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not activated");
     }
   }
 
@@ -34,7 +34,7 @@ public final class LicenseValidator implements ILicenseValidator {
     Validator.assertThat(license).thatIsNamed(License.class).isNotNull();
 
     if (license.isActivated()) {
-      throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is actiaved");
+      throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is activated");
     }
   }
 }

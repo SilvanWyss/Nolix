@@ -17,17 +17,16 @@ public final class SimpleImmutableListIterator<E> implements Iterator<E> {
   private int nextIndex;
 
   /**
-   * Creates a new {@link SimpleImmutableListIterator} with the given
-   * parrentArray.
+   * Creates a new {@link SimpleImmutableListIterator} with the given parentArray.
    * 
-   * @param parrentArray
+   * @param parentArray
    */
-  private SimpleImmutableListIterator(final E[] parrentArray) {
-    if (parrentArray == null) {
+  private SimpleImmutableListIterator(final E[] parentArray) {
+    if (parentArray == null) {
       throw new IllegalArgumentException("The given parent array is null.");
     }
 
-    this.parentArray = parrentArray; // NOSONAR: An ArrayIterator operates on the original instance.
+    this.parentArray = parentArray; // NOSONAR: An ArrayIterator operates on the original instance.
     nextIndex = 0;
   }
 

@@ -33,7 +33,7 @@ final class TableNodeExaminerTest extends StandardTest {
   void testCase_tableNodeContainsEntityNodeWithFieldAtGivenOneBasedIndexWithGivenValueIgnoringGivenEntities(
     final int oneBasedColumnIndex,
     final String value,
-    final String ingoredEntityId,
+    final String ignoredEntityId,
     final boolean expectedResult) {
     // setup of tableNode
     final var tableNode = //
@@ -68,7 +68,7 @@ final class TableNodeExaminerTest extends StandardTest {
       tableNode,
       oneBasedColumnIndex,
       value,
-      ImmutableList.withElements(ingoredEntityId));
+      ImmutableList.withElements(ignoredEntityId));
 
     // verify
     expect(Boolean.valueOf(result)).isEqualTo(expectedResult);

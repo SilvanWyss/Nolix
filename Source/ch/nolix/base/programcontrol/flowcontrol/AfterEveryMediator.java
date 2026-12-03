@@ -78,11 +78,11 @@ public final class AfterEveryMediator implements IAfterEveryMediator {
   public IFuture runInBackground(final Runnable job) {
     // Handles the case that the current AfterEveryMediator does not have a max count.
     if (!hasMaxRunCount()) {
-      return runInBackgroundWhenDoesNotHaveMaxRunConunt(job);
+      return runInBackgroundWhenDoesNotHaveMaxRunCount(job);
     }
 
     // Handles the case that the current AfterEveryMediator has a max count.
-    return runInBackgroundWhenHasMaxRunConunt(job);
+    return runInBackgroundWhenHasMaxRunCount(job);
   }
 
   /**
@@ -122,7 +122,7 @@ public final class AfterEveryMediator implements IAfterEveryMediator {
    * @return a new {@link Future}
    * @throws RuntimeException if the given job is null
    */
-  private IFuture runInBackgroundWhenDoesNotHaveMaxRunConunt(final Runnable step) {
+  private IFuture runInBackgroundWhenDoesNotHaveMaxRunCount(final Runnable step) {
     // Handles the case that the current AfterAllMediator does not have a condition.
     if (!hasCondition()) {
       final var jobExecutor = //
@@ -154,7 +154,7 @@ public final class AfterEveryMediator implements IAfterEveryMediator {
    * @return a new {@link Future}
    * @throws RuntimeException if the given job is null
    */
-  private IFuture runInBackgroundWhenHasMaxRunConunt(final Runnable step) {
+  private IFuture runInBackgroundWhenHasMaxRunCount(final Runnable step) {
     // Handles the case that the current AfterAllMediator does not have a condition.
     if (!hasCondition()) {
       final var jobExecutor = //

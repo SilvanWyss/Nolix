@@ -20,7 +20,7 @@ final class GetInParenthesesMethodTest extends StandardTest {
   "zebra, (zebra)", //
   "lorem ipsum, (lorem ipsum)" //
   })
-  void testCase_getInParantheses_when1StringIsGiven(final String string, final String expectedResult) {
+  void testCase_getInParentheses_when1StringIsGiven(final String string, final String expectedResult) {
     // setup
     final var testUnit = new StringToolUnit();
 
@@ -32,7 +32,7 @@ final class GetInParenthesesMethodTest extends StandardTest {
   }
 
   @Test
-  void testCase_getInParantheses_when3StringsAreGiven() {
+  void testCase_getInParentheses_when3StringsAreGiven() {
     // setup
     final var testUnit = new StringToolUnit();
 
@@ -44,7 +44,7 @@ final class GetInParenthesesMethodTest extends StandardTest {
   }
 
   @Test
-  void testCase_getInParantheses_whenGivenObjectIsNull() {
+  void testCase_getInParentheses_whenGivenObjectIsNull() {
     // setup
     final var testUnit = new StringToolUnit();
 
@@ -56,7 +56,7 @@ final class GetInParenthesesMethodTest extends StandardTest {
   }
 
   @Test
-  void testCase_getInParantheses_whenOneOfGivenStringsIsNull() {
+  void testCase_getInParentheses_whenOneOfGivenStringsIsNull() {
     // setup
     final var testUnit = new StringToolUnit();
 

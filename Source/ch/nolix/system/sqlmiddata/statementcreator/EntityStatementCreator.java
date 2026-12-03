@@ -140,10 +140,10 @@ public final class EntityStatementCreator implements IEntityStatementCreator {
     final var updatedContentFieldSqlValueAssignments = //
     updatedContentFields.toMultiples(SQL_VALUE_ASSIGNMENT_MAPPER::mapValueStringFieldDtoToSqlValueAssignments);
 
-    var contentFieldSetsPrecessor = " ";
+    var contentFieldSetsPrefix = " ";
 
     if (updatedContentFieldSqlValueAssignments.containsAny()) {
-      contentFieldSetsPrecessor = ", ";
+      contentFieldSetsPrefix = ", ";
     }
 
     return //
@@ -152,7 +152,7 @@ public final class EntityStatementCreator implements IEntityStatementCreator {
     + " SET SaveStamp = '"
     + (Integer.valueOf(entityUpdate.saveStamp()) + 1)
     + "'"
-    + contentFieldSetsPrecessor
+    + contentFieldSetsPrefix
     + updatedContentFieldSqlValueAssignments.toStringWithDelimiter(", ")
     + " WHERE Id = '"
     + entityUpdate.id()

@@ -136,7 +136,7 @@ public final class PluralLowerCaseVariableNameCatalog {
 
   public static final String DURATIONS = "durations";
 
-  public static final String DURACTIONS_IN_MILLISECONDS = "durations in milliseconds";
+  public static final String DURATIONS_IN_MILLISECONDS = "durations in milliseconds";
 
   public static final String DURATIONS_IN_SECONDS = "durations in seconds";
 

@@ -123,10 +123,10 @@ final class UnsignedByteTest extends StandardTest {
       final var testUnit = UnsignedByte.fromNumber(i);
 
       // execute
-      final var resullt = testUnit.toByte();
+      final var result = testUnit.toByte();
 
       // verify
-      expect(resullt).isEqualTo(i - 128);
+      expect(result).isEqualTo(i - 128);
     }
   }
 

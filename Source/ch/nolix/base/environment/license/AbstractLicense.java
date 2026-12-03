@@ -54,7 +54,7 @@ public abstract class AbstractLicense implements License {
    *         false otherwise
    */
   private boolean acceptsKey(final String key) {
-    final var refinedKey = KeyRefinder.getRefinedKeyFromKey(key);
+    final var refinedKey = KeyRefiner.getRefinedKeyFromKey(key);
 
     return acceptsRefinedKey(refinedKey);
   }

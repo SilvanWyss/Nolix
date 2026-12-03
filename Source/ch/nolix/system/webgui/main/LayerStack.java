@@ -22,7 +22,7 @@ public final class LayerStack implements ILayerStack {
 
   private Runnable removeLayerAction;
 
-  // multi-atribute
+  // multi-attribute
   private final ILinkedList<Layer> layers = LinkedList.createEmpty();
 
   /**
@@ -165,7 +165,7 @@ public final class LayerStack implements ILayerStack {
     runProbableRemoveLayerAction();
   }
 
-  // mehod
+  // method
   /**
    * {@inheritDoc}
    */

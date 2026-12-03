@@ -9,7 +9,7 @@ package ch.nolix.baseapi.generalcatalog.textcatalog;
  * @author Silvan Wyss
  */
 public final class CharacterCatalog {
-  public static final char APOSTROPH = '\'';
+  public static final char APOSTROPHE = '\'';
 
   public static final char AVERAGE = '\u00D8';
 

@@ -98,7 +98,7 @@ public interface LongMediator {
   void isNotEqualTo(long value);
 
   /**
-   * @throws RuntimeException if the argument of htis LongMediator is negative
+   * @throws RuntimeException if the argument of this LongMediator is negative
    */
   void isNotNegative();
 

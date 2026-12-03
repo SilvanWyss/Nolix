@@ -182,12 +182,12 @@ public final class SchemaWriterActionProvider {
     final var dataTypeNode = COLUMN_NODE_SEARCHER.getStoredDataTypeNodeFromColumnNode(columnNode);
     dataTypeNode.getStoredSingleChildNode().setHeader(dataType.name());
 
-    final var referenceablteTableIdsNodesView = referenceableTableIds.getViewOf(ImmutableNode::withHeader);
+    final var referenceableTableIdsNodesView = referenceableTableIds.getViewOf(ImmutableNode::withHeader);
 
-    final var referenceablteTableIdsNode = //
+    final var referenceableTableIdsNode = //
     COLUMN_NODE_SEARCHER.getStoredReferenceableTableIdsNodeFromColumnNode(columnNode);
 
-    referenceablteTableIdsNode.setChildNodes(referenceablteTableIdsNodesView);
+    referenceableTableIdsNode.setChildNodes(referenceableTableIdsNodesView);
 
     final var backReferenceableColumnIdNodes = backReferenceableColumnIds.to(ImmutableNode::withHeader);
 

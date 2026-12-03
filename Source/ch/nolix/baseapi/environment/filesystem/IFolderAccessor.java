@@ -35,7 +35,7 @@ public interface IFolderAccessor extends IFileSystemItemAccessor {
    * 
    * @param relativePath
    * @return a new {@link IFolderAccessor} for the created folder
-   * @throws RuntimeException if there exists alreay a file system item with the
+   * @throws RuntimeException if there exists already a file system item with the
    *                          given relative path in the folder of the current
    *                          {@link IFolderAccessor}
    */

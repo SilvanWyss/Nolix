@@ -9,7 +9,7 @@ package ch.nolix.baseapi.generalcatalog.textcatalog;
  * @author Silvan Wyss
  */
 public final class StringCatalog {
-  public static final String APOSTROPH = "'";
+  public static final String APOSTROPHE = "'";
 
   public static final String AVERAGE = "\u00D8";
 

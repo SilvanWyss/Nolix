@@ -133,7 +133,7 @@ public final class PascalCaseVariableNameCatalog {
 
   public static final String DURATION = "Duration";
 
-  public static final String DURACTION_IN_MILLISECONDS = "DurationInMilliseconds";
+  public static final String DURATION_IN_MILLISECONDS = "DurationInMilliseconds";
 
   public static final String DURATION_IN_SECONDS = "DurationInSeconds";
 

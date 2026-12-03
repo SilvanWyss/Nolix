@@ -126,13 +126,13 @@ public final class Color extends AbstractElement implements IColor {
     var averageRedValue = 0;
     var averageGreenValue = 0;
     var averageBlueValue = 0;
-    var averateAlphaValue = 0;
+    var averageAlphaValue = 0;
 
     for (final var c : colors) {
       averageRedValue += c.getRedValue();
       averageGreenValue += c.getGreenValue();
       averageBlueValue += c.getBlueValue();
-      averateAlphaValue += c.getAlphaValue();
+      averageAlphaValue += c.getAlphaValue();
     }
 
     return //
@@ -140,7 +140,7 @@ public final class Color extends AbstractElement implements IColor {
       averageRedValue / colorCount,
       averageGreenValue / colorCount,
       averageBlueValue / colorCount,
-      averateAlphaValue / colorCount);
+      averageAlphaValue / colorCount);
   }
 
   /**

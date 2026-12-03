@@ -133,7 +133,7 @@ public final class LowerCaseVariableNameCatalog {
 
   public static final String DURATION = "duration";
 
-  public static final String DURACTION_IN_MILLISECONDS = "duration in milliseconds";
+  public static final String DURATION_IN_MILLISECONDS = "duration in milliseconds";
 
   public static final String DURATION_IN_SECONDS = "duration in seconds";
 

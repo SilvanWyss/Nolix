@@ -22,35 +22,35 @@ public final class ArrayListIterator<E> implements CopyableIterator<E> {
   private int nextIndex;
 
   /**
-   * Creates a new {@link ArrayListIterator} with the given parrentArray and
+   * Creates a new {@link ArrayListIterator} with the given parentArray and
    * maxNextIndex.
    * 
-   * @param parrentArray
+   * @param parentArray
    * @param maxNextIndex
    */
-  private ArrayListIterator(final E[] parrentArray, final int maxNextIndex) {
-    Validator.assertThat(parrentArray).thatIsNamed("parent array").isNotNull();
+  private ArrayListIterator(final E[] parentArray, final int maxNextIndex) {
+    Validator.assertThat(parentArray).thatIsNamed("parent array").isNotNull();
     Validator.assertThat(maxNextIndex).thatIsNamed("max next index").isNotNegative();
 
-    this.parentArray = parrentArray; // NOSONAR: An ArrayIterator operates on the original instance.
+    this.parentArray = parentArray; // NOSONAR: An ArrayIterator operates on the original instance.
     this.maxNextIndex = maxNextIndex;
     nextIndex = 0;
   }
 
   /**
-   * Creates a new {@link ArrayListIterator} with the given parrentArray,
+   * Creates a new {@link ArrayListIterator} with the given parentArray,
    * startIndex and maxNexIndex.
    * 
-   * @param parrentArray
+   * @param parentArray
    * @param startIndex
    * @param maxNexIndex
    */
-  private ArrayListIterator(final E[] parrentArray, final int startIndex, final int maxNexIndex) {
-    Validator.assertThat(parrentArray).thatIsNamed("parent array").isNotNull();
+  private ArrayListIterator(final E[] parentArray, final int startIndex, final int maxNexIndex) {
+    Validator.assertThat(parentArray).thatIsNamed("parent array").isNotNull();
     Validator.assertThat(startIndex).thatIsNamed("start index").isNotNegative();
     Validator.assertThat(maxNexIndex).thatIsNamed("max next index").isBiggerThanOrEquals(startIndex);
 
-    this.parentArray = parrentArray; // NOSONAR: An ArrayIterator operates on the original instance.
+    this.parentArray = parentArray; // NOSONAR: An ArrayIterator operates on the original instance.
     this.maxNextIndex = maxNexIndex;
     nextIndex = startIndex;
   }

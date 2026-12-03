@@ -8,15 +8,15 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 
 /**
- * Of the {@link KeyRefinder} an instance cannot be created.
+ * Of the {@link KeyRefiner} an instance cannot be created.
  * 
  * @author Silvan Wyss
  */
-public final class KeyRefinder {
+public final class KeyRefiner {
   /**
-   * Prevents that an instance of the {@link KeyRefinder} can be created.
+   * Prevents that an instance of the {@link KeyRefiner} can be created.
    */
-  private KeyRefinder() {
+  private KeyRefiner() {
   }
 
   /**

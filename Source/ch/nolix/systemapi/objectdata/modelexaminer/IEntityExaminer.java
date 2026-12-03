@@ -71,7 +71,7 @@ public interface IEntityExaminer extends IDatabaseObjectExaminer<Entity> {
   /**
    * @param sourceEntity
    * @param targetEntity
-   * @return true if the given sourceEntity referecned the given targetEntity,
+   * @return true if the given sourceEntity referenced the given targetEntity,
    *         false otherwise
    */
   boolean referencesGivenEntity(Entity sourceEntity, Entity targetEntity);

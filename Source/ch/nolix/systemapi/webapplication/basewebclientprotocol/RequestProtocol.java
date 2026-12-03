@@ -11,7 +11,7 @@ public final class RequestProtocol {
 
   public static final String GET_TEXT_FROM_CLIPBOARD = "GetTextFromClipboard";
 
-  public static final String GET_URL_PARARAMETER_VALUE = "GetURLParameterValueByURLParameterName";
+  public static final String GET_URL_PARAMETER_VALUE = "GetURLParameterValueByURLParameterName";
 
   /**
    * Prevents that an instance of the {@link RequestProtocol} can be created.

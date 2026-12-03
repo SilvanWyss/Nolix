@@ -30,7 +30,7 @@ implements ControlBaseStyle<C> {
 
   public static final boolean DEFAULT_BOLD_TEXT_FLAG = false;
 
-  public static final int DEAULT_TEXT_SIZE = 20;
+  public static final int DEFAULT_TEXT_SIZE = 20;
 
   public static final LineDecoration DEFAULT_TEXT_LINE_DECORATION = LineDecoration.UNDERLINE;
 
@@ -66,7 +66,7 @@ implements ControlBaseStyle<C> {
       ControlHeadStyleAttributeHeaderCatalog.TEXT_SIZE_HEADER,
       ControlState.class,
       this::forStateSetTextSize,
-      DEAULT_TEXT_SIZE);
+      DEFAULT_TEXT_SIZE);
 
   private final CascadingProperty<ControlState, LineDecoration> memberTextLineDecoration = //
   CascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndDefaultValue(

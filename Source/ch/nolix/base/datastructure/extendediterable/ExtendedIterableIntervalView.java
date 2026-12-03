@@ -13,7 +13,7 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.CharacterCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 
 /**
- * A {@link ExtendedIterableIntervalView} can iterate over an intervall of a
+ * A {@link ExtendedIterableIntervalView} can iterate over an interval of a
  * {@link ExtendedIterable}.
  * 
  * @author Silvan Wyss

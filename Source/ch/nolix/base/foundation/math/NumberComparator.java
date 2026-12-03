@@ -22,10 +22,10 @@ public final class NumberComparator {
    */
   public static boolean areEqual(final double value1, final double value2) {
     if (value1 < value2) {
-      return (value2 - value1) < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+      return (value2 - value1) < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARISON_THRESHOLD;
     }
 
-    return (value1 - value2) < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+    return (value1 - value2) < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARISON_THRESHOLD;
   }
 
   /**
@@ -34,8 +34,8 @@ public final class NumberComparator {
    */
   public static boolean isOne(final double value) {
     return //
-    value > 1 - ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD
-    && value < 1 + ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+    value > 1 - ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARISON_THRESHOLD
+    && value < 1 + ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARISON_THRESHOLD;
   }
 
   /**
@@ -44,7 +44,7 @@ public final class NumberComparator {
    */
   public static boolean isZero(final double value) {
     return //
-    value > -ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD
-    && value < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+    value > -ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARISON_THRESHOLD
+    && value < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARISON_THRESHOLD;
   }
 }

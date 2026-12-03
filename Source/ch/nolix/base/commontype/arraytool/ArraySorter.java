@@ -28,15 +28,15 @@ public final class ArraySorter {
    *                         comparableMapper maps
    */
   public static <E, C extends Comparable<C>> void sortArray(final E[] array, final Function<E, C> comparableMapper) {
-    final int legth = array.length;
-    final var zeroBasedEndIndex = legth - 1;
-    final var comparableArray = createComparableArray(array, legth, comparableMapper);
+    final int length = array.length;
+    final var zeroBasedEndIndex = length - 1;
+    final var comparableArray = createComparableArray(array, length, comparableMapper);
 
     @SuppressWarnings("unchecked")
-    final var workElementArray = (E[]) new Object[legth];
+    final var workElementArray = (E[]) new Object[length];
 
     @SuppressWarnings("unchecked")
-    final var workComparableArray = (C[]) new Comparable[legth];
+    final var workComparableArray = (C[]) new Comparable[length];
 
     sortSection(array, comparableArray, 0, zeroBasedEndIndex, workElementArray, workComparableArray);
   }

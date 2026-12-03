@@ -86,7 +86,7 @@ final class StringToolTest extends StandardTest {
   "'', '{}'", //
   "zebra, {zebra}" //
   })
-  void testCase_getIngetInBraces(final String string, final String expectedResult) {
+  void testCase_getInBraces(final String string, final String expectedResult) {
     // setup
     final var testUnit = new StringToolUnit();
 

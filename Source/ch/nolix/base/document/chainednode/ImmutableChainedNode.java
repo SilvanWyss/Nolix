@@ -399,7 +399,7 @@ implements ChainedNode {
    */
   @Override
   public ImmutableChainedNode getNextNode() {
-    // Asserts that the current ChanedNode has a next node.
+    // Asserts that the current ChainedNode has a next node.
     if (nextNode == null) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, NEXT_NODE_VARIABLE_NAME);
     }

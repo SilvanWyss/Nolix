@@ -52,7 +52,7 @@ final class EnglishNounToolTest extends StandardTest {
   "Warthog",
   "Zebra"
   })
-  void testCase_getArticleOfNoun_whenGivenNounHasArtilceA(final String noun) {
+  void testCase_getArticleOfNoun_whenGivenNounHasArticleA(final String noun) {
     // execute
     final var result = EnglishNounTool.getArticleOfNoun(noun);
 
@@ -73,7 +73,7 @@ final class EnglishNounToolTest extends StandardTest {
   "Orang-utan",
   "Urial"
   })
-  void testCase_getArticleOfNoun_whenGivenNounHasArtilceAn(final String noun) {
+  void testCase_getArticleOfNoun_whenGivenNounHasArticleAn(final String noun) {
     // execute
     final var result = EnglishNounTool.getArticleOfNoun(noun);
 

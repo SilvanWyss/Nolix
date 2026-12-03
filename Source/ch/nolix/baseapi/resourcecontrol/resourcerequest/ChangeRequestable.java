@@ -10,8 +10,8 @@ package ch.nolix.baseapi.resourcecontrol.resourcerequest;
  */
 public interface ChangeRequestable {
   /**
-   * @return true if the current {@link ChangeRequestable} has uncomitted changes,
-   *         false otherwise
+   * @return true if the current {@link ChangeRequestable} has uncommitted
+   *         changes, false otherwise
    */
   boolean hasChanges();
 

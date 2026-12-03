@@ -255,7 +255,7 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
   protected abstract void noteAddedDefaultApplication(AbstractApplication<?, ?> defaultApplication);
 
   /**
-   * Notes that the given application has been removed fromt the current
+   * Notes that the given application has been removed from the current
    * {@link AbstractServer}.
    * 
    * @param application

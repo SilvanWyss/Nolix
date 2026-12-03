@@ -41,7 +41,7 @@ public final class CornerShadow extends AbstractElement implements ICornerShadow
 
   private static final String SIDE1_THICKNESS_HEADER = "Side1Thickness";
 
-  private static final String SIDT_THICKNESS_HEADER = "Side2Thickness";
+  private static final String SIDE2_THICKNESS_HEADER = "Side2Thickness";
 
   private static final String BLUR_RADIUS_HEADER = "BlurRadius";
 
@@ -151,7 +151,7 @@ public final class CornerShadow extends AbstractElement implements ICornerShadow
         case SIDE1_THICKNESS_HEADER:
           side1Thickness = a.getSingleChildNodeAsInt();
           break;
-        case SIDT_THICKNESS_HEADER:
+        case SIDE2_THICKNESS_HEADER:
           side2Thickness = a.getSingleChildNodeAsInt();
           break;
         case BLUR_RADIUS_HEADER:
@@ -211,7 +211,7 @@ public final class CornerShadow extends AbstractElement implements ICornerShadow
       ImmutableNode.fromEnum(getCorner()),
       ImmutableNode.fromEnum(getLocation()),
       ImmutableNode.withHeaderAndChildNode(SIDE1_THICKNESS_HEADER, getSide1Thickness()),
-      ImmutableNode.withHeaderAndChildNode(SIDT_THICKNESS_HEADER, getSide2Thickness()),
+      ImmutableNode.withHeaderAndChildNode(SIDE2_THICKNESS_HEADER, getSide2Thickness()),
       ImmutableNode.withHeaderAndChildNode(BLUR_RADIUS_HEADER, getBlurRadius()),
       getColor().getSpecification());
   }

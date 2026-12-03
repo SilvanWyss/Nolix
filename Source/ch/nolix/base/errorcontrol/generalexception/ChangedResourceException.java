@@ -6,7 +6,7 @@ package ch.nolix.base.errorcontrol.generalexception;
 /**
  * A {@link ChangedResourceException} is a {@link RuntimeException} that is
  * supposed to be thrown when a specific resource was undesirably changed in the
- * meanwhile. For thhis conext, a resource can be e.g.: data, schema, file,
+ * meanwhile. For this context, a resource can be e.g.: data, schema, file,
  * connection.
  * 
  * @author Silvan Wyss

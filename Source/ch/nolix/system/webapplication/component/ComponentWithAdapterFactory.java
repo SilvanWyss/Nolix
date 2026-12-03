@@ -29,7 +29,7 @@ import ch.nolix.systemapi.webgui.main.Control;
  *            {@link ComponentWithAdapterFactory}
  * @param <F> the type of the {@link AdapterFactory} of a
  *            {@link ComponentWithAdapterFactory}
- * @param <A> is the typoe of the adapters of the {@link AdapterFactory} of a
+ * @param <A> is the type of the adapters of the {@link AdapterFactory} of a
  *            {@link ComponentWithAdapterFactory}
  */
 public abstract class ComponentWithAdapterFactory // NOSONAR: A component class is expected to be abstract.

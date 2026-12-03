@@ -79,11 +79,11 @@ final class ClosedIntervalTest extends StandardTest {
   @Test
   void testCase_equals_whenNullIsGiven() {
     // setup
-    final ClosedInterval nullCloedInterval = null;
+    final ClosedInterval nullClosedInterval = null;
     final var testUnit = ClosedInterval.withMinAndMax(0.0, 1.0);
 
     // execute
-    final var result = testUnit.equals(nullCloedInterval);
+    final var result = testUnit.equals(nullClosedInterval);
 
     // verify
     expect(result).isFalse();

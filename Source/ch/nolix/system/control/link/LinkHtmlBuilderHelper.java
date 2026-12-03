@@ -30,15 +30,15 @@ public final class LinkHtmlBuilderHelper {
    * @return new {@link IHtmlAttribute}s for the given control
    */
   public static ExtendedIterable<? extends IHtmlAttribute> createHtmlAttributesForControl(final ILink control) {
-    final ILinkedList<IHtmlAttribute> htmlAttribtues = LinkedList.createEmpty();
+    final ILinkedList<IHtmlAttribute> htmlAttributes = LinkedList.createEmpty();
 
-    htmlAttribtues.addAtEnd(createTargetHtmlAttributeForControl(control));
+    htmlAttributes.addAtEnd(createTargetHtmlAttributeForControl(control));
 
     if (control.hasUrl()) {
-      htmlAttribtues.addAtEnd(HtmlAttribute.withNameAndValue("href", control.getUrl()));
+      htmlAttributes.addAtEnd(HtmlAttribute.withNameAndValue("href", control.getUrl()));
     }
 
-    return htmlAttribtues;
+    return htmlAttributes;
   }
 
   /**

@@ -149,7 +149,7 @@ public final class InvalidArgumentException extends AbstractInvalidArgumentExcep
    * @param argument
    * @param argumentType
    * @param <A>          the type of the given argument
-   * @return a new @link InvalidArgumentException} for the givne argument and
+   * @return a new @link InvalidArgumentException} for the given argument and
    *         argumentType
    * @throws RuntimeException if the given argumentType is null
    */

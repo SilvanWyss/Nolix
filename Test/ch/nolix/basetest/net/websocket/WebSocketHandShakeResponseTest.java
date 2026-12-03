@@ -16,7 +16,7 @@ final class WebSocketHandShakeResponseTest extends StandardTest {
   void testCase_getSecWebSocketAccept() {
     // define test parameters
     final var secWebSocketKey = "dGhlIHNhbXBsZSBub25jZQ==";
-    final var expcetedSecWebSocketAccept = "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=";
+    final var expectedSecWebSocketAccept = "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=";
 
     // setup
     final var webSocketHandShakeResponse = WebSocketHandShakeResponse.withSecWebSocketKey(secWebSocketKey);
@@ -25,14 +25,14 @@ final class WebSocketHandShakeResponseTest extends StandardTest {
     final var secWebSocketAccept = webSocketHandShakeResponse.getSecWebSocketAccept();
 
     // verify
-    expect(secWebSocketAccept).isEqualTo(expcetedSecWebSocketAccept);
+    expect(secWebSocketAccept).isEqualTo(expectedSecWebSocketAccept);
   }
 
   @Test
   void testCase_getSecWebSocketAccept_2() {
     // define test parameters
     final var secWebSocketKey = "xqBt3ImNzJbYqRINxEFlkg==";
-    final var expcetedSecWebSocketAccept = "K7DJLdLooIwIG/MOpvWFB3y3FE8=";
+    final var expectedSecWebSocketAccept = "K7DJLdLooIwIG/MOpvWFB3y3FE8=";
 
     // setup
     final var webSocketHandShakeResponse = WebSocketHandShakeResponse.withSecWebSocketKey(secWebSocketKey);
@@ -41,6 +41,6 @@ final class WebSocketHandShakeResponseTest extends StandardTest {
     final var secWebSocketAccept = webSocketHandShakeResponse.getSecWebSocketAccept();
 
     // verify
-    expect(secWebSocketAccept).isEqualTo(expcetedSecWebSocketAccept);
+    expect(secWebSocketAccept).isEqualTo(expectedSecWebSocketAccept);
   }
 }

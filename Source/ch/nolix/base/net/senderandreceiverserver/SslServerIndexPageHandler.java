@@ -28,7 +28,7 @@ public final class SslServerIndexPageHandler extends SimpleChannelInboundHandler
   private final String htmlPage;
 
   /**
-   * Creates a new {@link SslServerIndexPageHandler} with the givne htmlPage.
+   * Creates a new {@link SslServerIndexPageHandler} with the given htmlPage.
    * 
    * @param htmlPage
    * @throws RuntimeException if the given htmlPage is null
@@ -41,7 +41,7 @@ public final class SslServerIndexPageHandler extends SimpleChannelInboundHandler
 
   /**
    * @param htmlPage
-   * @return a new {@link SslServerIndexPageHandler} with the givne htmlPage
+   * @return a new {@link SslServerIndexPageHandler} with the given htmlPage
    * @throws RuntimeException if the given htmlPage is null
    */
   public static SslServerIndexPageHandler withHtmlPage(final String htmlPage) {

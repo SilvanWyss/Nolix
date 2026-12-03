@@ -18,14 +18,14 @@ final class ServerTargetTest extends StandardTest {
     // define test parameters
     final var domain = "nolix.ch";
     final var port = 443;
-    final var securiyMode = SecurityMode.SSL;
+    final var securityMode = SecurityMode.SSL;
 
     // execute
-    final var result = ServerTarget.forHostAndPortAndSecurityModeForConnections(domain, port, securiyMode);
+    final var result = ServerTarget.forHostAndPortAndSecurityModeForConnections(domain, port, securityMode);
 
     // verify
     expect(result.getHost()).isEqualTo(domain);
     expect(result.getPort()).isEqualTo(port);
-    expect(result.getSecurityMode()).isEqualTo(securiyMode);
+    expect(result.getSecurityMode()).isEqualTo(securityMode);
   }
 }

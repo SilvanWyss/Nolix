@@ -27,8 +27,8 @@ final class CssRuleTest extends StandardTest {
     expect(result.getSelector()).isEqualTo("#my_id div");
 
     // Verifies the properties of the result.
-    final var proeprties = result.getProperties();
-    expect(proeprties).contains(property1);
-    expect(proeprties).contains(property2);
+    final var properties = result.getProperties();
+    expect(properties).contains(property1);
+    expect(properties).contains(property2);
   }
 }

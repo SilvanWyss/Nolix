@@ -13,7 +13,7 @@ import ch.nolix.baseapi.environment.nolixenvironment.NolixDirectoryAndFileCatalo
  * @author Silvan Wyss
  */
 public final class LicenseEnvironment {
-  public static final String LICENCSE_FILE_EXTENSION = "license";
+  public static final String LICENSE_FILE_EXTENSION = "license";
 
   /**
    * Prevents that an instance of the {@link LicenseEnvironment} can be created.

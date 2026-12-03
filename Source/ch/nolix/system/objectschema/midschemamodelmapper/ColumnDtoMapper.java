@@ -22,8 +22,8 @@ public final class ColumnDtoMapper implements IColumnDtoMapper {
     final var fieldType = column.getFieldType();
     final var dataType = column.getDataType();
     final var referenceableTableIds = column.getStoredReferenceableTables().to(ITable::getId);
-    final var backReferencebleColumnIds = column.getStoredBackReferenceableColumns().to(IColumn::getId);
+    final var backReferenceableColumnIds = column.getStoredBackReferenceableColumns().to(IColumn::getId);
 
-    return new ColumnDto(id, name, fieldType, dataType, referenceableTableIds, backReferencebleColumnIds);
+    return new ColumnDto(id, name, fieldType, dataType, referenceableTableIds, backReferenceableColumnIds);
   }
 }

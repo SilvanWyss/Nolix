@@ -431,11 +431,11 @@ public final class X11ColorCatalog {
 
   public static final Color LIGHT_PINK = Color.fromLong(LIGHT_PINK_INT);
 
-  public static final int LIHGT_SALMON_INT = 0xFFA07A;
+  public static final int LIGHT_SALMON_INT = 0xFFA07A;
 
-  public static final String LIHGT_SALMON_STRING = "LightSalmon";
+  public static final String LIGHT_SALMON_STRING = "LightSalmon";
 
-  public static final Color LIHGT_SALMON = Color.fromLong(LIHGT_SALMON_INT);
+  public static final Color LIGHT_SALMON = Color.fromLong(LIGHT_SALMON_INT);
 
   public static final int LIGHT_SEA_GREEN_INT = 0x20B2AA;
 

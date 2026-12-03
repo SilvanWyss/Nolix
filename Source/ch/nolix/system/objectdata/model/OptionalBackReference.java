@@ -39,15 +39,15 @@ implements IOptionalBackReference<E> {
 
   /**
    * Creates a new {@link OptionalBackReference} with the given
-   * backReferenceableTableNamese and backReferencedFieldName.
+   * backReferenceableTableNames and backReferencedFieldName.
    * 
-   * @param backReferenceableTableNamese
+   * @param backReferenceableTableNames
    * @param backReferencedFieldName
    */
   private OptionalBackReference(
-    final ExtendedIterable<String> backReferenceableTableNamese,
+    final ExtendedIterable<String> backReferenceableTableNames,
     final String backReferencedFieldName) {
-    super(backReferenceableTableNamese, backReferencedFieldName);
+    super(backReferenceableTableNames, backReferencedFieldName);
   }
 
   /**

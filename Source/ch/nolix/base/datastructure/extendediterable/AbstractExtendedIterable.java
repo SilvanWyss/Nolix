@@ -649,8 +649,8 @@ implements ExtendedIterable<E> {
     // Declares max.
     E max = null;
 
-    // Declares comparebleOfMax.
-    C comparebleOfMax = null;
+    // Declares comparableOfMax.
+    C comparableOfMax = null;
 
     // Iterates the current Container.
     for (final var e : this) {
@@ -659,13 +659,13 @@ implements ExtendedIterable<E> {
         // Gets the Comparable of the current element.
         final var comparable = comparableMapper.apply(e);
 
-        // Handles the case that max is null or the Comparable of the current element is bigger than comparebleOfMax.
-        if (max == null || comparable.compareTo(comparebleOfMax) > 0) {
+        // Handles the case that max is null or the Comparable of the current element is bigger than comparableOfMax.
+        if (max == null || comparable.compareTo(comparableOfMax) > 0) {
           // Sets max as the the current element.
           max = e;
 
-          // Sets comparebleOfMax as the Comparable of the current element.
-          comparebleOfMax = comparable;
+          // Sets comparableOfMax as the Comparable of the current element.
+          comparableOfMax = comparable;
         }
       }
     }
@@ -693,8 +693,8 @@ implements ExtendedIterable<E> {
     // Declares min.
     E min = null;
 
-    // Declares comparebleOfMin.
-    C comparebleOfMin = null;
+    // Declares comparableOfMin.
+    C comparableOfMin = null;
 
     // Iterates the current Container.
     for (final var e : this) {
@@ -703,13 +703,13 @@ implements ExtendedIterable<E> {
         // Gets the Comparable of the current element.
         final var comparable = comparableMapper.apply(e);
 
-        // Handles the case that min is null or the Comparable of the current element is smaller than comparebleOfMin.
-        if (min == null || comparable.compareTo(comparebleOfMin) < 0) {
+        // Handles the case that min is null or the Comparable of the current element is smaller than comparableOfMin.
+        if (min == null || comparable.compareTo(comparableOfMin) < 0) {
           // Sets min as the the current element.
           min = e;
 
-          // Sets comparebleOfMin as the Comparable of the current element.
-          comparebleOfMin = comparable;
+          // Sets comparableOfMin as the Comparable of the current element.
+          comparableOfMin = comparable;
         }
       }
     }
@@ -1379,7 +1379,7 @@ implements ExtendedIterable<E> {
 
         // Handles the case that the current element is not null.
       } else {
-        // Adds the Numebr the given numberMapper maps from the current element.
+        // Adds the number the given numberMapper maps from the current element.
         numbers.addAtEnd(numberMapper.apply(e));
       }
     }

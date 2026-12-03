@@ -71,7 +71,7 @@ final class SelectingStyleTest extends StandardTest {
   }
 
   @Test
-  void testCase_selects_whenHasSelectorTypeAndTheGivenElementIsOfAntoherType() {
+  void testCase_selects_whenHasSelectorTypeAndTheGivenElementIsOfAnotherType() {
     // setup mockStylableElement
     final var mockStylableElement = new MockStylableElement();
 

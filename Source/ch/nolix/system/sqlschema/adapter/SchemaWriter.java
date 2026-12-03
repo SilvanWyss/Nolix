@@ -31,7 +31,7 @@ public final class SchemaWriter implements ISchemaWriter {
 
   private final SqlCollector sqlCollector = new SqlCollector();
 
-  private final IArrayList<String> addiditionalSqlStatements = ArrayList.createEmpty();
+  private final IArrayList<String> memberAdditionalSqlStatements = ArrayList.createEmpty();
 
   private int saveCount;
 
@@ -69,7 +69,7 @@ public final class SchemaWriter implements ISchemaWriter {
    */
   @Override
   public void addAdditionalSqlStatements(final ExtendedIterable<String> additionalSqlStatements) {
-    addiditionalSqlStatements.addAtEnd(additionalSqlStatements);
+    memberAdditionalSqlStatements.addAtEnd(additionalSqlStatements);
   }
 
   /**
@@ -221,7 +221,7 @@ public final class SchemaWriter implements ISchemaWriter {
   @Override
   public void reset() {
     sqlCollector.clear();
-    addiditionalSqlStatements.clear();
+    memberAdditionalSqlStatements.clear();
   }
 
   /**
@@ -230,7 +230,7 @@ public final class SchemaWriter implements ISchemaWriter {
   @Override
   public void saveChanges() {
     try {
-      sqlCollector.addSqlStatements(addiditionalSqlStatements);
+      sqlCollector.addSqlStatements(memberAdditionalSqlStatements);
       sqlCollector.executeAndClearUsingConnection(sqlConnection);
       saveCount++;
     } finally {

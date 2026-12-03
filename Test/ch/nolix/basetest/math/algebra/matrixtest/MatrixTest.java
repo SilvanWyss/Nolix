@@ -75,7 +75,7 @@ final class MatrixTest extends StandardTest {
   }
 
   @Test
-  void testCase_createIdendityMatrix_with10Rows() {
+  void testCase_createIdentityMatrix_with10Rows() {
     // execute
     final var result = Matrix.createIdentityMatrixWithLength(10);
 
@@ -94,7 +94,7 @@ final class MatrixTest extends StandardTest {
   }
 
   @Test
-  void testCase_createIdendityMatrix_with1Row() {
+  void testCase_createIdentityMatrix_with1Row() {
     // execute
     final var result = Matrix.createIdentityMatrixWithLength(1);
 

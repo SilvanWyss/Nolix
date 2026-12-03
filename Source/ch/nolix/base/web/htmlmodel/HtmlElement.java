@@ -20,7 +20,7 @@ public final class HtmlElement implements IHtmlElement {
 
   private final String innerText;
 
-  private final ExtendedIterable<HtmlAttribute> memmberAttributes;
+  private final ExtendedIterable<HtmlAttribute> memberAttributes;
 
   private final ExtendedIterable<HtmlElement> childElements;
 
@@ -42,7 +42,7 @@ public final class HtmlElement implements IHtmlElement {
     Validator.assertThat(innerText).thatIsNamed("inner text").isNotNull();
 
     this.type = type;
-    this.memmberAttributes = attributes.to(HtmlAttribute::fromHtmlAttribute);
+    this.memberAttributes = attributes.to(HtmlAttribute::fromHtmlAttribute);
     this.innerText = innerText;
     this.childElements = childElements.to(HtmlElement::fromHtmlElement);
   }
@@ -251,7 +251,7 @@ public final class HtmlElement implements IHtmlElement {
    */
   @Override
   public ExtendedIterable<? extends IHtmlAttribute> getAttributes() {
-    return memmberAttributes;
+    return memberAttributes;
   }
 
   /**

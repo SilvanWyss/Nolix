@@ -35,7 +35,7 @@ final class LinkedListTest extends ExtendedIterableTest {
   }
 
   @Test
-  void testCase_addAtBegin_forArray_whenContainsSeveralElementsAndServeralElementsAreGiven() {
+  void testCase_addAtBegin_forArray_whenContainsSeveralElementsAndSeveralElementsAreGiven() {
     // setup
     final var antelope = "antelope";
     final var baboon = "baboon";
@@ -142,7 +142,7 @@ final class LinkedListTest extends ExtendedIterableTest {
   }
 
   @Test
-  void testCase_addAtBegin_whenContainsSeveralElementsAndServeralElementsAreGiven() {
+  void testCase_addAtBegin_whenContainsSeveralElementsAndSeveralElementsAreGiven() {
     // setup
     final var antelope = "antelope";
     final var baboon = "baboon";

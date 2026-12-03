@@ -237,7 +237,7 @@ final class ColorTest extends StandardTest {
   void testCase_withFloatingPointAlphaValue(
     final String colorAsHexadecimalString,
     final double floatingPointAlphaValue,
-    final String expectedHexadecimaString) {
+    final String expectedHexadecimalString) {
     // setup
     final var testUnit = Color.fromString(colorAsHexadecimalString);
 
@@ -245,7 +245,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.withFloatingPointAlphaValue(floatingPointAlphaValue);
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo(expectedHexadecimaString);
+    expect(result.toHexadecimalString()).isEqualTo(expectedHexadecimalString);
   }
 
   @ParameterizedTest

@@ -136,7 +136,7 @@ public final class PluralPascalCaseVariableNameCatalog {
 
   public static final String DURATIONS = "Durations";
 
-  public static final String DURACTIONS_IN_MILLISECONDS = "DurationsInMilliseconds";
+  public static final String DURATIONS_IN_MILLISECONDS = "DurationsInMilliseconds";
 
   public static final String DURATIONS_IN_SECONDS = "DurationInSeconds";
 

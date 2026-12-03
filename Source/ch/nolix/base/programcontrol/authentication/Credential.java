@@ -1,11 +1,11 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.base.programcontrol.authentification;
+package ch.nolix.base.programcontrol.authentication;
 
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.programcontrol.authentification.ICredential;
+import ch.nolix.baseapi.programcontrol.authentication.ICredential;
 
 /**
  * @author Silvan Wyss

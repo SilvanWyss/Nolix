@@ -94,7 +94,7 @@ final class ArrayListTest extends ExtendedIterableTest {
   }
 
   @Test
-  void testCase_withElemens() {
+  void testCase_withElements_whenGivenArray() {
     // setup
     final var elements = new String[] { "antelope", "baboon", "elephant", "lion", "rhino", "zebra" };
 

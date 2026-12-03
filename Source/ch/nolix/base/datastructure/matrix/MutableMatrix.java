@@ -262,11 +262,11 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   public IMatrix<E> getCopy() {
     final var matrix = new MutableMatrix<E>();
 
-    final var rowCounnt = getRowCount();
+    final var rowCount = getRowCount();
     final var columnCount = getColumnCount();
 
-    matrix.memberElements = new Object[rowCounnt][columnCount];
-    for (var i = 0; i < rowCounnt; i++) {
+    matrix.memberElements = new Object[rowCount][columnCount];
+    for (var i = 0; i < rowCount; i++) {
       matrix.memberElements[i] = Arrays.copyOf(memberElements[i], columnCount);
     }
 

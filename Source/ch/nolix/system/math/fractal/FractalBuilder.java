@@ -24,9 +24,9 @@ public final class FractalBuilder implements IFractalBuilder {
 
   public static final IClosedInterval DEFAULT_IMAGINARY_COMPONENT_INTERVAL = ClosedInterval.withMinAndMax(-1.5, 1.5);
 
-  public static final int DEFAULT_WIDHT_IN_PIXEL = 500;
+  public static final int DEFAULT_WIDTH_IN_PIXEL = 500;
 
-  public static final int DEFAULT_HEIGHT_IN_PIXEL = DEFAULT_WIDHT_IN_PIXEL;
+  public static final int DEFAULT_HEIGHT_IN_PIXEL = DEFAULT_WIDTH_IN_PIXEL;
 
   public static final Function<IComplexNumber, ISequence<IComplexNumber>> DEFAULT_SEQUENCE_CREATOR = //
   z -> ComplexSequenceDefinedBy1Predecessor.withFirstValueAndNextValueFunction(z, p -> p.getPower2().getSum(z));
@@ -44,7 +44,7 @@ public final class FractalBuilder implements IFractalBuilder {
 
   private IClosedInterval imaginaryComponentInterval = DEFAULT_IMAGINARY_COMPONENT_INTERVAL;
 
-  private int widthInPixel = DEFAULT_WIDHT_IN_PIXEL;
+  private int widthInPixel = DEFAULT_WIDTH_IN_PIXEL;
 
   private int heightInPixel = DEFAULT_HEIGHT_IN_PIXEL;
 

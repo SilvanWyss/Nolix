@@ -53,7 +53,7 @@ public final class LicenseManagerUnit implements ILicenseManagerUnit {
     // Asserts that the given license is not null.
     Validator.assertThat(license).thatIsNamed(LowerCaseVariableNameCatalog.LICENSE).isNotNull();
 
-    // Assets thath the given license is actiaved.
+    // Asserts that the given license is activated.
     LICENSE_VALIDATOR.assertIsActivated(license);
 
     // Handles the case that the current LicenseManager
@@ -155,7 +155,7 @@ public final class LicenseManagerUnit implements ILicenseManagerUnit {
     try {
       return //
       FolderAccessor.forFolderPath(NolixDirectoryAndFileCatalog.NOLIX_CONFIGURATION_FILE_PATH)
-        .readFile(licenseName + "." + LicenseEnvironment.LICENCSE_FILE_EXTENSION);
+        .readFile(licenseName + "." + LicenseEnvironment.LICENSE_FILE_EXTENSION);
     } catch (final Throwable _) { // NOSONAR: All Throwable must be caught.
       throw //
       GeneralException.withErrorMessage(
