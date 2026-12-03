@@ -22,7 +22,7 @@ import ch.nolix.baseapi.math.algebra.IVector;
 public final class Polynom implements IPolynom {
   public static final Polynom EMPTY_POLYNOM = new Polynom();
 
-  public static final String DEFAULT_PARAMTER_SYMBOL = "x";
+  public static final String DEFAULT_PARAMETER_SYMBOL = "x";
 
   private static final BasicCalculator BASIC_CALCULATOR = new BasicCalculator();
 
@@ -213,7 +213,7 @@ public final class Polynom implements IPolynom {
    */
   @Override
   public String toString() {
-    return toString(DEFAULT_PARAMTER_SYMBOL);
+    return toString(DEFAULT_PARAMETER_SYMBOL);
   }
 
   /**

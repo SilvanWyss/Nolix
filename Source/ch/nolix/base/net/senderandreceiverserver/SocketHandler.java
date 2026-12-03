@@ -70,7 +70,7 @@ public final class SocketHandler {
    * @param socket
    * @param socketInputStream
    * @param socketOutputStream
-   * @param firstReveivedLine
+   * @param firstReceivedLine
    * @param socketType
    * @param server
    * @return a new optional backend {@link EndPoint} for the given socket
@@ -80,7 +80,7 @@ public final class SocketHandler {
     final Socket socket,
     final InputStream socketInputStream,
     final OutputStream socketOutputStream,
-    final String firstReveivedLine,
+    final String firstReceivedLine,
     final SocketType socketType,
     final Server server) {
     return switch (socketType) {
@@ -88,10 +88,10 @@ public final class SocketHandler {
         Optional.of(createSocketEndPointWithDefaultTarget(socket, socketInputStream, socketOutputStream));
       case NET_SOCKET_WITH_CUSTOM_TARGET ->
         Optional.of(
-          createSocketEndPointWithCustomTarget(socket, socketInputStream, socketOutputStream, firstReveivedLine));
+          createSocketEndPointWithCustomTarget(socket, socketInputStream, socketOutputStream, firstReceivedLine));
       case HTTP_SOCKET_OR_WEB_SOCKET ->
         createOptionalBackendNetEndPointForSocketAndServerWhenIsHttpSocketOrWebSocket(socket, socketInputStream,
-          socketOutputStream, firstReveivedLine, server);
+          socketOutputStream, firstReceivedLine, server);
     };
   }
 
@@ -111,13 +111,13 @@ public final class SocketHandler {
       return Optional.empty();
     }
 
-    final var firstReveivedLine = INPUT_STREAM_TOOL.readLineFromInputStreamOrNull(socketInputStream.get());
+    final var firstReceivedLine = INPUT_STREAM_TOOL.readLineFromInputStreamOrNull(socketInputStream.get());
 
     Logger.logInfo(
       "The current SocketHandler received the first line from the given socket: "
-      + StringTool.getInSingleQuotes(firstReveivedLine));
+      + StringTool.getInSingleQuotes(firstReceivedLine));
 
-    final var socketType = getSocketTypeFromFirstReceivedLine(firstReveivedLine);
+    final var socketType = getSocketTypeFromFirstReceivedLine(firstReceivedLine);
 
     if (socketType.isEmpty()) {
       return Optional.empty();
@@ -127,7 +127,7 @@ public final class SocketHandler {
       socket,
       socketInputStream.get(),
       socketOutputStream.get(),
-      firstReveivedLine,
+      firstReceivedLine,
       socketType.get(),
       server);
   }
@@ -136,7 +136,7 @@ public final class SocketHandler {
    * @param socket
    * @param socketInputStream
    * @param socketOutputStream
-   * @param firstReveivedLine
+   * @param firstReceivedLine
    * @param server
    * @return a new optional backend {@link EndPoint} for the given socket for the
    *         case that the given socket is an HTTP socket or a web socket
@@ -145,9 +145,9 @@ public final class SocketHandler {
     final Socket socket,
     final InputStream socketInputStream,
     final OutputStream socketOutputStream,
-    final String firstReveivedLine,
+    final String firstReceivedLine,
     final Server server) {
-    final var lines = LinkedList.withElement(firstReveivedLine);
+    final var lines = LinkedList.withElement(firstReceivedLine);
     fillUpLinesIntoListUntilReceivesEmptyLine(lines, socketInputStream);
 
     if (WebSocketHandShakeRequest.canBe(lines)) {
@@ -187,21 +187,21 @@ public final class SocketHandler {
    * @param socket
    * @param socketInputStream
    * @param socketOutputStream
-   * @param firstReveivedLine
+   * @param firstReceivedLine
    * @return a new {@link SocketEndPoint} with the custom target of the given
-   *         firstReveivedLine
+   *         firstReceivedLine
    */
   private static SocketEndPoint createSocketEndPointWithCustomTarget(
     final Socket socket,
     final InputStream socketInputStream,
     final OutputStream socketOutputStream,
-    final String firstReveivedLine) {
+    final String firstReceivedLine) {
     return //
     SocketEndPoint.withSocketAndSocketInputStreamAndSocketOutputStreamAndSlot(
       socket,
       socketInputStream,
       socketOutputStream,
-      ImmutableNode.fromString(firstReveivedLine.substring(1)).getHeader());
+      ImmutableNode.fromString(firstReceivedLine.substring(1)).getHeader());
   }
 
   /**

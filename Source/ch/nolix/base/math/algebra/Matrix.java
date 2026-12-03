@@ -72,7 +72,7 @@ public final class Matrix implements IMatrix { // NOSONAR: A Matrix is a princip
    * @return a new identity {@link Matrix} with the given length
    * @throws RuntimeException if the given length is not positive
    */
-  public static Matrix createIdendityMatrixWithLength(final int length) {
+  public static Matrix createIdentityMatrixWithLength(final int length) {
     final var matrix = new Matrix(length);
     matrix.setDiagonalValuesTo(1.0);
 
@@ -332,8 +332,8 @@ public final class Matrix implements IMatrix { // NOSONAR: A Matrix is a princip
     assertIsQuadratic();
 
     final var matrix = getClone()
-      .appendAtRight(Matrix.createIdendityMatrixWithLength(getRowCount()))
-      .tranformFirstPartToIdentityMatrix();
+      .appendAtRight(Matrix.createIdentityMatrixWithLength(getRowCount()))
+      .transformFirstPartToIdentityMatrix();
 
     if (matrix.getRowCount() < getRowCount()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not regular");
@@ -867,7 +867,7 @@ public final class Matrix implements IMatrix { // NOSONAR: A Matrix is a princip
    * {@inheritDoc}
    */
   @Override
-  public IMatrix tranformFirstPartToIdentityMatrix() {
+  public IMatrix transformFirstPartToIdentityMatrix() {
     final var rowCount = getRowCount();
 
     // Asserts that the current Matrix has not more rows than columns.

@@ -414,7 +414,7 @@ implements IOptionalReference<E> {
   private void setCastedEntity(final E entity) {
     assertCanSetEntity(entity);
 
-    updatePropbableBackReferencingFieldOfEntityForClear(entity);
+    updateProbableBackReferencingFieldOfEntityForClear(entity);
 
     clear();
 
@@ -469,7 +469,7 @@ implements IOptionalReference<E> {
    * 
    * @param entity
    */
-  private void updatePropbableBackReferencingFieldOfEntityForClear(final E entity) {
+  private void updateProbableBackReferencingFieldOfEntityForClear(final E entity) {
     final var pendantReferencingField = getOptionalPendantReferencingFieldToEntity(entity);
 
     if (pendantReferencingField.isPresent()) {

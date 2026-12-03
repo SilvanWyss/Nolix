@@ -386,7 +386,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   private void setCastedEntity(final E entity) {
     REFERENCE_VALIDATOR.assertCanSetEntity(this, entity);
 
-    updatePropableBackReferencingFieldOfEntityForClear(entity);
+    updateProbableBackReferencingFieldOfEntityForClear(entity);
 
     clear();
 
@@ -426,7 +426,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
    * 
    * @param entity
    */
-  private void updatePropableBackReferencingFieldOfEntityForClear(final E entity) {
+  private void updateProbableBackReferencingFieldOfEntityForClear(final E entity) {
     for (final var b : getStoredBaseBackReferencesWhoReferencesBackThis()) {
       if (FIELD_EXAMINER.isForSingleContent(b)) {
         final var pendantReferencingField = getOptionalPendantReferencingFieldToEntity(entity);

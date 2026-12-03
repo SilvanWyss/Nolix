@@ -87,7 +87,7 @@ public final class PerformanceAnalyzerHelper {
 
     for (var runCount = 5; runCount <= maxRunCount; runCount *= 5) {
       final var optionalTimeComplexityInvariant = //
-      getOpionalTimeComplexityInvariantOfActionOnObjectFromObjectSupplierByRunCountAndTimeComplexityFunction(
+      getOptionalTimeComplexityInvariantOfActionOnObjectFromObjectSupplierByRunCountAndTimeComplexityFunction(
         objectSupplier,
         runCount,
         action,
@@ -124,7 +124,7 @@ public final class PerformanceAnalyzerHelper {
    *         measurable, an empty {@link Optional} otherwise
    */
   private static <O> Optional<Double> //
-  getOpionalTimeComplexityInvariantOfActionOnObjectFromObjectSupplierByRunCountAndTimeComplexityFunction(
+  getOptionalTimeComplexityInvariantOfActionOnObjectFromObjectSupplierByRunCountAndTimeComplexityFunction(
     final IntFunction<O> objectSupplier,
     final int runCount,
     final Consumer<O> action,

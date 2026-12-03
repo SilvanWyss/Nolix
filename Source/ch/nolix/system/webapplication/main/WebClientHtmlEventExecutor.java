@@ -48,7 +48,7 @@ public final class WebClientHtmlEventExecutor {
         guiUpdater.run();
         break;
       case REFRESH_COMPONENT:
-        final var controlToUpdate = getStoredControlToUpdateFromTriggeredConntrol(triggeredControl);
+        final var controlToUpdate = getStoredControlToUpdateFromTriggeredControl(triggeredControl);
         controlUpdater.accept(controlToUpdate);
         break;
       default:
@@ -89,7 +89,7 @@ public final class WebClientHtmlEventExecutor {
    * @return the parent component of the given triggeredControl if it has one, the
    *         given triggeredControl otherwise
    */
-  private static Control<?, ?> getStoredControlToUpdateFromTriggeredConntrol(final Control<?, ?> triggeredControl) {
+  private static Control<?, ?> getStoredControlToUpdateFromTriggeredControl(final Control<?, ?> triggeredControl) {
     final var componentContainer = ControlHelper.getOptionalStoredParentComponentOfControl(triggeredControl);
 
     if (componentContainer.isPresent()) {

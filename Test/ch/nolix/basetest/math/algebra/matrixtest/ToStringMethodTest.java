@@ -23,7 +23,7 @@ final class ToStringMethodTest extends StandardTest {
   })
   void testCase_toString_whenIsIdentityMatrix(final int size, final String expectedResult) {
     // setup
-    final var testUnit = Matrix.createIdendityMatrixWithLength(size);
+    final var testUnit = Matrix.createIdentityMatrixWithLength(size);
 
     // execute
     final var result = testUnit.toString();

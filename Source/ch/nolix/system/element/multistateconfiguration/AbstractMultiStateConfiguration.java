@@ -233,7 +233,7 @@ implements MultiStateConfiguration<C, S> {
 
     abstractProperties = properties;
 
-    setItselsAsParentToProperties();
+    setItselfAsParentToProperties();
   }
 
   /**
@@ -330,7 +330,7 @@ implements MultiStateConfiguration<C, S> {
    * Sets the current {@link AbstractMultiStateConfiguration} as parent to its
    * properties.
    */
-  private void setItselsAsParentToProperties() {
+  private void setItselfAsParentToProperties() {
     for (final var p : getStoredProperties()) {
       p.setParent(this);
     }

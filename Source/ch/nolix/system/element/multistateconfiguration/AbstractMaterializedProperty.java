@@ -293,9 +293,9 @@ implements MaterializedProperty<S, V> {
    */
   private void setFrom(final AbstractMaterializedProperty<S, V> materializedProperty) {
     for (var i = 0; i < stateProperties.length; i++) {
-      final var assignemntType = materializedProperty.stateProperties[i].getAssignmentType();
+      final var assignmentType = materializedProperty.stateProperties[i].getAssignmentType();
 
-      switch (assignemntType) {
+      switch (assignmentType) {
         case STORING_VALUE:
           stateProperties[i].setValue(materializedProperty.stateProperties[i].getValue());
           break;
@@ -306,7 +306,7 @@ implements MaterializedProperty<S, V> {
           stateProperties[i].setForwarding();
           break;
         default:
-          throw InvalidArgumentException.forArgument(assignemntType);
+          throw InvalidArgumentException.forArgument(assignmentType);
       }
     }
   }

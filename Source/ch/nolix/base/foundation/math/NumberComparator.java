@@ -3,7 +3,7 @@
  */
 package ch.nolix.base.foundation.math;
 
-import ch.nolix.baseapi.math.number.ComparsionThresholdCatalog;
+import ch.nolix.baseapi.math.number.ComparisonThresholdCatalog;
 
 /**
  * @author Silvan Wyss
@@ -22,10 +22,10 @@ public final class NumberComparator {
    */
   public static boolean areEqual(final double value1, final double value2) {
     if (value1 < value2) {
-      return (value2 - value1) < ComparsionThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+      return (value2 - value1) < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
     }
 
-    return (value1 - value2) < ComparsionThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+    return (value1 - value2) < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
   }
 
   /**
@@ -34,8 +34,8 @@ public final class NumberComparator {
    */
   public static boolean isOne(final double value) {
     return //
-    value > 1 - ComparsionThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD
-    && value < 1 + ComparsionThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+    value > 1 - ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD
+    && value < 1 + ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
   }
 
   /**
@@ -44,7 +44,7 @@ public final class NumberComparator {
    */
   public static boolean isZero(final double value) {
     return //
-    value > -ComparsionThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD
-    && value < ComparsionThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
+    value > -ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD
+    && value < ComparisonThresholdCatalog.COMMON_DOUBLE_COMPARSION_THRESHOLD;
   }
 }

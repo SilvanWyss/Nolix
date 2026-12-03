@@ -11,7 +11,7 @@ public final class GeneralException extends RuntimeException {
    * @param errorMessage
    */
   private GeneralException(final String errorMessage) {
-    super(getValidErroMessageOfErrorMessage(errorMessage));
+    super(getValidErrorMessageOfErrorMessage(errorMessage));
   }
 
   /**
@@ -27,7 +27,7 @@ public final class GeneralException extends RuntimeException {
    * @return a valid error message of the given errorMessage
    * @throws RuntimeException if the given errorMessage is null or blank
    */
-  private static String getValidErroMessageOfErrorMessage(final String errorMessage) {
+  private static String getValidErrorMessageOfErrorMessage(final String errorMessage) {
     if (errorMessage == null) {
       throw new IllegalArgumentException("The given error message is null.");
     }

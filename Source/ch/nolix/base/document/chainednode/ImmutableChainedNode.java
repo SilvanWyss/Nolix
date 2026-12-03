@@ -651,7 +651,7 @@ implements ChainedNode {
    * @param startIndex
    * @return the index after the mapped part of the given string
    */
-  private int mapChildNodesAndPotentialNextNodeFromStingAndStartIndexAndGetNextIndex(
+  private int mapChildNodesAndPotentialNextNodeFromStringAndStartIndexAndGetNextIndex(
     final String string,
     final int startIndex) {
     var nextIndex = startIndex;
@@ -752,7 +752,7 @@ implements ChainedNode {
       case MAP_NEXT_NODE ->
         mapNextNodeFromStringAndStartIndexAndGetNextIndex(string, nextIndex);
       case MAP_CHILD_NODES_AND_POTENTIAL_NEXT_NODE ->
-        mapChildNodesAndPotentialNextNodeFromStingAndStartIndexAndGetNextIndex(string, nextIndex);
+        mapChildNodesAndPotentialNextNodeFromStringAndStartIndexAndGetNextIndex(string, nextIndex);
     };
   }
 

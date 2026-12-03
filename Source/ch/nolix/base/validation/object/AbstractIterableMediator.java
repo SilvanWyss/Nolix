@@ -369,7 +369,7 @@ implements IterableMediator<E> {
     isNotNull();
 
     final var argument = getStoredArgument();
-    var oneBasedndex = 1;
+    var oneBasedIndex = 1;
 
     for (final var e : argument) {
       if (e == null) {
@@ -377,10 +377,10 @@ implements IterableMediator<E> {
         InvalidArgumentException.forArgumentAndArgumentNameAndErrorPredicate(
           argument,
           getArgumentName(),
-          "contains a null element at the " + oneBasedndex + "th one-based index.");
+          "contains a null element at the " + oneBasedIndex + "th one-based index.");
       }
 
-      oneBasedndex++;
+      oneBasedIndex++;
     }
   }
 }

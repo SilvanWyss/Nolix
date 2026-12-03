@@ -33,7 +33,7 @@ implements IExtendedThrownExceptionMediator {
    * @return a new {@link ExtendedThrownExceptionMediator} for the given exception
    * @throws RuntimeException if the given exception is null
    */
-  public static ExtendedThrownExceptionMediator forExcetpion(final Throwable exception) {
+  public static ExtendedThrownExceptionMediator forException(final Throwable exception) {
     return new ExtendedThrownExceptionMediator(exception);
   }
 
@@ -64,6 +64,6 @@ implements IExtendedThrownExceptionMediator {
         + " was thrown.");
     }
 
-    return ThrownExceptionMediator.forExcetpion(getException());
+    return ThrownExceptionMediator.forException(getException());
   }
 }

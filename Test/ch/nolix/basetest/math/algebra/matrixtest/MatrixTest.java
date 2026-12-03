@@ -77,7 +77,7 @@ final class MatrixTest extends StandardTest {
   @Test
   void testCase_createIdendityMatrix_with10Rows() {
     // execute
-    final var result = Matrix.createIdendityMatrixWithLength(10);
+    final var result = Matrix.createIdentityMatrixWithLength(10);
 
     // verify
     expect(result.getRowCount()).isEqualTo(10);
@@ -96,7 +96,7 @@ final class MatrixTest extends StandardTest {
   @Test
   void testCase_createIdendityMatrix_with1Row() {
     // execute
-    final var result = Matrix.createIdendityMatrixWithLength(1);
+    final var result = Matrix.createIdentityMatrixWithLength(1);
 
     // verify
     expect(result.getRowCount()).isEqualTo(1);
@@ -171,7 +171,7 @@ final class MatrixTest extends StandardTest {
     // test loop
     for (var k = 1; k <= n; k++) {
       // setup
-      final var testUnit = Matrix.createIdendityMatrixWithLength(k);
+      final var testUnit = Matrix.createIdentityMatrixWithLength(k);
 
       // execute
       final var result = testUnit.getRank();
@@ -220,7 +220,7 @@ final class MatrixTest extends StandardTest {
     // test loop
     for (var k = 1; k <= n; k++) {
       // setup
-      final var testUnit = Matrix.createIdendityMatrixWithLength(k);
+      final var testUnit = Matrix.createIdentityMatrixWithLength(k);
 
       // execute
       final var result = testUnit.getTrace();

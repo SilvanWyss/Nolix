@@ -37,7 +37,7 @@ public final class ThrownExceptionMediator extends AbstractThrownExceptionMediat
    * @return a new {@link ThrownExceptionMediator} for the given exception
    * @throws RuntimeException if the given exception is null
    */
-  public static ThrownExceptionMediator forExcetpion(final Throwable exception) {
+  public static ThrownExceptionMediator forException(final Throwable exception) {
     return new ThrownExceptionMediator(exception);
   }
 

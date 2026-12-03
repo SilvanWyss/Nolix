@@ -293,7 +293,7 @@ public interface IMatrix { // NOSONAR: A IMatrix is a principal object thus it h
    * @throws RuntimeException if the current {@link IMatrix} has linear depending
    *                          rows
    */
-  IMatrix tranformFirstPartToIdentityMatrix();
+  IMatrix transformFirstPartToIdentityMatrix();
 
   /**
    * Transforms the current {@link IMatrix} to an equivalent upper left matrix.
