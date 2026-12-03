@@ -6,6 +6,7 @@ package ch.nolix.base.net.clientserver;
 import ch.nolix.base.environment.localcomputer.LocalComputer;
 import ch.nolix.base.net.target.ServerTarget;
 import ch.nolix.baseapi.net.clientserver.Application;
+import ch.nolix.baseapi.net.clientserver.BackendClient;
 import ch.nolix.baseapi.net.netattribute.HostHolder;
 import ch.nolix.baseapi.net.netattribute.PortHolder;
 import ch.nolix.baseapi.net.netcatalog.PortCatalog;
@@ -13,18 +14,15 @@ import ch.nolix.baseapi.net.netproperty.SecurityMode;
 import ch.nolix.baseapi.net.target.IServerTarget;
 
 /**
- * A {@link Server} is a {@link AbstractServer} that listens to net
- * {@link AbstractClient}s on a specific port.
+ * A {@link Server} listens to {@link BackendClient}s on a specific port.
  * 
  * @author Silvan Wyss
  */
 public final class Server extends AbstractServer<Server> implements HostHolder, PortHolder {
-  private static final SecurityMode SECURITY_MODE_FOR_CONNECTIONS = SecurityMode.NONE;
-
   private final ch.nolix.base.net.executoranddataproviderserver.Server internalServer;
 
   /**
-   * Creates a new {@link Server} that will listen to net {@link AbstractClient}s
+   * Creates a new {@link Server} that will listen to net {@link BackendClient}s
    * on the given port.
    * 
    * @param port
@@ -41,16 +39,16 @@ public final class Server extends AbstractServer<Server> implements HostHolder, 
   }
 
   /**
-   * @return a new {@link Server} that will listen to net {@link AbstractClient}s
+   * @return a new {@link Server} that will listen to net {@link BackendClient}s
    *         on the HTTP port (80)
    */
   public static Server forHttpPort() {
-    return forPort(PortCatalog.HTTP);
+    return new Server(PortCatalog.HTTP);
   }
 
   /**
    * @param port
-   * @return a new {@link Server} that will listen to net {@link AbstractClient}s
+   * @return a new {@link Server} that will listen to net {@link BackendClient}s
    *         on the given port
    * @throws RuntimeException if the given port is not in [0, 65535]
    */
@@ -83,15 +81,11 @@ public final class Server extends AbstractServer<Server> implements HostHolder, 
   }
 
   /**
-   * @return the current {@link Server} as {@link IServerTarget}
+   * {@inheritDoc}
    */
   @Override
   public IServerTarget toTarget() {
-    return //
-    ServerTarget.forHostAndPortAndSecurityModeForConnections(
-      getHost(),
-      getPort(),
-      SECURITY_MODE_FOR_CONNECTIONS);
+    return ServerTarget.forHostAndPortAndSecurityModeForConnections(getHost(), getPort(), getSecurityMode());
   }
 
   /**
@@ -107,7 +101,10 @@ public final class Server extends AbstractServer<Server> implements HostHolder, 
    */
   @Override
   protected void noteAddedApplication(final Application<?, ?> application) {
-    internalServer.addSlot(ServerSlot.withNameAndParentServer(application.getUrlName(), this));
+    final var name = application.getUrlName();
+    final var slot = ServerSlot.withNameAndParentServer(name, this);
+
+    internalServer.addSlot(slot);
   }
 
   /**
@@ -115,10 +112,10 @@ public final class Server extends AbstractServer<Server> implements HostHolder, 
    */
   @Override
   protected void noteAddedDefaultApplication(final AbstractApplication<?, ?> defaultApplication) {
-    final var executorAndDataProviderSlot = //
-    ServerSlot.withNameAndParentServer(defaultApplication.getUrlName(), this);
+    final var name = defaultApplication.getUrlName();
+    final var defaultSlot = ServerSlot.withNameAndParentServer(name, this);
 
-    internalServer.addDefaultSlot(executorAndDataProviderSlot);
+    internalServer.addDefaultSlot(defaultSlot);
   }
 
   /**
@@ -126,6 +123,8 @@ public final class Server extends AbstractServer<Server> implements HostHolder, 
    */
   @Override
   protected void noteRemovedApplication(final Application<?, ?> application) {
-    internalServer.removeSlotByName(application.getUrlName());
+    final var name = application.getUrlName();
+
+    internalServer.removeSlotByName(name);
   }
 }
