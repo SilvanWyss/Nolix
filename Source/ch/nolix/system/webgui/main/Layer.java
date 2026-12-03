@@ -366,8 +366,9 @@ implements ILayer {
   }
 
   /**
-   * Removes the role of the current {@link Layer}.
+   * {@inheritDoc}
    */
+  @Override
   public void removeRole() {
     memberRole.clear();
   }
@@ -383,11 +384,9 @@ implements ILayer {
   }
 
   /**
-   * Sets the given background to the current {@link Layer}.
-   * 
-   * @param background
-   * @return the current {@link Layer}
+   * {@inheritDoc}
    */
+  @Override
   public Layer setBackground(final IBackground background) {
     this.background.setValue(background);
 

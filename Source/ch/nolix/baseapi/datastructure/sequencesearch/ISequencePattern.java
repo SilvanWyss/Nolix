@@ -6,6 +6,7 @@ package ch.nolix.baseapi.datastructure.sequencesearch;
 import java.util.function.Predicate;
 
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
+import ch.nolix.baseapi.datastructure.list.ILinkedList;
 
 /**
  * A {@link ISequencePattern} is a pattern for sequences.
@@ -37,6 +38,19 @@ public interface ISequencePattern<E> {
    *         {@link ISequencePattern}
    */
   ExtendedIterable<? extends ExtendedIterable<E>> getMatchingSequencesFrom(ExtendedIterable<E> container);
+
+  /**
+   * @return the number of elements of the sequences of the current
+   *         {@link ISequencePattern}
+   */
+  int getSize();
+
+  /**
+   * @param list
+   * @return true if the current {@link ISequencePattern} matches the given list,
+   *         false otherwise
+   */
+  boolean matches(ILinkedList<E> list);
 
   /**
    * @return a new {@link ISequencePattern} from the current

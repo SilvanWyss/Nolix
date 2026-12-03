@@ -5,15 +5,17 @@ package ch.nolix.base.net.clientserver;
 
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.net.clientserver.BackendClient;
+import ch.nolix.baseapi.net.clientserver.Session;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of the {@link AbstractBackendClient}s of a
+ * @param <C> the type of the {@link BackendClient}s of a
  *            {@link StandardApplication}
  * @param <S> the type of the application service of a
  *            {@link StandardApplication}
  */
-public final class StandardApplication<C extends AbstractBackendClient<C, S>, S> extends AbstractApplication<C, S> {
+public final class StandardApplication<C extends BackendClient<C, S>, S> extends AbstractApplication<C, S> {
   private final String name;
 
   private final Class<?> initialSessionClass;
@@ -28,7 +30,7 @@ public final class StandardApplication<C extends AbstractBackendClient<C, S>, S>
    * @param <T>                 the type of the initial sessions of the new
    *                            {@link StandardApplication}
    */
-  private <T extends AbstractSession<C, S>> StandardApplication(
+  private <T extends Session<C, S>> StandardApplication(
     final String name,
     final S applicationService,
     final Class<T> initialSessionClass) {
@@ -45,15 +47,15 @@ public final class StandardApplication<C extends AbstractBackendClient<C, S>, S>
    * @param applicationName
    * @param applicationService
    * @param initialSessionClass
-   * @param <C2>                the type of the {@link AbstractBackendClient}s of
-   *                            the created {@link StandardApplication}
+   * @param <C2>                the type of the {@link BackendClient}s of the
+   *                            created {@link StandardApplication}
    * @param <T>                 the type of the initial sessions of the created
    *                            {@link StandardApplication}
    * @param <S2>                the type of the given applicationService
    * @return a new {@link StandardApplication} with the given applicationName,
    *         applicationService and initialSessionClass
    */
-  public static <C2 extends AbstractBackendClient<C2, S2>, T extends AbstractSession<C2, S2>, S2> //
+  public static <C2 extends BackendClient<C2, S2>, T extends Session<C2, S2>, S2> //
   StandardApplication<C2, S2> //
   withNameAndApplicationServiceAndInitialSessionClass(
     final String applicationName,

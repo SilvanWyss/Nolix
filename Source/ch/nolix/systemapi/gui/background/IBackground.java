@@ -47,6 +47,28 @@ public interface IBackground extends Element {
   BackgroundType getType();
 
   /**
+   * @return true if the current {@link IBackground} is a color, false otherwise
+   */
+  boolean isColor();
+
+  /**
+   * @return true if the current {@link IBackground} is a color gradient, false
+   *         otherwise
+   */
+  boolean isColorGradient();
+
+  /**
+   * @return true if the current {@link IBackground} is an image, false otherwise
+   */
+  boolean isImage();
+
+  /**
+   * @return true if the current {@link IBackground} is transparent, false
+   *         otherwise
+   */
+  boolean isTransparent();
+
+  /**
    * @return the CSS properties that represent the current {@link IBackground}
    */
   ExtendedIterable<ICssProperty> toCssProperties();

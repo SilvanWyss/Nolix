@@ -19,7 +19,6 @@ import ch.nolix.baseapi.datastructure.matrix.IMatrix;
 import ch.nolix.baseapi.datastructure.matrix.IMatrixColumn;
 import ch.nolix.baseapi.datastructure.matrix.IMatrixRow;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EmptyArgumentException;
-import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 import ch.nolix.baseapi.foundation.marker.Marker;
 import ch.nolix.baseapi.generalcatalog.textcatalog.CharacterCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
@@ -65,24 +64,11 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * Adds a new column to the current {@link MutableMatrix} with the given
-   * elements. The complexity of this implementation is O(m + n) if:
-   * 
-   * -The current {@link MutableMatrix} contains m elements.
-   * 
-   * -n elements are given.
-   * 
-   * @param elements
-   * @return the current {@link MutableMatrix}
-   * @throws RuntimeException         if the given elements is null
-   * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException if the current {@link MutableMatrix} is not
-   *                                  empty or not as many elements are given as
-   *                                  the number of rows of the current
-   *                                  {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   @SuppressWarnings("unchecked")
-  public MutableMatrix<E> addColumn(final E... elements) {
+  public IMatrix<E> addColumn(final E... elements) {
     // Collects allElements.
     final var elementContainer = ExtendedIterableView.forArray(elements);
 
@@ -91,20 +77,10 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * Adds a new column to the current {@link MutableMatrix} with the given
-   * elements. The complexity of this implementation is O(m + n) if: -The current
-   * {@link MutableMatrix} contains m elements. -n elements are given.
-   * 
-   * @param elements
-   * @return the current {@link MutableMatrix}
-   * @throws RuntimeException         if the given elements is null
-   * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException if the current {@link MutableMatrix} is not
-   *                                  empty and if not as many elements are given
-   *                                  as the number of rows of the current
-   *                                  {@link MutableMatrix}
+   * {@inheritDoc}
    */
-  public MutableMatrix<E> addColumn(final Iterable<E> elements) {
+  @Override
+  public IMatrix<E> addColumn(final Iterable<E> elements) {
     // Asserts that the given elements are not null.
     Validator.assertThatTheElements(elements).areNotNull();
 
@@ -151,21 +127,11 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * Adds a new row to the current {@link MutableMatrix} with the given elements.
-   * The complexity of this implementation is O(m + n) if: -The current
-   * {@link MutableMatrix} contains m rows. -n elements are given.
-   * 
-   * @param elements
-   * @return the current {@link MutableMatrix}
-   * @throws RuntimeException         if the given elements is null
-   * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException the current {@link MutableMatrix} is not
-   *                                  empty and if not as many elements are given
-   *                                  as the number of columns of the current
-   *                                  {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   @SuppressWarnings("unchecked")
-  public MutableMatrix<E> addRow(final E... elements) {
+  public IMatrix<E> addRow(final E... elements) {
     // Creates elementsContainerView.
     final var elementsContainerView = ExtendedIterableView.forArray(elements);
 
@@ -174,20 +140,10 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * Adds a new row to the current {@link MutableMatrix} with the given elements.
-   * The complexity of this implementation is O(m + n) if: -The current
-   * {@link MutableMatrix} contains m rows. -n elements are given.
-   * 
-   * @param elements
-   * @return the current {@link MutableMatrix}
-   * @throws RuntimeException         if the given elements is null
-   * @throws RuntimeException         if one of the given elements is null
-   * @throws UnequalArgumentException the current {@link MutableMatrix} is not
-   *                                  empty and if not as many elements are given
-   *                                  as the number of columns of the current
-   *                                  {@link MutableMatrix}
+   * {@inheritDoc}
    */
-  public MutableMatrix<E> addRow(final Iterable<E> elements) {
+  @Override
+  public IMatrix<E> addRow(final Iterable<E> elements) {
     // Asserts that the given elements are not null.
     Validator.assertThatTheElements(elements).areNotNull();
 
@@ -244,13 +200,9 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * @param oneBasedColumnIndex
-   * @return the column of the current {@link MutableMatrix} at the given
-   *         oneBasedColumnIndex
-   * @throws RuntimeException if the given oneBasedColumnIndex is not positive or
-   *                          bigger than the number of the columns of the current
-   *                          {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   public IMatrixColumn<E> getColumn(final int oneBasedColumnIndex) {
     return MatrixColumn.forMatrixAndOneBasedColumnIndex(this, oneBasedColumnIndex);
   }
@@ -272,13 +224,9 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * @param index
-   * @return the index of the column of the element of the current
-   *         {@link MutableMatrix} at the given index
-   * @throws RuntimeException if the given index is not positive
-   * @throws RuntimeException if the given index is bigger than the number of
-   *                          elements of the current {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   public int getColumnIndexOf(final int index) {
     // Asserts that the current matrix contains an element at the given index.
     assertContainsAt(index);
@@ -308,13 +256,10 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * The time complexity of this implementation is O(m * n) if: -This matrix
-   * contains m rows. -This matrix contains n columns.
-   * 
-   * @return a new {@link MutableMatrix} with the elements of the current
-   *         {@link MutableMatrix}
+   * {@inheritDoc}
    */
-  public MutableMatrix<E> getCopy() {
+  @Override
+  public IMatrix<E> getCopy() {
     final var matrix = new MutableMatrix<E>();
 
     final var rowCounnt = getRowCount();
@@ -339,17 +284,9 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * @param rowIndex
-   * @param columnIndex
-   * @return the index of the element of the current {@link MutableMatrix} at the
-   *         given row index and column index
-   * @throws RuntimeException if the given row index is not positive
-   * @throws RuntimeException if the given row index is bigger than the number of
-   *                          rows of the current {@link MutableMatrix}
-   * @throws RuntimeException if the given column index is not positive
-   * @throws RuntimeException if the given column index is bigger than the number
-   *                          of columns of the current {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   public int getIndexOf(final int rowIndex, final int columnIndex) {
     // Asserts that the current matrix contains an element
     // at the given row index and the given column index.
@@ -359,13 +296,9 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * @param oneBasedRowIndex
-   * @return the row of the current {@link MutableMatrix} at the given
-   *         oneBasedRowIndex
-   * @throws RuntimeException if the given oneBasedRowIndex is not positive or
-   *                          bigger than the number of rows of the current
-   *                          {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   public IMatrixRow<E> getRow(final int oneBasedRowIndex) {
     return MatrixRow.forMatrixAndOneBasedRowIndex(this, oneBasedRowIndex);
   }
@@ -387,13 +320,9 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * @param index
-   * @return the index of the row of the element of the current
-   *         {@link MutableMatrix} at the given index
-   * @throws RuntimeException if the given index is not positive
-   * @throws RuntimeException if the given index is bigger than the number of
-   *                          elements of the current {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   public int getRowIndexOf(final int index) {
     // Asserts that the current matrix contains an element at the given index.
     assertContainsAt(index);
@@ -467,16 +396,9 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * Sets the given element to the current {@link MutableMatrix} at the given
-   * index. The complexity of this implementation is O(1).
-   * 
-   * @param index
-   * @param element
-   * @throws RuntimeException if the given index is not positive
-   * @throws RuntimeException if the given index is bigger than the number of
-   *                          elements of the current {@link MutableMatrix}
-   * @throws RuntimeException if the given element is null
+   * {@inheritDoc}
    */
+  @Override
   public void setAt(final int index, final E element) {
     // Asserts that the given element is not null.
     Validator
@@ -525,13 +447,10 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * The time complexity of this implementation is O(n) if the current
-   * {@link MutableMatrix} contains n elements.
-   * 
-   * @return a new left rotated {@link MutableMatrix} of the current
-   *         {@link MutableMatrix}
+   * {@inheritDoc}
    */
-  public MutableMatrix<E> toLeftRotatedMatrix() {
+  @Override
+  public IMatrix<E> toLeftRotatedMatrix() {
     final var leftRotatedMatrix = new MutableMatrix<E>();
     final var leftRotatedMatrixRowCount = getColumnCount();
     final var leftRotatedMatrixColumnCount = getRowCount();
@@ -552,16 +471,11 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * The time complexity of this implementation is O(n) if: -This matrix contains
-   * n elements. -The given transformer has a complexity of O(1).
-   * 
-   * @param transformer
-   * @param <O>         the type of the elements the given transformer returns
-   * @return a new matrix with the elements the given transformer transforms of
-   *         the elements of the current {@link MutableMatrix}
+   * {@inheritDoc}
    */
+  @Override
   @SuppressWarnings("unchecked")
-  public <O> MutableMatrix<O> toMatrix(final Function<E, O> transformer) {
+  public <O> IMatrix<O> toMatrix(final Function<E, O> transformer) {
     // Creates matrix.
     final var matrix = new MutableMatrix<O>();
 
@@ -579,13 +493,10 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * The time complexity of this implementation is O(n) if the current
-   * {@link MutableMatrix} contains n elements.
-   * 
-   * @return a new right rotated {@link MutableMatrix} of the current
-   *         {@link MutableMatrix}
+   * {@inheritDoc}
    */
-  public MutableMatrix<E> toRightRotatedMatrix() {
+  @Override
+  public IMatrix<E> toRightRotatedMatrix() {
     final var rightRotatedMatrix = new MutableMatrix<E>();
     final var rightRotatedMatrixRowCount = getColumnCount();
     final var rightRotatedMatrixColumnCount = getRowCount();

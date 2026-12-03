@@ -66,6 +66,20 @@ public interface IMutableXmlNode extends IXmlNode<IMutableXmlNode> {
   IMutableXmlNode addChildNodes(Iterable<IMutableXmlNode> childNodes);
 
   /**
+   * Removes the attributes of the current {@link IMutableXmlNode}.
+   * 
+   * @return the current {@link IMutableXmlNode}
+   */
+  IMutableXmlNode removeAttributes();
+
+  /**
+   * Removes the child nodes of the current {@link IMutableXmlNode}.
+   * 
+   * @return the current {@link IMutableXmlNode}
+   */
+  IMutableXmlNode removeChildNodes();
+
+  /**
    * Removes the value of the current {@link IMutableXmlNode}.
    */
   void removeValue();

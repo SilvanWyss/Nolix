@@ -25,9 +25,19 @@ extends FluentMutableOptionalNameHolder<N> {
   boolean containsChildNodes();
 
   /**
+   * @return the number of attributes of the current {@link IXmlNode}
+   */
+  int getAttributeCount();
+
+  /**
    * @return the attributes of the current {@link IXmlNode}
    */
   ExtendedIterable<IXmlAttribute> getAttributes();
+
+  /**
+   * @return the number of child nodes of the current {@link IXmlNode}
+   */
+  int getChildNodeCount();
 
   /**
    * @return the child nodes of the current {@link IXmlNode}
@@ -51,4 +61,10 @@ extends FluentMutableOptionalNameHolder<N> {
    * @return true if the current {@link IXmlNode} has a value, false otherwise
    */
   boolean hasValue();
+
+  /**
+   * @return a formatted {@link String} representation of the current
+   *         {@link IXmlNode}
+   */
+  String toFormattedString();
 }

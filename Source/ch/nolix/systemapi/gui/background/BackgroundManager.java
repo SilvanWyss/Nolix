@@ -69,6 +69,14 @@ public interface BackgroundManager<B extends BackgroundManager<B>> {
   void removeBackground();
 
   /**
+   * Sets the given background to the current {@link BackgroundManager}.
+   * 
+   * @param background
+   * @return the current {@link BackgroundManager}
+   */
+  B setBackground(IBackground background);
+
+  /**
    * Sets the given backgroundColor as background to the current
    * {@link BackgroundManager}.
    * 

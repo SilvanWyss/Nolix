@@ -136,19 +136,18 @@ public final class SequencePattern<E> implements ISequencePattern<E> {
   }
 
   /**
-   * @return the number of elements of the sequences of the current
-   *         {@link SequencePattern}
+   * {@inheritDoc}
    */
+  @Override
   public int getSize() {
     return elementConditions.getCount();
   }
 
   /**
-   * @param list
-   * @return true if the current {@link SequencePattern} matches the given list,
-   *         false otherwise
+   * {@inheritDoc}
    */
-  public boolean matches(final LinkedList<E> list) {
+  @Override
+  public boolean matches(final ILinkedList<E> list) {
     // Asserts that the given list has as many elements as the current SequencePattern requires.
     if (list.getCount() != getSize()) {
       return false;

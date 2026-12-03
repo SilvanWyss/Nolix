@@ -355,11 +355,9 @@ implements IWebGui<WebGui> {
   }
 
   /**
-   * Sets the given background to the current {@link WebGui}.
-   * 
-   * @param background
-   * @return the current {@link WebGui}
+   * {@inheritDoc}
    */
+  @Override
   public WebGui setBackground(final IBackground background) {
     this.background.setValue(background);
 

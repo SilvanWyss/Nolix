@@ -41,7 +41,7 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
 
   private static final String JPG_STRING = "JPGString";
 
-  private final MutableMatrix<IColor> pixels;
+  private final IMatrix<IColor> pixels;
 
   @SuppressWarnings("unused")
   private final ValueProxyProperty pixelsExtractor = //
@@ -63,7 +63,7 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
    * 
    * @param pixels
    */
-  private MutableImage(final MutableMatrix<IColor> pixels) {
+  private MutableImage(final IMatrix<IColor> pixels) {
     this.pixels = pixels;
   }
 
@@ -267,7 +267,7 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
    * {@inheritDoc}
    */
   @Override
-  public MutableMatrix<IColor> getPixels() {
+  public IMatrix<IColor> getPixels() {
     return pixels.getCopy();
   }
 
@@ -349,11 +349,9 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
   }
 
   /**
-   * Sets the pixels the given pixelArray specifies to the current
-   * {@link MutableImage}.
-   * 
-   * @param pixelArray
+   * {@inheritDoc}
    */
+  @Override
   public void setPixelArray(final Node<?> pixelArray) {
     final var pixelSpecifications = pixelArray.getStoredChildNodes();
 
@@ -372,10 +370,9 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
   }
 
   /**
-   * Sets the given pixelArray as pixels to the current {@link MutableImage}.
-   * 
-   * @param pixelArray
+   * {@inheritDoc}
    */
+  @Override
   public void setPixelArray(final ExtendedIterable<IColor> pixelArray) {
     Validator.assertThat(pixelArray.getCount()).thatIsNamed("number of pixels").isEqualTo(getPixelCount());
 

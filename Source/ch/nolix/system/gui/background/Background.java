@@ -263,31 +263,33 @@ public final class Background extends AbstractElement implements IBackground {
   }
 
   /**
-   * @return true if the current {@link Background} is a color, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isColor() {
     return color != null;
   }
 
   /**
-   * @return true if the current {@link Background} is a color gradient, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isColorGradient() {
     return colorGradient != null;
   }
 
   /**
-   * @return true if the current {@link Background} is an image, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isImage() {
     return image != null;
   }
 
   /**
-   * @return true if the current {@link Background} is transparent, false
-   *         otherwise
+   * {@inheritDoc}
    */
+  @Override
   public boolean isTransparent() {
     return !isColor() && !isColorGradient() && !isImage();
   }

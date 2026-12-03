@@ -5,10 +5,10 @@ package ch.nolix.system.graphic.image;
 
 import java.awt.image.BufferedImage;
 
-import ch.nolix.base.datastructure.matrix.MutableMatrix;
 import ch.nolix.base.environment.runningjar.RunningJar;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
+import ch.nolix.baseapi.datastructure.matrix.IMatrix;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.system.element.base.AbstractElement;
 import ch.nolix.systemapi.graphic.color.IColor;
@@ -84,7 +84,7 @@ public final class ImmutableImage extends AbstractElement implements Image {
    * @param pixels
    * @return a new {@link ImmutableImage} with the given pixels
    */
-  public static ImmutableImage withPixels(final MutableMatrix<IColor> pixels) {
+  public static ImmutableImage withPixels(final IMatrix<IColor> pixels) {
     return new ImmutableImage(MutableImage.withPixels(pixels));
   }
 
@@ -140,7 +140,7 @@ public final class ImmutableImage extends AbstractElement implements Image {
    * {@inheritDoc}
    */
   @Override
-  public MutableMatrix<IColor> getPixels() {
+  public IMatrix<IColor> getPixels() {
     return internalImage.getPixels();
   }
 

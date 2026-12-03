@@ -72,6 +72,11 @@ StylableElement<ILayer> {
   boolean hasRole();
 
   /**
+   * Removes the role of the current {@link ILayer}.
+   */
+  void removeRole();
+
+  /**
    * Removes the current {@link ILayer} from its GUI.
    */
   void removeSelfFromGui();

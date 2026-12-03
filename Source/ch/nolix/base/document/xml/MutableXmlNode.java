@@ -207,8 +207,9 @@ public final class MutableXmlNode implements IMutableXmlNode {
   }
 
   /**
-   * @return the number of attributes of the current {@link MutableXmlNode}
+   * {@inheritDoc}
    */
+  @Override
   public int getAttributeCount() {
     return memberAttributes.getCount();
   }
@@ -222,8 +223,9 @@ public final class MutableXmlNode implements IMutableXmlNode {
   }
 
   /**
-   * @return the number of child nodes of the current {@link MutableXmlNode}
+   * {@inheritDoc}
    */
+  @Override
   public int getChildNodeCount() {
     return memberChildNodes.getCount();
   }
@@ -283,10 +285,9 @@ public final class MutableXmlNode implements IMutableXmlNode {
   }
 
   /**
-   * Removes the attributes of the current {@link MutableXmlNode}.
-   * 
-   * @return the current {@link MutableXmlNode}
+   * {@inheritDoc}
    */
+  @Override
   public IMutableXmlNode removeAttributes() {
     memberAttributes.clear();
 
@@ -294,10 +295,9 @@ public final class MutableXmlNode implements IMutableXmlNode {
   }
 
   /**
-   * Removes the child nodes of the current {@link MutableXmlNode}.
-   * 
-   * @return the current {@link MutableXmlNode}
+   * {@inheritDoc}
    */
+  @Override
   public IMutableXmlNode removeChildNodes() {
     memberChildNodes.clear();
 
@@ -345,9 +345,9 @@ public final class MutableXmlNode implements IMutableXmlNode {
   }
 
   /**
-   * @return a formatted {@link String} representation of the current
-   *         {@link MutableXmlNode}
+   * {@inheritDoc}
    */
+  @Override
   public String toFormattedString() {
     return toFormattedString(this, 0);
   }

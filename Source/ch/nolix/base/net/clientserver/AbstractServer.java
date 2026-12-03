@@ -14,6 +14,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 import ch.nolix.baseapi.net.clientserver.Application;
 import ch.nolix.baseapi.net.clientserver.BackendClient;
 import ch.nolix.baseapi.net.clientserver.Server;
+import ch.nolix.baseapi.net.clientserver.Session;
 import ch.nolix.baseapi.resourcecontrol.closecontroller.ICloseController;
 
 /**
@@ -45,26 +46,10 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
   }
 
   /**
-   * Adds a new {@link AbstractApplication} with the given instanceName,
-   * initialSessionClass and applicationService to the current
-   * {@link AbstractServer}.
-   * 
-   * @param applicationName
-   * @param initialSessionClass
-   * @param applicationService
-   * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link AbstractBackendClient} of
-   *                            the given initialSessionClass
-   * @param <U>                 the type of the given applicationService
-   * @return the current {@link AbstractServer}
-   * @throws RuntimeException if the given instanceName is null
-   * @throws RuntimeException if the given instanceName is blank
-   * @throws RuntimeException if the current {@link AbstractServer} contains
-   *                          already a {@link AbstractApplication} with the given
-   *                          instanceName
-   * @throws RuntimeException if the given initialSessionClass is null
+   * {@inheritDoc}
    */
-  public final <T extends AbstractSession<C, U>, C extends AbstractBackendClient<C, U>, U> S//
+  @Override
+  public final <T extends Session<C, U>, C extends BackendClient<C, U>, U> S//
   addApplicationWithNameAndInitialSessionClassAndContext(
     final String applicationName,
     final Class<T> initialSessionClass,
@@ -79,23 +64,10 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
   }
 
   /**
-   * Adds a new {@link AbstractApplication} with the given name,
-   * initialSessionClass and a void context to the current {@link AbstractServer}.
-   * 
-   * @param name
-   * @param initialSessionClass
-   * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link AbstractBackendClient} of
-   *                            the given initialSessionClass
-   * @return the current {@link AbstractServer}
-   * @throws RuntimeException if the given name is null
-   * @throws RuntimeException if the given name is blank
-   * @throws RuntimeException if the current {@link AbstractServer} contains
-   *                          already a {@link AbstractApplication} with an
-   *                          instanceName that equals the given name
-   * @throws RuntimeException if the given initialSessionClass is null
+   * {@inheritDoc}
    */
-  public final <T extends AbstractSession<C, Object>, C extends AbstractBackendClient<C, Object>> S //
+  @Override
+  public final <T extends Session<C, Object>, C extends BackendClient<C, Object>> S //
   addApplicationWithNameAndInitialSessionClassAndVoidContext(
     final String name,
     final Class<T> initialSessionClass) {
@@ -126,28 +98,10 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
   }
 
   /**
-   * Adds a new default {@link AbstractApplication} with the given name,
-   * initialSessionClass and applicationService to the current
-   * {@link AbstractServer}.
-   * 
-   * @param name
-   * @param initialSessionClass
-   * @param applicationService
-   * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link AbstractBackendClient} of
-   *                            the given initialSessionClass
-   * @param <U>                 the type of the given applicationService
-   * @return the current {@link AbstractServer}
-   * @throws RuntimeException if the given instanceName is null
-   * @throws RuntimeException if the given instanceName is blank
-   * @throws RuntimeException if the current {@link AbstractServer} contains
-   *                          already a default {@link AbstractApplication}
-   * @throws RuntimeException if the current {@link AbstractServer} contains
-   *                          already a {@link AbstractApplication} with the given
-   *                          instanceName
-   * @throws RuntimeException if the given initialSessionClass is null
+   * {@inheritDoc}
    */
-  public final <T extends AbstractSession<C, U>, C extends AbstractBackendClient<C, U>, U> S //
+  @Override
+  public final <T extends Session<C, U>, C extends BackendClient<C, U>, U> S //
   addDefaultApplicationWithNameAndInitialSessionClassAndContext(
     final String name,
     final Class<T> initialSessionClass,
@@ -162,24 +116,10 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
   }
 
   /**
-   * Adds a new {@link AbstractApplication} with the given name,
-   * initialSessionClass and a void context as default {@link AbstractApplication}
-   * the current {@link AbstractServer}.
-   * 
-   * @param name
-   * @param initialSessionClass
-   * @param <T>                 the type of the given initialSessionClass
-   * @param <C>                 the type of the {@link AbstractBackendClient} of
-   *                            the given initialSessionClass
-   * @return the current {@link AbstractServer}
-   * @throws RuntimeException if the given name is null
-   * @throws RuntimeException if the given name is blank
-   * @throws RuntimeException if the current {@link AbstractServer} contains
-   *                          already a {@link AbstractApplication} with an
-   *                          instanceName that equals the given name
-   * @throws RuntimeException if the given initialSessionClass is null
+   * {@inheritDoc}
    */
-  public final <T extends AbstractSession<C, Object>, C extends AbstractBackendClient<C, Object>> S//
+  @Override
+  public final <T extends Session<C, Object>, C extends BackendClient<C, Object>> S//
   addDefaultApplicationWithNameAndInitialSessionClassAndVoidContext(
     final String name,
     final Class<T> initialSessionClass) {
