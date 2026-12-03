@@ -19,8 +19,7 @@ import ch.nolix.baseapi.sql.model.ISqlRecord;
  */
 public final class SqlConnectionHelper {
   /**
-   * Prevents that an instance of the {@link SqlConnectionHelper} can be
-   * created.
+   * Prevents that an instance of the {@link SqlConnectionHelper} can be created.
    */
   private SqlConnectionHelper() {
   }

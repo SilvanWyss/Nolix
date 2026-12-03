@@ -162,8 +162,8 @@ public final class ControlParent implements IControlParent {
   }
 
   /**
-   * @throws RuntimeException if the current {@link ControlParent} does not
-   *                          belong to a control
+   * @throws RuntimeException if the current {@link ControlParent} does not belong
+   *                          to a control
    */
   private void assertBelongsToControl() {
     if (!belongsToControl()) {
@@ -182,8 +182,7 @@ public final class ControlParent implements IControlParent {
   }
 
   /**
-   * @throws RuntimeException if the current {@link ControlParent} is not a
-   *                          layer
+   * @throws RuntimeException if the current {@link ControlParent} is not a layer
    */
   private void assertIsLayer() {
     if (!isLayer()) {

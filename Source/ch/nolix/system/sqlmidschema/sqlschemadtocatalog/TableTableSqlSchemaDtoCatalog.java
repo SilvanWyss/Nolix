@@ -24,8 +24,8 @@ public final class TableTableSqlSchemaDtoCatalog {
   new TableDto(SchemaTable.TABLE.toString(), ImmutableList.withElements(ID_COLUMN_SQL_DTO, NAME_COLUMN_SQL_DTO));
 
   /**
-   * Prevents that an instance of the {@link TableTableSqlSchemaDtoCatalog} can
-   * be created.
+   * Prevents that an instance of the {@link TableTableSqlSchemaDtoCatalog} can be
+   * created.
    */
   private TableTableSqlSchemaDtoCatalog() {
   }

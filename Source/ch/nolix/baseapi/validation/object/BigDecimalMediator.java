@@ -11,23 +11,21 @@ import java.math.BigDecimal;
 public interface BigDecimalMediator extends ObjectMediator<BigDecimal> {
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link BigDecimalMediator} is null or
-   *                          negative
+   *                          {@link BigDecimalMediator} is null or negative
    */
   void isNotNegative();
 
   /**
    * @param value
    * @throws RuntimeException if the argument of the current
-   *                          {@link BigDecimalMediator} is null or
-   *                          smaller than the given value
+   *                          {@link BigDecimalMediator} is null or smaller than
+   *                          the given value
    */
   void isNotSmallerThan(BigDecimal value);
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link BigDecimalMediator} is null or not
-   *                          positive
+   *                          {@link BigDecimalMediator} is null or not positive
    */
   void isPositive();
 }

@@ -172,8 +172,8 @@ public final class Database extends AbstractSchemaObject implements IDatabase {
   }
 
   /**
-   * Loads the tables of the current {@link Database} from the database if this
-   * is needed.
+   * Loads the tables of the current {@link Database} from the database if this is
+   * needed.
    */
   private void loadTablesFromDatabaseIfNeeded() {
     if (needsToLoadTablesFromDatabase()) {

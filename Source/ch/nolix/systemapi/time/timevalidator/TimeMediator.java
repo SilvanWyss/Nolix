@@ -12,17 +12,15 @@ import ch.nolix.systemapi.time.main.ITime;
 public interface TimeMediator extends ObjectMediator<ITime> {
   /**
    * @param time
-   * @throws RuntimeException if the argument of the current
-   *                          {@link TimeMediator} is not after the given
-   *                          time
+   * @throws RuntimeException if the argument of the current {@link TimeMediator}
+   *                          is not after the given time
    */
   void isAfter(ITime time);
 
   /**
    * @param time
-   * @throws RuntimeException if the argument of the current
-   *                          {@link TimeMediator} is not before the given
-   *                          time
+   * @throws RuntimeException if the argument of the current {@link TimeMediator}
+   *                          is not before the given time
    */
   void isBefore(ITime time);
 }

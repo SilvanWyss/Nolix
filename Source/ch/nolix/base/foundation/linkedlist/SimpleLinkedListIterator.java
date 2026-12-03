@@ -76,8 +76,8 @@ public final class SimpleLinkedListIterator<E> implements Iterator<E> {
 
   /**
    * @throws NoSuchElementException if the current
-   *                                {@link SimpleLinkedListIterator} does not
-   *                                have a next element
+   *                                {@link SimpleLinkedListIterator} does not have
+   *                                a next element
    */
   private void assertHasNext() throws NoSuchElementException {
     if (nextNode == null) {

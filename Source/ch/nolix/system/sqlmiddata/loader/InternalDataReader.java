@@ -337,8 +337,8 @@ public final class InternalDataReader implements IInternalDataReader {
    * @param singleColumnName
    * @param value
    * @return true if the table with the given tableName contains an entity with
-   *         the given value at the single column with the given
-   *         singleColumnName, false otherwise
+   *         the given value at the single column with the given singleColumnName,
+   *         false otherwise
    */
   private boolean tableContainsEntityWithGivenValueAtGivenSingleColumn(
     final String tableName,

@@ -26,8 +26,8 @@ implements BigDecimalMediator {
   }
 
   /**
-   * Creates a new {@link AbstractBigDecimalMediator} with the given argument
-   * and argumentName.
+   * Creates a new {@link AbstractBigDecimalMediator} with the given argument and
+   * argumentName.
    * 
    * @param argument
    * @param argumentName

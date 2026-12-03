@@ -15,8 +15,8 @@ public interface SelectingStyle {
   boolean containsSelectorRole(String selectorRole);
 
   /**
-   * @return true if the current {@link SelectingStyle} contains selector
-   *         roles, false otherwise
+   * @return true if the current {@link SelectingStyle} contains selector roles,
+   *         false otherwise
    */
   boolean containsSelectorRoles();
 
@@ -28,15 +28,15 @@ public interface SelectingStyle {
   boolean containsSelectorToken(String selectorToken);
 
   /**
-   * @return true if the current {@link SelectingStyle} contains selector
-   *         tokens, false otherwise
+   * @return true if the current {@link SelectingStyle} contains selector tokens,
+   *         false otherwise
    */
   boolean containsSelectorTokens();
 
   /**
    * @param selectorId
-   * @return true if the current {@link SelectingStyle} has the given
-   *         selectorId, false otherwise
+   * @return true if the current {@link SelectingStyle} has the given selectorId,
+   *         false otherwise
    */
   boolean hasSelectorId(String selectorId);
 

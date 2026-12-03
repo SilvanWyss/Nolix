@@ -392,8 +392,8 @@ public final class MutableXmlNode implements IMutableXmlNode {
   }
 
   /**
-   * @throws RuntimeException if the current {@link MutableXmlNode} does not
-   *                          have a value
+   * @throws RuntimeException if the current {@link MutableXmlNode} does not have
+   *                          a value
    */
   private void supposeHasValue() {
     if (!hasValue()) {

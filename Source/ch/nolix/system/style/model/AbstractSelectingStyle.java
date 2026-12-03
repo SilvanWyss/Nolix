@@ -319,9 +319,8 @@ implements ISelectingStyleWithSelectors, SelectingStyle {
 
   /**
    * @param element
-   * @return true if the selector id of the current
-   *         {@link AbstractSelectingStyle} allows to select the given element,
-   *         false otherwise
+   * @return true if the selector id of the current {@link AbstractSelectingStyle}
+   *         allows to select the given element, false otherwise
    */
   private boolean selectorIdAllowsToSelectElement(final StylableElement<?> element) {
     return !hasSelectorId() || element.hasId(getSelectorId());

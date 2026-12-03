@@ -87,7 +87,7 @@ public final class Table<E extends Entity> implements ITable<E> {
    * @param name
    * @param id
    * @param entityType
-   * @param <T> the type of the entities of the new {@link Table}
+   * @param <T>            the type of the entities of the new {@link Table}
    * @return a new {@link Table} with the given parentDatabase, name, id and
    *         entityType
    */
@@ -338,8 +338,8 @@ public final class Table<E extends Entity> implements ITable<E> {
   }
 
   /**
-   * @return the {@link DataAdapterAndSchemaReader} of the parent database of
-   *         the current {@link Table}
+   * @return the {@link DataAdapterAndSchemaReader} of the parent database of the
+   *         current {@link Table}
    */
   DataAdapterAndSchemaReader getStoredMidDataDataAdapterAndSchemaReader() {
     return parentDatabase.getStoredMidDataAdapterAndSchemaReader();

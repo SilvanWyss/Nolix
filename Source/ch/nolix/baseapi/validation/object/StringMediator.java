@@ -15,8 +15,8 @@ public interface StringMediator extends ObjectMediator<String> {
    * @throws RuntimeException if the argument of the current
    *                          {@link StringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} does not have the
-   *                          given length
+   *                          {@link StringMediator} does not have the given
+   *                          length
    */
   void hasLength(int length);
 
@@ -49,8 +49,8 @@ public interface StringMediator extends ObjectMediator<String> {
    * @throws RuntimeException if the argument of the current
    *                          {@link StringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is longer than the
-   *                          given max length says
+   *                          {@link StringMediator} is longer than the given max
+   *                          length says
    */
   void isNotLongerThan(int maxLength);
 
@@ -59,16 +59,16 @@ public interface StringMediator extends ObjectMediator<String> {
    * @throws RuntimeException if the argument of the current
    *                          {@link StringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is shorter than the
-   *                          given min length says
+   *                          {@link StringMediator} is shorter than the given min
+   *                          length says
    */
   void isNotShorterThan(int minLength);
 
   /**
    * @param regularExpression
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} does not match the
-   *                          given regularExpression
+   *                          {@link StringMediator} does not match the given
+   *                          regularExpression
    */
   void matches(String regularExpression);
 
@@ -78,8 +78,8 @@ public interface StringMediator extends ObjectMediator<String> {
    * @throws RuntimeException if the argument of the current
    *                          {@link StringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} does not start with
-   *                          the given prefix
+   *                          {@link StringMediator} does not start with the given
+   *                          prefix
    */
   void startsWith(String prefix);
 }

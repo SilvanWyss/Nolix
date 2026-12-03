@@ -102,8 +102,8 @@ implements ResourcePool<W> {
   }
 
   /**
-   * @return an available resource of the current {@link AbstractResourcePool}
-   *         if there is one, a new resource otherwise
+   * @return an available resource of the current {@link AbstractResourcePool} if
+   *         there is one, a new resource otherwise
    */
   private R provideResource() {
     if (availableResources.containsAny()) {

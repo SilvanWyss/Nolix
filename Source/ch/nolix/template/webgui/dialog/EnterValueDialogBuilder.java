@@ -150,8 +150,7 @@ public final class EnterValueDialogBuilder implements Builder<ILayer> {
   }
 
   /**
-   * @return the cancel button text of the current
-   *         {@link EnterValueDialogBuilder}
+   * @return the cancel button text of the current {@link EnterValueDialogBuilder}
    */
   private String getCancelButtonText() {
     return cancelButtonText;

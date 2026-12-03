@@ -71,8 +71,8 @@ public final class SimpleImmutableListIterator<E> implements Iterator<E> {
 
   /**
    * @return the next element of the current {@link SimpleImmutableListIterator}
-   *         for the case that the current {@link SimpleImmutableListIterator}
-   *         has a next element
+   *         for the case that the current {@link SimpleImmutableListIterator} has
+   *         a next element
    */
   private E nextWhenHasNext() {
     final var element = parentArray[nextIndex];

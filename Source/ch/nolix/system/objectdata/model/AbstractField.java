@@ -251,8 +251,8 @@ public abstract class AbstractField implements Field {
 
   /**
    * Sets the column of the parent table of the parent entity of the current
-   * {@link AbstractField} that has the name of the current
-   * {@link AbstractField} as its parent column.
+   * {@link AbstractField} that has the name of the current {@link AbstractField}
+   * as its parent column.
    */
   final void setParentColumnFromParentTable() {
     final var name = getName();
@@ -305,8 +305,8 @@ public abstract class AbstractField implements Field {
   }
 
   /**
-   * @return the state of the current {@link AbstractField} for the case that
-   *         its parent entity is edited
+   * @return the state of the current {@link AbstractField} for the case that its
+   *         parent entity is edited
    */
   private DatabaseObjectState getStateWhenParentFieldIsEdited() {
     if (!edited) {
@@ -318,8 +318,7 @@ public abstract class AbstractField implements Field {
 
   /**
    * Sets the parent column of the current {@link AbstractField} from the parent
-   * table of the given parentEntity if the given parentEntity belongs to a
-   * table.
+   * table of the given parentEntity if the given parentEntity belongs to a table.
    * 
    * @param parentEntity
    */

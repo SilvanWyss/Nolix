@@ -11,8 +11,7 @@ import java.io.InputStream;
  */
 public final class WebSocketFrameHelper {
   /**
-   * Prevents that an instance of the {@link WebSocketFrameHelper} can be
-   * created.
+   * Prevents that an instance of the {@link WebSocketFrameHelper} can be created.
    */
   private WebSocketFrameHelper() {
   }

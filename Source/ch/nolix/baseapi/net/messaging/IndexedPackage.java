@@ -20,8 +20,8 @@ public interface IndexedPackage<C> {
 
   /**
    * @param index
-   * @return true if the current {@link IndexedPackage} has the given
-   *         index, false otherwise
+   * @return true if the current {@link IndexedPackage} has the given index, false
+   *         otherwise
    */
   boolean hasIndex(int index);
 }

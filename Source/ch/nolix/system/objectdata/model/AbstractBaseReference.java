@@ -70,8 +70,8 @@ public abstract class AbstractBaseReference<E extends Entity> extends AbstractFi
   }
 
   /**
-   * Updates the probable back reference of the given entity that references
-   * back the current {@link AbstractBaseReference}.
+   * Updates the probable back reference of the given entity that references back
+   * the current {@link AbstractBaseReference}.
    * 
    * @param entity
    */

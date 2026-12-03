@@ -220,8 +220,7 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
   }
 
   /**
-   * Starts to fill the image of the current {@link ImageGenerator} in
-   * background.
+   * Starts to fill the image of the current {@link ImageGenerator} in background.
    * 
    * @return the futures of the jobs that fill the image of the current
    *         {@link ImageGenerator}

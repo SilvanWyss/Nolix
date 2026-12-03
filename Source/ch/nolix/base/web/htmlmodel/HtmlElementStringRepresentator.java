@@ -30,8 +30,8 @@ public final class HtmlElementStringRepresentator {
 
   /**
    * @param htmlElement
-   * @return a {@link String} representation of the given htmlElement for the
-   *         case that the given htmlElement does not contain child elements
+   * @return a {@link String} representation of the given htmlElement for the case
+   *         that the given htmlElement does not contain child elements
    */
   private static String toStringWhenDoesNotContainChildElements(final IHtmlElement htmlElement) {
     if (htmlElement.getInnerText().isEmpty()) {
@@ -43,9 +43,9 @@ public final class HtmlElementStringRepresentator {
 
   /**
    * @param htmlElement
-   * @return a {@link String} representation of the given htmlElement for the
-   *         case that the given htmlElement does not contain child elements and
-   *         has an empty inner text
+   * @return a {@link String} representation of the given htmlElement for the case
+   *         that the given htmlElement does not contain child elements and has an
+   *         empty inner text
    */
   private static String toStringWhenDoesNotContainChildElementsAndHasEmptyInnerText(final IHtmlElement htmlElement) {
     if (!htmlElement.containsAttributes()) {
@@ -57,9 +57,9 @@ public final class HtmlElementStringRepresentator {
 
   /**
    * @param htmlElement
-   * @return a {@link String} representation of the given htmlElement for the
-   *         case that the given htmlElement does not contain child elements and
-   *         has a non-empty inner text
+   * @return a {@link String} representation of the given htmlElement for the case
+   *         that the given htmlElement does not contain child elements and has a
+   *         non-empty inner text
    */
   private static String toStringWhenDoesNotContainChildElementsAndHasNonEmptyInnerText(final IHtmlElement htmlElement) {
     if (!htmlElement.containsAttributes()) {
@@ -79,8 +79,8 @@ public final class HtmlElementStringRepresentator {
 
   /**
    * @param htmlElement
-   * @return a {@link String} representation of the given htmlElement for the
-   *         case that the given htmlElement contains child elements
+   * @return a {@link String} representation of the given htmlElement for the case
+   *         that the given htmlElement contains child elements
    */
   private static String toStringWhenContainsChildElements(final IHtmlElement htmlElement) {
     if (htmlElement.getInnerText().isEmpty()) {
@@ -92,9 +92,9 @@ public final class HtmlElementStringRepresentator {
 
   /**
    * @param htmlElement
-   * @return a {@link String} representation of the given htmlElement for the
-   *         case that the given htmlElement contains child elements and has an
-   *         empty inner text
+   * @return a {@link String} representation of the given htmlElement for the case
+   *         that the given htmlElement contains child elements and has an empty
+   *         inner text
    */
   private static String toStringWhenContainsChildElementsAndHasEmptyInnerText(final IHtmlElement htmlElement) {
     if (!htmlElement.containsAttributes()) {
@@ -120,8 +120,8 @@ public final class HtmlElementStringRepresentator {
 
   /**
    * @param htmlElement
-   * @return a {@link String} representation of the given htmlElement for the
-   *         case that the given htmlElement contains child elements and has a
+   * @return a {@link String} representation of the given htmlElement for the case
+   *         that the given htmlElement contains child elements and has a
    *         non-empty inner text
    */
   private static String toStringWhenContainsChildElementsAndHasNonEmptyInnerText(final IHtmlElement htmlElement) {

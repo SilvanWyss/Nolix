@@ -400,8 +400,8 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   }
 
   /**
-   * Updates the potential base back reference of the given entity that
-   * references back the current {@link Reference}.
+   * Updates the potential base back reference of the given entity that references
+   * back the current {@link Reference}.
    * 
    * @param entity
    */
@@ -447,8 +447,7 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
   }
 
   /**
-   * Sets the given entity as referenced entity to the current
-   * {@link Reference}.
+   * Sets the given entity as referenced entity to the current {@link Reference}.
    * 
    * @param entity
    */

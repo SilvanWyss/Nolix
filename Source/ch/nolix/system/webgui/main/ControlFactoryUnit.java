@@ -70,8 +70,8 @@ public final class ControlFactoryUnit implements IControlFactoryUnit {
 
   /**
    * @param name
-   * @throws RuntimeException if the current {@link ControlFactoryUnit} contains
-   *                          a control class with the given name
+   * @throws RuntimeException if the current {@link ControlFactoryUnit} contains a
+   *                          control class with the given name
    */
   private void assertDoesNotContainControlClassWithName(final String name) {
     if (containsControlClassWithName(name)) {

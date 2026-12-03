@@ -228,8 +228,8 @@ public final class DataReader implements IDataReader {
   /**
    * @param tableName
    * @param columnName
-   * @return the column view of the column with the given columnName of the
-   *         table with the given tableName
+   * @return the column view of the column with the given columnName of the table
+   *         with the given tableName
    */
   private ColumnInfoDto getColumnViewByTableNameAndColumnName(final String tableName, final String columnName) {
     return DATABASE_VIEW_SEARCHER.getColumnViewByTableNameAndColumnName(databaseView, tableName, columnName);

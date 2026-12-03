@@ -99,7 +99,7 @@ final class SslServerSslContextCreator {
    * @param sslCertificate
    * @return the private key of the private key PEM file of the given
    *         sslCertificate
-   * @throws InvalidKeySpecException if the private key is not valid
+   * @throws InvalidKeySpecException  if the private key is not valid
    * @throws NoSuchAlgorithmException if the key algorithm is not available
    */
   private static PrivateKey getPrivateKey(final ISslCertificate sslCertificate)

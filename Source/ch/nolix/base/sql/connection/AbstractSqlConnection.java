@@ -30,8 +30,8 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
   private final ICloseController closeController = CloseController.forElement(this);
 
   /**
-   * Creates a new {@link AbstractSqlConnection} with the given
-   * sqlDatabaseEngine and connection.
+   * Creates a new {@link AbstractSqlConnection} with the given sqlDatabaseEngine
+   * and connection.
    * 
    * @param sqlDatabaseEngine
    * @param connection
@@ -45,8 +45,8 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
   }
 
   /**
-   * Creates a new {@link AbstractSqlConnection} with the given
-   * sqlDatabaseEngine, port, userName and userPassword.
+   * Creates a new {@link AbstractSqlConnection} with the given sqlDatabaseEngine,
+   * port, userName and userPassword.
    * 
    * @param sqlDatabaseEngine
    * @param port
@@ -67,8 +67,8 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
   }
 
   /**
-   * Creates a new {@link AbstractSqlConnection} with the given
-   * sqlDatabaseEngine, ip, port, userName and userPassword.
+   * Creates a new {@link AbstractSqlConnection} with the given sqlDatabaseEngine,
+   * ip, port, userName and userPassword.
    * 
    * @param sqlDatabaseEngine
    * @param ip
@@ -201,8 +201,8 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
   }
 
   /**
-   * @return the name of the class of the driver of the SQL database engine of
-   *         the current {@link AbstractSqlConnection}
+   * @return the name of the class of the driver of the SQL database engine of the
+   *         current {@link AbstractSqlConnection}
    */
   protected abstract String getSqlDatabaseEngineDriverClass();
 

@@ -138,8 +138,8 @@ public final class ParchmentModeSubStyleCatalog {
     .withAttachingAttributes("BaseTextColor(Red)");
 
   /**
-   * Prevents that an instance of the {@link ParchmentModeSubStyleCatalog} can
-   * be created.
+   * Prevents that an instance of the {@link ParchmentModeSubStyleCatalog} can be
+   * created.
    */
   private ParchmentModeSubStyleCatalog() {
   }

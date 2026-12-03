@@ -127,8 +127,7 @@ public final class ShowValueDialogBuilder implements Builder<ILayer> {
   }
 
   /**
-   * @return the confirm button text of the current
-   *         {@link ShowValueDialogBuilder}
+   * @return the confirm button text of the current {@link ShowValueDialogBuilder}
    */
   private String getConfirmButtonText() {
     return confirmButtonText;

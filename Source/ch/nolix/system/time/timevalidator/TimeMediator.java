@@ -11,8 +11,7 @@ import ch.nolix.systemapi.time.main.ITime;
  */
 public final class TimeMediator extends AbstractObjectMediator<ITime> {
   /**
-   * Creates a new {@link TimeMediator} with the given argumentName and
-   * argument.
+   * Creates a new {@link TimeMediator} with the given argumentName and argument.
    * 
    * @param argumentName
    * @param argument

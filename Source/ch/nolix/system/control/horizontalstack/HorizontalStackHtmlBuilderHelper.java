@@ -14,8 +14,8 @@ import ch.nolix.systemapi.webgui.main.Control;
  */
 public final class HorizontalStackHtmlBuilderHelper {
   /**
-   * Prevents that an instance of the {@link HorizontalStackHtmlBuilderHelper}
-   * can be created.
+   * Prevents that an instance of the {@link HorizontalStackHtmlBuilderHelper} can
+   * be created.
    */
   private HorizontalStackHtmlBuilderHelper() {
   }

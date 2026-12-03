@@ -56,15 +56,14 @@ abstract class AbstractSequence<V> implements ISequence<V> {
 
   /**
    * @param index
-   * @return the value of the current {@link AbstractSequence} at the given
-   *         index
+   * @return the value of the current {@link AbstractSequence} at the given index
    */
   protected abstract V calculateValue(int index);
 
   /**
    * @param index
-   * @return the value of the current {@link AbstractSequence} at the given
-   *         index for the case that it is calculated
+   * @return the value of the current {@link AbstractSequence} at the given index
+   *         for the case that it is calculated
    */
   protected V getValueAtIndexWhenCalculated(final int index) {
     return valuesAndSquaredMagnitudes.get(index - 1).getStoredElement1();

@@ -40,8 +40,7 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
   private final LinkedList<MultiReferenceEntry<E>> localEntries = LinkedList.createEmpty();
 
   /**
-   * Creates a new {@link MultiReference} with the given
-   * referenceableTableNames.
+   * Creates a new {@link MultiReference} with the given referenceableTableNames.
    * 
    * @param referenceableTableNames
    */
@@ -283,8 +282,8 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
    * Adds the given entity to the current {@link MultiReference}.
    * 
    * @param entity
-   * @throws RuntimeException if the current {@link MultiReference} cannot add
-   *                          the given entity
+   * @throws RuntimeException if the current {@link MultiReference} cannot add the
+   *                          given entity
    */
   private void addCastedEntity(final E entity) {
     assertCanAddEntity(entity);
@@ -300,8 +299,8 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
 
   /**
    * @param entity
-   * @throws RuntimeException if the current {@link MultiReference} cannot add
-   *                          the given entity
+   * @throws RuntimeException if the current {@link MultiReference} cannot add the
+   *                          given entity
    */
   private void assertCanAddEntity(final E entity) {
     MULTI_REFERENCE_VALIDATOR.assertCanAddEntity(this, entity);
@@ -351,8 +350,8 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
    * Removes the given entity from the current {@link MultiReference}.
    * 
    * @param entity
-   * @throws RuntimeException if the current {@link MultiReference} cannot
-   *                          remove the given entity
+   * @throws RuntimeException if the current {@link MultiReference} cannot remove
+   *                          the given entity
    */
   private void removeCastedEntity(final E entity) {
     MULTI_REFERENCE_VALIDATOR.assertCanRemoveEntity(this, entity);
@@ -365,8 +364,8 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
   }
 
   /**
-   * Updates the potential base back reference of the given entity that
-   * references back the current {@link MultiReference}.
+   * Updates the potential base back reference of the given entity that references
+   * back the current {@link MultiReference}.
    * 
    * @param entity
    */
@@ -408,8 +407,8 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
   }
 
   /**
-   * Loads all persisted entries of the current {@link MultiReference} if they
-   * are not loaded yet.
+   * Loads all persisted entries of the current {@link MultiReference} if they are
+   * not loaded yet.
    */
   private void updateStateLoadingAllPersistedReferencedEntityIdsIfNotLoaded() {
     if (needsToLoadAllPersistedReferencedEntityIds()) {

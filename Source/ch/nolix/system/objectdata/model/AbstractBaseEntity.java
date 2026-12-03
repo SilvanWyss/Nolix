@@ -342,8 +342,8 @@ public abstract class AbstractBaseEntity implements Entity {
   }
 
   /**
-   * Extracts the fields of the current {@link AbstractBaseEntity} if they are
-   * not extracted yet.
+   * Extracts the fields of the current {@link AbstractBaseEntity} if they are not
+   * extracted yet.
    */
   private void extractFieldsIfNotExtracted() {
     if (!extractedFields()) {

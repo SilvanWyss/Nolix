@@ -325,8 +325,8 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
   }
 
   /**
-   * Unselects the items of the parent menu of the current {@link ItemMenuItem}
-   * if it belongs to a menu.
+   * Unselects the items of the parent menu of the current {@link ItemMenuItem} if
+   * it belongs to a menu.
    */
   private void unselectItemsOfOptionalParentMenu() {
     if (belongsToMenu()) {

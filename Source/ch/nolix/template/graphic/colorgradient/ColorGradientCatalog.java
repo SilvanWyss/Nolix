@@ -21,8 +21,7 @@ public final class ColorGradientCatalog {
   ColorGradient.withDirectionAndColors(Direction.VERTICAL, X11ColorCatalog.RED, X11ColorCatalog.WHITE);
 
   /**
-   * Prevents that an instance of the {@link ColorGradientCatalog} can be
-   * created.
+   * Prevents that an instance of the {@link ColorGradientCatalog} can be created.
    */
   private ColorGradientCatalog() {
   }

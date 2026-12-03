@@ -224,8 +224,8 @@ public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMater
   }
 
   /**
-   * @return true if the current {@link CascadingProperty} has a parent
-   *         property, false otherwise
+   * @return true if the current {@link CascadingProperty} has a parent property,
+   *         false otherwise
    */
   private boolean hasParentProperty() {
     return parentProperty != null;

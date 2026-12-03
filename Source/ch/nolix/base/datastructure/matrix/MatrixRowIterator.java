@@ -83,8 +83,8 @@ final class MatrixRowIterator<E> implements CopyableIterator<E> {
   }
 
   /**
-   * @throws NoSuchElementException if the current {@link MatrixRowIterator}
-   *                                does not have a next element
+   * @throws NoSuchElementException if the current {@link MatrixRowIterator} does
+   *                                not have a next element
    */
   private void assertHasNext() throws NoSuchElementException {
     if (!hasNext()) {

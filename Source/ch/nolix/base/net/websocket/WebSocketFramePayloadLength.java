@@ -55,8 +55,8 @@ public record WebSocketFramePayloadLength(long value) {
   }
 
   /**
-   * @return the bytes of the current {@link WebSocketFramePayloadLength} for
-   *         the case that it is 16 bits
+   * @return the bytes of the current {@link WebSocketFramePayloadLength} for the
+   *         case that it is 16 bits
    */
   private byte[] toBytesWhen16Bits() {
     final var byteArray = BigInteger.valueOf(value).toByteArray();
@@ -73,8 +73,8 @@ public record WebSocketFramePayloadLength(long value) {
   }
 
   /**
-   * @return the bytes of the current {@link WebSocketFramePayloadLength} for
-   *         the case that it is 64 bits
+   * @return the bytes of the current {@link WebSocketFramePayloadLength} for the
+   *         case that it is 64 bits
    */
   private byte[] toBytesWhen64Bits() {
     final var byteArray = BigInteger.valueOf(value).toByteArray();
@@ -89,8 +89,8 @@ public record WebSocketFramePayloadLength(long value) {
   }
 
   /**
-   * @return the bytes of the current {@link WebSocketFramePayloadLength} for
-   *         the case that it is 7 bits
+   * @return the bytes of the current {@link WebSocketFramePayloadLength} for the
+   *         case that it is 7 bits
    */
   private byte[] toBytesWhen7Bits() {
     final var byteArray = BigInteger.valueOf(value).toByteArray();

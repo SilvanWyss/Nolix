@@ -16,8 +16,8 @@ import ch.nolix.systemapi.control.imagecontrol.IImageControl;
  */
 public final class ImageControlHtmlBuilderHelper {
   /**
-   * Prevents that an instance of the {@link ImageControlHtmlBuilderHelper} can
-   * be created.
+   * Prevents that an instance of the {@link ImageControlHtmlBuilderHelper} can be
+   * created.
    */
   private ImageControlHtmlBuilderHelper() {
   }

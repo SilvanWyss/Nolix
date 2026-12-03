@@ -17,8 +17,7 @@ public final class ByteMediator extends AbstractByteMediator {
   }
 
   /**
-   * Creates a new {@link ByteMediator} with the given argument and
-   * argumentName.
+   * Creates a new {@link ByteMediator} with the given argument and argumentName.
    * 
    * @param argument
    * @param argumentName

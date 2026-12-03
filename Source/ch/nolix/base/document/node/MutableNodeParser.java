@@ -97,8 +97,8 @@ public final class MutableNodeParser {
   /**
    * @param string
    * @param startIndex
-   * @return the length of the header in the given string that starts at the
-   *         given startIndex
+   * @return the length of the header in the given string that starts at the given
+   *         startIndex
    */
   private static int getHeaderLengthFromStringAndStartIndex(final String string, final int startIndex) {
     for (var index = startIndex; index < string.length(); index++) {

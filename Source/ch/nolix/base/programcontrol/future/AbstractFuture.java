@@ -63,8 +63,8 @@ public abstract class AbstractFuture implements IFuture {
   }
 
   /**
-   * @throws RuntimeException if the current {@link AbstractFuture} has caught
-   *                          an error
+   * @throws RuntimeException if the current {@link AbstractFuture} has caught an
+   *                          error
    */
   private void handleProbableError() {
     if (caughtError()) {

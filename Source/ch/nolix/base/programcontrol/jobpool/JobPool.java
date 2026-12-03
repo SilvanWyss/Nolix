@@ -52,8 +52,8 @@ public final class JobPool implements IJobPool {
   }
 
   /**
-   * Removes the next fresh {@link JobWrapper} from the current {@link JobPool}
-   * if there is one.
+   * Removes the next fresh {@link JobWrapper} from the current {@link JobPool} if
+   * there is one.
    * 
    * @return the next fresh {@link JobWrapper} of the current {@link JobPool} if
    *         there is one, an empty {@link Optional} otherwise

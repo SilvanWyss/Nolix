@@ -57,8 +57,8 @@ final class WebEndPointMessageListener extends AbstractBatchWorker {
 
   /**
    * Lets the parent web end point of the current
-   * {@link WebEndPointMessageListener} receive the given message in background
-   * if the given message is not empty.
+   * {@link WebEndPointMessageListener} receive the given message in background if
+   * the given message is not empty.
    * 
    * @param message
    */

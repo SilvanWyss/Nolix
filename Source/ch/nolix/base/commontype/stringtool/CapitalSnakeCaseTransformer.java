@@ -33,8 +33,8 @@ public final class CapitalSnakeCaseTransformer {
 
   /**
    * @param string
-   * @return a capital snake case representation of the given string for the
-   *         case that the given string is not empty
+   * @return a capital snake case representation of the given string for the case
+   *         that the given string is not empty
    */
   private static String toCapitalSnakeCaseWhenStringNotEmpty(final String string) {
     final var stringBuilder = new StringBuilder();

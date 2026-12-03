@@ -86,8 +86,8 @@ public final class WebClientHtmlEventExecutor {
 
   /**
    * @param triggeredControl
-   * @return the parent component of the given triggeredControl if it has one,
-   *         the given triggeredControl otherwise
+   * @return the parent component of the given triggeredControl if it has one, the
+   *         given triggeredControl otherwise
    */
   private static Control<?, ?> getStoredControlToUpdateFromTriggeredConntrol(final Control<?, ?> triggeredControl) {
     final var componentContainer = ControlHelper.getOptionalStoredParentComponentOfControl(triggeredControl);

@@ -148,8 +148,8 @@ public abstract class AbstractSchemaAdapter implements SchemaAdapter {
   }
 
   /**
-   * Resets the current {@link AbstractSchemaAdapter} using the database with
-   * the given databaseName.
+   * Resets the current {@link AbstractSchemaAdapter} using the database with the
+   * given databaseName.
    * 
    * @param databaseName
    */

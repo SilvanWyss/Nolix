@@ -511,8 +511,8 @@ implements ILayer {
 
   /**
    * @param control
-   * @return true if the current {@link Layer} contains the given control for
-   *         the case that the current {@link Layer} contains any control, false
+   * @return true if the current {@link Layer} contains the given control for the
+   *         case that the current {@link Layer} contains any control, false
    *         otherwise
    */
   private boolean containsControlWhenContainsAny(final Control<?, ?> control) {

@@ -13,8 +13,8 @@ import ch.nolix.systemapi.gui.guiproperty.HorizontalContentAlignment;
  */
 public final class VerticalStackCssBuilderHelper {
   /**
-   * Prevents that an instance of the {@link VerticalStackCssBuilderHelper} can
-   * be created.
+   * Prevents that an instance of the {@link VerticalStackCssBuilderHelper} can be
+   * created.
    */
   private VerticalStackCssBuilderHelper() {
   }

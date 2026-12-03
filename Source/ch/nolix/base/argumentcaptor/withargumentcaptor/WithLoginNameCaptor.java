@@ -20,8 +20,7 @@ public class WithLoginNameCaptor<S> extends AbstractArgumentCaptor<String, S> im
   }
 
   /**
-   * Creates a new {@link WithLoginNameCaptor} with the given
-   * nextArgumentCaptor.
+   * Creates a new {@link WithLoginNameCaptor} with the given nextArgumentCaptor.
    * 
    * @param nextArgumentCaptor
    */

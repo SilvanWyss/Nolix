@@ -71,8 +71,8 @@ public final class SchemaInitializer {
   }
 
   /**
-   * Adds the base value columns of the entity types of the given entityTypeSet
-   * to the given tables.
+   * Adds the base value columns of the entity types of the given entityTypeSet to
+   * the given tables.
    * 
    * @param tables
    * @param entityTypeSet

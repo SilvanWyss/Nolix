@@ -21,8 +21,8 @@ public final class WebSocketCompleteMessage implements CompletenessRequestable {
   private final LinkedList<Byte> message = LinkedList.createEmpty();
 
   /**
-   * Creates a new {@link WebSocketCompleteMessage} with the given
-   * isOpenFunction, inputStream and controlFrameTaker.
+   * Creates a new {@link WebSocketCompleteMessage} with the given isOpenFunction,
+   * inputStream and controlFrameTaker.
    * 
    * @param isOpenFunction
    * @param inputStream

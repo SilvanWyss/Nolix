@@ -15,7 +15,8 @@ public abstract class PerformanceTest { // NOSONAR: PerformanceTest does not hav
 
   /**
    * @param objectSupplier
-   * @param <O> the type of the objects the given objectSupplier supplies
+   * @param <O>            the type of the objects the given objectSupplier
+   *                       supplies
    * @return a new {@link IObjectSupplierMediator} for the given objectSupplier
    */
   protected static final <O> IObjectSupplierMediator<O> expectOnAnObjectFrom(final IntFunction<O> objectSupplier) {

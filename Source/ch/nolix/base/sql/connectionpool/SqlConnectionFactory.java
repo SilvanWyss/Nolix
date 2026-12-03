@@ -13,8 +13,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnsupportedCaseExc
  */
 public final class SqlConnectionFactory {
   /**
-   * Prevents that an instance of the {@link SqlConnectionFactory} can be
-   * created.
+   * Prevents that an instance of the {@link SqlConnectionFactory} can be created.
    */
   private SqlConnectionFactory() {
   }

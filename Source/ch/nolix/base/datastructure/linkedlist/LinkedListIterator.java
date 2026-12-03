@@ -65,8 +65,8 @@ final class LinkedListIterator<E> implements CopyableIterator<E> {
   }
 
   /**
-   * @throws NoSuchElementException if the current {@link LinkedListIterator}
-   *                                does not have a next element
+   * @throws NoSuchElementException if the current {@link LinkedListIterator} does
+   *                                not have a next element
    */
   private void assertHasNext() throws NoSuchElementException {
     if (!hasNext()) {

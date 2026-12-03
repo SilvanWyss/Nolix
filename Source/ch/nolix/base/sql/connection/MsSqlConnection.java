@@ -26,8 +26,8 @@ public final class MsSqlConnection extends AbstractSqlConnection {
   }
 
   /**
-   * Creates a new {@link MsSqlConnection} with the given host, port, userName
-   * and userPassword.
+   * Creates a new {@link MsSqlConnection} with the given host, port, userName and
+   * userPassword.
    * 
    * @param host
    * @param port

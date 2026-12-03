@@ -179,8 +179,7 @@ public final class LayerStack implements ILayerStack {
   }
 
   /**
-   * Runs the remove layer action of the current {@link LayerStack} if it has
-   * one.
+   * Runs the remove layer action of the current {@link LayerStack} if it has one.
    */
   private void runProbableRemoveLayerAction() {
     if (hasRemoveLayerAction()) {

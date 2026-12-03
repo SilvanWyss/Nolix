@@ -34,8 +34,8 @@ public final class Column implements IColumn {
   private final ImmutableList<? extends IColumn> backReferenceableColumns;
 
   /**
-   * Creates a new {@link Column} with the given parentTable, id, name,
-   * fieldType, dataTypeClass, referenceableTables and backReferenceableColumns.
+   * Creates a new {@link Column} with the given parentTable, id, name, fieldType,
+   * dataTypeClass, referenceableTables and backReferenceableColumns.
    * 
    * @param parentTable
    * @param id

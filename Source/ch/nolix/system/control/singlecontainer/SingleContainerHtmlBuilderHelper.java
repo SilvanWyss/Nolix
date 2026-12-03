@@ -13,8 +13,8 @@ import ch.nolix.systemapi.control.singlecontainer.ISingleContainer;
  */
 public final class SingleContainerHtmlBuilderHelper {
   /**
-   * Prevents that an instance of the {@link SingleContainerHtmlBuilderHelper}
-   * can be created.
+   * Prevents that an instance of the {@link SingleContainerHtmlBuilderHelper} can
+   * be created.
    */
   private SingleContainerHtmlBuilderHelper() {
   }

@@ -26,8 +26,8 @@ public final class EntityIndexTableSqlSchemaDtoCatalog {
     ImmutableList.withElements(ENTITY_ID_SQL_SCHEMA_COLUMN_DTO, TABLE_ID_SQL_SCHEMA_COLUMN_DTO));
 
   /**
-   * Prevents that an instance of the
-   * {@link EntityIndexTableSqlSchemaDtoCatalog} can be created.
+   * Prevents that an instance of the {@link EntityIndexTableSqlSchemaDtoCatalog}
+   * can be created.
    */
   private EntityIndexTableSqlSchemaDtoCatalog() {
   }

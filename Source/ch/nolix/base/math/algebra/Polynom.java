@@ -264,8 +264,8 @@ public final class Polynom implements IPolynom {
   }
 
   /**
-   * Appends the higher coefficients of the current {@link Polynom} with the
-   * given parameterSymbol to the given stringBuilder.
+   * Appends the higher coefficients of the current {@link Polynom} with the given
+   * parameterSymbol to the given stringBuilder.
    * 
    * @param stringBuilder
    * @param parameterSymbol
@@ -292,8 +292,8 @@ public final class Polynom implements IPolynom {
   }
 
   /**
-   * Appends the linear coefficient of the current {@link Polynom} with the
-   * given parameterSymbol to the given stringBuilder.
+   * Appends the linear coefficient of the current {@link Polynom} with the given
+   * parameterSymbol to the given stringBuilder.
    * 
    * @param stringBuilder
    * @param parameterSymbol
@@ -363,8 +363,8 @@ public final class Polynom implements IPolynom {
 
   /**
    * @param x
-   * @return the value of the current {@link Polynom} at the given x for the
-   *         case that the current {@link Polynom} is not a zero polynom
+   * @return the value of the current {@link Polynom} at the given x for the case
+   *         that the current {@link Polynom} is not a zero polynom
    */
   private double getValueAtWhenIsNotZeroPolynom(final double x) {
     var value = coefficients[0];

@@ -89,9 +89,9 @@ public final class PascalCaseTransformer {
    * @param sourceCharacter
    * @param previousCharacter
    * @param previousCharacterType
-   * @return the target character for the given sourceCharacter for the case
-   *         that the given sourceCharacter is not at the begin and is a lower
-   *         case letter
+   * @return the target character for the given sourceCharacter for the case that
+   *         the given sourceCharacter is not at the begin and is a lower case
+   *         letter
    */
   private static char getTargetCharacterWhenSourceCharacterIsNotAtBeginAndLowerCaseLetter(
     final char sourceCharacter,
@@ -110,9 +110,9 @@ public final class PascalCaseTransformer {
    * @param sourceCharacter
    * @param previousCharacter
    * @param previousCharacterType
-   * @return the target character for the given sourceCharacter for the case
-   *         that the given sourceCharacter is not at the begin and is an upper
-   *         case letter
+   * @return the target character for the given sourceCharacter for the case that
+   *         the given sourceCharacter is not at the begin and is an upper case
+   *         letter
    */
   private static char getTargetCharacterWhenSourceCharacterIsNotAtBeginAndUpperCaseLetter(
     final char sourceCharacter,

@@ -431,8 +431,7 @@ public final class JobExecutor extends Thread implements IJobExecutor {
   }
 
   /**
-   * @return true if the current {@link JobExecutor} has started, false
-   *         otherwise
+   * @return true if the current {@link JobExecutor} has started, false otherwise
    */
   private boolean hasStarted() {
     return started;
@@ -449,8 +448,8 @@ public final class JobExecutor extends Thread implements IJobExecutor {
   /**
    * Runs the next step of the current {@link JobExecutor} if there is one.
    * 
-   * @return true if the running of the current {@link JobExecutor} must
-   *         continue, false otherwise
+   * @return true if the running of the current {@link JobExecutor} must continue,
+   *         false otherwise
    */
   private boolean runProbableNextStepAndSayIfRunningMustContinue() {
     try {

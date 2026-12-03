@@ -40,8 +40,8 @@ public abstract class AbstractProperty<S extends Enum<S>> implements NameHolder 
   }
 
   /**
-   * Adds the specification of the values of the current
-   * {@link AbstractProperty} to the given list.
+   * Adds the specification of the values of the current {@link AbstractProperty}
+   * to the given list.
    * 
    * @param list
    */

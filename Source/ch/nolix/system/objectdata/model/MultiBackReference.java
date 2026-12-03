@@ -274,8 +274,8 @@ implements IMultiBackReference<E> {
   }
 
   /**
-   * @return true if the current {@link MultiBackReference} is empty for the
-   *         case that it does not have local entries, false otherwise
+   * @return true if the current {@link MultiBackReference} is empty for the case
+   *         that it does not have local entries, false otherwise
    */
   private boolean isEmptyWhenDoesNotHaveLocalEntries() {
     return getAllStoredBackReferencedEntities().isEmpty();
@@ -324,8 +324,8 @@ implements IMultiBackReference<E> {
   }
 
   /**
-   * Loads all persisted entries of the current {@link MultiBackReference} if
-   * they are not loaded yet.
+   * Loads all persisted entries of the current {@link MultiBackReference} if they
+   * are not loaded yet.
    */
   private void updateStateLoadingAllPersistedBackReferencedEntityIdsIfNotLoaded() {
     if (needsToLoadAllPersistedBackReferencedEntityIds()) {

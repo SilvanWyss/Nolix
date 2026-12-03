@@ -45,8 +45,8 @@ implements IComponent {
   private Control<?, ?> childControl;
 
   /**
-   * Creates a new {@link ComponentWithAdapterFactory} with the given
-   * controller, initialAdapter and webClientSession.
+   * Creates a new {@link ComponentWithAdapterFactory} with the given controller,
+   * initialAdapter and webClientSession.
    * 
    * @param controller
    * @param initialAdapter
@@ -237,8 +237,8 @@ implements IComponent {
   }
 
   /**
-   * Rebuilds the child control of the current
-   * {@link ComponentWithAdapterFactory} using the given adapter.
+   * Rebuilds the child control of the current {@link ComponentWithAdapterFactory}
+   * using the given adapter.
    * 
    * @param adapter
    */

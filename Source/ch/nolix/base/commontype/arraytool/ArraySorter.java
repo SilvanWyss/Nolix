@@ -45,8 +45,9 @@ public final class ArraySorter {
    * @param array
    * @param oneBasedEndIndex
    * @param comparableMapper
-   * @param <E> the type of the elements of the given array
-   * @param <C> the type of the comparables the given comparableMapper maps
+   * @param <E>              the type of the elements of the given array
+   * @param <C>              the type of the comparables the given
+   *                         comparableMapper maps
    * @return a new array with the comparables of the elements of the given array
    *         until the given oneBasedEndIndex
    */
@@ -74,8 +75,9 @@ public final class ArraySorter {
    * @param zeroBasedEndIndex
    * @param workElementArray
    * @param workComparableArray
-   * @param <E> the type of the elements of the given elementArray
-   * @param <C> the type of the comparables of the given comparableArray
+   * @param <E>                 the type of the elements of the given elementArray
+   * @param <C>                 the type of the comparables of the given
+   *                            comparableArray
    */
   private static <E, C extends Comparable<C>> void sortSection(
     final E[] elementArray,
@@ -134,8 +136,9 @@ public final class ArraySorter {
    * @param zeroBasedEndIndex
    * @param workElementArray
    * @param workComparableArray
-   * @param <E> the type of the elements of the given elementArray
-   * @param <C> the type of the comparables of the given comparableArray
+   * @param <E>                 the type of the elements of the given elementArray
+   * @param <C>                 the type of the comparables of the given
+   *                            comparableArray
    */
   private static <E, C extends Comparable<C>> void sortSectionWhenContainsMoreThanTwoElements(
     final E[] elementArray,
@@ -185,8 +188,10 @@ public final class ArraySorter {
    * @param rightSectionEndIndex
    * @param elementsWorkArray
    * @param comparablesWorkArray
-   * @param <E> the type of the elements of the given elementsArray
-   * @param <C> the type of the comparables of the given comparablesArray
+   * @param <E>                   the type of the elements of the given
+   *                              elementsArray
+   * @param <C>                   the type of the comparables of the given
+   *                              comparablesArray
    */
   private static <E, C extends Comparable<C>> void mergeSortedSections(
     final E[] elementsArray,

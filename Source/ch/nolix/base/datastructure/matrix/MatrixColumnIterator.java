@@ -17,8 +17,7 @@ final class MatrixColumnIterator<E> implements CopyableIterator<E> {
   private int nextElementOneBasedRowIndex = 1;
 
   /**
-   * Creates a new {@link MatrixColumnIterator} with the given
-   * parentMatrixColumn.
+   * Creates a new {@link MatrixColumnIterator} with the given parentMatrixColumn.
    * 
    * @param parentMatrixColumn
    */
@@ -29,8 +28,8 @@ final class MatrixColumnIterator<E> implements CopyableIterator<E> {
   }
 
   /**
-   * Creates a new {@link MatrixColumnIterator} with the given
-   * parentMatrixColumn and nextElementOneBasedRowIndex.
+   * Creates a new {@link MatrixColumnIterator} with the given parentMatrixColumn
+   * and nextElementOneBasedRowIndex.
    * 
    * @param parentMatrixColumn
    * @param nextElementOneBasedRowIndex
@@ -95,9 +94,8 @@ final class MatrixColumnIterator<E> implements CopyableIterator<E> {
   }
 
   /**
-   * @return the next element of the current {@link MatrixColumnIterator} for
-   *         the case that the current {@link MatrixColumnIterator} has a next
-   *         element
+   * @return the next element of the current {@link MatrixColumnIterator} for the
+   *         case that the current {@link MatrixColumnIterator} has a next element
    */
   private E nextWhenHasNext() {
     final var element = parentMatrixColumn.getStoredAtOneBasedIndex(nextElementOneBasedRowIndex);

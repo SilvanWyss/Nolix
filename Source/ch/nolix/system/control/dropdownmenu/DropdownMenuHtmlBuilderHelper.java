@@ -19,8 +19,8 @@ import ch.nolix.systemapi.control.itemmenu.IItemMenuItem;
  */
 public final class DropdownMenuHtmlBuilderHelper {
   /**
-   * Prevents that an instance of the {@link DropdownMenuHtmlBuilderHelper} can
-   * be created.
+   * Prevents that an instance of the {@link DropdownMenuHtmlBuilderHelper} can be
+   * created.
    */
   private DropdownMenuHtmlBuilderHelper() {
   }

@@ -9,8 +9,7 @@ package ch.nolix.base.validation.object;
  */
 public final class TypeMediator<T> extends AbstractTypeMediator<T> {
   /**
-   * Creates a new {@link TypeMediator} with the given argument and
-   * argumentName.
+   * Creates a new {@link TypeMediator} with the given argument and argumentName.
    * 
    * @param argument
    * @param argumentName

@@ -262,8 +262,8 @@ implements IBackendClientSessionManager<C, S> {
 
   /**
    * Pops the current session from the session stack of the current
-   * {@link BackendClientSessionManager} for the case that the current session
-   * is the top session.
+   * {@link BackendClientSessionManager} for the case that the current session is
+   * the top session.
    */
   private void popCurrentSessionFromStackWhenContainsCurrentSessionAsTopSession() {
     popTopSessionFromSessionStackWhenContainsCurrentSessionAsTopSession();
@@ -272,8 +272,8 @@ implements IBackendClientSessionManager<C, S> {
 
   /**
    * Pops the top session from the session stack of the current
-   * {@link BackendClientSessionManager} for the case that the current session
-   * is the top session.
+   * {@link BackendClientSessionManager} for the case that the current session is
+   * the top session.
    */
   private void popTopSessionFromSessionStackWhenContainsCurrentSessionAsTopSession() {
     final var topSession = sessionStack.removeAndGetStoredLast();
@@ -283,8 +283,8 @@ implements IBackendClientSessionManager<C, S> {
 
   /**
    * Sets the current session of the current {@link BackendClientSessionManager}
-   * to the top session of its session stack or clears it if the session stack
-   * is empty.
+   * to the top session of its session stack or clears it if the session stack is
+   * empty.
    */
   private void setOrClearCurrentSessionAccordingToSessionStack() {
     if (sessionStack.isEmpty()) {

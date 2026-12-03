@@ -236,17 +236,17 @@ implements MaterializedProperty<S, V> {
 
   /**
    * @param state
-   * @return the value of the current {@link AbstractMaterializedProperty} for
-   *         the given state for the case that it has the given state
+   * @return the value of the current {@link AbstractMaterializedProperty} for the
+   *         given state for the case that it has the given state
    */
   protected abstract V getValueWhenHasState(State<S> state);
 
   // mehod declaration
   /**
    * @param currentStateObject
-   * @return true if the current {@link AbstractMaterializedProperty} has a
-   *         value for the given currentStateObject for the case that it has the
-   *         given currentStateObject, false otherwise
+   * @return true if the current {@link AbstractMaterializedProperty} has a value
+   *         for the given currentStateObject for the case that it has the given
+   *         currentStateObject, false otherwise
    */
   protected abstract boolean hasValueWhenHasState(State<S> currentStateObject);
 

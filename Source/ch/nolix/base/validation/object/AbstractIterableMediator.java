@@ -362,8 +362,8 @@ implements IterableMediator<E> {
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} is null or
-   *                          contains a null element
+   *                          {@link AbstractIterableMediator} is null or contains
+   *                          a null element
    */
   private void containsNonNullElementsOnly() {
     isNotNull();

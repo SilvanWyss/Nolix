@@ -32,8 +32,8 @@ public final class NolixDirectoryAndFileCatalog {
   public static final String NOLIX_LOG_FILE_PATH = NOLIX_DIRECTORY_PATH + FOLDER_DELIMITER + NOLI_LOG_FILE_NAME;
 
   /**
-   * Prevents that an instance of the {@link NolixDirectoryAndFileCatalog} can
-   * be created.
+   * Prevents that an instance of the {@link NolixDirectoryAndFileCatalog} can be
+   * created.
    */
   private NolixDirectoryAndFileCatalog() {
   }

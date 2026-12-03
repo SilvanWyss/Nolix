@@ -10,8 +10,8 @@ import ch.nolix.systemapi.control.validationlabel.IValidationLabel;
  */
 public final class ValidationLabelHtmlBuilderHelper {
   /**
-   * Prevents that an instance of the {@link ValidationLabelHtmlBuilderHelper}
-   * can be created.
+   * Prevents that an instance of the {@link ValidationLabelHtmlBuilderHelper} can
+   * be created.
    */
   private ValidationLabelHtmlBuilderHelper() {
   }

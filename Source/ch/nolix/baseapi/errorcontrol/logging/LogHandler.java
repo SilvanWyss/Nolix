@@ -14,8 +14,8 @@ public interface LogHandler {
 
   /**
    * @param logEntry
-   * @return true if the current {@link LogHandler} would log the given
-   *         logEntry, false otherwise
+   * @return true if the current {@link LogHandler} would log the given logEntry,
+   *         false otherwise
    */
   boolean wouldLog(ILogEntry logEntry);
 }

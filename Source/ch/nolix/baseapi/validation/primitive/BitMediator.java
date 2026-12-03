@@ -8,14 +8,14 @@ package ch.nolix.baseapi.validation.primitive;
  */
 public interface BitMediator {
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link BitMediator} is not cleared
+   * @throws RuntimeException if the argument of the current {@link BitMediator}
+   *                          is not cleared
    */
   void isCleared();
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link BitMediator} is not set
+   * @throws RuntimeException if the argument of the current {@link BitMediator}
+   *                          is not set
    */
   void isSet();
 }

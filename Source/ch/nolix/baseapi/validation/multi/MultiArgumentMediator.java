@@ -5,8 +5,7 @@ package ch.nolix.baseapi.validation.multi;
 
 /**
  * @author Silvan Wyss
- * @param <A> the type of the arguments of a
- *            {@link MultiArgumentMediator}.
+ * @param <A> the type of the arguments of a {@link MultiArgumentMediator}.
  */
 public interface MultiArgumentMediator<A> {
   /**

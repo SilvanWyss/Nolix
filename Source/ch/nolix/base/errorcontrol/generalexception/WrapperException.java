@@ -17,8 +17,7 @@ public final class WrapperException extends RuntimeException {
   }
 
   /**
-   * Creates a new {@link WrapperException} with the given errorMessage and
-   * error.
+   * Creates a new {@link WrapperException} with the given errorMessage and error.
    * 
    * @param errorMessage
    * @param error

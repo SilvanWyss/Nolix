@@ -19,8 +19,8 @@ public abstract class AbstractStatisticalModel implements StatisticalModel {
   private final LinkedList<Double> forecasts = LinkedList.createEmpty();
 
   /**
-   * Creates a new {@link AbstractStatisticalModel} with the given
-   * backStepsCount and inputValues.
+   * Creates a new {@link AbstractStatisticalModel} with the given backStepsCount
+   * and inputValues.
    * 
    * @param backStepsCount
    * @param inputValues

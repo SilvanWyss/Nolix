@@ -16,8 +16,7 @@ public final class BaseReferenceUpdater {
   private static final EntitySearcher ENTITY_SEARCHER = new EntitySearcher();
 
   /**
-   * Prevents that an instance of the {@link BaseReferenceUpdater} can be
-   * created.
+   * Prevents that an instance of the {@link BaseReferenceUpdater} can be created.
    */
   private BaseReferenceUpdater() {
   }
@@ -44,8 +43,8 @@ public final class BaseReferenceUpdater {
   }
 
   /**
-   * Adds or sets the given entity to the given baseBackReference according to
-   * its type.
+   * Adds or sets the given entity to the given baseBackReference according to its
+   * type.
    * 
    * @param baseBackReference
    * @param entity

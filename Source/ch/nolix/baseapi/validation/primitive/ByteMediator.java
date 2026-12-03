@@ -9,17 +9,15 @@ package ch.nolix.baseapi.validation.primitive;
 public interface ByteMediator {
   /**
    * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link ByteMediator} does not equal the
-   *                          given value
+   * @throws RuntimeException if the argument of the current {@link ByteMediator}
+   *                          does not equal the given value
    */
   void isEqualTo(byte value);
 
   /**
    * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link ByteMediator} does not equal the
-   *                          given value
+   * @throws RuntimeException if the argument of the current {@link ByteMediator}
+   *                          does not equal the given value
    */
   void isEqualTo(int value);
 }

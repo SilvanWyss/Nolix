@@ -243,16 +243,16 @@ public final class Textbox extends AbstractControl<ITextbox, ITextboxStyle> impl
   }
 
   /**
-   * @return true if the current {@link Textbox} has an update text action,
-   *         false otherwise
+   * @return true if the current {@link Textbox} has an update text action, false
+   *         otherwise
    */
   private boolean hasUpdateTextAction() {
     return updateTextAction != null;
   }
 
   /**
-   * Runs the update text action of the current {@link Textbox} for the given
-   * text if the current {@link Textbox} has an update text action.
+   * Runs the update text action of the current {@link Textbox} for the given text
+   * if the current {@link Textbox} has an update text action.
    * 
    * @param text
    */

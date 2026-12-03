@@ -36,8 +36,8 @@ public interface MethodMediator extends ObjectMediator<Method> {
    * @throws RuntimeException if the argument of the current
    *                          {@link MethodMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} does not have an
-   *                          annotation of the given annotationType
+   *                          {@link MethodMediator} does not have an annotation
+   *                          of the given annotationType
    */
   <A extends Annotation> MethodMediator hasAnnotation(Class<A> annotationType);
 
@@ -48,8 +48,8 @@ public interface MethodMediator extends ObjectMediator<Method> {
    * @throws RuntimeException if the argument of the current
    *                          {@link MethodMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} has a parameter that
-   *                          is not of the given type
+   *                          {@link MethodMediator} has a parameter that is not
+   *                          of the given type
    */
   MethodMediator hasParametersOfTypeOnly(Class<String> type);
 
@@ -58,8 +58,8 @@ public interface MethodMediator extends ObjectMediator<Method> {
    * @return the current {@link MethodMediator}
    * @throws RuntimeException if the given returnType is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} is null or does not
-   *                          have the given returnType
+   *                          {@link MethodMediator} is null or does not have the
+   *                          given returnType
    */
   MethodMediator hasReturnType(Class<?> returnType);
 }

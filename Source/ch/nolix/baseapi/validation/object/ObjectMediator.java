@@ -16,8 +16,8 @@ public interface ObjectMediator<A> {
    * @param condition
    * @throws RuntimeException if the given condition is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not fulfill the
-   *                          given condition
+   *                          {@link ObjectMediator} does not fulfill the given
+   *                          condition
    */
   void fulfills(Predicate<A> condition);
 
@@ -25,33 +25,31 @@ public interface ObjectMediator<A> {
    * @param object
    * @throws RuntimeException if the given object is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not have the
-   *                          same {@link String} representation as the given
-   *                          object
+   *                          {@link ObjectMediator} does not have the same
+   *                          {@link String} representation as the given object
    */
   void hasSameStringRepresentationAs(Object object);
 
   /**
    * @param stringRepresentation
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not have the
-   *                          given stringRepresentation
+   *                          {@link ObjectMediator} does not have the given
+   *                          stringRepresentation
    */
   void hasStringRepresentation(String stringRepresentation);
 
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} is not (!) the given
-   *                          object
+   *                          {@link ObjectMediator} is not (!) the given object
    */
   void is(Object object);
 
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not equal the
-   *                          given object
+   *                          {@link ObjectMediator} does not equal the given
+   *                          object
    */
   void isEqualTo(Object object);
 
@@ -65,8 +63,7 @@ public interface ObjectMediator<A> {
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} equals the given
-   *                          object
+   *                          {@link ObjectMediator} equals the given object
    */
   void isNotEqualTo(A object);
 
@@ -78,8 +75,7 @@ public interface ObjectMediator<A> {
 
   /**
    * @throws ArgumentIsNotNullException if the argument of the current
-   *                                    {@link ObjectMediator} is not (!)
-   *                                    null
+   *                                    {@link ObjectMediator} is not (!) null
    */
   void isNull();
 
@@ -88,8 +84,7 @@ public interface ObjectMediator<A> {
    * @throws RuntimeException if the argument of the current
    *                          {@link ObjectMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} is not of the given
-   *                          type
+   *                          {@link ObjectMediator} is not of the given type
    */
   void isOfType(Class<?> type);
 }

@@ -684,8 +684,8 @@ implements ChainedNode {
   }
 
   /**
-   * Maps the next node of the current {@link ImmutableChainedNode} from the
-   * given string, starting at the given startIndex.
+   * Maps the next node of the current {@link ImmutableChainedNode} from the given
+   * string, starting at the given startIndex.
    * 
    * @param string
    * @param startIndex

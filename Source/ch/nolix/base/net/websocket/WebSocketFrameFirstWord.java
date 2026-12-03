@@ -48,8 +48,7 @@ final class WebSocketFrameFirstWord {
   }
 
   /**
-   * Creates a new {@link WebSocketFrameFirstWord} with the given byte1 and
-   * byte2.
+   * Creates a new {@link WebSocketFrameFirstWord} with the given byte1 and byte2.
    * 
    * @param byte1
    * @param byte2

@@ -80,8 +80,7 @@ public final class NolixEnvironmentService {
   }
 
   /**
-   * Creates a directory with the given path for the case that it does not
-   * exist.
+   * Creates a directory with the given path for the case that it does not exist.
    * 
    * @param path
    * @throws RuntimeException if an error occurs

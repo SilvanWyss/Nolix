@@ -311,8 +311,8 @@ implements IOptionalReference<E> {
 
   /**
    * @param entity
-   * @throws RuntimeException if the current {@link OptionalReference} cannot
-   *                          set the given entity
+   * @throws RuntimeException if the current {@link OptionalReference} cannot set
+   *                          the given entity
    */
   private void assertCanSetEntity(final E entity) {
     OPTIONAL_REFERENCE_VALIDATOR.assertCanSetEntity(this, entity);
@@ -338,8 +338,8 @@ implements IOptionalReference<E> {
   /**
    * @param entity
    * @return the field of the given entity that has the same name as the current
-   *         {@link OptionalReference} and is back referenced, if there is one,
-   *         an empty {@link Optional} otherwise
+   *         {@link OptionalReference} and is back referenced, if there is one, an
+   *         empty {@link Optional} otherwise
    */
   private Optional<? extends Field> getOptionalPendantReferencingFieldToEntity(final E entity) {
     return //
@@ -364,8 +364,8 @@ implements IOptionalReference<E> {
   }
 
   /**
-   * Retrieves the referenced entity of the current {@link OptionalReference}
-   * and caches it.
+   * Retrieves the referenced entity of the current {@link OptionalReference} and
+   * caches it.
    * 
    * @throws RuntimeException if the current {@link OptionalReference} is empty
    */
@@ -408,8 +408,8 @@ implements IOptionalReference<E> {
    * Sets the given entity to the current {@link OptionalReference}.
    * 
    * @param entity
-   * @throws RuntimeException if the current {@link OptionalReference} cannot
-   *                          set the given entity
+   * @throws RuntimeException if the current {@link OptionalReference} cannot set
+   *                          the given entity
    */
   private void setCastedEntity(final E entity) {
     assertCanSetEntity(entity);
@@ -428,8 +428,8 @@ implements IOptionalReference<E> {
   }
 
   /**
-   * Updates the potential base back reference of the given entity that
-   * references back the current {@link OptionalReference}.
+   * Updates the potential base back reference of the given entity that references
+   * back the current {@link OptionalReference}.
    * 
    * @param entity
    */

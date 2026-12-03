@@ -13,8 +13,8 @@ import ch.nolix.systemapi.webgui.main.Control;
  */
 public final class FloatContainerHtmlBuilderHelper {
   /**
-   * Prevents that an instance of the {@link FloatContainerHtmlBuilderHelper}
-   * can be created.
+   * Prevents that an instance of the {@link FloatContainerHtmlBuilderHelper} can
+   * be created.
    */
   private FloatContainerHtmlBuilderHelper() {
   }

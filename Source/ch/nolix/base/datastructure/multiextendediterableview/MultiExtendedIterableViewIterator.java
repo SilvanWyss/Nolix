@@ -97,8 +97,8 @@ public final class MultiExtendedIterableViewIterator<E> implements CopyableItera
 
   /**
    * Forwards the current sub iterator of the current
-   * {@link MultiExtendedIterableViewIterator} to the next sub iterator that has
-   * a next element or to the end.
+   * {@link MultiExtendedIterableViewIterator} to the next sub iterator that has a
+   * next element or to the end.
    */
   private void forwardSubIteratorToNextOrEnd() {
     while (currentSubIterator != null && !currentSubIterator.hasNext()) {

@@ -98,8 +98,8 @@ final class FileReader {
   }
 
   /**
-   * @throws RuntimeException if the current {@link FileReader} is not waiting
-   *                          for a file from the counterpart
+   * @throws RuntimeException if the current {@link FileReader} is not waiting for
+   *                          a file from the counterpart
    */
   private void assertIsWaitingForFileFromCounterpart() {
     if (!isWaitingForFileFromCounterpart()) {
@@ -108,18 +108,17 @@ final class FileReader {
   }
 
   /**
-   * @return true if the current {@link FileReader} is waiting for a file from
-   *         the counterpart, false otherwise
+   * @return true if the current {@link FileReader} is waiting for a file from the
+   *         counterpart, false otherwise
    */
   private boolean isWaitingForFileFromCounterpart() {
     return isWaitingForFileFromCounterpart;
   }
 
   /**
-   * @return the file the user selects on the counterpart if the user selects
-   *         one, an empty {@link Optional} otherwise, for the case that the
-   *         current {@link FileReader} is not waiting for a file from the
-   *         counterpart
+   * @return the file the user selects on the counterpart if the user selects one,
+   *         an empty {@link Optional} otherwise, for the case that the current
+   *         {@link FileReader} is not waiting for a file from the counterpart
    */
   private Optional<byte[]> readOptionalFileFromCounterpartWhenIsNotWaitingForFileFromCounterpart() {
     try {
@@ -141,8 +140,8 @@ final class FileReader {
   /**
    * Receives an empty file selection from the counterpart.
    * 
-   * @throws RuntimeException if the current {@link FileReader} is not waiting
-   *                          for a file from the counterpart
+   * @throws RuntimeException if the current {@link FileReader} is not waiting for
+   *                          a file from the counterpart
    */
   private void receiveEmptyFileSelectionFromCounterpart() {
     assertIsWaitingForFileFromCounterpart();
@@ -156,8 +155,8 @@ final class FileReader {
    * 
    * @param file
    * @throws RuntimeException if the given file is null
-   * @throws RuntimeException if the current {@link FileReader} is not waiting
-   *                          for a file from the counterpart
+   * @throws RuntimeException if the current {@link FileReader} is not waiting for
+   *                          a file from the counterpart
    */
   private void receiveFileFromCounterpart(final byte[] file) {
     Validator.assertThat(file).thatIsNamed(LowerCaseVariableNameCatalog.FILE).isNotNull();

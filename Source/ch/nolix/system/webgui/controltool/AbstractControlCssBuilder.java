@@ -58,8 +58,8 @@ implements IControlCssBuilder<C, S> {
     ILinkedList<? super ICssRule> list);
 
   /**
-   * Adds the additional CSS rules of the given control for the given state to
-   * the given list.
+   * Adds the additional CSS rules of the given control for the given state to the
+   * given list.
    * 
    * @param control
    * @param state
@@ -82,8 +82,8 @@ implements IControlCssBuilder<C, S> {
     ILinkedList<ICssProperty> list);
 
   /**
-   * Adds the CSS properties of the given control for the given state to the
-   * given list.
+   * Adds the CSS properties of the given control for the given state to the given
+   * list.
    * 
    * @param control
    * @param state
@@ -110,8 +110,7 @@ implements IControlCssBuilder<C, S> {
   }
 
   /**
-   * Adds the CSS rules of the given control for the base state to the given
-   * list.
+   * Adds the CSS rules of the given control for the base state to the given list.
    * 
    * @param list
    * @param control
@@ -141,8 +140,8 @@ implements IControlCssBuilder<C, S> {
   }
 
   /**
-   * Adds the CSS rules of the given control for the given state without
-   * selector prefix to the given list.
+   * Adds the CSS rules of the given control for the given state without selector
+   * prefix to the given list.
    * 
    * @param control
    * @param state
@@ -190,8 +189,8 @@ implements IControlCssBuilder<C, S> {
   }
 
   /**
-   * Adds the mandatory CSS properties of the given control for the given state
-   * to the given list.
+   * Adds the mandatory CSS properties of the given control for the given state to
+   * the given list.
    * 
    * @param control
    * @param state
@@ -259,8 +258,8 @@ implements IControlCssBuilder<C, S> {
   }
 
   /**
-   * Adds the optional CSS properties of the given control for the given state
-   * to the given list.
+   * Adds the optional CSS properties of the given control for the given state to
+   * the given list.
    * 
    * @param control
    * @param state
@@ -366,8 +365,7 @@ implements IControlCssBuilder<C, S> {
   /**
    * @param control
    * @param state
-   * @return the font weight CSS property of the given control for the given
-   *         state
+   * @return the font weight CSS property of the given control for the given state
    */
   private ICssProperty getFontWeightCssPropertyForControlAndState(final C control, final ControlState state) {
     final var style = control.getStoredStyle();
@@ -381,8 +379,8 @@ implements IControlCssBuilder<C, S> {
   }
 
   /**
-   * Adds the CSS properties of the given control for all states that the
-   * current {@link AbstractControlCssBuilder} defines itself to the given list.
+   * Adds the CSS properties of the given control for all states that the current
+   * {@link AbstractControlCssBuilder} defines itself to the given list.
    * 
    * @param control
    * @param list

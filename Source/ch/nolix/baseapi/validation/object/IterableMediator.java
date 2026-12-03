@@ -16,8 +16,8 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
   /**
    * @param element
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain
-   *                          the given element
+   *                          {@link IterableMediator} does not contain the given
+   *                          element
    */
   void contains(Object element);
 
@@ -25,8 +25,8 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
    * @param condition
    * @throws RuntimeException if the given condition is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain an
-   *                          element that fulfills the given condition
+   *                          {@link IterableMediator} does not contain an element
+   *                          that fulfills the given condition
    */
   void contains(Predicate<E> condition);
 
@@ -34,8 +34,8 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
    * @param elements
    * @throws RuntimeException if the given elements is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain
-   *                          all of the given elements
+   *                          {@link IterableMediator} does not contain all of the
+   *                          given elements
    */
   void containsAll(Iterable<Object> elements);
 
@@ -43,16 +43,16 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
    * @param elements
    * @throws RuntimeException if the given elements is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain
-   *                          all of the given elements
+   *                          {@link IterableMediator} does not contain all of the
+   *                          given elements
    */
   void containsAll(Object[] elements);
 
   /**
    * @param iterable
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain as
-   *                          many elements as the given iterable
+   *                          {@link IterableMediator} does not contain as many
+   *                          elements as the given iterable
    */
   void containsAsManyElementsAs(Iterable<?> iterable);
 
@@ -60,8 +60,8 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
    * @param array
    * @throws RuntimeException if the given array is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain as
-   *                          many elements as the given array
+   *                          {@link IterableMediator} does not contain as many
+   *                          elements as the given array
    */
   void containsAsManyElementsAs(Object[] array);
 
@@ -69,11 +69,10 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
    * @throws RuntimeException if the argument of the current
    *                          {@link IterableMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} contains a null
-   *                          element
+   *                          {@link IterableMediator} contains a null element
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} contains an element
-   *                          several times
+   *                          {@link IterableMediator} contains an element several
+   *                          times
    */
   void containsDistinctNonNullElementsOnly();
 
@@ -82,32 +81,32 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
    * @throws RuntimeException if the argument of the current
    *                          {@link IterableMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain an
-   *                          element that equals the given object
+   *                          {@link IterableMediator} does not contain an element
+   *                          that equals the given object
    */
   void containsEqualing(Object object);
 
   /**
    * @param elements
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain
-   *                          exactly the given elements
+   *                          {@link IterableMediator} does not contain exactly
+   *                          the given elements
    */
   void containsExactly(Object... elements);
 
   /**
    * @param elements
    * @throws RuntimeException if the elements of the argument of the current
-   *                          {@link IterableMediator} do not equal the
-   *                          given elements in the same order
+   *                          {@link IterableMediator} do not equal the given
+   *                          elements in the same order
    */
   void containsExactlyEqualing(Object... elements);
 
   /**
    * @param elements
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain
-   *                          exactly the given elements in the same order
+   *                          {@link IterableMediator} does not contain exactly
+   *                          the given elements in the same order
    */
   @SuppressWarnings("unchecked")
   void containsExactlyInSameOrder(E... elements);
@@ -115,25 +114,24 @@ public interface IterableMediator<E> extends ObjectMediator<Iterable<E>> {
   /**
    * @param elements
    * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain
-   *                          exactly the given elements in the same order
+   *                          {@link IterableMediator} does not contain exactly
+   *                          the given elements in the same order
    */
   void containsExactlyInSameOrder(Iterable<E> elements);
 
   /**
    * @param stringRepresentation
-   * @throws RuntimeException if the argument of the current
-   *                          IterableMediator does not contain an element
-   *                          with the given stringRepresentation
+   * @throws RuntimeException if the argument of the current IterableMediator does
+   *                          not contain an element with the given
+   *                          stringRepresentation
    */
   void containsExactlyOneWithStringRepresentation(String stringRepresentation);
 
   /**
    * @param element
-   * @throws RuntimeException if the argument of the current
-   *                          IterableMediator does not contain the given
-   *                          element or contains the given element for several
-   *                          times
+   * @throws RuntimeException if the argument of the current IterableMediator does
+   *                          not contain the given element or contains the given
+   *                          element for several times
    */
   void containsOnce(Object element);
 

@@ -19,7 +19,7 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
   /**
    * @param entity
    * @param fieldClass
-   * @param <F> the type of the fields to extract
+   * @param <F>        the type of the fields to extract
    * @return the fields of the given fieldClass of the given entity for the case
    *         that the given entity is not null
    */
@@ -40,7 +40,7 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
    * @param entity
    * @param fieldClass
    * @param list
-   * @param <F> the type of the fields to add
+   * @param <F>        the type of the fields to add
    */
   private static <F extends Field> void fillUpFieldsFromEntityIntoList(
     final Object entity,
@@ -56,14 +56,14 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
   }
 
   /**
-   * Adds the fields of the given fieldClass of the given entity that are
-   * declared in the given entityClass to the given list.
+   * Adds the fields of the given fieldClass of the given entity that are declared
+   * in the given entityClass to the given list.
    * 
    * @param entity
    * @param entityClass
    * @param fieldClass
    * @param list
-   * @param <F> the type of the fields to add
+   * @param <F>         the type of the fields to add
    */
   private static <F extends Field> void fillUpFieldsFromEntityAndEntityClassIntoList(
     final Object entity,
@@ -80,7 +80,7 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
   /**
    * @param javaField
    * @param fieldClass
-   * @param <F> the type of the given fieldClass
+   * @param <F>        the type of the given fieldClass
    * @return true if the given javaField can store a field of the given
    *         fieldClass, false otherwise
    */
@@ -95,7 +95,7 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
    * @param entity
    * @param javaField
    * @param list
-   * @param <F> the type of the field to add
+   * @param <F>       the type of the field to add
    * @throws RuntimeException if the given javaField cannot be accessed
    */
   private static <F extends Field> void fillUpFieldFromEntityAndJavaFieldIntoList(

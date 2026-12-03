@@ -125,8 +125,7 @@ public final class EnglishNounTool {
 
   /**
    * @param noun
-   * @return true if the plural of the given noun ends with 'es', false
-   *         otherwise
+   * @return true if the plural of the given noun ends with 'es', false otherwise
    */
   private static boolean pluralOfNounEndsWithEs(final String noun) {
     return //

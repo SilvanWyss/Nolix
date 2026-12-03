@@ -31,8 +31,8 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
   private UpdateTicket memberUpdateTicket;
 
   /**
-   * Creates a new {@link WebClientRefreshQueue} with the given
-   * counterpartRunner and openStateRequestable.
+   * Creates a new {@link WebClientRefreshQueue} with the given counterpartRunner
+   * and openStateRequestable.
    * 
    * @param counterpartRunner
    * @param openStateRequestable

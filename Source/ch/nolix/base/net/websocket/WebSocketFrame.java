@@ -35,8 +35,8 @@ public final class WebSocketFrame implements IWebSocketFrame {
   private final byte[] maskingKey;
 
   /**
-   * Creates a new {@link WebSocketFrame} with the given mFinBit, opcode,
-   * maskBit and payload.
+   * Creates a new {@link WebSocketFrame} with the given mFinBit, opcode, maskBit
+   * and payload.
    * 
    * @param mFinBit
    * @param opcode
@@ -63,8 +63,8 @@ public final class WebSocketFrame implements IWebSocketFrame {
   }
 
   /**
-   * Creates a new {@link WebSocketFrame} with the given mFinBit, opcode,
-   * maskBit and payload.
+   * Creates a new {@link WebSocketFrame} with the given mFinBit, opcode, maskBit
+   * and payload.
    * 
    * @param mFinBit
    * @param opcode
@@ -407,8 +407,8 @@ public final class WebSocketFrame implements IWebSocketFrame {
   }
 
   /**
-   * @return the payload length of the current {@link WebSocketFrame} for the
-   *         case that the payload length is 7 bits
+   * @return the payload length of the current {@link WebSocketFrame} for the case
+   *         that the payload length is 7 bits
    */
   private WebSocketFramePayloadLength calculatePayloadLengthWhenPayloadLengthIs7Bits() {
     return new WebSocketFramePayloadLength(firstNibble.get7BitsPayloadLength());

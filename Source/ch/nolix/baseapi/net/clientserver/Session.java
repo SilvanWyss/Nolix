@@ -74,10 +74,9 @@ extends AlivenessRequestable, ClientComponent<C>, Refreshable {
 
   /**
    * Sets the next session of the parent {@link BackendClient} of the current
-   * {@link Session}. That means the current {@link Session} will
-   * be popped from its parent {@link BackendClient} and the given session is
-   * pushed to the parent {@link BackendClient} of the current
-   * {@link Session}.
+   * {@link Session}. That means the current {@link Session} will be popped from
+   * its parent {@link BackendClient} and the given session is pushed to the
+   * parent {@link BackendClient} of the current {@link Session}.
    * 
    * @param session
    * @throws RuntimeException if the given session is null

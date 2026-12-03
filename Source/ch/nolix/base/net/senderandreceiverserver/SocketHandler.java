@@ -138,8 +138,8 @@ public final class SocketHandler {
    * @param socketOutputStream
    * @param firstReveivedLine
    * @param server
-   * @return a new optional backend {@link EndPoint} for the given socket for
-   *         the case that the given socket is an HTTP socket or a web socket
+   * @return a new optional backend {@link EndPoint} for the given socket for the
+   *         case that the given socket is an HTTP socket or a web socket
    */
   private static Optional<EndPoint> createOptionalBackendNetEndPointForSocketAndServerWhenIsHttpSocketOrWebSocket(
     final Socket socket,
@@ -219,8 +219,8 @@ public final class SocketHandler {
   }
 
   /**
-   * Reads lines from the given inputStream and adds them to the given lines
-   * until an empty line is received.
+   * Reads lines from the given inputStream and adds them to the given lines until
+   * an empty line is received.
    * 
    * @param lines
    * @param inputStream
@@ -247,8 +247,8 @@ public final class SocketHandler {
 
   /**
    * @param socket
-   * @return the input stream of the given socket if it can be retrieved, an
-   *         empty {@link Optional} otherwise
+   * @return the input stream of the given socket if it can be retrieved, an empty
+   *         {@link Optional} otherwise
    */
   private static Optional<InputStream> getOptionalInputStreamOfSocket(final Socket socket) {
     try {
@@ -277,8 +277,8 @@ public final class SocketHandler {
 
   /**
    * @param firstReceivedLine
-   * @return the {@link SocketType} the given firstReceivedLine indicates if
-   *         there is one, an empty {@link Optional} otherwise
+   * @return the {@link SocketType} the given firstReceivedLine indicates if there
+   *         is one, an empty {@link Optional} otherwise
    */
   private static Optional<SocketType> getSocketTypeFromFirstReceivedLine(
     final String firstReceivedLine) {

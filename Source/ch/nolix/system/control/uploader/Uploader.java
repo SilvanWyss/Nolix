@@ -164,8 +164,7 @@ public final class Uploader extends AbstractControl<IUploader, IUploaderStyle> i
   }
 
   /**
-   * @throws RuntimeException if the current {@link Uploader} does not have a
-   *                          file
+   * @throws RuntimeException if the current {@link Uploader} does not have a file
    */
   private void assertHasFile() {
     if (!hasFile()) {

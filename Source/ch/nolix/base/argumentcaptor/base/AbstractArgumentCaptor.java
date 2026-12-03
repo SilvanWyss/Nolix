@@ -70,8 +70,7 @@ public abstract class AbstractArgumentCaptor<A, S> implements ArgumentCaptor<S> 
   }
 
   /**
-   * @return the argument the current {@link AbstractArgumentCaptor} has
-   *         captured
+   * @return the argument the current {@link AbstractArgumentCaptor} has captured
    * @throws RuntimeException if the current {@link AbstractArgumentCaptor} has
    *                          not captured an argument
    */
@@ -100,9 +99,8 @@ public abstract class AbstractArgumentCaptor<A, S> implements ArgumentCaptor<S> 
    * @param builder
    * @throws RuntimeException if the given builder is null
    * @throws RuntimeException if the last {@link AbstractArgumentCaptor} of the
-   *                          chain of the current
-   *                          {@link AbstractArgumentCaptor} has already a
-   *                          builder
+   *                          chain of the current {@link AbstractArgumentCaptor}
+   *                          has already a builder
    */
   @SuppressWarnings("unchecked")
   protected final void setBuilder(final Supplier<?> builder) {
@@ -117,8 +115,8 @@ public abstract class AbstractArgumentCaptor<A, S> implements ArgumentCaptor<S> 
   }
 
   /**
-   * @throws RuntimeException if the current {@link AbstractArgumentCaptor} has
-   *                          a builder
+   * @throws RuntimeException if the current {@link AbstractArgumentCaptor} has a
+   *                          builder
    */
   private void assertDoesNotHaveBuilder() {
     if (hasBuilder()) {

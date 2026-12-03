@@ -54,8 +54,7 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
 
   /**
    * Creates a new {@link MultiReferenceEntry} with the given
-   * parentMultiReference, initialState, referencedEntityId and
-   * referencedTableId.
+   * parentMultiReference, initialState, referencedEntityId and referencedTableId.
    * 
    * @param parentMultiReference
    * @param initialState
@@ -350,8 +349,8 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
   }
 
   /**
-   * Updates the state of the current {@link MultiReferenceEntry} according to
-   * the state of its parent multi reference.
+   * Updates the state of the current {@link MultiReferenceEntry} according to the
+   * state of its parent multi reference.
    */
   private void updateStateFromParentMultiReference() {
     state = //

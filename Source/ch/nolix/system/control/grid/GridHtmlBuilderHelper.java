@@ -75,8 +75,8 @@ public final class GridHtmlBuilderHelper {
   /**
    * @param grid
    * @param rowIndex
-   * @return new HTML elements for the cells of the row with the given rowIndex
-   *         of the given grid
+   * @return new HTML elements for the cells of the row with the given rowIndex of
+   *         the given grid
    */
   private static ExtendedIterable<IHtmlElement> createHtmlElementsForCellsOfRowOfGrid(
     final IGrid grid,

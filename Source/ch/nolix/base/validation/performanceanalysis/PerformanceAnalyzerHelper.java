@@ -71,7 +71,8 @@ public final class PerformanceAnalyzerHelper {
    * @param maxRunCount
    * @param action
    * @param timeComplexityFunction
-   * @param <O> the type of the objects the given objectSupplier supplies
+   * @param <O>                    the type of the objects the given
+   *                               objectSupplier supplies
    * @return true if the given action runs on objects from the given
    *         objectSupplier up to the given maxRunCount with the time complexity
    *         of the given timeComplexityFunction or with a lower one, false
@@ -116,7 +117,8 @@ public final class PerformanceAnalyzerHelper {
    * @param runCount
    * @param action
    * @param timeComplexityFunction
-   * @param <O> the type of the objects the given objectSupplier supplies
+   * @param <O>                    the type of the objects the given
+   *                               objectSupplier supplies
    * @return the time complexity invariant of the given action on an object from
    *         the given objectSupplier for the given runCount if the runtime is
    *         measurable, an empty {@link Optional} otherwise
@@ -144,7 +146,8 @@ public final class PerformanceAnalyzerHelper {
    * @param objectSupplier
    * @param runCount
    * @param action
-   * @param <O> the type of the objects the given objectSupplier supplies
+   * @param <O>            the type of the objects the given objectSupplier
+   *                       supplies
    * @return the runtime in milliseconds of the given action on an object the
    *         given objectSupplier supplies for the given runCount
    */

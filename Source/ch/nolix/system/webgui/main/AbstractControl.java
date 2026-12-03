@@ -386,9 +386,9 @@ implements Control<C, S> {
   public final void setControlParent(final IControlParent controlParent) {
     Validator.assertThat(controlParent).thatIsNamed(IControlParent.class).isNotNull();
     assertDoesNotBelongToParent();
-  
+
     parent = controlParent;
-  
+
     if (parent.isControl()) {
       parent.getStoredControl().getStoredStyle().addChild(getStoredStyle());
     }
@@ -579,8 +579,8 @@ implements Control<C, S> {
   }
 
   /**
-   * @throws RuntimeException if the current {@link AbstractControl} belongs to
-   *                          a parent
+   * @throws RuntimeException if the current {@link AbstractControl} belongs to a
+   *                          parent
    */
   private void assertDoesNotBelongToParent() {
     if (belongsToParent()) {

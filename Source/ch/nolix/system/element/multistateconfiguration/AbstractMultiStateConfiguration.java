@@ -186,8 +186,7 @@ implements MultiStateConfiguration<C, S> {
   }
 
   /**
-   * @return the properties of the current
-   *         {@link AbstractMultiStateConfiguration}
+   * @return the properties of the current {@link AbstractMultiStateConfiguration}
    */
   final ExtendedIterable<AbstractProperty<S>> getStoredProperties() {
     extractPropertiesIfNotExtracted();
@@ -268,8 +267,8 @@ implements MultiStateConfiguration<C, S> {
   }
 
   /**
-   * Adds the properties of the current {@link AbstractMultiStateConfiguration}
-   * to the given list.
+   * Adds the properties of the current {@link AbstractMultiStateConfiguration} to
+   * the given list.
    * 
    * @param list
    */
@@ -343,9 +342,8 @@ implements MultiStateConfiguration<C, S> {
    * 
    * @param parentElement
    * @throws RuntimeException if the cascading properties of the current
-   *                          {@link AbstractMultiStateConfiguration} do not
-   *                          match the cascading properties of the given
-   *                          parentElement
+   *                          {@link AbstractMultiStateConfiguration} do not match
+   *                          the cascading properties of the given parentElement
    */
   private void setParent(final AbstractMultiStateConfiguration<?, S> parentElement) {
     final var parentCascadingProperties = LinkedList.fromIterable(parentElement.getStoredCascadingProperties());
