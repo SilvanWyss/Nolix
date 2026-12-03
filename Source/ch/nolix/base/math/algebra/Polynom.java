@@ -34,6 +34,8 @@ public final class Polynom implements IPolynom {
 
   private final double[] coefficients;
 
+  private final int memberDegree;
+
   private Polynom optionalDerivedPolynom;
 
   /**
@@ -41,6 +43,7 @@ public final class Polynom implements IPolynom {
    */
   private Polynom() {
     coefficients = new double[0];
+    memberDegree = 0;
   }
 
   /**
@@ -51,17 +54,12 @@ public final class Polynom implements IPolynom {
    * @throws RuntimeException if the highest of the given coefficients is 0.0
    */
   private Polynom(final double[] coefficientArray) {
-    // Asserts that the given coefficientArray is not null.
-    Validator.assertThat(coefficientArray).thatIsNamed("coefficient array").isNotNull();
-
-    // Handles the case that the given coefficient array is not empty.
     if (coefficientArray.length > 0) {
-      // Asserts that the given highest coefficient is not 0.0.
       Validator.assertThat(coefficientArray[0]).thatIsNamed("highest coefficient").isNotEqualTo(0.0);
     }
 
-    // Sets the coefficients of the current Polynom.
-    coefficients = coefficientArray; // NOSONAR: A Polynom operates on the original instance.
+    coefficients = coefficientArray.clone();
+    memberDegree = coefficientArray.length - 1;
   }
 
   /**
@@ -87,7 +85,7 @@ public final class Polynom implements IPolynom {
   public double getCoefficientForDegree(final int degree) {
     // Asserts that the given degree is between 0 and the degree of the current
     // Polynom.
-    Validator.assertThat(degree).thatIsNamed(LowerCaseVariableNameCatalog.DEGREE).isBetween(0, getDegree());
+    Validator.assertThat(degree).thatIsNamed(LowerCaseVariableNameCatalog.DEGREE).isBetween(0, degree);
 
     return coefficients[coefficients.length - degree - 1];
   }
@@ -97,7 +95,7 @@ public final class Polynom implements IPolynom {
    */
   @Override
   public int getDegree() {
-    return coefficients.length - 1;
+    return memberDegree;
   }
 
   /**
@@ -139,17 +137,16 @@ public final class Polynom implements IPolynom {
   public IPolynom getIntegrated(final int integrationCount) {
     Validator.assertThat(integrationCount).thatIsNamed("integration count").isNotNegative();
 
-    final var degree = getDegree();
-    final var integratedDegree = degree + integrationCount;
-
+    final var integratedDegree = memberDegree + integrationCount;
     final var integratedCoefficients = new double[integratedDegree + 1];
+
     for (var i = 0; i < integratedDegree; i++) {
       if (NumberComparator.isZero(coefficients[i])) {
         integratedCoefficients[i] = 0.0;
       } else {
         var integratedCoefficient = coefficients[i];
 
-        for (var j = degree - i + 1; j < integratedDegree - i + 1; j++) {
+        for (var j = memberDegree - i + 1; j < integratedDegree - i + 1; j++) {
           integratedCoefficient /= j;
         }
 
@@ -193,7 +190,7 @@ public final class Polynom implements IPolynom {
    */
   @Override
   public boolean hasSameDegreeAs(final IPolynom polynom) {
-    return polynom != null && getDegree() == polynom.getDegree();
+    return polynom != null && memberDegree == polynom.getDegree();
   }
 
   /**
@@ -275,9 +272,7 @@ public final class Polynom implements IPolynom {
    * @param parameterSymbol
    */
   private void appendHigherCoefficientsTo(final StringBuilder stringBuilder, final String parameterSymbol) {
-    final var degree = getDegree();
-
-    for (var i = 0; i < degree - 1; i++) {
+    for (var i = 0; i < memberDegree - 1; i++) {
       final var coefficient = coefficients[i];
 
       if (!NumberComparator.isZero(coefficient)) {
@@ -289,7 +284,7 @@ public final class Polynom implements IPolynom {
           stringBuilder.append(DOUBLE_TOOL.toString(coefficient));
         }
 
-        final var coefficientDegree = degree - i;
+        final var coefficientDegree = memberDegree - i;
         stringBuilder.append(parameterSymbol).append("^").append(coefficientDegree);
       }
     }
@@ -329,14 +324,13 @@ public final class Polynom implements IPolynom {
       return this;
     }
 
-    final var degree = getDegree();
-    final var derivedDegree = BASIC_CALCULATOR.getMax(0, degree - deriveCount);
+    final var derivedDegree = BASIC_CALCULATOR.getMax(0, memberDegree - deriveCount);
     final var derivedCoefficients = new double[derivedDegree + 1];
 
     for (var derivedCoefficientIndex = 0; derivedCoefficientIndex <= derivedDegree; derivedCoefficientIndex++) {
       var derivedCoefficient = coefficients[derivedCoefficientIndex];
 
-      for (var j = degree - derivedCoefficientIndex; j > derivedDegree - derivedCoefficientIndex; j--) {
+      for (var j = memberDegree - derivedCoefficientIndex; j > derivedDegree - derivedCoefficientIndex; j--) {
         derivedCoefficient *= j;
       }
 
