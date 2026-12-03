@@ -253,7 +253,7 @@ public final class MutableXmlNode implements IMutableXmlNode {
    */
   @Override
   public String getValue() {
-    supposeHasValue();
+    assertHasValue();
 
     return memberValue;
   }
@@ -395,7 +395,7 @@ public final class MutableXmlNode implements IMutableXmlNode {
    * @throws RuntimeException if the current {@link MutableXmlNode} does not have
    *                          a value
    */
-  private void supposeHasValue() {
+  private void assertHasValue() {
     if (!hasValue()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, LowerCaseVariableNameCatalog.VALUE);
     }
