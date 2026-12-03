@@ -32,7 +32,6 @@ import ch.nolix.base.validation.primitive.NamableLongMediator;
  * @author Silvan Wyss
  */
 public final class Validator { // NOSONAR: The GlobalValidator bundles all validation methods.
-
   private static final SimpleIterableMapper ITERABLE_MAPPER = new SimpleIterableMapper();
 
   /**

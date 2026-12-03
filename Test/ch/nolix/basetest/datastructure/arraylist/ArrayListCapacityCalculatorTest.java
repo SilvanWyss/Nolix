@@ -38,7 +38,6 @@ final class ArrayListCapacityCalculatorTest extends StandardTest {
     final int actualCapacity,
     final int requiredCapacity,
     final int expectedResult) {
-
     // execute
     final var result = //
     ArrayListCapacityCalculator.calculateTargetCapacityForActualCapacityAndRequiredCapacity(

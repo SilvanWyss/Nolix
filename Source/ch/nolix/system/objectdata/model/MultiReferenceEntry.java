@@ -192,7 +192,6 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
    */
   @Override
   public DatabaseObjectState getState() {
-
     updateStateFromParentMultiReference();
 
     return state;
@@ -227,7 +226,6 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
    */
   @Override
   public E getStoredReferencedEntity() {
-
     retrieveReferencedEntity();
 
     return referencedEntityCache.optionalEntity();

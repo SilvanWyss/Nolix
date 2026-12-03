@@ -137,7 +137,6 @@ final class ComplexNumberTest extends StandardTest {
     final double realComponent,
     final double imaginaryComponent,
     final double expectedMagnitude) {
-
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(realComponent, imaginaryComponent);
 

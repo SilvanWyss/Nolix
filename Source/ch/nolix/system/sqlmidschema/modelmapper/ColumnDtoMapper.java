@@ -15,7 +15,6 @@ import ch.nolix.systemapi.sqlmidschema.modelmapper.IColumnDtoMapper;
  * @author Silvan Wyss
  */
 public final class ColumnDtoMapper implements IColumnDtoMapper {
-
   /**
    * {@inheritDoc}
    */

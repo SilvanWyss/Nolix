@@ -13,7 +13,6 @@ import ch.nolix.systemapi.objectdata.model.ITable;
  * @author Silvan Wyss
  */
 public final class ColumnMapper {
-
   /**
    * Prevents that an instance of the {@link ColumnMapper} can be created.
    */

@@ -10,7 +10,6 @@ import ch.nolix.systemapi.objectdata.model.Entity;
  * @author Silvan Wyss
  */
 public final class MultiBackReferenceEntryMapper {
-
   /**
    * Prevents that an instance of the {@link MultiBackReferenceEntryMapper} can be
    * created.

@@ -27,7 +27,6 @@ public abstract class AbstractBaseBackReference extends AbstractField implements
   protected AbstractBaseBackReference(
     final ExtendedIterable<String> backReferenceableTableNames,
     final String backReferencedFieldName) {
-
     Validator.assertThatTheStrings(backReferenceableTableNames).areNotBlank();
 
     Validator

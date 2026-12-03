@@ -194,7 +194,6 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
    */
   @Override
   public E getStoredBackReferencedEntity() {
-
     retrieveBackReferencedEntity();
 
     return backReferencedEntityCache.optionalEntity();

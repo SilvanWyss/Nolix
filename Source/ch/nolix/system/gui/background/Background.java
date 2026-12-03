@@ -245,7 +245,6 @@ public final class Background extends AbstractElement implements IBackground {
    */
   @Override
   public BackgroundType getType() { // NOSONAR: The type of a Background is determined by all of its other attributes.
-
     if (isColor()) {
       return BackgroundType.COLOR;
     }

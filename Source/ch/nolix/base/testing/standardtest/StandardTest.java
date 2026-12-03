@@ -24,7 +24,6 @@ import ch.nolix.baseapi.validation.primitive.IBooleanMediator;
  * @author Silvan Wyss
  */
 public abstract class StandardTest { // NOSONAR: StandardTest does not have abstract methods.
-
   /**
    * @param argument
    * @return a new {@link BooleanMediator} for the given argument

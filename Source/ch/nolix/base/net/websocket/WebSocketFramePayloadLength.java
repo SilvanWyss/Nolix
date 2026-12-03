@@ -17,7 +17,6 @@ public record WebSocketFramePayloadLength(long value) {
    * @param value
    */
   public WebSocketFramePayloadLength(final long value) { // NOSONAR: This constructor does more than the default one.
-
     Validator.assertThat(value).thatIsNamed(LowerCaseVariableNameCatalog.VALUE).isNotNegative();
 
     this.value = value;

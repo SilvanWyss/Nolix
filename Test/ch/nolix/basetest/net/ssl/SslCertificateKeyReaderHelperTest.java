@@ -27,7 +27,6 @@ final class SslCertificateKeyReaderHelperTest extends StandardTest {
   "  -----BEGIN PRIVATE KEY-----  ",
   "  -----END PRIVATE KEY-----  " })
   void testCase_isKeyLine_whenGivenLineIsNotAKeyLine(final String line) {
-
     // execute
     final var result = SslCertificateKeyReaderHelper.isKeyLine(line);
 

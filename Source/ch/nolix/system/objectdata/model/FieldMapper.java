@@ -97,7 +97,6 @@ public final class FieldMapper {
    */
   private static BackReference<AbstractBaseEntity> createBackReferenceFromAbstractBackReferenceModelView(
     final IColumn column) {
-
     final var backReferenceableColumns = column.getStoredBackReferenceableColumns();
     final var backReferencedFieldName = backReferenceableColumns.getStoredFirstNonNull().getName();
     final var backReferenceableTablesView = backReferenceableColumns.getViewOf(IColumn::getStoredParentTable);
@@ -116,7 +115,6 @@ public final class FieldMapper {
   private static OptionalBackReference<AbstractBaseEntity> //
   createOptionalBackReferenceFromAbstractBackReferenceModelView(
     final IColumn column) {
-
     final var backReferenceableColumns = column.getStoredBackReferenceableColumns();
     final var backReferencedFieldName = backReferenceableColumns.getStoredFirstNonNull().getName();
     final var backReferenceableTablesView = backReferenceableColumns.getViewOf(IColumn::getStoredParentTable);
@@ -134,7 +132,6 @@ public final class FieldMapper {
    */
   private static MultiBackReference<AbstractBaseEntity> createMultiBackReferenceFromAbstractBackReferenceModelView(
     final IColumn column) {
-
     final var backReferenceableColumns = column.getStoredBackReferenceableColumns();
     final var backReferencedFieldName = backReferenceableColumns.getStoredFirstNonNull().getName();
     final var backReferenceableTablesView = backReferenceableColumns.getViewOf(IColumn::getStoredParentTable);

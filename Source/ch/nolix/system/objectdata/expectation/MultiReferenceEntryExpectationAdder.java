@@ -12,7 +12,6 @@ import ch.nolix.systemapi.objectdata.model.IMultiReferenceEntry;
  * @author Silvan Wyss
  */
 public final class MultiReferenceEntryExpectationAdder implements IMultiReferenceEntryExpectationAdder {
-
   /**
    * {@inheritDoc}
    */

@@ -32,7 +32,6 @@ public record HttpRequest(String content) {
    * @param content
    */
   public HttpRequest(final String content) { // NOSONAR: This constructor does more than the default one.
-
     Validator.assertThat(content).thatIsNamed(LowerCaseVariableNameCatalog.CONTENT).isNotBlank();
 
     this.content = content;

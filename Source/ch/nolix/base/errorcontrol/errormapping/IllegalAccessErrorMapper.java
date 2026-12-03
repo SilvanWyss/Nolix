@@ -9,7 +9,6 @@ package ch.nolix.base.errorcontrol.errormapping;
  * @author Silvan Wyss
  */
 public final class IllegalAccessErrorMapper {
-
   /**
    * Prevents that an instance of the {@link IllegalAccessErrorMapper} can be
    * created.

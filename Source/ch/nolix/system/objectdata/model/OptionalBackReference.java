@@ -278,7 +278,6 @@ implements IOptionalBackReference<E> {
    */
   @Override
   void setNullableValue(final Object optionalValue, final String optionalAdditionalValue) {
-
     final var id = (String) optionalValue;
 
     if (id == null) {

@@ -14,7 +14,6 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
  * @param <S> the type of a {@link ControlBaseStyle}.
  */
 public interface ControlBaseStyle<S extends ControlBaseStyle<S>> extends MultiStateConfiguration<S, ControlState> {
-
   /**
    * @param state
    * @return true if the current {@link ControlBaseStyle} defines a text line

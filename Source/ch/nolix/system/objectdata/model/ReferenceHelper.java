@@ -33,7 +33,6 @@ public final class ReferenceHelper {
   public static <E extends Entity> EntityCache<E> createEntityCacheFromIdAndTableId(
     final Object id,
     final String tableId) {
-
     if (id == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ID);
     }

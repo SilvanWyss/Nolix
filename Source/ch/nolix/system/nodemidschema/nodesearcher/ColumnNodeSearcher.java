@@ -14,7 +14,6 @@ import ch.nolix.systemapi.nodemidschema.nodesearcher.IColumnNodeSearcher;
  * @author Silvan Wyss
  */
 public final class ColumnNodeSearcher implements IColumnNodeSearcher {
-
   /**
    * {@inheritDoc}
    */

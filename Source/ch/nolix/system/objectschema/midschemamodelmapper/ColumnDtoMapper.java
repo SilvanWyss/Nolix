@@ -12,7 +12,6 @@ import ch.nolix.systemapi.objectschema.model.ITable;
  * @author Silvan Wyss
  */
 public final class ColumnDtoMapper implements IColumnDtoMapper {
-
   /**
    * {@inheritDoc}
    */

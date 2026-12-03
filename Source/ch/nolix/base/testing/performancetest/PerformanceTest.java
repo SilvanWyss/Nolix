@@ -12,7 +12,6 @@ import ch.nolix.baseapi.validation.performance.IObjectSupplierMediator;
  * @author Silvan Wyss
  */
 public abstract class PerformanceTest { // NOSONAR: PerformanceTest does not have abstract methods.
-
   /**
    * @param objectSupplier
    * @param <O>            the type of the objects the given objectSupplier
