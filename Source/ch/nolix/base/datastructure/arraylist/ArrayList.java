@@ -245,16 +245,6 @@ public final class ArrayList<E> extends AbstractExtendedIterable<E> implements I
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return true;
-  }
-
-  /**
-   * The time complexity of this implementation is O(1).
-   * 
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return ArrayListIterator.forArrayAndMaxNextIndex(memberElements, getCount());
   }

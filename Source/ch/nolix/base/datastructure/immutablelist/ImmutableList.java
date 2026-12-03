@@ -191,14 +191,6 @@ public final class ImmutableList<E> extends AbstractExtendedIterable<E> {
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return true;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return ArrayIterator.forArray(elements);
   }

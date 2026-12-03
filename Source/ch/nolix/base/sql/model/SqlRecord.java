@@ -103,14 +103,6 @@ public final class SqlRecord extends AbstractExtendedIterable<String> implements
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return true;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<String> iterator() {
     return values.iterator();
   }

@@ -96,14 +96,6 @@ public final class ExtendedIterableMapperView<E, T> extends AbstractExtendedIter
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return false;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<T> iterator() {
     return ExtendedIterableMapperViewIterator.forIteratorAndMapper(wellOrderContainer.iterator(), mapper);
   }

@@ -349,16 +349,6 @@ implements ILinkedList<E> {
   /**
    * The time complexity of this implementation is O(1).
    * 
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isMaterialized() {
-    return true;
-  }
-
-  /**
-   * The time complexity of this implementation is O(1).
-   * 
    * @return a new iterator of the current {@link LinkedList}
    */
   @Override

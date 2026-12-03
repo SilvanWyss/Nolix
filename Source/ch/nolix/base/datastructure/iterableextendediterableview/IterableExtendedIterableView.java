@@ -102,14 +102,6 @@ public final class IterableExtendedIterableView<E> extends AbstractExtendedItera
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return false;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return IterableExtendedIterableViewIterator.forIterable(iterable);
   }

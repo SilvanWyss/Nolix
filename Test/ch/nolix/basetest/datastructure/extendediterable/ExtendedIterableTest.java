@@ -12,7 +12,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 import ch.nolix.base.datastructure.arraylist.ArrayList;
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.foundation.util.FunctionService;
-import ch.nolix.base.foundation.util.VoidObject;
 import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotContainElementException;
@@ -1012,18 +1011,6 @@ public abstract class ExtendedIterableTest extends StandardTest {
 
     // execute & verify
     expectRunning(testUnit::getViewWithoutLast).throwsException();
-  }
-
-  @Test
-  final void testCase_isView() {
-    // setup
-    final var testUnit = createEmptyContainerForType(VoidObject.class);
-
-    // execute
-    final var result = testUnit.isView();
-
-    // verify
-    expect(result).is(!testUnit.isMaterialized());
   }
 
   @Test

@@ -132,12 +132,4 @@ public final class MultiValueProxyProperty<V> implements IMultiValueProxyPropert
   public boolean isEmpty() {
     return getter.get().isEmpty();
   }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isMaterialized() {
-    return false;
-  }
 }

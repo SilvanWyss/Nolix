@@ -457,14 +457,6 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
   }
 
   /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isMaterialized() {
-    return true;
-  }
-
-  /**
    * The time complexity of this implementation is O(1).
    * 
    * @return a new iterator for the current {@link MutableMatrix}

@@ -124,14 +124,6 @@ public final class ExtendedIterableIntervalView<E> extends AbstractExtendedItera
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return false;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return //
     ExtendedIterableIntervalViewIterator.forParentContainerAndStartIndexAndEndIndex(

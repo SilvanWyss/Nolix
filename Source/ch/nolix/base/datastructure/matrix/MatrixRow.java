@@ -85,14 +85,6 @@ public final class MatrixRow<E> extends AbstractExtendedIterable<E> implements I
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return false;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return MatrixRowIterator.forMatrixRow(this);
   }

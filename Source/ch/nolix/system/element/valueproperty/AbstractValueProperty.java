@@ -70,14 +70,6 @@ public abstract class AbstractValueProperty<V> implements BaseValueProperty {
   }
 
   /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final boolean isMaterialized() {
-    return true;
-  }
-
-  /**
    * Adds or change the given value to the current {@link AbstractValueProperty}.
    * 
    * @param value

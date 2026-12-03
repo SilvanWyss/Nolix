@@ -94,12 +94,4 @@ public final class ValueProxyProperty implements IValueProxyProperty {
   public String getName() {
     return name;
   }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isMaterialized() {
-    return false;
-  }
 }

@@ -89,14 +89,6 @@ public final class MatrixColumn<E> extends AbstractExtendedIterable<E> implement
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return false;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return MatrixColumnIterator.forMatrixColumn(this);
   }

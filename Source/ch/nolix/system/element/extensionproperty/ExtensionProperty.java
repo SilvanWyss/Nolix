@@ -63,12 +63,4 @@ public final class ExtensionProperty<E extends RespondingMutableElement<E>> impl
   public E getStoredExtension() {
     return memberExtension;
   }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isMaterialized() {
-    return true;
-  }
 }

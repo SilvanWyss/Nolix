@@ -19,7 +19,6 @@ import ch.nolix.baseapi.datastructure.iterablerequest.IterableOneBasedIndexReque
 import ch.nolix.baseapi.datastructure.set.AggregationRequestable;
 import ch.nolix.baseapi.datastructure.set.CountRequestable;
 import ch.nolix.baseapi.datastructure.set.SingleProvider;
-import ch.nolix.baseapi.generalstate.staterequest.MaterializationRequestable;
 
 /**
  * A {@link ExtendedIterable} can store several elements of a certain type. A
@@ -53,7 +52,6 @@ IterableOneBasedIndexRequestable<E>,
 IterableOrderProvider<E>,
 SingleProvider<E>,
 IterableStringProvider,
-IterableWithCopyableIterator<E>,
-MaterializationRequestable {
+IterableWithCopyableIterator<E> {
   // This interface is a dedicated union of other interfaces.
 }

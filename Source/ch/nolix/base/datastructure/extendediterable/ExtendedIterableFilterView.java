@@ -90,14 +90,6 @@ public final class ExtendedIterableFilterView<E> extends AbstractExtendedIterabl
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return false;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return ExtendedIterableFilterViewIterator.forIteratorAndSelector(wellOrderContainer.iterator(), selector);
   }

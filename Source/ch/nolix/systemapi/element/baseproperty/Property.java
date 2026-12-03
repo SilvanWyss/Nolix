@@ -5,12 +5,11 @@ package ch.nolix.systemapi.element.baseproperty;
 
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.document.node.Node;
-import ch.nolix.baseapi.generalstate.staterequest.MaterializationRequestable;
 
 /**
  * @author Silvan Wyss
  */
-public interface Property extends MaterializationRequestable {
+public interface Property {
   /**
    * Adds or changes the given attribute to the current {@link Property} if the
    * given attribute is for the current {@link Property}.

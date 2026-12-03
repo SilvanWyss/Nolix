@@ -94,18 +94,6 @@ final class ArrayListTest extends ExtendedIterableTest {
   }
 
   @Test
-  void testCase_isMaterialized() {
-    // setup
-    final var testUnit = ArrayList.createEmpty();
-
-    // execute
-    final var result = testUnit.isMaterialized();
-
-    // verify
-    expect(result).isTrue();
-  }
-
-  @Test
   void testCase_withElemens() {
     // setup
     final var elements = new String[] { "antelope", "baboon", "elephant", "lion", "rhino", "zebra" };

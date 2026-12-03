@@ -79,14 +79,6 @@ public final class ArrayExtendedIterableView<E> extends AbstractExtendedIterable
    * {@inheritDoc}
    */
   @Override
-  public boolean isMaterialized() {
-    return false;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public CopyableIterator<E> iterator() {
     return ArrayIterator.forArray(array);
   }
