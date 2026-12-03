@@ -84,7 +84,7 @@ public abstract class AbstractServer<S extends AbstractServer<S>> implements Ser
    * {@inheritDoc}
    */
   @Override
-  public <C extends BackendClient<C, T>, T> S addDefaultApplication(final Application<C, T> defaultApplication) {
+  public final <C extends BackendClient<C, T>, T> S addDefaultApplication(final Application<C, T> defaultApplication) {
     final var localDefaultApplication = (AbstractApplication<?, ?>) defaultApplication;
 
     localDefaultApplication.setParentServer(this);

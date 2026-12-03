@@ -62,7 +62,7 @@ implements IComponent {
    * {@inheritDoc}
    */
   @Override
-  public Optional<String> getOptionalJavaScriptUserInputFunction() {
+  public final Optional<String> getOptionalJavaScriptUserInputFunction() {
     return Optional.empty();
   }
 

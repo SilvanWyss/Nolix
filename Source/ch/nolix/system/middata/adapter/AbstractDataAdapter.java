@@ -202,7 +202,7 @@ public abstract class AbstractDataAdapter implements DataAdapter {
    * {@inheritDoc}
    */
   @Override
-  public void insertMultiReferenceEntry(final MultiReferenceEntryDto multiReferenceEntry) {
+  public final void insertMultiReferenceEntry(final MultiReferenceEntryDto multiReferenceEntry) {
     dataWriter.insertMultiReferenceEntry(multiReferenceEntry);
   }
 
@@ -245,7 +245,7 @@ public abstract class AbstractDataAdapter implements DataAdapter {
    * {@inheritDoc}
    */
   @Override
-  public ExtendedIterable<MultiBackReferenceEntryDto> loadMultiBackReferenceEntries(
+  public final ExtendedIterable<MultiBackReferenceEntryDto> loadMultiBackReferenceEntries(
     final TableIdentification table,
     final String entityId,
     final ColumnIdentification multiBackReferenceColumn) {

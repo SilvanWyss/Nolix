@@ -55,7 +55,7 @@ public abstract class AbstractSchemaAdapter implements SchemaAdapter {
    * {@inheritDoc}
    */
   @Override
-  public SchemaAdapter addTable(final ITable table) {
+  public final SchemaAdapter addTable(final ITable table) {
     database.addTable(table);
 
     return this;

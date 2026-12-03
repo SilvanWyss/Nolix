@@ -31,7 +31,7 @@ implements StyleHolder<E> {
    * {@inheritDoc}
    */
   @Override
-  public void applyStyleIfHasStyle() {
+  public final void applyStyleIfHasStyle() {
     // Handles the case that the current ConfigurationElement has a Configuration.
     if (hasStyle()) {
       resetStyleRecursively();
@@ -60,7 +60,7 @@ implements StyleHolder<E> {
    * {@inheritDoc}
    */
   @Override
-  public E setStyle(final IStyle style) {
+  public final E setStyle(final IStyle style) {
     this.style.setValue(style);
     applyStyleIfHasStyle();
 

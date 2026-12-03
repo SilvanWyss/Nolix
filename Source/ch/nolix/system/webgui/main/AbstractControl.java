@@ -269,7 +269,7 @@ implements Control<C, S> {
    * {@inheritDoc}
    */
   @Override
-  public boolean hasInternalId(final String internalId) {
+  public final boolean hasInternalId(final String internalId) {
     return getInternalId().equals(internalId);
   }
 

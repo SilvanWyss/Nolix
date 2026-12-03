@@ -233,7 +233,7 @@ implements ISelectingStyleWithSelectors, SelectingStyle {
    * {@inheritDoc}
    */
   @Override
-  public ISelectingStyleWithSelectors withAdditionalSelectorRole(final Enum<?> additionalSelectorRole) {
+  public final ISelectingStyleWithSelectors withAdditionalSelectorRole(final Enum<?> additionalSelectorRole) {
     final var additionalSelectorRoles = ImmutableList.withElement(additionalSelectorRole.toString());
 
     return withAdditionalSelectorRoles(additionalSelectorRoles);

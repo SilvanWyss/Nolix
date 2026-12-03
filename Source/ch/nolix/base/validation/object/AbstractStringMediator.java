@@ -44,7 +44,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void hasLength(final int length) {
+  public final void hasLength(final int length) {
     // Asserts that the given length is not negative.
     if (length < 0) {
       throw NegativeArgumentException.forArgumentAndArgumentName(length, LowerCaseVariableNameCatalog.LENGTH);
@@ -68,7 +68,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void isEmpty() {
+  public final void isEmpty() {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
 
@@ -82,7 +82,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void isNotBlank() {
+  public final void isNotBlank() {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
 
@@ -100,7 +100,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void isNotEmpty() {
+  public final void isNotEmpty() {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
 
@@ -114,7 +114,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void isNotLongerThan(final int maxLength) {
+  public final void isNotLongerThan(final int maxLength) {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
 
@@ -133,7 +133,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void isNotShorterThan(final int minLength) {
+  public final void isNotShorterThan(final int minLength) {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
 
@@ -152,7 +152,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void matches(final String regularExpression) {
+  public final void matches(final String regularExpression) {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
 
@@ -171,7 +171,7 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
    * {@inheritDoc}
    */
   @Override
-  public void startsWith(final String prefix) {
+  public final void startsWith(final String prefix) {
     isNotNull();
 
     if (!getStoredArgument().startsWith(prefix)) {

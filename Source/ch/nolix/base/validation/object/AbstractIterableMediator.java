@@ -55,7 +55,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void contains(final Object element) {
+  public final void contains(final Object element) {
     if (!ITERABLE_EXAMINER.contains(getStoredArgument(), element)) {
       throw ArgumentDoesNotContainElementException.forArgumentAndArgumentNameAndElement(
         getStoredArgument(),
@@ -68,7 +68,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void contains(final Predicate<E> condition) {
+  public final void contains(final Predicate<E> condition) {
     if (condition == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.CONDITION);
     }
@@ -93,7 +93,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsAll(final Object[] elements) {
+  public final void containsAll(final Object[] elements) {
     if (elements == null) {
       throw ArgumentIsNullException.forArgumentName(PluralLowerCaseVariableNameCatalog.ELEMENTS);
     }
@@ -107,7 +107,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsAll(final Iterable<Object> elements) {
+  public final void containsAll(final Iterable<Object> elements) {
     if (elements == null) {
       throw ArgumentIsNullException.forArgumentName(PluralLowerCaseVariableNameCatalog.ELEMENTS);
     }
@@ -119,7 +119,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsAsManyElementsAs(final Object[] array) {
+  public final void containsAsManyElementsAs(final Object[] array) {
     if (array == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ARRAY);
     }
@@ -131,7 +131,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsAsManyElementsAs(final Iterable<?> iterable) {
+  public final void containsAsManyElementsAs(final Iterable<?> iterable) {
     final var elementCountOfIterable = ITERABLE_SEARCHER.getCount(iterable);
 
     hasElementCount(elementCountOfIterable);
@@ -141,7 +141,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsDistinctNonNullElementsOnly() {
+  public final void containsDistinctNonNullElementsOnly() {
     containsNonNullElementsOnly();
 
     final var argument = getStoredArgument();
@@ -161,7 +161,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsEqualing(final Object object) {
+  public final void containsEqualing(final Object object) {
     isNotNull();
 
     final var argument = getStoredArgument();
@@ -186,7 +186,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsExactly(final Object... elements) {
+  public final void containsExactly(final Object... elements) {
     hasElementCount(elements.length);
 
     containsAll(elements);
@@ -196,7 +196,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsExactlyEqualing(final Object... elements) {
+  public final void containsExactlyEqualing(final Object... elements) {
     containsAsManyElementsAs(elements);
 
     var index = 0;
@@ -217,7 +217,7 @@ implements IIterableMediator<E> {
    */
   @Override
   @SuppressWarnings("unchecked")
-  public void containsExactlyInSameOrder(final E... elements) {
+  public final void containsExactlyInSameOrder(final E... elements) {
     containsAsManyElementsAs(elements);
 
     var index = 0;
@@ -238,7 +238,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsExactlyInSameOrder(final Iterable<E> elements) {
+  public final void containsExactlyInSameOrder(final Iterable<E> elements) {
     containsAsManyElementsAs(elements);
 
     final var iterator = elements.iterator();
@@ -262,7 +262,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsExactlyOneWithStringRepresentation(final String stringRepresentation) {
+  public final void containsExactlyOneWithStringRepresentation(final String stringRepresentation) {
     if (ITERABLE_SEARCHER.getCount(getStoredArgument(), e -> e.toString().equals(stringRepresentation)) != 1) {
       throw //
       InvalidArgumentException.forArgumentAndArgumentNameAndErrorPredicate(
@@ -276,7 +276,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void containsOnce(final Object element) {
+  public final void containsOnce(final Object element) {
     if (!ITERABLE_EXAMINER.containsOnce(getStoredArgument(), element)) {
       throw //
       InvalidArgumentException.forArgumentAndArgumentNameAndErrorPredicate(
@@ -290,7 +290,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void hasElementCount(final int elementCount) {
+  public final void hasElementCount(final int elementCount) {
     if (elementCount < 0) {
       throw //
       NegativeArgumentException.forArgumentAndArgumentName(elementCount, LowerCaseVariableNameCatalog.ELEMENT_COUNT);
@@ -328,7 +328,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void hasSameSizeAs(final double[] array) {
+  public final void hasSameSizeAs(final double[] array) {
     if (array == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ARRAY);
     }
@@ -340,7 +340,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void isEmpty() {
+  public final void isEmpty() {
     isNotNull();
 
     if (!ITERABLE_EXAMINER.isEmpty(getStoredArgument())) {
@@ -352,7 +352,7 @@ implements IIterableMediator<E> {
    * {@inheritDoc}
    */
   @Override
-  public void isNotEmpty() {
+  public final void isNotEmpty() {
     isNotNull();
 
     if (ITERABLE_EXAMINER.isEmpty(getStoredArgument())) {

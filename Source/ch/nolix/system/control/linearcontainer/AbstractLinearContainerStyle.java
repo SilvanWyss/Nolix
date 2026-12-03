@@ -34,7 +34,7 @@ implements ILinearContainerStyle<S> {
    * {@inheritDoc}
    */
   @Override
-  public int getChildControlMarginWhenHasState(final ControlState state) {
+  public final int getChildControlMarginWhenHasState(final ControlState state) {
     return childControlMargin.getValueWhenHasState(state);
   }
 
@@ -42,7 +42,7 @@ implements ILinearContainerStyle<S> {
    * {@inheritDoc}
    */
   @Override
-  public void removeCustomChildControlMargins() {
+  public final void removeCustomChildControlMargins() {
     childControlMargin.setUndefined();
   }
 
@@ -50,7 +50,7 @@ implements ILinearContainerStyle<S> {
    * {@inheritDoc}
    */
   @Override
-  public S setChildControlMarginForState(final ControlState state, final int childControlMargin) {
+  public final S setChildControlMarginForState(final ControlState state, final int childControlMargin) {
     Validator.assertThat(childControlMargin).thatIsNamed("child control margin").isNotNegative();
 
     this.childControlMargin.setValueForState(state, childControlMargin);

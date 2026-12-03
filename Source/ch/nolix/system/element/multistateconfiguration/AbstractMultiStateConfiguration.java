@@ -125,7 +125,7 @@ implements MultiStateConfiguration<C, S> {
    * {@inheritDoc}
    */
   @Override
-  public <T extends MultiStateConfiguration<T, S>> void removeChild(final T multiStateConfiguration) {
+  public final <T extends MultiStateConfiguration<T, S>> void removeChild(final T multiStateConfiguration) {
     @SuppressWarnings("unchecked")
     final var abstractMultiStateConfiguration = (AbstractMultiStateConfiguration<C, S>) multiStateConfiguration;
 

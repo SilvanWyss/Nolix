@@ -17,7 +17,7 @@ public abstract class AbstractDatabaseObjectExaminer<O extends DatabaseObject> i
    * {@inheritDoc}
    */
   @Override
-  public boolean isNewOrDeleted(final O databaseObject) {
+  public final boolean isNewOrDeleted(final O databaseObject) {
     if (databaseObject == null) {
       return false;
     }
@@ -49,7 +49,7 @@ public abstract class AbstractDatabaseObjectExaminer<O extends DatabaseObject> i
    * {@inheritDoc}
    */
   @Override
-  public boolean isNewOrEditedOrDeleted(final O databaseObject) {
+  public final boolean isNewOrEditedOrDeleted(final O databaseObject) {
     if (databaseObject == null) {
       return false;
     }
@@ -65,7 +65,7 @@ public abstract class AbstractDatabaseObjectExaminer<O extends DatabaseObject> i
    * {@inheritDoc}
    */
   @Override
-  public boolean isNewOrLoaded(final O databaseObject) {
+  public final boolean isNewOrLoaded(final O databaseObject) {
     if (databaseObject == null) {
       return false;
     }
@@ -81,7 +81,7 @@ public abstract class AbstractDatabaseObjectExaminer<O extends DatabaseObject> i
    * {@inheritDoc}
    */
   @Override
-  public boolean isNewOrLoadedOrEdited(final O databaseObject) {
+  public final boolean isNewOrLoadedOrEdited(final O databaseObject) {
     if (databaseObject == null) {
       return false;
     }

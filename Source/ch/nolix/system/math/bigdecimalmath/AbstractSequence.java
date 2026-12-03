@@ -16,7 +16,7 @@ abstract class AbstractSequence<V> implements ISequence<V> {
    * {@inheritDoc}
    */
   @Override
-  public int getIterationCountWhereSquaredMagnitudeOfValueExceedsLimitOrMinusOne(
+  public final int getIterationCountWhereSquaredMagnitudeOfValueExceedsLimitOrMinusOne(
     final BigDecimal limit,
     final int maxIterationCount) {
     for (var i = 1; i <= maxIterationCount; i++) {
@@ -32,7 +32,7 @@ abstract class AbstractSequence<V> implements ISequence<V> {
    * {@inheritDoc}
    */
   @Override
-  public BigDecimal getSquaredMagnitudeOfValueAtOneBasedIndex(final int oneBasedIndex) {
+  public final BigDecimal getSquaredMagnitudeOfValueAtOneBasedIndex(final int oneBasedIndex) {
     calculateValuesAndSquaredMagnitudesToIndex(oneBasedIndex);
 
     return valuesAndSquaredMagnitudes.get(oneBasedIndex - 1).getStoredElement2();
@@ -42,7 +42,7 @@ abstract class AbstractSequence<V> implements ISequence<V> {
    * {@inheritDoc}
    */
   @Override
-  public V getValueAtOneBasedIndex(final int oneBasedIndex) {
+  public final V getValueAtOneBasedIndex(final int oneBasedIndex) {
     calculateValuesAndSquaredMagnitudesToIndex(oneBasedIndex);
 
     return valuesAndSquaredMagnitudes.get(oneBasedIndex - 1).getStoredElement1();

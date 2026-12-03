@@ -24,7 +24,7 @@ public abstract class AbstractEndPoint extends AbstractBaseEndPoint implements E
    * {@inheritDoc}
    */
   @Override
-  public boolean hasReplier() {
+  public final boolean hasReplier() {
     return replier != null;
   }
 
@@ -40,7 +40,7 @@ public abstract class AbstractEndPoint extends AbstractBaseEndPoint implements E
    * {@inheritDoc}
    */
   @Override
-  public void setReplier(final UnaryOperator<String> replier) {
+  public final void setReplier(final UnaryOperator<String> replier) {
     // Asserts that the given replier is not null.
     Validator.assertThat(replier).thatIsNamed("replier").isNotNull();
 

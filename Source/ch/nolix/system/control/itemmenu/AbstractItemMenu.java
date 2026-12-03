@@ -90,7 +90,7 @@ extends AbstractControl<M, S> implements IItemMenu<M, S> {
    * {@inheritDoc}
    */
   @Override
-  public M addItems(final String... items) {
+  public final M addItems(final String... items) {
     for (final var i : items) {
       addItem(i);
     }

@@ -153,7 +153,7 @@ public abstract class AbstractNode<N extends AbstractNode<N>> implements Node<N>
    * {@inheritDoc}
    */
   @Override
-  public Optional<N> getOptionalStoredFirstChildNode(final Predicate<Node<?>> selector) {
+  public final Optional<N> getOptionalStoredFirstChildNode(final Predicate<Node<?>> selector) {
     return getStoredChildNodes().getOptionalStoredFirst(selector);
   }
 

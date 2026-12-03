@@ -164,7 +164,7 @@ implements MaterializedProperty<S, V> {
    * {@inheritDoc}
    */
   @Override
-  public void setUndefined() {
+  public final void setUndefined() {
     for (final var p : stateProperties) {
       p.setForwarding();
     }
@@ -174,7 +174,7 @@ implements MaterializedProperty<S, V> {
    * {@inheritDoc}
    */
   @Override
-  public void setUndefinedForState(final S state) {
+  public final void setUndefinedForState(final S state) {
     stateProperties[getStateOf(state).getIndex()].setForwarding();
   }
 

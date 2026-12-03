@@ -22,7 +22,7 @@ implements IFieldExaminer<F> {
    * {@inheritDoc}
    */
   @Override
-  public boolean belongsToEntity(final F field) {
+  public final boolean belongsToEntity(final F field) {
     return //
     field != null
     && field.belongsToEntity();
@@ -32,7 +32,7 @@ implements IFieldExaminer<F> {
    * {@inheritDoc}
    */
   @Override
-  public boolean belongsToLoadedEntity(final F field) {
+  public final boolean belongsToLoadedEntity(final F field) {
     return //
     belongsToEntity(field)
     && field.getStoredParentEntity().isLoaded();
@@ -42,7 +42,7 @@ implements IFieldExaminer<F> {
    * {@inheritDoc}
    */
   @Override
-  public boolean canReferenceBackBaseReference(final F field, final BaseReference baseReference) {
+  public final boolean canReferenceBackBaseReference(final F field, final BaseReference baseReference) {
     if (field instanceof final BaseBackReference baseBackReference
     && baseReference != null
     && baseReference.belongsToEntity()) {
@@ -63,7 +63,7 @@ implements IFieldExaminer<F> {
    * {@inheritDoc}
    */
   @Override
-  public boolean isForMultiContent(final F field) {
+  public final boolean isForMultiContent(final F field) {
     return //
     field != null &&
     field.getType().getCardinality().getBaseCardinality() == BaseCardinality.MULTI;
@@ -73,7 +73,7 @@ implements IFieldExaminer<F> {
    * {@inheritDoc}
    */
   @Override
-  public boolean isForSingleContent(final F field) {
+  public final boolean isForSingleContent(final F field) {
     return //
     field != null
     && field.getType().getCardinality().getBaseCardinality() == BaseCardinality.SINGLE;
@@ -83,7 +83,7 @@ implements IFieldExaminer<F> {
    * {@inheritDoc}
    */
   @Override
-  public boolean isMandatoryButEmpty(final F field) {
+  public final boolean isMandatoryButEmpty(final F field) {
     return //
     field != null
     && field.isMandatory()
@@ -94,7 +94,7 @@ implements IFieldExaminer<F> {
    * {@inheritDoc}
    */
   @Override
-  public boolean isSetForCaseWhenIsMandatoryAndNewOrEdited(final F field) {
+  public final boolean isSetForCaseWhenIsMandatoryAndNewOrEdited(final F field) {
     return //
     field != null
     && (!field.isMandatory()

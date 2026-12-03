@@ -97,7 +97,7 @@ implements ControlBaseStyle<C> {
    * {@inheritDoc}
    */
   @Override
-  public boolean definesTextLineDecorationForState(final ControlState state) {
+  public final boolean definesTextLineDecorationForState(final ControlState state) {
     return memberTextLineDecoration.hasValueForState(state);
   }
 
@@ -147,7 +147,7 @@ implements ControlBaseStyle<C> {
    * {@inheritDoc}
    */
   @Override
-  public C forStateSetTextLineDecoration(final ControlState state, final LineDecoration textLineDecoration) {
+  public final C forStateSetTextLineDecoration(final ControlState state, final LineDecoration textLineDecoration) {
     memberTextLineDecoration.setValueForState(state, textLineDecoration);
 
     return asConcrete();
@@ -201,7 +201,7 @@ implements ControlBaseStyle<C> {
    * {@inheritDoc}
    */
   @Override
-  public LineDecoration getTextLineDecorationWhenHasState(final ControlState state) {
+  public final LineDecoration getTextLineDecorationWhenHasState(final ControlState state) {
     return memberTextLineDecoration.getValueWhenHasState(state);
   }
 
@@ -249,7 +249,7 @@ implements ControlBaseStyle<C> {
    * {@inheritDoc}
    */
   @Override
-  public void removeCustomTextLineDecorations() {
+  public final void removeCustomTextLineDecorations() {
     memberTextLineDecoration.setUndefined();
   }
 
