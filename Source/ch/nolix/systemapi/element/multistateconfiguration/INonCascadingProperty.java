@@ -6,9 +6,8 @@ package ch.nolix.systemapi.element.multistateconfiguration;
 /**
  * @author Silvan Wyss
  * @param <S> the type of the states of a {@link INonCascadingProperty}.
- * @param <V> the type of the values of a {@link INonCascadingProperty}.
  */
-public interface INonCascadingProperty<S extends Enum<S>, V> {
+public interface INonCascadingProperty<S extends Enum<S>> {
   /**
    * Sets the current {@link INonCascadingProperty} empty for the given state.
    * 

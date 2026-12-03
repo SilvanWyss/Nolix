@@ -18,7 +18,7 @@ import ch.nolix.systemapi.element.multistateconfiguration.INonCascadingProperty;
  * @param <V> the type of the values of a {@link NonCascadingProperty}.
  */
 public final class NonCascadingProperty<S extends Enum<S>, V> extends AbstractMaterializedProperty<S, V>
-implements INonCascadingProperty<S, V> {
+implements INonCascadingProperty<S> {
   private final V defaultValue;
 
   /**
