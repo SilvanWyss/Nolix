@@ -9,6 +9,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.validation.object.StringMediator;
 
 /**
  * A {@link AbstractStringMediator} is a {@link AbstractMediator} for an
@@ -17,7 +18,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * 
  * @author Silvan Wyss
  */
-public abstract class AbstractStringMediator extends AbstractObjectMediator<String> {
+public abstract class AbstractStringMediator extends AbstractObjectMediator<String> implements StringMediator {
   /**
    * Creates a new {@link AbstractStringMediator} for the given argument.
    * 
@@ -40,14 +41,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @param length
-   * @throws RuntimeException if the given length is negative
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} does not have the
-   *                          given length
+   * {@inheritDoc}
    */
+  @Override
   public void hasLength(final int length) {
     // Asserts that the given length is not negative.
     if (length < 0) {
@@ -69,11 +65,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @throws RuntimeException          if the argument of the current
-   *                                   {@link AbstractStringMediator} is null
-   * @throws NonEmptyArgumentException if the argument of the current
-   *                                   {@link AbstractStringMediator} is not empty
+   * {@inheritDoc}
    */
+  @Override
   public void isEmpty() {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
@@ -85,11 +79,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is blank
+   * {@inheritDoc}
    */
+  @Override
   public void isNotBlank() {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
@@ -105,11 +97,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is empty
+   * {@inheritDoc}
    */
+  @Override
   public void isNotEmpty() {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
@@ -121,13 +111,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @param maxLength
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is longer than the
-   *                          given max length says
+   * {@inheritDoc}
    */
+  @Override
   public void isNotLongerThan(final int maxLength) {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
@@ -144,13 +130,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @param minLength
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is shorter than the
-   *                          given min length says
+   * {@inheritDoc}
    */
+  @Override
   public void isNotShorterThan(final int minLength) {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
@@ -167,11 +149,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @param regularExpression
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} does not match the
-   *                          given regularExpression
+   * {@inheritDoc}
    */
+  @Override
   public void matches(final String regularExpression) {
     // Asserts that the argument of the current StringMediator is not null.
     isNotNull();
@@ -188,14 +168,9 @@ public abstract class AbstractStringMediator extends AbstractObjectMediator<Stri
   }
 
   /**
-   * @param prefix
-   * @throws RuntimeException if the given prefix is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractStringMediator} does not start with
-   *                          the given prefix
+   * {@inheritDoc}
    */
+  @Override
   public void startsWith(final String prefix) {
     isNotNull();
 

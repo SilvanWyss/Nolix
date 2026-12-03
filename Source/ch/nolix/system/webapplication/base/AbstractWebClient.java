@@ -14,6 +14,7 @@ import ch.nolix.baseapi.net.clientserver.Application;
 import ch.nolix.baseapi.net.target.IApplicationTarget;
 import ch.nolix.baseapi.web.cookie.ICookieManager;
 import ch.nolix.system.webapplication.protocol.ClientCommandCreator;
+import ch.nolix.systemapi.webapplication.base.WebClient;
 import ch.nolix.systemapi.webapplication.basewebclientprotocol.CommandProtocol;
 
 /**
@@ -24,7 +25,7 @@ import ch.nolix.systemapi.webapplication.basewebclientprotocol.CommandProtocol;
  */
 public abstract class AbstractWebClient<C extends AbstractWebClient<C, S>, S>
 extends AbstractBackendClient<C, S>
-implements ICookieManager {
+implements ICookieManager, WebClient<C, S> {
   private static final ClientCommandCreator BACKEND_WEB_CLIENT_COMMAND_CREATOR = new ClientCommandCreator();
 
   private final FileReader fileReader = FileReader.forBackendWebClient(this);
@@ -51,12 +52,9 @@ implements ICookieManager {
   }
 
   /**
-   * @param urlParameterName
-   * @return a {@link Optional} with the value of the URL parameter with the given
-   *         urlParameterName if the counterpart of the current
-   *         {@link AbstractWebClient} has such a URL parameter, an empty
-   *         {@link Optional} otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final Optional<String> getOptionalUrlParameterValueByUrlParameterName(final String urlParameterName) {
     final var getUrlParameterValueRequest = //
     RequestCreator.createGetUrlParameterValueRequestForUrlParameterName(urlParameterName);

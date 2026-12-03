@@ -5,13 +5,14 @@ package ch.nolix.base.validation.multi;
 
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.validation.multi.MultiArgumentMediator;
 
 /**
  * @author Silvan Wyss
  * @param <A> the type of the arguments of a
  *            {@link AbstractMultiArgumentMediator}.
  */
-public abstract class AbstractMultiArgumentMediator<A> {
+public abstract class AbstractMultiArgumentMediator<A> implements MultiArgumentMediator<A> {
   private final Iterable<A> arguments;
 
   /**
@@ -29,9 +30,9 @@ public abstract class AbstractMultiArgumentMediator<A> {
   }
 
   /**
-   * @throws RuntimeException if one of the arguments of the current
-   *                          {@link AbstractMultiArgumentMediator} is null
+   * {@inheritDoc}
    */
+  @Override
   public final void areNotNull() {
     var index = 1;
 

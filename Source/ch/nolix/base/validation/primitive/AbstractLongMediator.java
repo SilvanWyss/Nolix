@@ -19,11 +19,12 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentExc
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.net.netcatalog.PortCatalog;
+import ch.nolix.baseapi.validation.primitive.LongMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractLongMediator extends AbstractMediator {
+public abstract class AbstractLongMediator extends AbstractMediator implements LongMediator {
   private final long argument;
 
   /**
@@ -50,21 +51,17 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param min
-   * @param max
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not between the given min and max
+   * {@inheritDoc}
    */
+  @Override
   public final void isBetween(final int min, final int max) {
     isBetween((long) min, (long) max);
   }
 
   /**
-   * @param min
-   * @param max
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not between the given min and max
+   * {@inheritDoc}
    */
+  @Override
   public final void isBetween(final long min, final long max) {
     if (argument < min || argument > max) {
       throw //
@@ -77,10 +74,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not bigger than the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isBiggerThan(final long value) {
     if (argument <= value) {
       throw //
@@ -92,10 +88,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not bigger than or does not equal the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isBiggerThanOrEquals(final long value) {
     if (argument < value) {
       throw //
@@ -107,21 +102,17 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws UnequalArgumentException if the argument of the current
-   *                                  {@link LongMediator} does not equal the
-   *                                  given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isEqualTo(final int value) {
     isEqualTo((long) value);
   }
 
   /**
-   * @param value
-   * @throws UnequalArgumentException if the argument of the current
-   *                                  {@link LongMediator} does not equal the
-   *                                  given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isEqualTo(final long value) {
     if (argument != value) {
       throw UnequalArgumentException.forArgumentAndArgumentNameAndValue(argument, getArgumentName(), value);
@@ -129,11 +120,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param values
-   * @throws RuntimeException if the given values is null
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          does not equal one of the given values
+   * {@inheritDoc}
    */
+  @Override
   public final void isEqualToAnyOf(final long... values) {
     if (values == null) {
       throw ArgumentIsNullException.forArgumentName(PluralLowerCaseVariableNameCatalog.VALUES);
@@ -153,9 +142,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not negative
+   * {@inheritDoc}
    */
+  @Override
   public final void isNegative() {
     if (argument >= 0) {
       throw NonNegativeArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -163,11 +152,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param min
-   * @param max
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is between the given min and max
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotBetween(final long min, final long max) {
     if (argument >= min && argument <= max) {
       throw ArgumentIsInRangeException.forArgumentNameAndArgumentAndRangeWithMinAndMax(
@@ -179,19 +166,17 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is bigger than the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotBiggerThan(final int value) {
     isNotBiggerThan((long) value);
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is bigger than the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotBiggerThan(final long value) {
     if (argument > value) {
       throw BiggerArgumentException.forArgumentAndArgumentNameAndMax(argument, getArgumentName(), value);
@@ -199,10 +184,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          equals the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotEqualTo(final long value) {
     if (argument == value) {
       throw EqualArgumentException.forArgumentAndArgumentNameAndEqualValue(argument, getArgumentName(), value);
@@ -210,9 +194,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of htis {@link LongMediator} is
-   *                          negative
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotNegative() {
     if (argument < 0.0) {
       throw NegativeArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -220,9 +204,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @throws PositiveArgumentException if the argument of the current
-   *                                   {@link LongMediator} is positive
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotPositive() {
     if (argument > 0) {
       throw PositiveArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -230,10 +214,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param min
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is smaller than the given min
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotSmallerThan(final long min) {
     if (argument < min) {
       throw SmallerArgumentException.forArgumentAndArgumentNameAndMin(argument, getArgumentName(), min);
@@ -241,9 +224,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not a port
+   * {@inheritDoc}
    */
+  @Override
   public final void isPort() {
     if (argument < PortCatalog.MIN_PORT || argument > PortCatalog.MAX_PORT) {
       throw InvalidPortException.forPort(argument);
@@ -251,9 +234,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not positive
+   * {@inheritDoc}
    */
+  @Override
   public final void isPositive() {
     if (argument < 1) {
       throw NonPositiveArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -261,10 +244,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not smaller than the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isSmallerThan(final long value) {
     if (argument >= value) {
       throw //
@@ -276,11 +258,9 @@ public abstract class AbstractLongMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current {@link LongMediator}
-   *                          is not smaller than or does not equal the given
-   *                          value
+   * {@inheritDoc}
    */
+  @Override
   public final void isSmallerThanOrEquals(final long value) {
     if (argument > value) {
       throw BiggerArgumentException.forArgumentAndArgumentNameAndMax(argument, getArgumentName(), value);

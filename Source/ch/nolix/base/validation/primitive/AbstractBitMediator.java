@@ -5,11 +5,12 @@ package ch.nolix.base.validation.primitive;
 
 import ch.nolix.base.validation.base.AbstractMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
+import ch.nolix.baseapi.validation.primitive.BitMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractBitMediator extends AbstractMediator {
+public abstract class AbstractBitMediator extends AbstractMediator implements BitMediator {
   private final boolean argument;
 
   /**
@@ -35,9 +36,9 @@ public abstract class AbstractBitMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractBitMediator} is not cleared
+   * {@inheritDoc}
    */
+  @Override
   public final void isCleared() {
     if (argument) {
       throw //
@@ -49,9 +50,9 @@ public abstract class AbstractBitMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractBitMediator} is not set
+   * {@inheritDoc}
    */
+  @Override
   public final void isSet() {
     if (!argument) {
       throw //

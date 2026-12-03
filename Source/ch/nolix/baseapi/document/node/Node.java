@@ -11,6 +11,7 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.base.FormattedStringRepresentable;
 import ch.nolix.baseapi.document.xml.IXmlNode;
 import ch.nolix.baseapi.generalstate.staterequest.BlanknessRequestable;
+import ch.nolix.baseapi.programcontrol.processproperty.WriteMode;
 
 /**
  * A {@link Node} can have a header and contain an arbitrary number of child
@@ -179,6 +180,31 @@ extends BlanknessRequestable, FormattedStringRepresentable, OptionalHeaderHolder
    *                          {@link Node}s
    */
   N getStoredSingleChildNode();
+
+  /**
+   * Saves the current {@link Node} to the file with the given file path.
+   * 
+   * @param path
+   * @throws RuntimeException if the given path is null
+   * @throws RuntimeException if the given path is blank
+   * @throws RuntimeException if there exists already a file system item with the
+   *                          given path
+   */
+  void saveToFile(String path);
+
+  /**
+   * Saves the current {@link Node} to the file with the given path.
+   * 
+   * @param path
+   * @param writeMode
+   * @throws RuntimeException if the given path is null
+   * @throws RuntimeException if the given path is blank
+   * @throws RuntimeException if the given writeMode
+   *                          flag={@link WriteMode#THROW_EXCEPTION_WHEN_TARGET_EXISTS_ALREADY}
+   *                          and there exists already a file system item with the
+   *                          given path
+   */
+  void saveToFile(String path, WriteMode writeMode);
 
   /**
    * @return the boolean the current {@link Node} represents

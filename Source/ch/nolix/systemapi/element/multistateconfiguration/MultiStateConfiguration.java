@@ -33,4 +33,12 @@ extends RespondingMutableElement<C> {
    * @param <T>                     the type of the given multiStateConfiguration
    */
   <T extends MultiStateConfiguration<T, S>> void removeChild(T multiStateConfiguration);
+
+  /**
+   * Sets the values of the given element to the current
+   * {@link MultiStateConfiguration}.
+   * 
+   * @param element
+   */
+  void setFrom(C element);
 }

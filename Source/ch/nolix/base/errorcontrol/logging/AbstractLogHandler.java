@@ -4,11 +4,13 @@
 package ch.nolix.base.errorcontrol.logging;
 
 import ch.nolix.baseapi.errorcontrol.logging.HarmLevel;
+import ch.nolix.baseapi.errorcontrol.logging.ILogEntry;
+import ch.nolix.baseapi.errorcontrol.logging.LogHandler;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractLogHandler {
+public abstract class AbstractLogHandler implements LogHandler {
   public static final HarmLevel DEFAULT_MIN_HARM_LEVEL = HarmLevel.INFO;
 
   private final HarmLevel minHarmLevel;
@@ -34,18 +36,18 @@ public abstract class AbstractLogHandler {
   }
 
   /**
-   * @return the min {@link HarmLevel} of the current {@link AbstractLogHandler}
+   * {@inheritDoc}
    */
+  @Override
   public final HarmLevel getMinHarmLevel() {
     return minHarmLevel;
   }
 
   /**
-   * @param logEntry
-   * @return true if the current {@link AbstractLogHandler} would log the given
-   *         logEntry, false otherwise
+   * {@inheritDoc}
    */
-  public final boolean wouldLog(final LogEntry logEntry) {
+  @Override
+  public final boolean wouldLog(final ILogEntry logEntry) {
     return logEntry != null && !logEntry.getHarmLevel().isLowerThan(getMinHarmLevel());
   }
 

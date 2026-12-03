@@ -13,12 +13,13 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EqualArgumentExcep
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.validation.object.ObjectMediator;
 
 /**
  * @author Silvan Wyss
  * @param <A> the type of the argument of an {@link AbstractObjectMediator}.
  */
-public abstract class AbstractObjectMediator<A> extends AbstractMediator {
+public abstract class AbstractObjectMediator<A> extends AbstractMediator implements ObjectMediator<A> {
   private final A argument;
 
   /**
@@ -45,12 +46,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param condition
-   * @throws RuntimeException if the given condition is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} does not fulfill the
-   *                          given condition
+   * {@inheritDoc}
    */
+  @Override
   public final void fulfills(final Predicate<A> condition) {
     if (condition == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.CONDITION);
@@ -66,13 +64,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param object
-   * @throws RuntimeException if the given object is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} does not have the
-   *                          same {@link String} representation as the given
-   *                          object
+   * {@inheritDoc}
    */
+  @Override
   public final void hasSameStringRepresentationAs(final Object object) {
     if (object == null) {
       throw ArgumentIsNullException.forArgumentType(Object.class);
@@ -84,11 +78,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param stringRepresentation
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} does not have the
-   *                          given stringRepresentation
+   * {@inheritDoc}
    */
+  @Override
   public final void hasStringRepresentation(final String stringRepresentation) {
     isNotNull();
 
@@ -104,11 +96,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param object
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} is not (!) the given
-   *                          object
+   * {@inheritDoc}
    */
+  @Override
   public final void is(final Object object) {
     if (argument != object) {
       throw //
@@ -120,11 +110,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param object
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} does not equal the
-   *                          given object
+   * {@inheritDoc}
    */
+  @Override
   public final void isEqualTo(final Object object) {
     if (!Objects.equals(getStoredArgument(), object)) {
       throw UnequalArgumentException.forArgumentAndValue(argument, object);
@@ -132,10 +120,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param object
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} is the given object
+   * {@inheritDoc}
    */
+  @Override
   public final void isNot(final Object object) {
     if (argument == object) {
       throw //
@@ -147,11 +134,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param object
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} equals the given
-   *                          object
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotEqualTo(final A object) {
     if (Objects.equals(getStoredArgument(), object)) {
       throw EqualArgumentException.forArgumentAndEqualValue(argument, object);
@@ -159,9 +144,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} is null
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotNull() {
     if (argument == null) {
       throw ArgumentIsNullException.forArgumentName(getArgumentName());
@@ -169,10 +154,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @throws ArgumentIsNotNullException if the argument of the current
-   *                                    {@link AbstractObjectMediator} is not (!)
-   *                                    null
+   * {@inheritDoc}
    */
+  @Override
   public final void isNull() {
     if (argument != null) {
       throw ArgumentIsNotNullException.forArgument(getStoredArgument());
@@ -180,13 +164,9 @@ public abstract class AbstractObjectMediator<A> extends AbstractMediator {
   }
 
   /**
-   * @param type
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractObjectMediator} is not of the given
-   *                          type
+   * {@inheritDoc}
    */
+  @Override
   public final void isOfType(final Class<?> type) {
     isNotNull();
 

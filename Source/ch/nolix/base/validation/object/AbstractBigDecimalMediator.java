@@ -8,11 +8,14 @@ import java.math.BigDecimal;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentException;
+import ch.nolix.baseapi.validation.object.BigDecimalMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractBigDecimalMediator extends AbstractObjectMediator<BigDecimal> {
+public abstract class AbstractBigDecimalMediator
+extends AbstractObjectMediator<BigDecimal>
+implements BigDecimalMediator {
   /**
    * Creates a new {@link AbstractBigDecimalMediator} with the given argument.
    * 
@@ -34,10 +37,9 @@ public abstract class AbstractBigDecimalMediator extends AbstractObjectMediator<
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractBigDecimalMediator} is null or
-   *                          negative
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotNegative() {
     isNotNull();
 
@@ -47,11 +49,9 @@ public abstract class AbstractBigDecimalMediator extends AbstractObjectMediator<
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractBigDecimalMediator} is null or
-   *                          smaller than the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotSmallerThan(final BigDecimal value) {
     isNotNull();
 
@@ -61,10 +61,9 @@ public abstract class AbstractBigDecimalMediator extends AbstractObjectMediator<
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractBigDecimalMediator} is null or not
-   *                          positive
+   * {@inheritDoc}
    */
+  @Override
   public final void isPositive() {
     isNotNull();
 

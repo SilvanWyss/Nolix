@@ -10,7 +10,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullExce
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.validation.object.IOptionalMediator;
+import ch.nolix.baseapi.validation.object.OptionalMediator;
 
 /**
  * @author Silvan Wyss
@@ -18,7 +18,7 @@ import ch.nolix.baseapi.validation.object.IOptionalMediator;
  *            {@link AbstractOptionalMediator}.
  */
 public abstract class AbstractOptionalMediator<T> extends AbstractObjectMediator<Optional<T>>
-implements IOptionalMediator {
+implements OptionalMediator {
   /**
    * Creates a new {@link AbstractOptionalMediator} with the given argument.
    * 

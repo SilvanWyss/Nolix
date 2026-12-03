@@ -18,7 +18,6 @@ import ch.nolix.base.validation.primitive.NamableDoubleMediator;
 import ch.nolix.baseapi.testing.standardtest.IClosureMediator;
 import ch.nolix.baseapi.validation.multi.IMultiDoubleMediator;
 import ch.nolix.baseapi.validation.multi.IMultiLongMediator;
-import ch.nolix.baseapi.validation.object.IOptionalMediator;
 import ch.nolix.baseapi.validation.primitive.IBooleanMediator;
 
 /**
@@ -109,9 +108,9 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @param argument
    * @param <T>      the type of the element of the given {@link Optional}
    *                 argument
-   * @return a new {@link IOptionalMediator} for the given argument
+   * @return a new {@link OptionalMediator} for the given argument
    */
-  protected static final <T> IOptionalMediator expect(
+  protected static final <T> OptionalMediator<T> expect(
     final Optional<T> argument // NOSONAR: An Optional is the argument of an OptionalMediator.
   ) {
     return OptionalMediator.forArgumentAndArgumentName(argument, Optional.class.getSimpleName());

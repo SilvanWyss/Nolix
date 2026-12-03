@@ -12,7 +12,9 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @author Silvan Wyss
  * @param <T> the type a {@link AbstractTypeMediator} is for.
  */
-public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Class<T>> {
+public abstract class AbstractTypeMediator<T>
+extends AbstractObjectMediator<Class<T>>
+implements ch.nolix.baseapi.validation.object.TypeMediator<T> {
   /**
    * Creates a new {@link AbstractTypeMediator} with the given argument.
    * 
@@ -34,9 +36,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is null or not abstract
+   * {@inheritDoc}
    */
+  @Override
   public final void isAbstract() {
     isNotNull();
 
@@ -50,9 +52,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is null or not a class
+   * {@inheritDoc}
    */
+  @Override
   public final void isClass() {
     isNotNull();
 
@@ -68,9 +70,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is null or not concrete
+   * {@inheritDoc}
    */
+  @Override
   public final void isConcrete() {
     isNotNull();
 
@@ -84,9 +86,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is null or not an enum
+   * {@inheritDoc}
    */
+  @Override
   public final void isEnum() {
     isNotNull();
 
@@ -100,15 +102,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @param paramInterface
-   * @throws RuntimeException if the given paramInterface is null or not an
-   *                          interface
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is null or not a class
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} does not implement the
-   *                          given paramInterface
+   * {@inheritDoc}
    */
+  @Override
   public final void isImplementing(final Class<?> paramInterface) {
     TypeMediator.forArgumentAndArgumentName(paramInterface, LowerCaseVariableNameCatalog.TYPE).isInterface();
 
@@ -124,10 +120,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is null or not an
-   *                          interface
+   * {@inheritDoc}
    */
+  @Override
   public final void isInterface() {
     isNotNull();
 
@@ -141,11 +136,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @param type
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is not a sub type of
-   *                          the given type
+   * {@inheritDoc}
    */
+  @Override
   public final void isSubTypeOf(final Class<?> type) {
     if (!type.isAssignableFrom(getStoredArgument())
     || getStoredArgument().isAssignableFrom(type)) {
@@ -158,11 +151,9 @@ public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Cla
   }
 
   /**
-   * @param type
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTypeMediator} is not a super type of
-   *                          the given type
+   * {@inheritDoc}
    */
+  @Override
   public final void isSuperTypeOf(final Class<?> type) {
     if (!getStoredArgument().isAssignableFrom(type)
     || type.isAssignableFrom(getStoredArgument())) {

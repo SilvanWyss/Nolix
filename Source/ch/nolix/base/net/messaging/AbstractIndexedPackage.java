@@ -5,6 +5,7 @@ package ch.nolix.base.net.messaging;
 
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.net.messaging.IndexedPackage;
 
 /**
  * A {@link AbstractIndexedPackage} bundles an index and a content.
@@ -12,7 +13,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @author Silvan Wyss
  * @param <C> the type of the content of a {@link AbstractIndexedPackage}.
  */
-public abstract class AbstractIndexedPackage<C> {
+public abstract class AbstractIndexedPackage<C> implements IndexedPackage<C> {
   private final int memberIndex;
 
   private final C content;
@@ -37,24 +38,25 @@ public abstract class AbstractIndexedPackage<C> {
   }
 
   /**
-   * @return the index of the current {@link AbstractIndexedPackage}
+   * {@inheritDoc}
    */
+  @Override
   public final int getIndex() {
     return memberIndex;
   }
 
   /**
-   * @return the content of the current {@link AbstractIndexedPackage}
+   * {@inheritDoc}
    */
+  @Override
   public final C getStoredContent() {
     return content;
   }
 
   /**
-   * @param index
-   * @return true if the current {@link AbstractIndexedPackage} has the given
-   *         index, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasIndex(final int index) {
     return getIndex() == index;
   }

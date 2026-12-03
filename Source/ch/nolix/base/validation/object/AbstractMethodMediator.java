@@ -9,11 +9,12 @@ import java.lang.reflect.Method;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.validation.object.MethodMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractMethodMediator extends AbstractObjectMediator<Method> {
+public abstract class AbstractMethodMediator extends AbstractObjectMediator<Method> implements MethodMediator {
   /**
    * Creates a new {@link AbstractMethodMediator} with the given argument.
    * 
@@ -35,13 +36,10 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
   }
 
   /**
-   * @return the current {@link AbstractMethodMediator}
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} has annotations
+   * {@inheritDoc}
    */
-  public final AbstractMethodMediator doesNotHaveAnnotations() {
+  @Override
+  public final MethodMediator doesNotHaveAnnotations() {
     isNotNull();
 
     if (getStoredArgument().getAnnotations().length != 0) {
@@ -56,13 +54,10 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
   }
 
   /**
-   * @return the current {@link AbstractMethodMediator}
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} returns something
+   * {@inheritDoc}
    */
-  public final AbstractMethodMediator doesNotReturnAnything() {
+  @Override
+  public final MethodMediator doesNotReturnAnything() {
     isNotNull();
 
     if (getStoredArgument().getReturnType() != void.class) {
@@ -77,17 +72,10 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
   }
 
   /**
-   * @param annotationType
-   * @param <A>            the type of the annotation
-   * @return the current {@link AbstractMethodMediator}
-   * @throws RuntimeException if the given annotationType is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} does not have an
-   *                          annotation of the given annotationType
+   * {@inheritDoc}
    */
-  public final <A extends Annotation> AbstractMethodMediator hasAnnotation(final Class<A> annotationType) {
+  @Override
+  public final <A extends Annotation> MethodMediator hasAnnotation(final Class<A> annotationType) {
     if (annotationType == null) {
       throw ArgumentIsNullException.forArgumentName("annotation type");
     }
@@ -106,16 +94,10 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
   }
 
   /**
-   * @param type
-   * @return the current {@link AbstractMethodMediator}
-   * @throws RuntimeException if the given type is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} has a parameter that
-   *                          is not of the given type
+   * {@inheritDoc}
    */
-  public final AbstractMethodMediator hasParametersOfTypeOnly(final Class<String> type) {
+  @Override
+  public final MethodMediator hasParametersOfTypeOnly(final Class<String> type) {
     if (type == null) {
       throw ArgumentIsNullException.forArgumentName(getArgumentName());
     }
@@ -136,14 +118,10 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
   }
 
   /**
-   * @param returnType
-   * @return the current {@link AbstractMethodMediator}
-   * @throws RuntimeException if the given returnType is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractMethodMediator} is null or does not
-   *                          have the given returnType
+   * {@inheritDoc}
    */
-  public final AbstractMethodMediator hasReturnType(final Class<?> returnType) {
+  @Override
+  public final MethodMediator hasReturnType(final Class<?> returnType) {
     if (returnType == null) {
       throw ArgumentIsNullException.forArgumentName("return type");
     }

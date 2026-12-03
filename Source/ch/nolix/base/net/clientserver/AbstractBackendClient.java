@@ -36,9 +36,9 @@ implements BackendClient<C, S> {
   }
 
   /**
-   * @return the name of the parent {@link AbstractApplication} of the current
-   *         {@link AbstractBackendClient}
+   * {@inheritDoc}
    */
+  @Override
   public final String getApplicationName() {
     return getStoredParentApplication().getName();
   }

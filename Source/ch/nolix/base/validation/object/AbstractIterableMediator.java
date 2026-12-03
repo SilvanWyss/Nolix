@@ -17,13 +17,16 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentEx
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.validation.object.IterableMediator;
 
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the argument of a
  *            {@link AbstractIterableMediator}.
  */
-public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator<Iterable<E>> {
+public abstract class AbstractIterableMediator<E>
+extends AbstractObjectMediator<Iterable<E>>
+implements IterableMediator<E> {
   private static final IterableExaminer ITERABLE_EXAMINER = new IterableExaminer();
 
   private static final IterableSearcher ITERABLE_SEARCHER = new IterableSearcher();
@@ -49,11 +52,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param element
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain
-   *                          the given element
+   * {@inheritDoc}
    */
+  @Override
   public void contains(final Object element) {
     if (!ITERABLE_EXAMINER.contains(getStoredArgument(), element)) {
       throw ArgumentDoesNotContainElementException.forArgumentAndArgumentNameAndElement(
@@ -64,12 +65,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param condition
-   * @throws RuntimeException if the given condition is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain an
-   *                          element that fulfills the given condition
+   * {@inheritDoc}
    */
+  @Override
   public void contains(final Predicate<E> condition) {
     if (condition == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.CONDITION);
@@ -92,12 +90,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param elements
-   * @throws RuntimeException if the given elements is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain
-   *                          all of the given elements
+   * {@inheritDoc}
    */
+  @Override
   public void containsAll(final Object[] elements) {
     if (elements == null) {
       throw ArgumentIsNullException.forArgumentName(PluralLowerCaseVariableNameCatalog.ELEMENTS);
@@ -109,12 +104,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param elements
-   * @throws RuntimeException if the given elements is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain
-   *                          all of the given elements
+   * {@inheritDoc}
    */
+  @Override
   public void containsAll(final Iterable<Object> elements) {
     if (elements == null) {
       throw ArgumentIsNullException.forArgumentName(PluralLowerCaseVariableNameCatalog.ELEMENTS);
@@ -124,12 +116,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param array
-   * @throws RuntimeException if the given array is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain as
-   *                          many elements as the given array
+   * {@inheritDoc}
    */
+  @Override
   public void containsAsManyElementsAs(final Object[] array) {
     if (array == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ARRAY);
@@ -139,11 +128,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param iterable
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain as
-   *                          many elements as the given iterable
+   * {@inheritDoc}
    */
+  @Override
   public void containsAsManyElementsAs(final Iterable<?> iterable) {
     final var elementCountOfIterable = ITERABLE_SEARCHER.getCount(iterable);
 
@@ -151,15 +138,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} contains a null
-   *                          element
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} contains an element
-   *                          several times
+   * {@inheritDoc}
    */
+  @Override
   public void containsDistinctNonNullElementsOnly() {
     containsNonNullElementsOnly();
 
@@ -177,13 +158,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param object
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} is null
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain an
-   *                          element that equals the given object
+   * {@inheritDoc}
    */
+  @Override
   public void containsEqualing(final Object object) {
     isNotNull();
 
@@ -206,11 +183,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param elements
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain
-   *                          exactly the given elements
+   * {@inheritDoc}
    */
+  @Override
   public void containsExactly(final Object... elements) {
     hasElementCount(elements.length);
 
@@ -218,11 +193,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param elements
-   * @throws RuntimeException if the elements of the argument of the current
-   *                          {@link AbstractIterableMediator} do not equal the
-   *                          given elements in the same order
+   * {@inheritDoc}
    */
+  @Override
   public void containsExactlyEqualing(final Object... elements) {
     containsAsManyElementsAs(elements);
 
@@ -240,11 +213,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param elements
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain
-   *                          exactly the given elements in the same order
+   * {@inheritDoc}
    */
+  @Override
   @SuppressWarnings("unchecked")
   public void containsExactlyInSameOrder(final E... elements) {
     containsAsManyElementsAs(elements);
@@ -264,11 +235,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param elements
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractIterableMediator} does not contain
-   *                          exactly the given elements in the same order
+   * {@inheritDoc}
    */
+  @Override
   public void containsExactlyInSameOrder(final Iterable<E> elements) {
     containsAsManyElementsAs(elements);
 
@@ -290,11 +259,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param stringRepresentation
-   * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain an element
-   *                          with the given stringRepresentation
+   * {@inheritDoc}
    */
+  @Override
   public void containsExactlyOneWithStringRepresentation(final String stringRepresentation) {
     if (ITERABLE_SEARCHER.getCount(getStoredArgument(), e -> e.toString().equals(stringRepresentation)) != 1) {
       throw //
@@ -306,12 +273,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param element
-   * @throws RuntimeException if the argument of the current
-   *                          {@link IterableMediator} does not contain the given
-   *                          element or contains the given element for several
-   *                          times
+   * {@inheritDoc}
    */
+  @Override
   public void containsOnce(final Object element) {
     if (!ITERABLE_EXAMINER.containsOnce(getStoredArgument(), element)) {
       throw //
@@ -323,12 +287,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param elementCount
-   * @throws RuntimeException if the given element count is negative
-   * @throws RuntimeException if the argument of this container mediator contains
-   *                          less or more elements than the given element count
-   *                          says
+   * {@inheritDoc}
    */
+  @Override
   public void hasElementCount(final int elementCount) {
     if (elementCount < 0) {
       throw //
@@ -364,11 +325,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @param array
-   * @throws RuntimeException if the given array is null
-   * @throws RuntimeException if the argument of this container mediator contains
-   *                          less or more elements than the given array
+   * {@inheritDoc}
    */
+  @Override
   public void hasSameSizeAs(final double[] array) {
     if (array == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ARRAY);
@@ -378,11 +337,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @throws RuntimeException          if the argument of this container mediator
-   *                                   is null
-   * @throws NonEmptyArgumentException if the argument of this container mediator
-   *                                   is empty
+   * {@inheritDoc}
    */
+  @Override
   public void isEmpty() {
     isNotNull();
 
@@ -392,9 +349,9 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
   }
 
   /**
-   * @throws RuntimeException if the argument of this container mediator is null
-   * @throws RuntimeException if the argument of this container mediator is empty
+   * {@inheritDoc}
    */
+  @Override
   public void isNotEmpty() {
     isNotNull();
 

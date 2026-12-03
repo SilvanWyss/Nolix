@@ -6,11 +6,12 @@ package ch.nolix.base.math.stochastic;
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.baseapi.math.stochastic.StatisticalModel;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractStatisticalModel {
+public abstract class AbstractStatisticalModel implements StatisticalModel {
   private final int backStepCount;
 
   private final double[] inputValues;
@@ -33,18 +34,17 @@ public abstract class AbstractStatisticalModel {
   }
 
   /**
-   * @return the number of back steps of the current
-   *         {@link AbstractStatisticalModel}
+   * {@inheritDoc}
    */
+  @Override
   public final int getBackStepsCount() {
     return backStepCount;
   }
 
   /**
-   * @param index
-   * @return the forecast of the current {@link AbstractStatisticalModel} for the
-   *         given index
+   * {@inheritDoc}
    */
+  @Override
   public final double getForecast(final int index) {
     Validator.assertThat(index).thatIsNamed("index").isPositive();
 
@@ -56,9 +56,9 @@ public abstract class AbstractStatisticalModel {
   }
 
   /**
-   * @return the number of input values of the current
-   *         {@link AbstractStatisticalModel}
+   * {@inheritDoc}
    */
+  @Override
   public final int getInputValuesCount() {
     return inputValues.length;
   }

@@ -5,11 +5,12 @@ package ch.nolix.base.validation.primitive;
 
 import ch.nolix.base.validation.base.AbstractMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
+import ch.nolix.baseapi.validation.primitive.ByteMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractByteMediator extends AbstractMediator {
+public abstract class AbstractByteMediator extends AbstractMediator implements ByteMediator {
   private final byte argument;
 
   /**
@@ -35,11 +36,9 @@ public abstract class AbstractByteMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractByteMediator} does not equal the
-   *                          given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isEqualTo(final byte value) {
     if (argument != value) {
       throw UnequalArgumentException.forArgumentAndArgumentNameAndValue(argument, getArgumentName(), value);
@@ -47,11 +46,9 @@ public abstract class AbstractByteMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractByteMediator} does not equal the
-   *                          given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isEqualTo(final int value) {
     if (argument != value) {
       throw UnequalArgumentException.forArgumentAndArgumentNameAndValue(argument, getArgumentName(), value);

@@ -263,31 +263,18 @@ public abstract class AbstractNode<N extends AbstractNode<N>> implements Node<N>
   }
 
   /**
-   * Saves the current {@link AbstractNode} to the file with the given file path.
-   * 
-   * @param path
-   * @throws RuntimeException if the given path is null
-   * @throws RuntimeException if the given path is blank
-   * @throws RuntimeException if there exists already a file system item with the
-   *                          given path
+   * {@inheritDoc}
    */
+  @Override
   public final void saveToFile(final String path) {
     // Calls other method.
     saveToFile(path, WriteMode.THROW_EXCEPTION_WHEN_TARGET_EXISTS_ALREADY);
   }
 
   /**
-   * Saves the current {@link AbstractNode} to the file with the given path.
-   * 
-   * @param path
-   * @param writeMode
-   * @throws RuntimeException if the given path is null
-   * @throws RuntimeException if the given path is blank
-   * @throws RuntimeException if the given writeMode
-   *                          flag={@link WriteMode#THROW_EXCEPTION_WHEN_TARGET_EXISTS_ALREADY}
-   *                          and there exists already a file system item with the
-   *                          given path
+   * {@inheritDoc}
    */
+  @Override
   public final void saveToFile(final String path, final WriteMode writeMode) {
     FileSystemAccessor.createFile(path, writeMode, toFormattedString());
   }

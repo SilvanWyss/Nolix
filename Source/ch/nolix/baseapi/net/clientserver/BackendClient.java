@@ -18,6 +18,12 @@ public interface BackendClient<C extends BackendClient<C, S>, S> extends Client 
   IApplicationTarget getApplicationAsTarget();
 
   /**
+   * @return the name of the parent {@link Application} of the current
+   *         {@link BackendClient}
+   */
+  String getApplicationName();
+
+  /**
    * @return the size of the session stack of the current {@link BackendClient}
    */
   int getSessionStackSize();

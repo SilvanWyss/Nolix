@@ -52,4 +52,35 @@ extends AlivenessRequestable, ClientComponent<C>, Refreshable {
    * @throws RuntimeException if the given result is null
    */
   void popWithResult(Object result);
+
+  /**
+   * Pushes the given session to the parent {@link BackendClient} of the current
+   * {@link Session}.
+   * 
+   * @param session
+   * @throws RuntimeException if the given session is null
+   */
+  void push(Session<C, S> session);
+
+  /**
+   * Pushes the given session to the parent {@link BackendClient} of the current
+   * {@link Session}.
+   * 
+   * @param session
+   * @return the result from the given session
+   * @throws RuntimeException if the given session is null
+   */
+  Object pushAndGetResult(Session<C, S> session);
+
+  /**
+   * Sets the next session of the parent {@link BackendClient} of the current
+   * {@link Session}. That means the current {@link Session} will
+   * be popped from its parent {@link BackendClient} and the given session is
+   * pushed to the parent {@link BackendClient} of the current
+   * {@link Session}.
+   * 
+   * @param session
+   * @throws RuntimeException if the given session is null
+   */
+  void setNext(Session<C, S> session);
 }

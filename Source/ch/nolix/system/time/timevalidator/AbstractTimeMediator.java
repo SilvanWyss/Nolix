@@ -6,8 +6,9 @@ package ch.nolix.system.time.timevalidator;
 import ch.nolix.base.validation.object.AbstractObjectMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.systemapi.time.main.ITime;
+import ch.nolix.systemapi.time.timevalidator.TimeMediator;
 
-public abstract class AbstractTimeMediator extends AbstractObjectMediator<ITime> {
+public abstract class AbstractTimeMediator extends AbstractObjectMediator<ITime> implements TimeMediator {
   /**
    * Creates a new {@link AbstractTimeMediator} with the given argument.
    * 
@@ -29,11 +30,9 @@ public abstract class AbstractTimeMediator extends AbstractObjectMediator<ITime>
   }
 
   /**
-   * @param time
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTimeMediator} is not after the given
-   *                          time
+   * {@inheritDoc}
    */
+  @Override
   public final void isAfter(final ITime time) {
     isNotNull();
 
@@ -47,11 +46,9 @@ public abstract class AbstractTimeMediator extends AbstractObjectMediator<ITime>
   }
 
   /**
-   * @param time
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractTimeMediator} is not before the given
-   *                          time
+   * {@inheritDoc}
    */
+  @Override
   public final void isBefore(final ITime time) {
     isNotNull();
 

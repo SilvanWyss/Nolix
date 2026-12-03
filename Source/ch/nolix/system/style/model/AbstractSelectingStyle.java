@@ -13,6 +13,7 @@ import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.systemapi.style.model.ISelectingStyleWithSelectors;
+import ch.nolix.systemapi.style.model.SelectingStyle;
 import ch.nolix.systemapi.style.stylable.StylableElement;
 
 /**
@@ -20,7 +21,7 @@ import ch.nolix.systemapi.style.stylable.StylableElement;
  */
 public abstract class AbstractSelectingStyle
 extends AbstractStyle<ISelectingStyleWithSelectors>
-implements ISelectingStyleWithSelectors {
+implements ISelectingStyleWithSelectors, SelectingStyle {
   protected static final String SELECTOR_ID_HEADER = "SelectorId";
 
   protected static final String SELECTOR_TYPE_HEADER = "SelectorType";
@@ -68,35 +69,33 @@ implements ISelectingStyleWithSelectors {
   }
 
   /**
-   * @param selectorRole
-   * @return true if the current {@link AbstractSelectingStyle} contains the given
-   *         selectorRole, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean containsSelectorRole(final String selectorRole) {
     return memberSelectorRoles.containsEqual(selectorRole);
   }
 
   /**
-   * @return true if the current {@link AbstractSelectingStyle} contains selector
-   *         roles, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean containsSelectorRoles() {
     return memberSelectorRoles.containsAny();
   }
 
   /**
-   * @param selectorToken
-   * @return true if the current {@link AbstractSelectingStyle} contains the given
-   *         selectorToken, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean containsSelectorToken(final String selectorToken) {
     return memberSelectorTokens.containsEqual(selectorToken);
   }
 
   /**
-   * @return true if the current {@link AbstractSelectingStyle} contains selector
-   *         tokens, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean containsSelectorTokens() {
     return memberSelectorTokens.containsAny();
   }
@@ -177,10 +176,9 @@ implements ISelectingStyleWithSelectors {
   }
 
   /**
-   * @param selectorId
-   * @return true if the current {@link AbstractSelectingStyle} has the given
-   *         selectorId, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasSelectorId(final String selectorId) {
     if (!hasSelectorId()) {
       return false;
@@ -198,10 +196,9 @@ implements ISelectingStyleWithSelectors {
   }
 
   /**
-   * @param selectorType
-   * @return true if the current {@link AbstractSelectingStyle} has the given
-   *         selectorType, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasSelectorType(final Class<?> selectorType) {
     return //
     selectorType != null
@@ -209,10 +206,9 @@ implements ISelectingStyleWithSelectors {
   }
 
   /**
-   * @param selectorType
-   * @return true if the current {@link AbstractSelectingStyle} has the given
-   *         selectorType, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasSelectorType(final String selectorType) {
     if (!hasSelectorType()) {
       return false;

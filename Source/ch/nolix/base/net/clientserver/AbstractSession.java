@@ -94,39 +94,26 @@ public abstract class AbstractSession<C extends AbstractBackendClient<C, S>, S> 
   }
 
   /**
-   * Pushes the given session to the parent {@link AbstractClient} of the current
-   * {@link AbstractSession}.
-   * 
-   * @param session
-   * @throws RuntimeException if the given session is null
+   * {@inheritDoc}
    */
-  public final void push(final AbstractSession<C, S> session) {
+  @Override
+  public final void push(final Session<C, S> session) {
     getStoredParentClient().pushSession(session);
   }
 
   /**
-   * Pushes the given session to the parent {@link AbstractClient} of the current
-   * {@link AbstractSession}.
-   * 
-   * @param session
-   * @return the result from the given session
-   * @throws RuntimeException if the given session is null
+   * {@inheritDoc}
    */
-  public final Object pushAndGetResult(final AbstractSession<C, S> session) {
+  @Override
+  public final Object pushAndGetResult(final Session<C, S> session) {
     return getStoredParentClient().pushSessionAndGetResult(session);
   }
 
   /**
-   * Sets the next session of the parent {@link AbstractClient} of the current
-   * {@link AbstractSession}. That means the current {@link AbstractSession} will
-   * be popped from its parent {@link AbstractClient} and the given session is
-   * pushed to the parent {@link AbstractClient} of the current
-   * {@link AbstractSession}.
-   * 
-   * @param session
-   * @throws RuntimeException if the given session is null
+   * {@inheritDoc}
    */
-  public final void setNext(final AbstractSession<C, S> session) {
+  @Override
+  public final void setNext(final Session<C, S> session) {
     getStoredParentClient().setNextSession(session);
   }
 

@@ -141,11 +141,9 @@ implements MultiStateConfiguration<C, S> {
   }
 
   /**
-   * Sets the values of the given element to the current
-   * {@link AbstractMultiStateConfiguration}.
-   * 
-   * @param element
+   * {@inheritDoc}
    */
+  @Override
   public final void setFrom(final C element) {
     @SuppressWarnings("unchecked")
     final var iterator = ((AbstractMultiStateConfiguration<C, S>) element).getStoredProperties().iterator();

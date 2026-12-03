@@ -14,6 +14,7 @@ import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
+import ch.nolix.systemapi.element.multistateconfiguration.MaterializedProperty;
 import ch.nolix.systemapi.element.multistateconfiguration.ValueStoringState;
 
 /**
@@ -23,7 +24,9 @@ import ch.nolix.systemapi.element.multistateconfiguration.ValueStoringState;
  *            {@link AbstractMaterializedProperty}.
  * @param <V> the type of the values of a {@link AbstractMaterializedProperty}.
  */
-public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends AbstractProperty<S> {
+public abstract class AbstractMaterializedProperty<S extends Enum<S>, V>
+extends AbstractProperty<S>
+implements MaterializedProperty<S, V> {
   private static final String NONE_HEADER = "None";
 
   private static final StringExaminer STRING_EXAMINER = new StringExaminer();
@@ -96,21 +99,17 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
   }
 
   /**
-   * @param state
-   * @return the {@link ValueStoringState} of the current
-   *         {@link AbstractMaterializedProperty} for the given state
+   * {@inheritDoc}
    */
+  @Override
   public final ValueStoringState getAssignmentTypeForState(final S state) {
     return stateProperties[(getStateOf(state).getIndex())].getAssignmentType();
   }
 
   /**
-   * @param state
-   * @return a {@link Optional} with the value of the current
-   *         {@link AbstractMaterializedProperty} for the given state if the
-   *         current {@link AbstractMaterializedProperty} has a value for the
-   *         given state, an empty {@link Optional} otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final Optional<V> getOptionalValueOfState(final S state) {
     final var stateProperty = stateProperties[getStateOf(state).getIndex()];
 
@@ -122,47 +121,41 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
   }
 
   /**
-   * @param state
-   * @return the value of the current {@link AbstractMaterializedProperty} for the
-   *         given state
-   * @throws RuntimeException if the current {@link AbstractMaterializedProperty}
-   *                          does not have a value for the given state
+   * {@inheritDoc}
    */
+  @Override
   public final V getValueOfState(final S state) {
     return stateProperties[getStateOf(state).getIndex()].getValue();
   }
 
   /**
-   * @param state
-   * @return the value of the current {@link AbstractMaterializedProperty} when
-   *         its parent element has the given state
+   * {@inheritDoc}
    */
+  @Override
   public final V getValueWhenHasState(final S state) {
     return getValueWhenHasState(getStateOf(state));
   }
 
   /**
-   * @return true if the current {@link AbstractMaterializedProperty} has a setter
-   *         method, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasSetterMethod() {
     return setterMethod != null;
   }
 
   /**
-   * @param state
-   * @return true if the current {@link AbstractMaterializedProperty} has a value
-   *         for the given state, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasValueForState(final S state) {
     return stateProperties[getStateOf(state).getIndex()].hasValue();
   }
 
   /**
-   * @param state
-   * @return true if the current {@link AbstractMaterializedProperty} has a value
-   *         or is defined as empty for the given state, false otherwise
+   * {@inheritDoc}
    */
+  @Override
   public final boolean hasValueOrIsEmptyForState(final S state) {
     return stateProperties[getStateOf(state).getIndex()].hasValueOrDefinesEmpty();
   }
@@ -178,22 +171,17 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
   }
 
   /**
-   * Sets the current {@link AbstractMaterializedProperty} undefined for the given
-   * state.
-   * 
-   * @param state
+   * {@inheritDoc}
    */
+  @Override
   public void setUndefinedForState(final S state) {
     stateProperties[getStateOf(state).getIndex()].setForwarding();
   }
 
   /**
-   * Sets the given value for the given state to the current
-   * {@link AbstractMaterializedProperty}.
-   * 
-   * @param state
-   * @param value
+   * {@inheritDoc}
    */
+  @Override
   public final void setValueForState(final S state, final V value) {
     stateProperties[getStateOf(state).getIndex()].setValue(value);
   }

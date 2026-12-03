@@ -14,11 +14,13 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonNegativeArgumen
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
+import ch.nolix.baseapi.validation.primitive.DoubleMediator;
+import ch.nolix.baseapi.validation.primitive.IDoubleDeviationMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractDoubleMediator extends AbstractMediator {
+public abstract class AbstractDoubleMediator extends AbstractMediator implements DoubleMediator {
   private final double argument;
 
   /**
@@ -45,12 +47,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param min
-   * @param max
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} is not between the
-   *                          given min and max
+   * {@inheritDoc}
    */
+  @Override
   public final void isBetween(final double min, final double max) {
     if (argument < min || argument > max) {
       throw //
@@ -63,11 +62,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} is not bigger than
-   *                          the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isBiggerThan(final double value) {
     if (argument <= value) {
       throw //
@@ -79,11 +76,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws UnequalArgumentException if the argument of the current
-   *                                  {@link AbstractDoubleMediator} does not
-   *                                  equal the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isEqualTo(final double value) {
     if (!NumberComparator.areEqual(argument, value)) {
       throw UnequalArgumentException.forArgumentAndArgumentNameAndValue(argument, getArgumentName(), value);
@@ -91,10 +86,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @throws NonNegativeArgumentException if the argument of the current
-   *                                      {@link AbstractDoubleMediator} is not
-   *                                      negative
+   * {@inheritDoc}
    */
+  @Override
   public final void isNegative() {
     if (argument >= 0) {
       throw NonNegativeArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -102,11 +96,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} is bigger than the
-   *                          given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotBiggerThan(final double value) {
     if (argument > value) {
       throw BiggerArgumentException.forArgumentAndArgumentNameAndMax(argument, getArgumentName(), value);
@@ -114,11 +106,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} equals the given
-   *                          value
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotEqualTo(final double value) {
     if (NumberComparator.areEqual(argument, value)) {
       throw EqualArgumentException.forArgumentAndArgumentNameAndEqualValue(argument, getArgumentName(), value);
@@ -126,9 +116,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} is negative
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotNegative() {
     if (argument < 0) {
       throw NegativeArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -136,9 +126,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} is positive
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotPositive() {
     if (argument <= 0) {
       throw NonPositiveArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -146,10 +136,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param min
-   * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is smaller than the given min
+   * {@inheritDoc}
    */
+  @Override
   public final void isNotSmallerThan(final double min) {
     if (argument < min) {
       throw SmallerArgumentException.forArgumentAndArgumentNameAndMin(argument, getArgumentName(), min);
@@ -157,9 +146,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} is not positive
+   * {@inheritDoc}
    */
+  @Override
   public final void isPositive() {
     if (argument <= 0) {
       throw NonPositiveArgumentException.forArgumentAndArgumentName(argument, getArgumentName());
@@ -167,11 +156,9 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param value
-   * @throws RuntimeException if the argument of the current
-   *                          {@link AbstractDoubleMediator} is not smaller than
-   *                          the given value
+   * {@inheritDoc}
    */
+  @Override
   public final void isSmallerThan(final double value) {
     if (argument >= value) {
       throw //
@@ -183,13 +170,10 @@ public abstract class AbstractDoubleMediator extends AbstractMediator {
   }
 
   /**
-   * @param maxDeviation
-   * @return a new {@link DoubleDeviationMediator} for the argument and
-   *         argumentName of the current {@link AbstractDoubleMediator} and the
-   *         given maxDeviation
-   * @throws RuntimeException if the given maxDeviation is negative
+   * {@inheritDoc}
    */
-  public final DoubleDeviationMediator withMaxDeviation(final double maxDeviation) {
+  @Override
+  public final IDoubleDeviationMediator withMaxDeviation(final double maxDeviation) {
     return //
     DoubleDeviationMediator.forArgumentAndArgumentNameAndMaxDeviation(getArgument(), getArgumentName(), maxDeviation);
   }
