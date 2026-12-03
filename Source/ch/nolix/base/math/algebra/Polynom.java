@@ -365,10 +365,10 @@ public final class Polynom implements IPolynom {
    *         that the current {@link Polynom} is not a zero polynom
    */
   private double getValueAtWhenIsNotZeroPolynom(final double x) {
-    var value = coefficients[0];
-
     var base = 1.0;
-    for (var i = 1; i < coefficients.length; i++) {
+    var value = coefficients[memberDegree];
+
+    for (var i = memberDegree - 1; i >= 0; i--) {
       base *= x;
       value += coefficients[i] * base;
     }
