@@ -5,7 +5,7 @@ package ch.nolix.systemapi.element.multistateconfiguration;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link IStateProperty}.
+ * @param <V> the type of the value of a {@link IStateProperty}
  */
 public interface IStateProperty<V> {
   /**

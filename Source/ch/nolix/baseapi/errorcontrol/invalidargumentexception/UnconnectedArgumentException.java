@@ -19,7 +19,7 @@ public final class UnconnectedArgumentException extends AbstractInvalidArgumentE
   /**
    * Creates a new {@link UnconnectedArgumentException} for the given argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private UnconnectedArgumentException(final Object argument) {
     super(argument, new ErrorPredicateDto(ERROR_PREDICATE));

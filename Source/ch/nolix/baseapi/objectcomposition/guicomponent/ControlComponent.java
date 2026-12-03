@@ -7,7 +7,7 @@ package ch.nolix.baseapi.objectcomposition.guicomponent;
  * A {@link ControlComponent} can belong to a control.
  * 
  * @author Silvan Wyss
- * @param <C> the type of the control a {@link ControlComponent} can belong to.
+ * @param <C> the type of the control a {@link ControlComponent} can belong to
  */
 public interface ControlComponent<C> {
   /**

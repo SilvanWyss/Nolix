@@ -22,7 +22,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * A {@link ImmutableList} is not mutable.
  * 
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link ImmutableList}.
+ * @param <E> the type of the elements of a {@link ImmutableList}
  */
 public final class ImmutableList<E> extends AbstractExtendedIterable<E> {
   private static final IterableSearcher ITERABLE_SEARCHER = new IterableSearcher();
@@ -101,7 +101,7 @@ public final class ImmutableList<E> extends AbstractExtendedIterable<E> {
 
   /**
    * @return a new empty {@link ImmutableList}
-   * @param <T> the type of the elements the {@link ImmutableList} would have.
+   * @param <T> the type of the elements the {@link ImmutableList} would have
    */
   @SuppressWarnings("unchecked")
   public static <T> ImmutableList<T> createEmpty() {

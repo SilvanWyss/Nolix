@@ -13,7 +13,7 @@ import ch.nolix.systemapi.objectdata.model.IOptionalValueField;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link OptionalValueField}.
+ * @param <V> the type of the value of a {@link OptionalValueField}
  */
 public final class OptionalValueField<V> extends AbstractBaseValueField<V> implements IOptionalValueField<V> {
   private static final OptionalValueFieldValidator OPTIONAL_VALUE_VALIDATOR = new OptionalValueFieldValidator();

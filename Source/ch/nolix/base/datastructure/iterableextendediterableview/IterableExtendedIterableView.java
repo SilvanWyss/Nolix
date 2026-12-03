@@ -15,8 +15,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the elements of a
- *            {@link IterableExtendedIterableView}.
+ * @param <E> the type of the elements of a {@link IterableExtendedIterableView}
  */
 public final class IterableExtendedIterableView<E> extends AbstractExtendedIterable<E> {
   private final Iterable<E> iterable;

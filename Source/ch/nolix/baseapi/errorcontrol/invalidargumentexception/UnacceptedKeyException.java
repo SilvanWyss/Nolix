@@ -22,7 +22,7 @@ public final class UnacceptedKeyException extends AbstractInvalidArgumentExcepti
   /**
    * Creates a new {@link UnacceptedKeyException} for the given key.
    * 
-   * @param key - Can be null.
+   * @param key - Can be null
    */
   private UnacceptedKeyException(final String key) {
     super(key, new ArgumentNameDto(ARGUMENT_NAME), new ErrorPredicateDto(ERROR_PREDICATE));

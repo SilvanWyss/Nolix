@@ -16,7 +16,7 @@ import ch.nolix.systemapi.element.valueproperty.IValueProperty;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link ValueProperty}.
+ * @param <V> the type of the value of a {@link ValueProperty}
  */
 public final class ValueProperty<V> extends AbstractValueProperty<V> implements IValueProperty<V> {
   private final Consumer<V> setter;

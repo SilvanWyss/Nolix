@@ -5,7 +5,7 @@ package ch.nolix.systemapi.element.multistateconfiguration;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of the {@link Enum} representation of a {@link IState}.
+ * @param <S> the type of the {@link Enum} representation of a {@link IState}
  */
 public interface IState<S extends Enum<S>> {
   /**

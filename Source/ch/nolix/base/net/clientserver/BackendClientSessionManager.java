@@ -15,11 +15,11 @@ import ch.nolix.baseapi.net.clientserver.Session;
 /**
  * @author Silvan Wyss
  * @param <C> the type of the parent {@link AbstractBackendClient} of a
- *            {@link BackendClientSessionManager}.
+ *            {@link BackendClientSessionManager}
  * @param <S> the type of the application service of the parent
  *            {@link AbstractApplication} of the parent
  *            {@link AbstractBackendClient} of a
- *            {@link BackendClientSessionManager}.
+ *            {@link BackendClientSessionManager}
  */
 public final class BackendClientSessionManager<C extends AbstractBackendClient<C, S>, S>
 implements IBackendClientSessionManager<C, S> {

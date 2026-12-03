@@ -9,7 +9,7 @@ import ch.nolix.systemapi.webgui.main.Control;
 /**
  * @author Silvan Wyss
  * @param <C> the type of the {@link Control}s a {@link IControlHtmlBuilder} is
- *            for.
+ *            for
  */
 public interface IControlHtmlBuilder<C extends Control<C, ?>> {
   /**

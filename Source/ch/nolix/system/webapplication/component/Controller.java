@@ -13,7 +13,7 @@ import ch.nolix.system.webapplication.main.WebClientSession;
  * @author Silvan Wyss
  * @param <S> the type of the application service of the {@link Application} of
  *            the {@link AbstractBackendClient} of the {@link WebClientSession}
- *            of a {@link Controller}.
+ *            of a {@link Controller}
  */
 public abstract class Controller<S> { // NOSONAR: A Controller is a base class without abstract methods.
   private WebClientSession<S> memberWebClientSession;

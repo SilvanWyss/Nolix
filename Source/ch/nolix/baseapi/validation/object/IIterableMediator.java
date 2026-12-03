@@ -10,7 +10,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentEx
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the argument of a
- *            {@link IIterableMediator}.
+ *            {@link IIterableMediator}
  */
 public interface IIterableMediator<E> extends IObjectMediator<Iterable<E>> {
   /**

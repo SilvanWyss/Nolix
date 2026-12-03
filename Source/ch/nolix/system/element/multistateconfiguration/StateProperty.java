@@ -11,7 +11,7 @@ import ch.nolix.systemapi.element.multistateconfiguration.ValueStoringState;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link StateProperty}.
+ * @param <V> the type of the value of a {@link StateProperty}
  */
 public final class StateProperty<V> implements IStateProperty<V> {
   private boolean hasValueOrDefinesEmpty;

@@ -11,7 +11,7 @@ import ch.nolix.systemapi.style.stylable.StylableElement;
  * child elements.
  * 
  * @author Silvan Wyss
- * @param <E> the type of a {@link StyleHolder}.
+ * @param <E> the type of a {@link StyleHolder}
  */
 public interface StyleHolder<E extends StyleHolder<E>> extends StylableElement<E> {
   /**

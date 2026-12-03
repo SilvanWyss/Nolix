@@ -12,9 +12,9 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of a
- *            {@link ExtendedIterableMapperViewIterator}.
+ *            {@link ExtendedIterableMapperViewIterator}
  * @param <T> the type of the elements a
- *            {@link ExtendedIterableMapperViewIterator} maps from its elements.
+ *            {@link ExtendedIterableMapperViewIterator} maps from its elements
  */
 public final class ExtendedIterableMapperViewIterator<E, T> implements CopyableIterator<T> {
   private final CopyableIterator<E> iterator;

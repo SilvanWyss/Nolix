@@ -6,7 +6,7 @@ package ch.nolix.systemapi.objectdata.model;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity} a {@link IOptionalBackReference}
- *            can reference back.
+ *            can reference back
  */
 public interface IOptionalBackReference<E extends Entity> extends BaseBackReference {
   /**

@@ -15,9 +15,9 @@ import ch.nolix.baseapi.net.target.IApplicationTarget;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link AbstractBackendClient}.
+ * @param <C> the type of a {@link AbstractBackendClient}
  * @param <S> the type of the application service of the {@link Application} of
- *            a {@link AbstractBackendClient}.
+ *            a {@link AbstractBackendClient}
  */
 public abstract class AbstractBackendClient<C extends AbstractBackendClient<C, S>, S>
 extends AbstractClient

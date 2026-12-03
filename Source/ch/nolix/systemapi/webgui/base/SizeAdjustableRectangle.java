@@ -5,7 +5,7 @@ package ch.nolix.systemapi.webgui.base;
 
 /**
  * @author Silvan Wyss
- * @param <B> the type of a {@link SizeAdjustableRectangle}.
+ * @param <B> the type of a {@link SizeAdjustableRectangle}
  */
 public interface SizeAdjustableRectangle<B extends SizeAdjustableRectangle<B>> {
   /**

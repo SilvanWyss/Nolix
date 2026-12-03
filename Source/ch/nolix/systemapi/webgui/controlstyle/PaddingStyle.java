@@ -8,7 +8,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link PaddingStyle}.
+ * @param <S> the type of a {@link PaddingStyle}
  */
 public interface PaddingStyle<S extends PaddingStyle<S>> {
   /**

@@ -11,7 +11,7 @@ import ch.nolix.baseapi.datastructure.copyableiterator.CopyableIterator;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the parent {@link Iterable} of a
- *            {@link IterableExtendedIterableViewIterator}.
+ *            {@link IterableExtendedIterableViewIterator}
  */
 public final class IterableExtendedIterableViewIterator<E> implements CopyableIterator<E> {
   private final Iterable<E> parentIterable;

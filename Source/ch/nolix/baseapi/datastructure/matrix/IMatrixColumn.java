@@ -8,7 +8,7 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the parent {@link IMatrix} of a
- *            {@link IMatrixColumn}.
+ *            {@link IMatrixColumn}
  */
 public interface IMatrixColumn<E> extends ExtendedIterable<E> {
   /**

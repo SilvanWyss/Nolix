@@ -25,7 +25,7 @@ import ch.nolix.systemapi.objectdata.model.IMultiBackReferenceEntry;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity}s a {@link MultiBackReference} can
- *            reference back.
+ *            reference back
  */
 public final class MultiBackReference<E extends Entity>
 extends AbstractBaseBackReference

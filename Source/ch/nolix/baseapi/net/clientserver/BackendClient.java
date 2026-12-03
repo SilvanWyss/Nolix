@@ -9,7 +9,7 @@ import ch.nolix.baseapi.net.target.IApplicationTarget;
  * @author Silvan Wyss
  * @param <C> the type of a {@link BackendClient}
  * @param <S> the type of the application service of the parent application of a
- *            {@link BackendClient}.
+ *            {@link BackendClient}
  */
 public interface BackendClient<C extends BackendClient<C, S>, S> extends Client {
   /**

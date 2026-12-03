@@ -7,7 +7,7 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link IOptionalValueProperty}.
+ * @param <V> the type of the value of a {@link IOptionalValueProperty}
  */
 public interface IOptionalValueProperty<V> extends Clearable, BaseValueProperty {
   /**

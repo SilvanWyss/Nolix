@@ -7,8 +7,7 @@ package ch.nolix.baseapi.objectcomposition.datamodelcomponent;
  * A {@link DatabaseComponent} can belong to a database.
  * 
  * @author Silvan Wyss
- * @param <D> the type of the database a {@link DatabaseComponent} can belong
- *            to.
+ * @param <D> the type of the database a {@link DatabaseComponent} can belong to
  */
 public interface DatabaseComponent<D> {
   /**

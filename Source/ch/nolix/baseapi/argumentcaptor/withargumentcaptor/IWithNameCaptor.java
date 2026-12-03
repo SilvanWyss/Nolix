@@ -7,7 +7,7 @@ import ch.nolix.baseapi.argumentcaptor.base.ArgumentCaptor;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of the successor of a {@link IWithNameCaptor}.
+ * @param <S> the type of the successor of a {@link IWithNameCaptor}
  */
 public interface IWithNameCaptor<S> extends ArgumentCaptor<S> {
   /**

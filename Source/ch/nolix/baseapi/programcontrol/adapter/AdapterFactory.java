@@ -5,7 +5,7 @@ package ch.nolix.baseapi.programcontrol.adapter;
 
 /**
  * @author Silvan Wyss
- * @param <A> the type of the adapters a {@link AdapterFactory} creates.
+ * @param <A> the type of the adapters a {@link AdapterFactory} creates
  */
 public interface AdapterFactory<A> {
   /**

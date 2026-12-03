@@ -8,7 +8,7 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity} a {@link IOptionalReference} can
- *            reference.
+ *            reference
  */
 public interface IOptionalReference<E extends Entity> extends Clearable, BaseReference {
   /**

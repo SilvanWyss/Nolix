@@ -15,7 +15,7 @@ public final class InvalidArgumentException extends AbstractInvalidArgumentExcep
   /**
    * Creates a new {@link InvalidArgumentException} for the given argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   protected InvalidArgumentException(final Object argument) {
     super(argument);

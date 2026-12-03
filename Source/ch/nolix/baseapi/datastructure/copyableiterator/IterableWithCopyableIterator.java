@@ -8,7 +8,7 @@ package ch.nolix.baseapi.datastructure.copyableiterator;
  * {@link CopyableIterator}s.
  * 
  * @author Silvan Wyss
- * @param <E> the type of the elements a {@link IterableWithCopyableIterator}.
+ * @param <E> the type of the elements a {@link IterableWithCopyableIterator}
  */
 public interface IterableWithCopyableIterator<E> extends Iterable<E> {
   /**

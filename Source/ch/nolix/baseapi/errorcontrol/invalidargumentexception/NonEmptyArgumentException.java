@@ -20,7 +20,7 @@ public final class NonEmptyArgumentException extends AbstractInvalidArgumentExce
   /**
    * Creates a new {@link NonEmptyArgumentException} for the given argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private NonEmptyArgumentException(final Object argument) {
     super(argument, new ErrorPredicateDto(ERROR_PREDICATE));

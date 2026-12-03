@@ -5,7 +5,7 @@ package ch.nolix.base.net.messaging;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of the content of a {@link IndexedPackage}.
+ * @param <C> the type of the content of a {@link IndexedPackage}
  */
 public final class IndexedPackage<C> extends AbstractIndexedPackage<C> {
   /**

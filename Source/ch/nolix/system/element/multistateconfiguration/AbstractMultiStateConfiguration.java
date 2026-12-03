@@ -19,9 +19,9 @@ import ch.nolix.systemapi.element.multistateconfiguration.MultiStateConfiguratio
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link AbstractMultiStateConfiguration}.
+ * @param <C> the type of a {@link AbstractMultiStateConfiguration}
  * @param <S> the type of the {@link Enum} representation of the {@link State}s
- *            of a {@link AbstractMultiStateConfiguration}.
+ *            of a {@link AbstractMultiStateConfiguration}
  */
 public abstract class AbstractMultiStateConfiguration<C extends MultiStateConfiguration<C, S>, S extends Enum<S>>
 extends AbstractElement

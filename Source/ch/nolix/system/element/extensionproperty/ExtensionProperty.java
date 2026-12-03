@@ -12,7 +12,7 @@ import ch.nolix.systemapi.element.mutableelement.RespondingMutableElement;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the extension of a {@link ExtensionProperty}.
+ * @param <E> the type of the extension of a {@link ExtensionProperty}
  */
 public final class ExtensionProperty<E extends RespondingMutableElement<E>> implements IExtensionProperty<E> {
   private final E memberExtension;

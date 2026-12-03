@@ -6,7 +6,7 @@ package ch.nolix.base.validation.object;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the argument of a
- *            {@link IterableMediator}.
+ *            {@link IterableMediator}
  */
 public final class IterableMediator<E> extends AbstractIterableMediator<E> {
   /**

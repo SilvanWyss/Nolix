@@ -10,7 +10,7 @@ import ch.nolix.systemtest.webgui.main.ControlTest;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of the {@link Container}s if a {@link ContainerTest}.
+ * @param <C> the type of the {@link Container}s if a {@link ContainerTest}
  */
 public abstract class ContainerTest<C extends Container<C, ?>> extends ControlTest<C> {
   @Test

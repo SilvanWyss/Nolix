@@ -9,7 +9,7 @@ import ch.nolix.systemapi.element.multistateconfiguration.IState;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of the {@link Enum} representation of a {@link State}.
+ * @param <S> the type of the {@link Enum} representation of a {@link State}
  */
 public final class State<S extends Enum<S>> implements IState<S> {
   private final String qualifyingPrefix;

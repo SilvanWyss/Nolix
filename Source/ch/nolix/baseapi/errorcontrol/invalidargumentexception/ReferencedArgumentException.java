@@ -19,7 +19,7 @@ public final class ReferencedArgumentException extends AbstractInvalidArgumentEx
   /**
    * Creates a new {@link ReferencedArgumentException} for the given argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private ReferencedArgumentException(final Object argument) {
     super(argument, new ErrorPredicateDto(ERROR_PREDICATE));

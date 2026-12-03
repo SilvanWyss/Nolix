@@ -10,7 +10,7 @@ import ch.nolix.systemapi.style.stylable.StylableElement;
  * {@link StylableElement} that is given to be styled.
  * 
  * @author Silvan Wyss
- * @param <S> the type of a {@link ISelectingStyle}.
+ * @param <S> the type of a {@link ISelectingStyle}
  */
 public interface ISelectingStyle<S extends ISelectingStyle<S>> extends IBaseStyle<S> {
   /**

@@ -7,7 +7,7 @@ import ch.nolix.systemapi.webgui.webguirequest.PresenceRequestable;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link PresenceSettable}.
+ * @param <S> the type of a {@link PresenceSettable}
  */
 public interface PresenceSettable<S extends PresenceSettable<S>> extends PresenceRequestable {
   /**

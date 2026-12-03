@@ -16,7 +16,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of the {@link Control}s of a {@link ControlTest}.
+ * @param <C> the type of the {@link Control}s of a {@link ControlTest}
  */
 public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest {
   protected abstract C createTestUnit();

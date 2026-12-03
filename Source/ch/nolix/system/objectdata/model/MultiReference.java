@@ -24,7 +24,7 @@ import ch.nolix.systemapi.objectdata.model.IMultiReferenceEntry;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity}s a {@link MultiReference} can
- *            reference.
+ *            reference
  */
 public final class MultiReference<E extends Entity> extends AbstractBaseReference<E> implements IMultiReference<E> {
   private static final DatabaseObjectExaminer DATABASE_OBJECT_EXAMINER = new DatabaseObjectExaminer();

@@ -20,7 +20,7 @@ public final class EmptyArgumentException extends AbstractInvalidArgumentExcepti
   /**
    * Creates a new {@link EmptyArgumentException} for the given argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private EmptyArgumentException(final Object argument) {
     super(argument, new ErrorPredicateDto(ERROR_PREDICATE));

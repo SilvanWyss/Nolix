@@ -20,7 +20,7 @@ public final class ArgumentDoesNotBelongToParentException extends AbstractInvali
    * Creates a new {@link ArgumentDoesNotBelongToParentException} for the given
    * argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private ArgumentDoesNotBelongToParentException(final Object argument) {
     super(argument, new ErrorPredicateDto("does not belong to a parent"));

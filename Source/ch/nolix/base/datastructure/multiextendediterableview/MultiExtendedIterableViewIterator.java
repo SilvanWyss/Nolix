@@ -12,7 +12,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @author Silvan Wyss
  * @param <E> the type of the elements of the parent
  *            {@link MultiExtendedIterableView} of a
- *            {@link MultiExtendedIterableViewIterator}.
+ *            {@link MultiExtendedIterableViewIterator}
  */
 public final class MultiExtendedIterableViewIterator<E> implements CopyableIterator<E> {
   private final CopyableIterator<ExtendedIterable<E>> mainIterator;

@@ -21,7 +21,7 @@ import ch.nolix.baseapi.resourcecontrol.closecontroller.ICloseController;
  * A {@link AbstractServer} can contain {@link AbstractApplication}s. A
  * {@link AbstractServer} is closable.
  * 
- * @param <S> the type of a {@link AbstractServer}.
+ * @param <S> the type of a {@link AbstractServer}
  * @author Silvan Wyss
  */
 public abstract class AbstractServer<S extends AbstractServer<S>> implements Server<S> {

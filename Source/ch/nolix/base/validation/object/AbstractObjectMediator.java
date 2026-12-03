@@ -17,7 +17,7 @@ import ch.nolix.baseapi.validation.object.IObjectMediator;
 
 /**
  * @author Silvan Wyss
- * @param <A> the type of the argument of an {@link AbstractObjectMediator}.
+ * @param <A> the type of the argument of an {@link AbstractObjectMediator}
  */
 public abstract class AbstractObjectMediator<A> extends AbstractMediator implements IObjectMediator<A> {
   private final A argument;

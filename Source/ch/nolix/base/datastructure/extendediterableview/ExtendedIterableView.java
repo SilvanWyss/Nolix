@@ -25,7 +25,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * the elements of its {@link Iterable} or array are mutated.
  * 
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link ExtendedIterableView}.
+ * @param <E> the type of the elements of a {@link ExtendedIterableView}
  */
 public final class ExtendedIterableView<E> extends AbstractExtendedIterable<E> {
   private static final ExtendedIterableView<Object> EMPTY_ARRAY_CONTAINER_VIEW = //
@@ -47,8 +47,7 @@ public final class ExtendedIterableView<E> extends AbstractExtendedIterable<E> {
 
   /**
    * @return an empty {@link ExtendedIterableView}
-   * @param <T> the types the elements the {@link ExtendedIterableView} would
-   *            have.
+   * @param <T> the types the elements the {@link ExtendedIterableView} would have
    */
   @SuppressWarnings("unchecked")
   public static <T> ExtendedIterableView<T> createEmpty() {

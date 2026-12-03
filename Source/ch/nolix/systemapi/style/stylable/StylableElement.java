@@ -14,7 +14,7 @@ import ch.nolix.systemapi.element.mutableelement.MutableElement;
  * {@link StylableElement}s.
  * 
  * @author Silvan Wyss
- * @param <E> the type of a {@link StylableElement}.
+ * @param <E> the type of a {@link StylableElement}
  */
 public interface StylableElement<E extends StylableElement<E>>
 extends

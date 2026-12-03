@@ -12,7 +12,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link BackgroundStyle}.
+ * @param <S> the type of a {@link BackgroundStyle}
  */
 public interface BackgroundStyle<S extends BackgroundStyle<S>> {
   /**

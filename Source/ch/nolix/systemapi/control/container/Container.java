@@ -9,8 +9,8 @@ import ch.nolix.systemapi.webgui.main.Control;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link Container}.
- * @param <S> the type of the {@link ControlStyle} of a {@link Container}.
+ * @param <C> the type of a {@link Container}
+ * @param <S> the type of the {@link ControlStyle} of a {@link Container}
  */
 public interface Container<C extends Container<C, S>, S extends ControlStyle<S>>
 extends Clearable, Control<C, S> {

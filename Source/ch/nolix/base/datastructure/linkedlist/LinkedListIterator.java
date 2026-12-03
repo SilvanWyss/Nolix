@@ -12,7 +12,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link LinkedListIterator}.
+ * @param <E> the type of the elements of a {@link LinkedListIterator}
  */
 final class LinkedListIterator<E> implements CopyableIterator<E> {
   private ILinkedListNode<E> nextNode;

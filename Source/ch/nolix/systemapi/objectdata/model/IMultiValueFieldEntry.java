@@ -7,7 +7,7 @@ import ch.nolix.systemapi.database.databaseobject.DatabaseObject;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value a {@link IMultiValueFieldEntry}.
+ * @param <V> the type of the value a {@link IMultiValueFieldEntry}
  */
 public interface IMultiValueFieldEntry<V> extends DatabaseObject {
   /**

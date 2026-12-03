@@ -8,7 +8,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link ILinearContainerStyle}.
+ * @param <S> the type of a {@link ILinearContainerStyle}
  */
 public interface ILinearContainerStyle<S extends ILinearContainerStyle<S>> extends ControlStyle<S> {
   /**

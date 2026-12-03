@@ -25,7 +25,7 @@ import ch.nolix.systemapi.objectdata.model.ITable;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the {@link Entity}s of a {@link Table}.
+ * @param <E> the type of the {@link Entity}s of a {@link Table}
  */
 public final class Table<E extends Entity> implements ITable<E> {
   private static final TableSearcher TABLE_TOOL = new TableSearcher();

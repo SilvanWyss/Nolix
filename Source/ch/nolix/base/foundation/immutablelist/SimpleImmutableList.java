@@ -7,7 +7,7 @@ import java.util.Iterator;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link SimpleImmutableList}.
+ * @param <E> the type of the elements of a {@link SimpleImmutableList}
  */
 public final class SimpleImmutableList<E> implements Iterable<E> {
   private final E[] elements;

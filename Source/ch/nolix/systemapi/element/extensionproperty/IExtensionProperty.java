@@ -8,7 +8,7 @@ import ch.nolix.systemapi.element.mutableelement.RespondingMutableElement;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the extension of a {@link IExtensionProperty}.
+ * @param <E> the type of the extension of a {@link IExtensionProperty}
  */
 public interface IExtensionProperty<E extends RespondingMutableElement<E>> extends Property {
   /**

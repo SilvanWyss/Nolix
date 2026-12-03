@@ -15,7 +15,7 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.CharacterCatalog;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the parent {@link MutableMatrix} of a
- *            {@link MatrixColumn}.
+ *            {@link MatrixColumn}
  */
 public final class MatrixColumn<E> extends AbstractExtendedIterable<E> implements IMatrixColumn<E> {
   private final MutableMatrix<E> parentMatrix;

@@ -28,7 +28,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * elements in rows and columns. A {@link MutableMatrix} is clearable.
  * 
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link MutableMatrix}.
+ * @param <E> the type of the elements of a {@link MutableMatrix}
  */
 public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implements IMatrix<E> {
   private Object[][] memberElements = new Object[0][0];
@@ -41,7 +41,7 @@ public final class MutableMatrix<E> extends AbstractExtendedIterable<E> implemen
 
   /**
    * @return a new empty {@link MutableMatrix}
-   * @param <T> the type of the elements of the created {@link MutableMatrix}.
+   * @param <T> the type of the elements of the created {@link MutableMatrix}
    */
   public static <T> MutableMatrix<T> createEmpty() {
     return new MutableMatrix<>();

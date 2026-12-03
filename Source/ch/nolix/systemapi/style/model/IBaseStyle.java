@@ -13,7 +13,7 @@ import ch.nolix.systemapi.style.stylable.StylableElement;
  * {@link StylableElement}.
  * 
  * @author Silvan Wyss
- * @param <S> the type of a {@link IBaseStyle}.
+ * @param <S> the type of a {@link IBaseStyle}
  */
 public interface IBaseStyle<S extends IBaseStyle<S>> extends Element {
   /**

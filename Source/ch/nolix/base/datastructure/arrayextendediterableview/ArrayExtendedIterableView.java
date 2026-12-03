@@ -38,7 +38,7 @@ public final class ArrayExtendedIterableView<E> extends AbstractExtendedIterable
   /**
    * @return an empty {@link ArrayExtendedIterableView}
    * @param <T> the type the elements the {@link ArrayExtendedIterableView} would
-   *            have.
+   *            have
    */
   @SuppressWarnings("unchecked")
   public static <T> ArrayExtendedIterableView<T> createEmpty() {

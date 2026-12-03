@@ -9,7 +9,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHav
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the element of a {@link ILinkedListNode}.
+ * @param <E> the type of the element of a {@link ILinkedListNode}
  */
 public interface ILinkedListNode<E> {
   /**

@@ -19,7 +19,7 @@ public final class DeletedArgumentException extends AbstractInvalidArgumentExcep
   /**
    * Creates a new {@link DeletedArgumentException} for the given argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private DeletedArgumentException(final Object argument) {
     super(argument, new ErrorPredicateDto(ERROR_PREDICATE));

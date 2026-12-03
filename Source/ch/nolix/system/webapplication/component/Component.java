@@ -25,10 +25,10 @@ import ch.nolix.systemapi.webgui.main.Control;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of the {@link Controller} of a {@link Component}.
+ * @param <C> the type of the {@link Controller} of a {@link Component}
  * @param <S> the type of the application service of the parent
  *            {@link Application} of the parent web client of the parent web
- *            client session of the parent root GUI of a {@link Component}.
+ *            client session of the parent root GUI of a {@link Component}
  * 
  */
 public abstract class Component<C extends Controller<S>, S> // NOSONAR: A component class is expected to be abstract.

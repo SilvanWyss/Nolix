@@ -26,7 +26,7 @@ import ch.nolix.systemapi.objectdata.structure.EntityCache;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity} a {@link OptionalReference} can
- *            reference.
+ *            reference
  */
 public final class OptionalReference<E extends Entity>
 extends AbstractBaseReference<E>

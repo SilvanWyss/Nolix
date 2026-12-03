@@ -10,7 +10,7 @@ import ch.nolix.baseapi.validation.multi.MultiArgumentMediator;
 /**
  * @author Silvan Wyss
  * @param <A> the type of the arguments of a
- *            {@link AbstractMultiArgumentMediator}.
+ *            {@link AbstractMultiArgumentMediator}
  */
 public abstract class AbstractMultiArgumentMediator<A> implements MultiArgumentMediator {
   private final Iterable<A> arguments;

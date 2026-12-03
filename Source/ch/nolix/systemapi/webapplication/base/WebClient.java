@@ -10,9 +10,9 @@ import ch.nolix.baseapi.net.clientserver.BackendClient;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link WebClient}.
+ * @param <C> the type of a {@link WebClient}
  * @param <S> the type of the application service of the {@link Application} of
- *            a {@link WebClient}.
+ *            a {@link WebClient}
  */
 public interface WebClient<C extends WebClient<C, S>, S> extends BackendClient<C, S> {
   /**

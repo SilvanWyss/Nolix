@@ -17,7 +17,7 @@ import ch.nolix.systemapi.element.valueproperty.IOptionalValueProperty;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link OptionalValueProperty}.
+ * @param <V> the type of the value of a {@link OptionalValueProperty}
  */
 public final class OptionalValueProperty<V> extends AbstractValueProperty<V> implements IOptionalValueProperty<V> {
   private final Consumer<V> setter;

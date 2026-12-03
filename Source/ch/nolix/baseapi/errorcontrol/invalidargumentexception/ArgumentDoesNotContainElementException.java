@@ -21,7 +21,7 @@ public final class ArgumentDoesNotContainElementException extends AbstractInvali
    * Creates a new {@link ArgumentDoesNotContainElementException} for the given
    * argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private ArgumentDoesNotContainElementException(final Object argument) {
     super(argument, new ErrorPredicateDto("does not contain such an element"));
@@ -32,7 +32,7 @@ public final class ArgumentDoesNotContainElementException extends AbstractInvali
    * argument and element.
    * 
    * @param argument - Can be null
-   * @param element  - Can be null.
+   * @param element  - Can be null
    */
   private ArgumentDoesNotContainElementException(final Object argument, final Object element) {
     super(argument, new ErrorPredicateDto("does not contain the given " + getNameOfElement(element)));

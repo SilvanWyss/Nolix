@@ -5,8 +5,8 @@ package ch.nolix.systemapi.element.multistateconfiguration;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of the states of a {@link IForwardingProperty}.
- * @param <V> the type of the values of a {@link IForwardingProperty}.
+ * @param <S> the type of the states of a {@link IForwardingProperty}
+ * @param <V> the type of the values of a {@link IForwardingProperty}
  */
 public interface IForwardingProperty<S extends Enum<S>, V> {
   /**

@@ -11,10 +11,10 @@ import ch.nolix.base.validation.validator.Validator;
 /**
  * @author Silvan Wyss
  * @param <C> the type of the parent {@link AbstractBackendClient} of a
- *            {@link TestSession}.
+ *            {@link TestSession}
  * @param <S> the type of the application service of the parent
  *            {@link AbstractApplication} of the parent
- *            {@link AbstractBackendClient} of a {@link TestSession}.
+ *            {@link AbstractBackendClient} of a {@link TestSession}
  */
 public final class TestSession<C extends AbstractBackendClient<C, S>, S> extends AbstractSession<C, S> {
   private final Class<?> clientClass;

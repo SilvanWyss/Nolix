@@ -5,7 +5,7 @@ package ch.nolix.systemapi.webgui.controlstyle;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link ControlStyle}.
+ * @param <S> the type of a {@link ControlStyle}
  */
 public interface ControlStyle<S extends ControlStyle<S>>
 extends

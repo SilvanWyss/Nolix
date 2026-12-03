@@ -19,7 +19,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link AbstractControlBaseStyle}.
+ * @param <C> the type of a {@link AbstractControlBaseStyle}
  */
 abstract class AbstractControlBaseStyle<C extends ControlBaseStyle<C>>
 extends AbstractMultiStateConfiguration<C, ControlState>

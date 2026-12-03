@@ -19,7 +19,7 @@ import ch.nolix.baseapi.programcontrol.processproperty.WriteMode;
 
 /**
  * @author Silvan Wyss
- * @param <N> the type of a {@link AbstractNode}.
+ * @param <N> the type of a {@link AbstractNode}
  */
 public abstract class AbstractNode<N extends AbstractNode<N>> implements Node<N> {
   private static final NodeComparator NODE_COMPARATOR = new NodeComparator();

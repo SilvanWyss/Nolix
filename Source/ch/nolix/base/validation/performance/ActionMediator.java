@@ -16,7 +16,7 @@ import ch.nolix.baseapi.validation.performanceanalysis.TimeComplexityFunctionCat
 
 /**
  * @author Silvan Wyss
- * @param <O> the type of the {@link Object}s a {@link ActionMediator} is for.
+ * @param <O> the type of the {@link Object}s a {@link ActionMediator} is for
  */
 public final class ActionMediator<O> implements IActionMediator {
   private static final PerformanceAnalyzer PERFORMANCE_ANALYZER = new PerformanceAnalyzer();

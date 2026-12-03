@@ -12,7 +12,7 @@ import ch.nolix.systemapi.element.valueproperty.BaseValueProperty;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the values of a {@link AbstractValueProperty}.
+ * @param <V> the type of the values of a {@link AbstractValueProperty}
  */
 public abstract class AbstractValueProperty<V> implements BaseValueProperty {
   private final String name;

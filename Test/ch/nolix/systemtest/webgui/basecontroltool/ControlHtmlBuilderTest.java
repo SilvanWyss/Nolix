@@ -12,9 +12,9 @@ import ch.nolix.systemapi.webgui.main.Control;
 /**
  * @author Silvan Wyss
  * @param <B> the type of the {@link IControlHtmlBuilder}s of a
- *            {@link ControlHtmlBuilderTest}.
+ *            {@link ControlHtmlBuilderTest}
  * @param <C> the type of the {@link Control} of the
- *            {@link IControlHtmlBuilder}s of a {@link ControlHtmlBuilderTest}.
+ *            {@link IControlHtmlBuilder}s of a {@link ControlHtmlBuilderTest}
  */
 public abstract class ControlHtmlBuilderTest<B extends IControlHtmlBuilder<C>, C extends Control<C, ?>>
 extends StandardTest {

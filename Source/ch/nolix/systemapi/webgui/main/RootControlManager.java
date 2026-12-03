@@ -10,7 +10,7 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
 
 /**
  * @author Silvan Wyss
- * @param <O> the type of a {@link RootControlManager}.
+ * @param <O> the type of a {@link RootControlManager}
  */
 public interface RootControlManager<O extends RootControlManager<O>> extends Clearable {
   /**

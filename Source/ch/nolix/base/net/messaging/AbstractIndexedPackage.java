@@ -11,7 +11,7 @@ import ch.nolix.baseapi.net.messaging.IndexedPackage;
  * A {@link AbstractIndexedPackage} bundles an index and a content.
  * 
  * @author Silvan Wyss
- * @param <C> the type of the content of a {@link AbstractIndexedPackage}.
+ * @param <C> the type of the content of a {@link AbstractIndexedPackage}
  */
 public abstract class AbstractIndexedPackage<C> implements IndexedPackage<C> {
   private final int memberIndex;

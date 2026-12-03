@@ -9,7 +9,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNotNullE
 
 /**
  * @author Silvan Wyss
- * @param <A> the type of the argument of an {@link IObjectMediator}.
+ * @param <A> the type of the argument of an {@link IObjectMediator}
  */
 public interface IObjectMediator<A> {
   /**

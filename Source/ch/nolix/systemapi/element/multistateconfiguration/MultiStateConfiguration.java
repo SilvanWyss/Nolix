@@ -7,8 +7,8 @@ import ch.nolix.systemapi.element.mutableelement.RespondingMutableElement;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link MultiStateConfiguration}.
- * @param <S> the type of the states a {@link MultiStateConfiguration} is for.
+ * @param <C> the type of a {@link MultiStateConfiguration}
+ * @param <S> the type of the states a {@link MultiStateConfiguration} is for
  */
 public interface MultiStateConfiguration<C extends MultiStateConfiguration<C, S>, S extends Enum<S>>
 extends RespondingMutableElement<C> {

@@ -13,8 +13,8 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of the states of a {@link CascadingProperty}.
- * @param <V> the type of the values of a {@link CascadingProperty}.
+ * @param <S> the type of the states of a {@link CascadingProperty}
+ * @param <V> the type of the values of a {@link CascadingProperty}
  */
 public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMaterializedProperty<S, V> {
   private final V defaultValue;

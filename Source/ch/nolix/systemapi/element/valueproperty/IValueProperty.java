@@ -5,7 +5,7 @@ package ch.nolix.systemapi.element.valueproperty;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link IValueProperty}.
+ * @param <V> the type of the value of a {@link IValueProperty}
  */
 public interface IValueProperty<V> extends BaseValueProperty {
   /**

@@ -19,9 +19,9 @@ import ch.nolix.systemapi.webapplication.basewebclientprotocol.CommandProtocol;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link AbstractWebClient}.
+ * @param <C> the type of a {@link AbstractWebClient}
  * @param <S> the type of the application service of the {@link Application} of
- *            a {@link AbstractWebClient}.
+ *            a {@link AbstractWebClient}
  */
 public abstract class AbstractWebClient<C extends AbstractWebClient<C, S>, S>
 extends AbstractBackendClient<C, S>

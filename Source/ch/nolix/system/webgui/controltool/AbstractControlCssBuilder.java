@@ -24,9 +24,9 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 /**
  * @author Silvan Wyss
  * @param <C> the type of the {@link Control} of a
- *            {@link AbstractControlCssBuilder}.
+ *            {@link AbstractControlCssBuilder}
  * @param <S> the type of the {@link ControlStyle}s of the {@link Control} of a
- *            {@link AbstractControlCssBuilder}.
+ *            {@link AbstractControlCssBuilder}
  */
 public abstract class AbstractControlCssBuilder<C extends Control<C, S>, S extends ControlStyle<S>>
 implements IControlCssBuilder<C, S> {

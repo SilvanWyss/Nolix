@@ -6,7 +6,7 @@ package ch.nolix.baseapi.programcontrol.builder;
 /**
  * @author Silvan Wyss
  * @param <M> the type of the objects a {@link Materializable} can be
- *            materialized to.
+ *            materialized to
  */
 public interface Materializable<M> {
   /**

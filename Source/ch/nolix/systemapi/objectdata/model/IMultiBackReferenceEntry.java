@@ -10,7 +10,7 @@ import ch.nolix.systemapi.database.databaseobject.DatabaseObject;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity} a {@link IMultiBackReferenceEntry}
- *            references back.
+ *            references back
  */
 public interface IMultiBackReferenceEntry<E extends Entity>
 extends DatabaseComponent<IDatabase>, DatabaseObject, TableComponent<ITable<? extends Entity>> {

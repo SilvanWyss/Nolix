@@ -20,7 +20,7 @@ public final class EqualArgumentException extends AbstractInvalidArgumentExcepti
    * equalValue.
    * 
    * @param argument   - Can be null
-   * @param equalValue - Can be null.
+   * @param equalValue - Can be null
    */
   private EqualArgumentException(final Object argument, final Object equalValue) {
     super(argument, new ErrorPredicateDto("equals " + equalValue));

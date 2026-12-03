@@ -14,7 +14,7 @@ import ch.nolix.systemapi.style.stylable.StylableElement;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of a {@link AbstractStylableElement}.
+ * @param <E> the type of a {@link AbstractStylableElement}
  */
 public abstract class AbstractStylableElement<E extends StylableElement<E>>
 extends AbstractMutableElementWithProperties

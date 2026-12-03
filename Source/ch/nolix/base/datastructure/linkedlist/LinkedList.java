@@ -27,7 +27,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariab
  * elements at the begin or end. A {@link LinkedList} is clearable.
  * 
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link LinkedList}.
+ * @param <E> the type of the elements of a {@link LinkedList}
  */
 public final class LinkedList<E> // NOSONAR: A LinkedList is a principal object thus it has many methods.
 extends AbstractExtendedIterable<E>

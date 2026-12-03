@@ -5,7 +5,7 @@ package ch.nolix.base.validation.object;
 
 /**
  * @author Silvan Wyss
- * @param <T> the type a {@link NamableTypeMediator} is for.
+ * @param <T> the type a {@link NamableTypeMediator} is for
  */
 public final class NamableTypeMediator<T> extends AbstractTypeMediator<T> {
   /**

@@ -8,9 +8,9 @@ import ch.nolix.systemapi.webgui.main.Control;
 
 /**
  * @author Silvan Wyss
- * @param <C> the type of a {@link ILinearContainer}.
+ * @param <C> the type of a {@link ILinearContainer}
  * @param <S> the type of the {@link ILinearContainerStyle} of a
- *            {@link ILinearContainer}.
+ *            {@link ILinearContainer}
  */
 public interface ILinearContainer<C extends ILinearContainer<C, S>, S extends ILinearContainerStyle<S>>
 extends ch.nolix.systemapi.control.container.Container<C, S> {

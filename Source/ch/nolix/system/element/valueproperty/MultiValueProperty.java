@@ -18,7 +18,7 @@ import ch.nolix.systemapi.element.valueproperty.IMultiValueProperty;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the values of a {@link MultiValueProperty}.
+ * @param <V> the type of the values of a {@link MultiValueProperty}
  */
 public final class MultiValueProperty<V> extends AbstractValueProperty<V> implements IMultiValueProperty<V> {
   private final LinkedList<V> values = LinkedList.createEmpty();

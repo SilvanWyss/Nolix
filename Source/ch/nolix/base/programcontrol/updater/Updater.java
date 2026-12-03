@@ -14,7 +14,7 @@ import ch.nolix.baseapi.programcontrol.updater.IUpdater;
 /**
  * @author Silvan Wyss
  * @param <O> the type of the {@link Object}s the updaters of a {@link Updater}
- *            can mutate.
+ *            can mutate
  */
 public final class Updater<O> implements IUpdater<O> {
   private final ILinkedList<Consumer<O>> memberUpdaters = LinkedList.createEmpty();

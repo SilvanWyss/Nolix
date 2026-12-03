@@ -7,7 +7,7 @@ import ch.nolix.baseapi.document.node.Node;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of a {@link RespondingMutableElement}.
+ * @param <E> the type of a {@link RespondingMutableElement}
  */
 public interface RespondingMutableElement<E extends RespondingMutableElement<E>> extends MutableElement {
   /**

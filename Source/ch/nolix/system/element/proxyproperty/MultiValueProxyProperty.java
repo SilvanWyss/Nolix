@@ -17,7 +17,7 @@ import ch.nolix.systemapi.element.proxyproperty.IMultiValueProxyProperty;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the values a {@link MultiValueProxyProperty} forwards.
+ * @param <V> the type of the values a {@link MultiValueProxyProperty} forwards
  */
 public final class MultiValueProxyProperty<V> implements IMultiValueProxyProperty {
   private final String name;

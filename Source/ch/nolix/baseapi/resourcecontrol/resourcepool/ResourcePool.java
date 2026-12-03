@@ -9,7 +9,7 @@ import ch.nolix.baseapi.resourcecontrol.closecontroller.GroupCloseable;
  * A {@link ResourcePool} manages resources that are {@link AutoCloseable}s.
  * 
  * @author Silvan Wyss
- * @param <R> the type of the resources of a {@link ResourcePool}.
+ * @param <R> the type of the resources of a {@link ResourcePool}
  */
 public interface ResourcePool<R extends AutoCloseable> extends GroupCloseable {
   /**

@@ -8,7 +8,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link SizeStyle}.
+ * @param <S> the type of a {@link SizeStyle}
  */
 public interface SizeStyle<S extends SizeStyle<S>> {
   /**

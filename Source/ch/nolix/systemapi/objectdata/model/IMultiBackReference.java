@@ -8,7 +8,7 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity}s a {@link IMultiBackReference} can
- *            reference back.
+ *            reference back
  */
 public interface IMultiBackReference<E extends Entity> extends BaseBackReference, Iterable<E> {
   /**

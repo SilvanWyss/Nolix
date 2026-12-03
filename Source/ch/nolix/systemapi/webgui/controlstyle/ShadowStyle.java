@@ -9,7 +9,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link ShadowStyle}.
+ * @param <S> the type of a {@link ShadowStyle}
  */
 public interface ShadowStyle<S extends ShadowStyle<S>> {
   /**

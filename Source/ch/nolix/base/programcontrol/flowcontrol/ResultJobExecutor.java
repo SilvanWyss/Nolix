@@ -14,7 +14,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 /**
  * @author Silvan Wyss
  * @param <R> the type of the result of the resultJob of a
- *            {@link ResultJobExecutor}.
+ *            {@link ResultJobExecutor}
  */
 final class ResultJobExecutor<R> extends Thread {
   private final Supplier<R> resultJob;

@@ -21,7 +21,7 @@ import ch.nolix.baseapi.datastructure.list.ILinkedList;
  * 
  * @author Silvan Wyss
  * @param <E> the type of the elements of the sequences a
- *            {@link ISequencePattern} selects.
+ *            {@link ISequencePattern} selects
  */
 public interface ISequencePattern<E> {
   /**

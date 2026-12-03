@@ -5,7 +5,7 @@ package ch.nolix.systemapi.objectdata.model;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the {@link Entity} a {@link IReference} references.
+ * @param <E> the type of the {@link Entity} a {@link IReference} references
  */
 public interface IReference<E extends Entity> extends BaseReference {
   /**

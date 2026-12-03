@@ -19,7 +19,7 @@ import ch.nolix.baseapi.datastructure.sequencesearch.ISequencePattern;
  * 
  * @author Silvan Wyss
  * @param <E> the type of the elements of the sequences of a
- *            {@link SequencePattern}.
+ *            {@link SequencePattern}
  */
 public final class SequencePattern<E> implements ISequencePattern<E> {
   private final ExtendedIterable<Predicate<E>> elementConditions;

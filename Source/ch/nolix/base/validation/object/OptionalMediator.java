@@ -8,7 +8,7 @@ import java.util.Optional;
 /**
  * @author Silvan Wyss
  * @param <T> the type of the element of the {@link Optional} of a
- *            {@link OptionalMediator}.
+ *            {@link OptionalMediator}
  */
 public final class OptionalMediator<T> extends AbstractOptionalMediator<T> {
   /**

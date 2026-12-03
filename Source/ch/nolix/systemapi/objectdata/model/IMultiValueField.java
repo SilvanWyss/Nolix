@@ -10,7 +10,7 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the values of a {@link IMultiValueField}.
+ * @param <V> the type of the values of a {@link IMultiValueField}
  */
 public interface IMultiValueField<V> extends Clearable, BaseValueField<V>, Iterable<V> {
   /**

@@ -5,7 +5,7 @@ package ch.nolix.baseapi.validation.object;
 
 /**
  * @author Silvan Wyss
- * @param <T> the type a {@link ITypeMediator} is for.
+ * @param <T> the type a {@link ITypeMediator} is for
  */
 public interface ITypeMediator<T> extends IObjectMediator<Class<T>> {
   /**

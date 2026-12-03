@@ -13,9 +13,9 @@ import ch.nolix.baseapi.resourcecontrol.resourcepool.ResourcePool;
 /**
  * @author Silvan Wyss
  * @param <W> the type of the {@link AbstractWrapperResource}s of a
- *            {@link AbstractResourcePool}.
+ *            {@link AbstractResourcePool}
  * @param <R> the type of the resource of the {@link AbstractWrapperResource}s
- *            of a {@link AbstractResourcePool}.
+ *            of a {@link AbstractResourcePool}
  */
 public abstract class AbstractResourcePool<W extends AbstractWrapperResource<W, R>, R extends GroupCloseable>
 implements ResourcePool<W> {

@@ -7,7 +7,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of a {@link CornerStyle}.
+ * @param <S> the type of a {@link CornerStyle}
  */
 public interface CornerStyle<S extends CornerStyle<S>> {
   /**

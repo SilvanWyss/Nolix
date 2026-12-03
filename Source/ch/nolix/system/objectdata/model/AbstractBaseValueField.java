@@ -14,7 +14,7 @@ import ch.nolix.systemapi.objectdata.model.Field;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the values of a {@link AbstractBaseValueField}.
+ * @param <V> the type of the values of a {@link AbstractBaseValueField}
  */
 public abstract class AbstractBaseValueField<V> extends AbstractField implements BaseValueField<V> {
   private final Class<V> valueType;

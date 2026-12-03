@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the values of a {@link ISequence}.
+ * @param <V> the type of the values of a {@link ISequence}
  */
 public interface ISequence<V> {
   /**

@@ -5,7 +5,7 @@ package ch.nolix.systemapi.objectdata.model;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the value of a {@link IValueField}.
+ * @param <V> the type of the value of a {@link IValueField}
  */
 public interface IValueField<V> extends BaseValueField<V> {
   /**

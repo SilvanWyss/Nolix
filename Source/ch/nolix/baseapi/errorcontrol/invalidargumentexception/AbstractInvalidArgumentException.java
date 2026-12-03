@@ -48,7 +48,7 @@ public abstract class AbstractInvalidArgumentException extends RuntimeException 
    * Creates a new {@link AbstractInvalidArgumentException} for the given
    * argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   protected AbstractInvalidArgumentException(final Object argument) {
     super(

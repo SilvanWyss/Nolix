@@ -8,7 +8,7 @@ package ch.nolix.baseapi.objectcomposition.applicationcomponent;
  * 
  * @author Silvan Wyss
  * @param <A> the type of the application a {@link ApplicationComponent} can
- *            belong to.
+ *            belong to
  */
 public interface ApplicationComponent<A> {
   /**

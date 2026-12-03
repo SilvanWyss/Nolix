@@ -22,7 +22,7 @@ import ch.nolix.baseapi.validation.object.IIterableMediator;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the argument of a
- *            {@link AbstractIterableMediator}.
+ *            {@link AbstractIterableMediator}
  */
 public abstract class AbstractIterableMediator<E>
 extends AbstractObjectMediator<Iterable<E>>

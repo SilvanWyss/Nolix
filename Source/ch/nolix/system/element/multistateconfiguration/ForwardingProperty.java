@@ -12,8 +12,8 @@ import ch.nolix.systemapi.element.multistateconfiguration.IForwardingProperty;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of the states of a {@link ForwardingProperty}.
- * @param <V> the type of the values of a {@link ForwardingProperty}.
+ * @param <S> the type of the states of a {@link ForwardingProperty}
+ * @param <V> the type of the values of a {@link ForwardingProperty}
  */
 public final class ForwardingProperty<S extends Enum<S>, V> extends AbstractProperty<S>
 implements IForwardingProperty<S, V> {

@@ -13,7 +13,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @author Silvan Wyss
  * @param <S> the type of the {@link Enum} representation of the state of the
  *            {@link AbstractMultiStateConfiguration} of a
- *            {@link AbstractProperty}.
+ *            {@link AbstractProperty}
  */
 public abstract class AbstractProperty<S extends Enum<S>> implements NameHolder {
   private final String name;

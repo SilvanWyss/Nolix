@@ -8,8 +8,8 @@ import java.util.Optional;
 /**
  * @author Silvan Wyss
  * @param <S> the type of the state of the {@link MultiStateConfiguration} of a
- *            {@link MaterializedProperty}.
- * @param <V> the type of the values of a {@link MaterializedProperty}.
+ *            {@link MaterializedProperty}
+ * @param <V> the type of the values of a {@link MaterializedProperty}
  */
 public interface MaterializedProperty<S extends Enum<S>, V> {
   /**

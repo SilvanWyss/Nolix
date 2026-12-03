@@ -7,7 +7,7 @@ package ch.nolix.baseapi.objectcomposition.datamodelcomponent;
  * A {@link EntityComponent} can belong to an entity.
  * 
  * @author Silvan Wyss
- * @param <E> the type of the entity a {@link EntityComponent} can belong to.
+ * @param <E> the type of the entity a {@link EntityComponent} can belong to
  */
 public interface EntityComponent<E> {
   /**

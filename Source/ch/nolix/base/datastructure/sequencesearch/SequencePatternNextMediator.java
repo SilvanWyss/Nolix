@@ -15,7 +15,7 @@ import ch.nolix.baseapi.datastructure.sequencesearch.ISequencePatternNextMediato
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements of the sequences of the
- *            {@link SequencePattern} of a {@link SequencePatternNextMediator}.
+ *            {@link SequencePattern} of a {@link SequencePatternNextMediator}
  */
 public final class SequencePatternNextMediator<E> implements ISequencePatternNextMediator<E> {
   private final ISequencePattern<E> sequencePattern;

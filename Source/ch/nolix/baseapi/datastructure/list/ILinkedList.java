@@ -14,7 +14,7 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
  * elements.
  * 
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link ILinkedList}.
+ * @param <E> the type of the elements of a {@link ILinkedList}
  */
 public interface ILinkedList<E>
 extends Clearable, Copyable<ILinkedList<E>>, AppendableList<E> {

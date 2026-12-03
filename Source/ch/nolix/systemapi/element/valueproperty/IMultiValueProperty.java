@@ -8,7 +8,7 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
 
 /**
  * @author Silvan Wyss
- * @param <V> the type of the values of a {@link IValueProperty}.
+ * @param <V> the type of the values of a {@link IValueProperty}
  */
 public interface IMultiValueProperty<V> extends Clearable, BaseValueProperty {
   /**

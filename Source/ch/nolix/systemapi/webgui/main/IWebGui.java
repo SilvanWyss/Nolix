@@ -18,7 +18,7 @@ import ch.nolix.systemapi.webgui.html.IHtmlElementEvent;
 
 /**
  * @author Silvan Wyss
- * @param <G> the type of a {@link IWebGui}.
+ * @param <G> the type of a {@link IWebGui}
  */
 public interface IWebGui<G extends IWebGui<G>> extends Clearable, BackgroundManager<G>, Gui<G>, StyleHolder<G> {
   /**

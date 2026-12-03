@@ -8,7 +8,7 @@ import java.util.function.Predicate;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the elements a
- *            {@link IterableOneBasedIndexRequestable}.
+ *            {@link IterableOneBasedIndexRequestable}
  */
 public interface IterableOneBasedIndexRequestable<E> {
   /**

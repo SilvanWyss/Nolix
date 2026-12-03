@@ -20,9 +20,9 @@ import ch.nolix.systemapi.webgui.main.Control;
 
 /**
  * @author Silvan Wyss
- * @param <M> the type of a {@link AbstractItemMenu}.
+ * @param <M> the type of a {@link AbstractItemMenu}
  * @param <S> the type of the {@link IItemMenuStyle}s of a
- *            {@link AbstractItemMenu}.
+ *            {@link AbstractItemMenu}
  */
 public abstract class AbstractItemMenu // NOSONAR: A AbstractItemMenu is a principal object thus it has many methods.
 <M extends IItemMenu<M, S>, S extends IItemMenuStyle<S>>

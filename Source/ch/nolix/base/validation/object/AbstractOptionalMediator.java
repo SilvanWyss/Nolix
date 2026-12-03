@@ -15,7 +15,7 @@ import ch.nolix.baseapi.validation.object.IOptionalMediator;
 /**
  * @author Silvan Wyss
  * @param <T> the type of the element of the {@link Optional} of a
- *            {@link AbstractOptionalMediator}.
+ *            {@link AbstractOptionalMediator}
  */
 public abstract class AbstractOptionalMediator<T> extends AbstractObjectMediator<Optional<T>>
 implements IOptionalMediator {

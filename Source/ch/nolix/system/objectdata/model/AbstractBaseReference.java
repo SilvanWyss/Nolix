@@ -12,8 +12,7 @@ import ch.nolix.systemapi.objectdata.model.Field;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the {@link Entity}s of a
- *            {@link AbstractBaseReference}.
+ * @param <E> the type of the {@link Entity}s of a {@link AbstractBaseReference}
  */
 public abstract class AbstractBaseReference<E extends Entity> extends AbstractField implements BaseReference {
   private final ImmutableList<String> referenceableTableNames;

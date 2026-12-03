@@ -12,8 +12,8 @@ import ch.nolix.baseapi.resourcecontrol.resourcerequest.OpennessRequestable;
 
 /**
  * @author Silvan Wyss
- * @param <W> the type of a {@link AbstractWrapperResource}.
- * @param <R> the type of the resource of a {@link AbstractWrapperResource}.
+ * @param <W> the type of a {@link AbstractWrapperResource}
+ * @param <R> the type of the resource of a {@link AbstractWrapperResource}
  */
 public abstract class AbstractWrapperResource<W extends AbstractWrapperResource<W, R>, R extends GroupCloseable>
 implements GroupCloseable {

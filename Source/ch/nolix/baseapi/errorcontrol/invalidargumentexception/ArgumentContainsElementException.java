@@ -21,7 +21,7 @@ public final class ArgumentContainsElementException extends AbstractInvalidArgum
    * and element.
    * 
    * @param argument - Can be null
-   * @param element  - Can be null.
+   * @param element  - Can be null
    */
   private ArgumentContainsElementException(final Object argument, final Object element) {
     super(argument, new ErrorPredicateDto("contains already the given " + getNameOfElement(element)));

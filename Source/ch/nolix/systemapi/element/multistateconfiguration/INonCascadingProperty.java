@@ -5,7 +5,7 @@ package ch.nolix.systemapi.element.multistateconfiguration;
 
 /**
  * @author Silvan Wyss
- * @param <S> the type of the states of a {@link INonCascadingProperty}.
+ * @param <S> the type of the states of a {@link INonCascadingProperty}
  */
 public interface INonCascadingProperty<S extends Enum<S>> {
   /**

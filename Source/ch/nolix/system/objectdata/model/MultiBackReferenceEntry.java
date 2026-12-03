@@ -17,7 +17,7 @@ import ch.nolix.systemapi.objectdata.structure.EntityCache;
 /**
  * @author Silvan Wyss
  * @param <E> the type of the {@link Entity} a {@link MultiBackReferenceEntry}
- *            references back.
+ *            references back
  */
 public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBackReferenceEntry<E> {
   private static final StandardDatabaseObjectValidator DATABASE_OBJECT_VALIDATOR = //

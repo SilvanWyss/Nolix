@@ -11,10 +11,10 @@ import ch.nolix.systemapi.gui.main.IFrontEndWriter;
 /**
  * @author Silvan Wyss
  * @param <C> the type of the {@link AbstractWebClient} of a
- *            {@link AbstractWebClientSession}.
+ *            {@link AbstractWebClientSession}
  * @param <S> the type of the application service of the {@link Application} of
  *            the {@link AbstractWebClient} of a
- *            {@link AbstractWebClientSession}.
+ *            {@link AbstractWebClientSession}
  */
 public abstract class AbstractWebClientSession<C extends AbstractWebClient<C, S>, S> extends AbstractSession<C, S> {
   /**

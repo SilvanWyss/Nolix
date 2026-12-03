@@ -18,7 +18,7 @@ public final class NewArgumentException extends AbstractInvalidArgumentException
   /**
    * Creates a new {@link NewArgumentException} for the given argument.
    * 
-   * @param argument - Can be null.
+   * @param argument - Can be null
    */
   private NewArgumentException(final Object argument) {
     super(argument, new ErrorPredicateDto(ERROR_PREDICATE));

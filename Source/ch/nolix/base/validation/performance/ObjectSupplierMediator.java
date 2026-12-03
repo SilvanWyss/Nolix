@@ -13,7 +13,7 @@ import ch.nolix.baseapi.validation.performance.IObjectSupplierMediator;
 /**
  * @author Silvan Wyss
  * @param <O> the type of the {@link Object}s a {@link ObjectSupplierMediator}
- *            is for.
+ *            is for
  */
 public final class ObjectSupplierMediator<O> implements IObjectSupplierMediator<O> {
   private final IntFunction<O> objectSupplier;

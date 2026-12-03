@@ -11,7 +11,7 @@ import ch.nolix.baseapi.generalstate.statemutation.Clearable;
 
 /**
  * @author Silvan Wyss
- * @param <E> the type of the elements of a {@link IMatrix}.
+ * @param <E> the type of the elements of a {@link IMatrix}
  */
 public interface IMatrix<E> extends Clearable, ExtendedIterable<E> {
   /**
