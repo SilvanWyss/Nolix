@@ -72,9 +72,8 @@ extends ApplicationManager<Application<?, ?>>, Clearable, GroupCloseable, Securi
    *                          the given name
    * @throws RuntimeException if the given initialSessionClass is null
    */
-  <T extends Session<C, Object>, C extends BackendClient<C, Object>> S addApplicationWithNameAndInitialSessionClassAndVoidContext(
-    String name,
-    Class<T> initialSessionClass);
+  <T extends Session<C, Object>, C extends BackendClient<C, Object>> //
+  S addApplicationWithNameAndInitialSessionClassAndVoidContext(String name, Class<T> initialSessionClass);
 
   /**
    * Adds the given defaultApplication to the current {@link Server}.
@@ -112,7 +111,8 @@ extends ApplicationManager<Application<?, ?>>, Clearable, GroupCloseable, Securi
    *                          {@link Application} with the given instanceName
    * @throws RuntimeException if the given initialSessionClass is null
    */
-  <T extends Session<C, U>, C extends BackendClient<C, U>, U> S addDefaultApplicationWithNameAndInitialSessionClassAndContext(
+  <T extends Session<C, U>, C extends BackendClient<C, U>, U> //
+  S addDefaultApplicationWithNameAndInitialSessionClassAndContext(
     String name,
     Class<T> initialSessionClass,
     U applicationService);
@@ -134,9 +134,8 @@ extends ApplicationManager<Application<?, ?>>, Clearable, GroupCloseable, Securi
    *                          the given name
    * @throws RuntimeException if the given initialSessionClass is null
    */
-  <T extends Session<C, Object>, C extends BackendClient<C, Object>> S addDefaultApplicationWithNameAndInitialSessionClassAndVoidContext(
-    String name,
-    Class<T> initialSessionClass);
+  <T extends Session<C, Object>, C extends BackendClient<C, Object>> //
+  S addDefaultApplicationWithNameAndInitialSessionClassAndVoidContext(String name, Class<T> initialSessionClass);
 
   /**
    * @param name
