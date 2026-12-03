@@ -139,9 +139,9 @@ final class PolynomTest extends StandardTest {
   }
 
   @Test
-  void testCase_toString_whenIsEmpty() {
+  void testCase_toString_whenIsZeroPolynom() {
     // setup
-    final var testUnit = Polynom.EMPTY_POLYNOM;
+    final var testUnit = Polynom.ZERO_POLYNOM;
 
     // execute
     final var result = testUnit.toString();

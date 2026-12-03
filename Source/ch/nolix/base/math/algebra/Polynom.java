@@ -15,12 +15,16 @@ import ch.nolix.baseapi.math.algebra.IVector;
  * A {@link Polynom} is not mutable.
  * 
  * A {@link Polynom} stores its coefficients in an array from the highest to the
- * lowest coefficient. -degree: n -array: [a_n,... ,a_0]
+ * lowest coefficient.
+ * 
+ * -degree: n
+ * 
+ * -array: [a_n,…,a_0]
  * 
  * @author Silvan Wyss
  */
 public final class Polynom implements IPolynom {
-  public static final Polynom EMPTY_POLYNOM = new Polynom();
+  public static final Polynom ZERO_POLYNOM = new Polynom();
 
   public static final String DEFAULT_PARAMETER_SYMBOL = "x";
 
@@ -28,12 +32,12 @@ public final class Polynom implements IPolynom {
 
   private static final DoubleTool DOUBLE_TOOL = new DoubleTool();
 
-  private Polynom derivedPolynom;
-
   private final double[] coefficients;
 
+  private Polynom optionalDerivedPolynom;
+
   /**
-   * Creates a new empty {@link Polynom}.
+   * Creates a new zero {@link Polynom}.
    */
   private Polynom() {
     coefficients = new double[0];
@@ -110,11 +114,11 @@ public final class Polynom implements IPolynom {
   @Override
   public IPolynom getDerived(final int deriveCount) {
     if (deriveCount == 1) {
-      if (derivedPolynom == null) {
-        derivedPolynom = calculateDerived(1);
+      if (optionalDerivedPolynom == null) {
+        optionalDerivedPolynom = calculateDerived(1);
       }
 
-      return derivedPolynom;
+      return optionalDerivedPolynom;
     }
 
     return calculateDerived(deriveCount);
