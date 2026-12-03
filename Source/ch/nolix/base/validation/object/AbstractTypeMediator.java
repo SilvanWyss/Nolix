@@ -14,7 +14,7 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  */
 public abstract class AbstractTypeMediator<T>
 extends AbstractObjectMediator<Class<T>>
-implements ch.nolix.baseapi.validation.object.TypeMediator<T> {
+implements ch.nolix.baseapi.validation.object.ITypeMediator<T> {
   /**
    * Creates a new {@link AbstractTypeMediator} with the given argument.
    * 

@@ -17,7 +17,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentEx
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.validation.object.IterableMediator;
+import ch.nolix.baseapi.validation.object.IIterableMediator;
 
 /**
  * @author Silvan Wyss
@@ -26,7 +26,7 @@ import ch.nolix.baseapi.validation.object.IterableMediator;
  */
 public abstract class AbstractIterableMediator<E>
 extends AbstractObjectMediator<Iterable<E>>
-implements IterableMediator<E> {
+implements IIterableMediator<E> {
   private static final IterableExaminer ITERABLE_EXAMINER = new IterableExaminer();
 
   private static final IterableSearcher ITERABLE_SEARCHER = new IterableSearcher();

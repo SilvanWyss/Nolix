@@ -6,11 +6,11 @@ package ch.nolix.baseapi.validation.object;
 /**
  * @author Silvan Wyss
  */
-public interface OptionalMediator {
+public interface IOptionalMediator {
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link OptionalMediator} does not contain an object
+   *                          {@link IOptionalMediator} does not contain an object
    *                          that equals the given object
    */
   void containsEqualObject(Object object);
@@ -18,7 +18,7 @@ public interface OptionalMediator {
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link OptionalMediator} does not contain the given
+   *                          {@link IOptionalMediator} does not contain the given
    *                          object
    */
   void containsObject(Object object);
@@ -26,20 +26,20 @@ public interface OptionalMediator {
   /**
    * @param type
    * @throws RuntimeException if the argument of the current
-   *                          {@link OptionalMediator} does not contain an object
+   *                          {@link IOptionalMediator} does not contain an object
    *                          of the given type
    */
   void containsObjectOfType(Class<Object> type);
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link OptionalMediator} is not empty
+   *                          {@link IOptionalMediator} is not empty
    */
   void isEmpty();
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link OptionalMediator} is not present
+   *                          {@link IOptionalMediator} is not present
    */
   void isPresent();
 }

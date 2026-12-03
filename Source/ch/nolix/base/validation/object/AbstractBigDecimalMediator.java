@@ -8,14 +8,14 @@ import java.math.BigDecimal;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentException;
-import ch.nolix.baseapi.validation.object.BigDecimalMediator;
+import ch.nolix.baseapi.validation.object.IBigDecimalMediator;
 
 /**
  * @author Silvan Wyss
  */
 public abstract class AbstractBigDecimalMediator
 extends AbstractObjectMediator<BigDecimal>
-implements BigDecimalMediator {
+implements IBigDecimalMediator {
   /**
    * Creates a new {@link AbstractBigDecimalMediator} with the given argument.
    * 

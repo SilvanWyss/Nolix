@@ -9,57 +9,57 @@ import java.lang.reflect.Method;
 /**
  * @author Silvan Wyss
  */
-public interface MethodMediator extends ObjectMediator<Method> {
+public interface IMethodMediator extends IObjectMediator<Method> {
   /**
-   * @return the current {@link MethodMediator}
+   * @return the current {@link IMethodMediator}
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} is null
+   *                          {@link IMethodMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} has annotations
+   *                          {@link IMethodMediator} has annotations
    */
-  MethodMediator doesNotHaveAnnotations();
+  IMethodMediator doesNotHaveAnnotations();
 
   /**
-   * @return the current {@link MethodMediator}
+   * @return the current {@link IMethodMediator}
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} is null
+   *                          {@link IMethodMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} returns something
+   *                          {@link IMethodMediator} returns something
    */
-  MethodMediator doesNotReturnAnything();
+  IMethodMediator doesNotReturnAnything();
 
   /**
    * @param annotationType
    * @param <A>            the type of the annotation
-   * @return the current {@link MethodMediator}
+   * @return the current {@link IMethodMediator}
    * @throws RuntimeException if the given annotationType is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} is null
+   *                          {@link IMethodMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} does not have an annotation
+   *                          {@link IMethodMediator} does not have an annotation
    *                          of the given annotationType
    */
-  <A extends Annotation> MethodMediator hasAnnotation(Class<A> annotationType);
+  <A extends Annotation> IMethodMediator hasAnnotation(Class<A> annotationType);
 
   /**
    * @param type
-   * @return the current {@link MethodMediator}
+   * @return the current {@link IMethodMediator}
    * @throws RuntimeException if the given type is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} is null
+   *                          {@link IMethodMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} has a parameter that is not
+   *                          {@link IMethodMediator} has a parameter that is not
    *                          of the given type
    */
-  MethodMediator hasParametersOfTypeOnly(Class<String> type);
+  IMethodMediator hasParametersOfTypeOnly(Class<String> type);
 
   /**
    * @param returnType
-   * @return the current {@link MethodMediator}
+   * @return the current {@link IMethodMediator}
    * @throws RuntimeException if the given returnType is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link MethodMediator} is null or does not have the
+   *                          {@link IMethodMediator} is null or does not have the
    *                          given returnType
    */
-  MethodMediator hasReturnType(Class<?> returnType);
+  IMethodMediator hasReturnType(Class<?> returnType);
 }

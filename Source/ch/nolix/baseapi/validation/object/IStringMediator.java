@@ -8,48 +8,48 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentEx
 /**
  * @author Silvan Wyss
  */
-public interface StringMediator extends ObjectMediator<String> {
+public interface IStringMediator extends IObjectMediator<String> {
   /**
    * @param length
    * @throws RuntimeException if the given length is negative
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is null
+   *                          {@link IStringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} does not have the given
+   *                          {@link IStringMediator} does not have the given
    *                          length
    */
   void hasLength(int length);
 
   /**
    * @throws RuntimeException          if the argument of the current
-   *                                   {@link StringMediator} is null
+   *                                   {@link IStringMediator} is null
    * @throws NonEmptyArgumentException if the argument of the current
-   *                                   {@link StringMediator} is not empty
+   *                                   {@link IStringMediator} is not empty
    */
   void isEmpty();
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is null
+   *                          {@link IStringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is blank
+   *                          {@link IStringMediator} is blank
    */
   void isNotBlank();
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is null
+   *                          {@link IStringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is empty
+   *                          {@link IStringMediator} is empty
    */
   void isNotEmpty();
 
   /**
    * @param maxLength
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is null
+   *                          {@link IStringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is longer than the given max
+   *                          {@link IStringMediator} is longer than the given max
    *                          length says
    */
   void isNotLongerThan(int maxLength);
@@ -57,17 +57,17 @@ public interface StringMediator extends ObjectMediator<String> {
   /**
    * @param minLength
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is null
+   *                          {@link IStringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is shorter than the given min
-   *                          length says
+   *                          {@link IStringMediator} is shorter than the given
+   *                          min length says
    */
   void isNotShorterThan(int minLength);
 
   /**
    * @param regularExpression
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} does not match the given
+   *                          {@link IStringMediator} does not match the given
    *                          regularExpression
    */
   void matches(String regularExpression);
@@ -76,10 +76,10 @@ public interface StringMediator extends ObjectMediator<String> {
    * @param prefix
    * @throws RuntimeException if the given prefix is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} is null
+   *                          {@link IStringMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link StringMediator} does not start with the given
-   *                          prefix
+   *                          {@link IStringMediator} does not start with the
+   *                          given prefix
    */
   void startsWith(String prefix);
 }

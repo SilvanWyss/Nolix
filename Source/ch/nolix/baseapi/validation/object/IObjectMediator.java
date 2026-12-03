@@ -9,14 +9,14 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNotNullE
 
 /**
  * @author Silvan Wyss
- * @param <A> the type of the argument of an {@link ObjectMediator}.
+ * @param <A> the type of the argument of an {@link IObjectMediator}.
  */
-public interface ObjectMediator<A> {
+public interface IObjectMediator<A> {
   /**
    * @param condition
    * @throws RuntimeException if the given condition is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not fulfill the given
+   *                          {@link IObjectMediator} does not fulfill the given
    *                          condition
    */
   void fulfills(Predicate<A> condition);
@@ -25,7 +25,7 @@ public interface ObjectMediator<A> {
    * @param object
    * @throws RuntimeException if the given object is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not have the same
+   *                          {@link IObjectMediator} does not have the same
    *                          {@link String} representation as the given object
    */
   void hasSameStringRepresentationAs(Object object);
@@ -33,7 +33,7 @@ public interface ObjectMediator<A> {
   /**
    * @param stringRepresentation
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not have the given
+   *                          {@link IObjectMediator} does not have the given
    *                          stringRepresentation
    */
   void hasStringRepresentation(String stringRepresentation);
@@ -41,14 +41,14 @@ public interface ObjectMediator<A> {
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} is not (!) the given object
+   *                          {@link IObjectMediator} is not (!) the given object
    */
   void is(Object object);
 
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} does not equal the given
+   *                          {@link IObjectMediator} does not equal the given
    *                          object
    */
   void isEqualTo(Object object);
@@ -56,35 +56,35 @@ public interface ObjectMediator<A> {
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} is the given object
+   *                          {@link IObjectMediator} is the given object
    */
   void isNot(Object object);
 
   /**
    * @param object
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} equals the given object
+   *                          {@link IObjectMediator} equals the given object
    */
   void isNotEqualTo(A object);
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} is null
+   *                          {@link IObjectMediator} is null
    */
   void isNotNull();
 
   /**
    * @throws ArgumentIsNotNullException if the argument of the current
-   *                                    {@link ObjectMediator} is not (!) null
+   *                                    {@link IObjectMediator} is not (!) null
    */
   void isNull();
 
   /**
    * @param type
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} is null
+   *                          {@link IObjectMediator} is null
    * @throws RuntimeException if the argument of the current
-   *                          {@link ObjectMediator} is not of the given type
+   *                          {@link IObjectMediator} is not of the given type
    */
   void isOfType(Class<?> type);
 }

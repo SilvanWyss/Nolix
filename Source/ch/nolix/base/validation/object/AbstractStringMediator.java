@@ -9,7 +9,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.validation.object.StringMediator;
+import ch.nolix.baseapi.validation.object.IStringMediator;
 
 /**
  * A {@link AbstractStringMediator} is a {@link AbstractMediator} for an
@@ -18,7 +18,7 @@ import ch.nolix.baseapi.validation.object.StringMediator;
  * 
  * @author Silvan Wyss
  */
-public abstract class AbstractStringMediator extends AbstractObjectMediator<String> implements StringMediator {
+public abstract class AbstractStringMediator extends AbstractObjectMediator<String> implements IStringMediator {
   /**
    * Creates a new {@link AbstractStringMediator} for the given argument.
    * 

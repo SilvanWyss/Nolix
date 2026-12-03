@@ -13,13 +13,13 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EqualArgumentExcep
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.validation.object.ObjectMediator;
+import ch.nolix.baseapi.validation.object.IObjectMediator;
 
 /**
  * @author Silvan Wyss
  * @param <A> the type of the argument of an {@link AbstractObjectMediator}.
  */
-public abstract class AbstractObjectMediator<A> extends AbstractMediator implements ObjectMediator<A> {
+public abstract class AbstractObjectMediator<A> extends AbstractMediator implements IObjectMediator<A> {
   private final A argument;
 
   /**

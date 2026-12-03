@@ -9,12 +9,12 @@ import java.lang.reflect.Method;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.validation.object.MethodMediator;
+import ch.nolix.baseapi.validation.object.IMethodMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractMethodMediator extends AbstractObjectMediator<Method> implements MethodMediator {
+public abstract class AbstractMethodMediator extends AbstractObjectMediator<Method> implements IMethodMediator {
   /**
    * Creates a new {@link AbstractMethodMediator} with the given argument.
    * 
@@ -39,7 +39,7 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
    * {@inheritDoc}
    */
   @Override
-  public final MethodMediator doesNotHaveAnnotations() {
+  public final IMethodMediator doesNotHaveAnnotations() {
     isNotNull();
 
     if (getStoredArgument().getAnnotations().length != 0) {
@@ -57,7 +57,7 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
    * {@inheritDoc}
    */
   @Override
-  public final MethodMediator doesNotReturnAnything() {
+  public final IMethodMediator doesNotReturnAnything() {
     isNotNull();
 
     if (getStoredArgument().getReturnType() != void.class) {
@@ -75,7 +75,7 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
    * {@inheritDoc}
    */
   @Override
-  public final <A extends Annotation> MethodMediator hasAnnotation(final Class<A> annotationType) {
+  public final <A extends Annotation> IMethodMediator hasAnnotation(final Class<A> annotationType) {
     if (annotationType == null) {
       throw ArgumentIsNullException.forArgumentName("annotation type");
     }
@@ -97,7 +97,7 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
    * {@inheritDoc}
    */
   @Override
-  public final MethodMediator hasParametersOfTypeOnly(final Class<String> type) {
+  public final IMethodMediator hasParametersOfTypeOnly(final Class<String> type) {
     if (type == null) {
       throw ArgumentIsNullException.forArgumentName(getArgumentName());
     }
@@ -121,7 +121,7 @@ public abstract class AbstractMethodMediator extends AbstractObjectMediator<Meth
    * {@inheritDoc}
    */
   @Override
-  public final MethodMediator hasReturnType(final Class<?> returnType) {
+  public final IMethodMediator hasReturnType(final Class<?> returnType) {
     if (returnType == null) {
       throw ArgumentIsNullException.forArgumentName("return type");
     }

@@ -8,24 +8,24 @@ import java.math.BigDecimal;
 /**
  * @author Silvan Wyss
  */
-public interface BigDecimalMediator extends ObjectMediator<BigDecimal> {
+public interface IBigDecimalMediator extends IObjectMediator<BigDecimal> {
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link BigDecimalMediator} is null or negative
+   *                          {@link IBigDecimalMediator} is null or negative
    */
   void isNotNegative();
 
   /**
    * @param value
    * @throws RuntimeException if the argument of the current
-   *                          {@link BigDecimalMediator} is null or smaller than
+   *                          {@link IBigDecimalMediator} is null or smaller than
    *                          the given value
    */
   void isNotSmallerThan(BigDecimal value);
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link BigDecimalMediator} is null or not positive
+   *                          {@link IBigDecimalMediator} is null or not positive
    */
   void isPositive();
 }
