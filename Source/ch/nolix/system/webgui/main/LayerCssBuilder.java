@@ -106,7 +106,8 @@ public final class LayerCssBuilder {
    * @return the justify content CSS property for the given contentAlignment
    */
   private static CssProperty getJustifyContentCssPropertyForContentAlignment(final ContentAlignment contentAlignment) {
-    return switch (contentAlignment) {
+    return //
+    switch (contentAlignment) {
       case TOP_LEFT, LEFT, BOTTOM_LEFT ->
         CssProperty.withNameAndValue(CssPropertyNameCatalog.JUSTIFY_CONTENT, "left");
       case TOP, CENTER, BOTTOM ->
@@ -131,7 +132,8 @@ public final class LayerCssBuilder {
    * @return the align items CSS property for the given contentAlignment
    */
   private static CssProperty getAlignItemsCssPropertyForContentAlignment(final ContentAlignment contentAlignment) {
-    return switch (contentAlignment) {
+    return //
+    switch (contentAlignment) {
       case BOTTOM, BOTTOM_LEFT, BOTTOM_RIGHT ->
         CssProperty.withNameAndValue(CssPropertyNameCatalog.ALIGN_ITEMS, "end");
       case CENTER, LEFT, RIGHT ->

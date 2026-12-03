@@ -201,7 +201,8 @@ public final class Vector implements IVector {
    *         of the size
    */
   private boolean canEqualVectorBecauseOfSize(final Vector vector) {
-    return vector != null
+    return //
+    vector != null
     && getSize() == vector.getSize();
   }
 

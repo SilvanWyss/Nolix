@@ -66,7 +66,8 @@ public final class HtmlElementStringRepresentator {
       return "<" + htmlElement.getType() + ">" + htmlElement.getInnerText() + "</" + htmlElement.getType() + ">";
     }
 
-    return "<"
+    return //
+    "<"
     + htmlElement.getType()
     + " "
     + getAttributesAsString(htmlElement)
@@ -98,7 +99,8 @@ public final class HtmlElementStringRepresentator {
    */
   private static String toStringWhenContainsChildElementsAndHasEmptyInnerText(final IHtmlElement htmlElement) {
     if (!htmlElement.containsAttributes()) {
-      return "<"
+      return //
+      "<"
       + htmlElement.getType()
       + ">"
       + getChildElementsAsString(htmlElement)
@@ -107,7 +109,8 @@ public final class HtmlElementStringRepresentator {
       + ">";
     }
 
-    return "<"
+    return //
+    "<"
     + htmlElement.getType()
     + " "
     + getAttributesAsString(htmlElement)
@@ -126,7 +129,8 @@ public final class HtmlElementStringRepresentator {
    */
   private static String toStringWhenContainsChildElementsAndHasNonEmptyInnerText(final IHtmlElement htmlElement) {
     if (!htmlElement.containsAttributes()) {
-      return "<"
+      return //
+      "<"
       + htmlElement.getType()
       + ">" + htmlElement.getInnerText()
       + getChildElementsAsString(htmlElement)
@@ -135,7 +139,8 @@ public final class HtmlElementStringRepresentator {
       + ">";
     }
 
-    return "<"
+    return //
+    "<"
     + htmlElement.getType()
     + " "
     + getAttributesAsString(htmlElement)

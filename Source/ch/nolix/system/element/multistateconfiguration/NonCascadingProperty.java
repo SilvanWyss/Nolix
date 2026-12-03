@@ -85,7 +85,8 @@ implements INonCascadingProperty<S> {
     final Class<S2> stateClass,
     final BiConsumer<S2, Double> setterMethod,
     final double defaultValue) {
-    return new NonCascadingProperty<>(
+    return //
+    new NonCascadingProperty<>(
       name,
       stateClass,
       Node::getSingleChildNodeAsDouble,
@@ -110,7 +111,8 @@ implements INonCascadingProperty<S> {
     final Class<S2> stateClass,
     final BiConsumer<S2, Integer> setterMethod,
     final int defaultValue) {
-    return new NonCascadingProperty<>(
+    return //
+    new NonCascadingProperty<>(
       name,
       stateClass,
       Node::getSingleChildNodeAsInt,

@@ -57,7 +57,8 @@ public final class ApplicationTarget extends AbstractServerTarget implements IAp
     final String applicationInstanceName,
     final String applicationUrlInstanceName,
     final SecurityMode securityModeForConnections) {
-    return new ApplicationTarget(
+    return //
+    new ApplicationTarget(
       host,
       port,
       applicationInstanceName,

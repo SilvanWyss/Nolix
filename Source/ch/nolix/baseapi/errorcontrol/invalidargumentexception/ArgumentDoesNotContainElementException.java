@@ -108,7 +108,8 @@ public final class ArgumentDoesNotContainElementException extends AbstractInvali
     final Object argument,
     final String argumentName,
     final String elementName) {
-    return new ArgumentDoesNotContainElementException(argument, argumentName,
+    return //
+    new ArgumentDoesNotContainElementException(argument, argumentName,
       new ErrorPredicateDto("does not contain a " + getElementNameFromElementName(elementName)));
   }
 

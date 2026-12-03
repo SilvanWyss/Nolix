@@ -45,7 +45,8 @@ public final class DatabaseComponentCreator implements IDatabaseComponentCreator
    */
   @Override
   public IMutableNode<?> createNameNodeWithName(final String name) {
-    return MutableNode
+    return //
+    MutableNode
       .createEmpty()
       .setHeader(NodeHeaderCatalog.NAME)
       .addChildNode(ImmutableNode.withHeader(name));

@@ -123,7 +123,8 @@ public final class UnrepresentingArgumentException extends AbstractInvalidArgume
     }
 
     // Enumerates the first character of the given noun.
-    return switch (noun.charAt(0)) {
+    return //
+    switch (noun.charAt(0)) {
       case
       'A',
       'a',

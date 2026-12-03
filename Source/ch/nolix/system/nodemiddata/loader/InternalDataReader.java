@@ -99,7 +99,8 @@ public final class InternalDataReader implements IInternalDataReader {
     final var tableNode = DATABASE_NODE_SEARCHER.getStoredTableNodeByTableNameFromNodeDatabase(nodeDatabase,
       tableView.name());
 
-    return TABLE_NODE_SEARCHER
+    return //
+    TABLE_NODE_SEARCHER
       .getStoredEntityNodes(tableNode)
       .to(rn -> ENTITY_LOADING_DTO_MAPPER.mapEntityNodeToEntityLoadingDto(rn, tableView));
   }
@@ -204,7 +205,8 @@ public final class InternalDataReader implements IInternalDataReader {
     final var multiValueColumnOneBasedOrdinalIndex = multiValueColumnView.oneBasedOrdinalIndex();
     final var multiValueNode = entityNode.getStoredChildNodeAtOneBasedIndex(multiValueColumnOneBasedOrdinalIndex);
 
-    return multiValueNode
+    return //
+    multiValueNode
       .getStoredChildNodes()
       .to(a -> VALUE_MAPPER.mapStringToValue(a.getHeader(), multiValueColumnView.dataType()));
   }

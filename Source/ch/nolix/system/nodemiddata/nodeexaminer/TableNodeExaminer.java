@@ -21,7 +21,8 @@ public final class TableNodeExaminer implements ITableNodeExaminer {
     final IMutableNode<?> tableNode,
     final int valueIndex,
     final String value) {
-    return tableNode.containsChildNode(
+    return //
+    tableNode.containsChildNode(
       (final var a) -> {
         if (!a.hasHeader(NodeHeaderCatalog.ENTITY)) {
           return false;

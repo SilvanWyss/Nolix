@@ -40,7 +40,8 @@ public final class FractalTool implements IFractalTool {
     final BigDecimal limit) {
     final var sequence = fractal.createSequenceFor(startNumber);
 
-    return sequence.getIterationCountWhereSquaredMagnitudeOfValueExceedsLimitOrMinusOne(
+    return //
+    sequence.getIterationCountWhereSquaredMagnitudeOfValueExceedsLimitOrMinusOne(
       limit,
       fractal.getMaxIterationCount());
   }

@@ -48,7 +48,8 @@ public final class ChainedNodeStringHelper {
     while (nextIndex < string.length()) {
       switch (string.charAt(nextIndex)) {
         case CharacterCatalog.OPEN_BRACKET:
-          return new HeaderLengthAndTaskAfterSetHeaderParameter(
+          return //
+          new HeaderLengthAndTaskAfterSetHeaderParameter(
             nextIndex - startIndex,
             TaskAfterSetHeader.MAP_CHILD_NODES_AND_POTENTIAL_NEXT_NODE);
         case CharacterCatalog.COMMA:
@@ -56,7 +57,8 @@ public final class ChainedNodeStringHelper {
         case CharacterCatalog.CLOSED_BRACKET:
           return new HeaderLengthAndTaskAfterSetHeaderParameter(nextIndex - startIndex, TaskAfterSetHeader.DO_NOTHING);
         case CharacterCatalog.DOT:
-          return new HeaderLengthAndTaskAfterSetHeaderParameter(nextIndex - startIndex,
+          return //
+          new HeaderLengthAndTaskAfterSetHeaderParameter(nextIndex - startIndex,
             TaskAfterSetHeader.MAP_NEXT_NODE);
         default:
           nextIndex++;

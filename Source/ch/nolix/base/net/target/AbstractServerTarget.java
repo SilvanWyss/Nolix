@@ -73,7 +73,8 @@ public abstract class AbstractServerTarget implements IServerTarget {
    */
   @Override
   public String toUrl() {
-    return switch (getSecurityMode()) {
+    return //
+    switch (getSecurityMode()) {
       case NONE ->
         toHttpUrl();
       case SSL ->

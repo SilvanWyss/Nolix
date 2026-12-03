@@ -177,7 +177,8 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
    */
   @Override
   public DatabaseObjectState getState() {
-    return switch (getStoredParentMultiBackReference().getState()) {
+    return //
+    switch (getStoredParentMultiBackReference().getState()) {
       case NEW ->
         DatabaseObjectState.NEW;
       case DELETED ->

@@ -92,7 +92,8 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
   public Control<?, ?> getStoredChildControlAtOneBasedRowAndColumnIndex(
     final int oneBasedRowIndex,
     final int oneBasedColumnIndex) {
-    return cells.getStoredAtOneBasedRowIndexAndColumnIndex(oneBasedRowIndex, oneBasedColumnIndex)
+    return //
+    cells.getStoredAtOneBasedRowIndexAndColumnIndex(oneBasedRowIndex, oneBasedColumnIndex)
       .getStoredControl();
   }
 

@@ -222,7 +222,8 @@ implements ISelectingStyleWithSelectors, SelectingStyle {
    */
   @Override
   public final boolean selectsElement(final StylableElement<?> element) {
-    return selectorIdAllowsToSelectElement(element)
+    return //
+    selectorIdAllowsToSelectElement(element)
     && selectorTypeAllowsToSelectElement(element)
     && selectorRolesAllowToSelectElement(element)
     && selectorTokensAllowToSelectElement(element);

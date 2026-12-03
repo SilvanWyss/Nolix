@@ -87,7 +87,8 @@ public final class EntityQueryCreator implements IEntityQueryCreator {
    */
   @Override
   public String createQueryToLoadEntitiesByTable(final TableInfoDto tableView) {
-    return "SELECT Id, SaveStamp, "
+    return //
+    "SELECT Id, SaveStamp, "
     + tableView.columnViews().getViewOf(ColumnInfoDto::name).toStringWithDelimiter(", ")
     + " FROM "
     + tableView.name()
@@ -99,7 +100,8 @@ public final class EntityQueryCreator implements IEntityQueryCreator {
    */
   @Override
   public String createQueryToLoadEntityByTableAndId(final String id, final TableInfoDto tableView) {
-    return "SELECT Id, SaveStamp, "
+    return //
+    "SELECT Id, SaveStamp, "
     + tableView.columnViews().getViewOf(ColumnInfoDto::name).toStringWithDelimiter(", ")
     + " FROM "
     + tableView.name()
@@ -113,7 +115,8 @@ public final class EntityQueryCreator implements IEntityQueryCreator {
    */
   @Override
   public String createQueryToLoadSchemaTimestamp() {
-    return "SELECT "
+    return //
+    "SELECT "
     + DatabasePropertyColumn.VALUE
     + " FROM "
     + MetaDataTable.DATABASE_PROPERTY

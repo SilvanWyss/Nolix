@@ -1484,7 +1484,8 @@ implements ExtendedIterable<E> {
   @Override
   public final String toStringWithDelimiter(final String delimiter) {
     // Enumerates the element count of the current Container.
-    return switch (getCount()) {
+    return //
+    switch (getCount()) {
       case 0 ->
         StringCatalog.EMPTY_STRING;
       case 1 ->

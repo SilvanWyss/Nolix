@@ -41,7 +41,8 @@ public record WebSocketFramePayloadLength(long value) {
    * @return the bytes of the current {@link WebSocketFramePayloadLength}
    */
   public byte[] toBytes() {
-    return switch (getType()) {
+    return //
+    switch (getType()) {
       case BITS_7 ->
         toBytesWhen7Bits();
       case BITS_16 ->

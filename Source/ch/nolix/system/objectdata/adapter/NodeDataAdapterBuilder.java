@@ -34,7 +34,8 @@ extends ForNodeDatabaseCaptor<WithNameCaptor<AndSchemaCaptor<IEntityTypeSet, Nod
    *         {@link NodeDataAdapterBuilder} has captured
    */
   private NodeDataAdapter buildNodeDataAdapter() {
-    return NodeDataAdapter.forDatabaseNameAndNodeDatabaseAndSchema(
+    return //
+    NodeDataAdapter.forDatabaseNameAndNodeDatabaseAndSchema(
       suArCa().getName(),
       getStoredNodeDatabase(),
       suArCa().suArCa().getStoredSchema());

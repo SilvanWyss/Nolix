@@ -36,7 +36,8 @@ public final class HorizontalStackCssBuilderHelper {
    * @return a new CSS property for the given contentAlignment
    */
   private static CssProperty createCssPropertyForContentAlignment(final VerticalContentAlignment contentAlignment) {
-    return switch (contentAlignment) {
+    return //
+    switch (contentAlignment) {
       case TOP ->
         CssProperty.withNameAndValue(CssPropertyNameCatalog.ALIGN_ITEMS, "start");
       case CENTER ->

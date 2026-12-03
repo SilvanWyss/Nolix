@@ -66,7 +66,8 @@ public final class SslServerPage implements ISslServerPage {
    */
   @Override
   public String toString() {
-    return "<!DOCTYPE html>\n"
+    return //
+    "<!DOCTYPE html>\n"
     + "<html>\n"
     + "<head>\n"
 
@@ -101,7 +102,8 @@ public final class SslServerPage implements ISslServerPage {
    * @return the start script of the current {@link SslServerPage}
    */
   private String getStartScript() {
-    return "<script>\n"
+    return //
+    "<script>\n"
     + "require(['System/Application/WebApplication/FrontendWebClient'], function (FrontendWebClient_) {"
     + "var client = FrontendWebClient_.FrontendWebClient.toIpAndPortAndApplicationFromURLOnSecureWebSocket("
     + getServerDomainInQuotes()

@@ -49,7 +49,8 @@ final class StyleCatalogTest extends StandardTest {
   }
 
   private WebGui createWebGuiWithVariousContent() {
-    return new WebGui()
+    return //
+    new WebGui()
       .pushLayer(
         new Layer()
           .setRootControl(

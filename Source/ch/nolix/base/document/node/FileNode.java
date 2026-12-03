@@ -156,7 +156,8 @@ public final class FileNode extends AbstractMutableNode<FileNode> {
    */
   @Override
   public ExtendedIterableView<FileNode> getStoredChildNodes() {
-    return ExtendedIterableView.forIterable(
+    return //
+    ExtendedIterableView.forIterable(
       internalSpecification.getStoredChildNodes().to(
         a -> new FileNode(getStoredRootFileNode(), a)));
   }

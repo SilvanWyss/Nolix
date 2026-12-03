@@ -26,7 +26,8 @@ public final class DatabaseExaminer extends AbstractDatabaseObjectExaminer<IData
    */
   @Override
   public boolean canSaveChanges(final IDatabase database) {
-    return database.isOpen()
+    return //
+    database.isOpen()
     && database.isConnectedWithRealDatabase()
     && allNewAndEditedMandatoryFieldsAreSet(database);
   }

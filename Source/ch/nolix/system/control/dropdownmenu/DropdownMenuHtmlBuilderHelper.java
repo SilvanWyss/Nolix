@@ -48,7 +48,8 @@ public final class DropdownMenuHtmlBuilderHelper {
    * @return a new HTML element for the given item
    */
   private static IHtmlElement createHtmlElementForItem(final IItemMenuItem<?> item) {
-    return HtmlElement.withTypeAndAttributesAndInnerText(
+    return //
+    HtmlElement.withTypeAndAttributesAndInnerText(
       HtmlElementTypeCatalog.OPTION,
       DropdownMenuHtmlBuilderHelper.createHtmlAttributesForDropdownMenuItem(item),
       item.getText());

@@ -213,7 +213,8 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
    */
   private int getIterationCountForComplexNumberUntilValueSquaredMagnitudeExceedsLimitOrMinusOne(
     final IComplexNumber complexNumber) {
-    return FRACTAL_TOOL.getIterationCountForStartNumberWhereSquaredMagnitudeOfValueExceedsLimitOrMinusOne(
+    return //
+    FRACTAL_TOOL.getIterationCountForStartNumberWhereSquaredMagnitudeOfValueExceedsLimitOrMinusOne(
       fractal,
       complexNumber,
       squaredMinMagnitudeForDivergence);

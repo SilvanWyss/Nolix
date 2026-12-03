@@ -24,7 +24,8 @@ public final class SqlConnectionFactory {
    */
   public static AbstractSqlConnection createSqlConnectionForSqlConnectionPool(
     final SqlConnectionPool sqlConnectionPool) {
-    return switch (sqlConnectionPool.getSqlDatabaseEngine()) {
+    return //
+    switch (sqlConnectionPool.getSqlDatabaseEngine()) {
       case MS_SQL ->
         createMsSqlConnectionForSqlConnectionPool(sqlConnectionPool);
       case MY_SQL, ORACLE ->

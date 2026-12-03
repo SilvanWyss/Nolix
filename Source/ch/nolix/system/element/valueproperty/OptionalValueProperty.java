@@ -145,7 +145,8 @@ public final class OptionalValueProperty<V> extends AbstractValueProperty<V> imp
   public static OptionalValueProperty<String> forStringWithNameAndSetter(
     final String name,
     final Consumer<String> setter) {
-    return new OptionalValueProperty<>(
+    return //
+    new OptionalValueProperty<>(
       name,
       setter,
       s -> s.getStoredSingleChildNode().getHeaderOrEmptyString(),

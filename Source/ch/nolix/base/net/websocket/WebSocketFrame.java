@@ -287,7 +287,8 @@ public final class WebSocketFrame implements IWebSocketFrame {
    */
   @Override
   public boolean isControlFrame() {
-    return switch (getOpcodeMeaning()) {
+    return //
+    switch (getOpcodeMeaning()) {
       case CONNECTION_CLOSE, PING, PONG ->
         true;
       default ->
@@ -300,7 +301,8 @@ public final class WebSocketFrame implements IWebSocketFrame {
    */
   @Override
   public boolean isDataFrame() {
-    return switch (getOpcodeMeaning()) {
+    return //
+    switch (getOpcodeMeaning()) {
       case TEXT_FRAME, BINARY_FRAME ->
         true;
       default ->
@@ -394,7 +396,8 @@ public final class WebSocketFrame implements IWebSocketFrame {
    *                     inputStream
    */
   private WebSocketFramePayloadLength calculatePayloadLength(final InputStream inputStream) throws IOException {
-    return switch (getPayloadLengthType()) {
+    return //
+    switch (getPayloadLengthType()) {
       case BITS_7 ->
         calculatePayloadLengthWhenPayloadLengthIs7Bits();
       case BITS_16 ->

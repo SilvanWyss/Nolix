@@ -75,7 +75,8 @@ implements IMultiValueFieldEntry<V> {
    */
   @Override
   public DatabaseObjectState getState() {
-    return switch (getStoredParentMultiValue().getState()) {
+    return //
+    switch (getStoredParentMultiValue().getState()) {
       case DELETED ->
         DatabaseObjectState.DELETED;
       case CLOSED ->

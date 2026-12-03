@@ -31,7 +31,8 @@ public enum MessageRole {
    */
   public static MessageRole fromPrefix(final char prefix) {
     // Enumerates the given prefix.
-    return switch (prefix) {
+    return //
+    switch (prefix) {
       case MessageRolePrefixCatalog.TARGET_APPLICATION_PREFIX ->
         TARGET_APPLICATION_MESSAGE;
       case MessageRolePrefixCatalog.RESPONSE_EXPECTING_MESSAGE_PREFIX ->

@@ -62,7 +62,8 @@ public final class ColorGradient extends AbstractElement implements IColorGradie
     final var attributes = specification.getStoredChildNodes();
     final var attributeCount = attributes.getCount();
 
-    return switch (attributeCount) {
+    return //
+    switch (attributeCount) {
       case 2 ->
         from2Attributes(attributes);
       case 3 ->
@@ -138,7 +139,8 @@ public final class ColorGradient extends AbstractElement implements IColorGradie
    */
   @Override
   public ExtendedIterable<Node<?>> getAttributes() {
-    return LinkedList.withElement(
+    return //
+    LinkedList.withElement(
       ImmutableNode.withHeader(getDirection().toString()),
       ImmutableNode.withHeader(getColor1().toHexadecimalString()),
       ImmutableNode.withHeader(getColor2().toHexadecimalString()));

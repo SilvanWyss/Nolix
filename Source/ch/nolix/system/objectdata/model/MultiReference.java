@@ -342,7 +342,8 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
    *         persisted referenced entity ids, false otherwise
    */
   private boolean needsToLoadAllPersistedReferencedEntityIds() {
-    return !loadedAllPersistedReferencedEntityIds()
+    return //
+    !loadedAllPersistedReferencedEntityIds()
     && FIELD_EXAMINER.belongsToLoadedEntity(this);
   }
 

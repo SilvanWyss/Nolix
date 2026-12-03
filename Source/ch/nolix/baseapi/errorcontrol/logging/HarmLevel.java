@@ -18,7 +18,8 @@ public enum HarmLevel {
    *         harmLevel, false otherwise
    */
   public final boolean isHigherThan(final HarmLevel harmLevel) {
-    return switch (this) {
+    return //
+    switch (this) {
       case INFO ->
         false;
       case WARNING ->

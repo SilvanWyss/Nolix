@@ -113,7 +113,8 @@ implements ChainedNode {
    * @return an escape {@link String} for the given string
    */
   public static String getEscapeStringForString(final String string) {
-    return string
+    return //
+    string
 
       // It is essential to replace the dollar symbol at first.
       .replace(String.valueOf(CharacterCatalog.DOLLAR), DOLLAR_SYMBOL_CODE)
@@ -129,7 +130,8 @@ implements ChainedNode {
    * @return an origin {@link String} from the given escapeString
    */
   public static String getStoredginStringFromEscapeString(final String escapeString) {
-    return escapeString
+    return //
+    escapeString
       .replace(DOT_CODE, String.valueOf(CharacterCatalog.DOT))
       .replace(COMMA_CODE, String.valueOf(CharacterCatalog.COMMA))
       .replace(OPEN_BRACKET_CODE, String.valueOf(CharacterCatalog.OPEN_BRACKET))
@@ -478,7 +480,8 @@ implements ChainedNode {
    */
   @Override
   public boolean isBlank() {
-    return !hasHeader()
+    return //
+    !hasHeader()
     && !containsChildNodes();
   }
 
@@ -746,7 +749,8 @@ implements ChainedNode {
       headerLength,
       taskAfterSetHeader);
 
-    return switch (taskAfterSetHeader) {
+    return //
+    switch (taskAfterSetHeader) {
       case DO_NOTHING ->
         nextIndex;
       case MAP_NEXT_NODE ->

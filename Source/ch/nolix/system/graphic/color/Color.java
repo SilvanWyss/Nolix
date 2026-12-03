@@ -135,7 +135,8 @@ public final class Color extends AbstractElement implements IColor {
       averateAlphaValue += c.getAlphaValue();
     }
 
-    return new Color(
+    return //
+    new Color(
       averageRedValue / colorCount,
       averageGreenValue / colorCount,
       averageBlueValue / colorCount,
@@ -322,7 +323,8 @@ public final class Color extends AbstractElement implements IColor {
     final char hexadecimalDigit,
     final String string) {
     // Enumerates the given character.
-    return switch (hexadecimalDigit) {
+    return //
+    switch (hexadecimalDigit) {
       case '0' ->
         0;
       case '1' ->
@@ -437,7 +439,8 @@ public final class Color extends AbstractElement implements IColor {
    */
   @Override
   public Color getInvertedColor() {
-    return new Color(
+    return //
+    new Color(
       MAX_COLOR_COMPONENT - memberRedValue,
       MAX_COLOR_COMPONENT - memberGreenValue,
       MAX_COLOR_COMPONENT - memberBlueValue,
@@ -527,7 +530,8 @@ public final class Color extends AbstractElement implements IColor {
    */
   @Override
   public String toHexadecimalStringWithAlphaValue() {
-    return StringCatalog.HEXADECIMAL_PREFIX
+    return //
+    StringCatalog.HEXADECIMAL_PREFIX
     + String.format("%02X", memberRedValue)
     + String.format("%02X", memberGreenValue)
     + String.format("%02X", memberBlueValue)
@@ -541,14 +545,16 @@ public final class Color extends AbstractElement implements IColor {
   public long toLong() {
     // Handles the case that the current Color does not have a full alpha value.
     if (!hasFullAlphaValue()) {
-      return 16_777_216L * getRedValue()
+      return //
+      16_777_216L * getRedValue()
       + 65536 * getGreenValue()
       + 256 * getBlueValue()
       + getAlphaValue();
     }
 
     // Handles the case that the current Color has a full alpha value.
-    return 65536L * getRedValue()
+    return //
+    65536L * getRedValue()
     + 256 * getGreenValue()
     + getBlueValue();
   }
@@ -574,7 +580,8 @@ public final class Color extends AbstractElement implements IColor {
       .thatIsNamed("floating point number alpha value")
       .isBetween(0.0, 1.0);
 
-    return withRedValueAndGreenValueAndBlueValueAndAlphaValue(
+    return //
+    withRedValueAndGreenValueAndBlueValueAndAlphaValue(
       memberRedValue,
       memberGreenValue,
       memberBlueValue,

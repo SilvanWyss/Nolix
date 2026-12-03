@@ -88,7 +88,8 @@ public final class ClientCommandCreator implements IClientCommandCreator {
    */
   @Override
   public ChainedNode createWriteTextToClipBoardCommand(final String text) {
-    return ImmutableChainedNode.withHeaderAndChildNode(CommandProtocol.WRITE_TEXT_TO_CLIPBOARD,
+    return //
+    ImmutableChainedNode.withHeaderAndChildNode(CommandProtocol.WRITE_TEXT_TO_CLIPBOARD,
       ImmutableChainedNode.withHeader(text));
   }
 }

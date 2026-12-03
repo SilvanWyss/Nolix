@@ -37,7 +37,8 @@ final class Package extends ch.nolix.base.net.messaging.AbstractIndexedPackage<S
    * @return a new zeta package the given string represents
    */
   public static Package createPackageFromString(final String string) {
-    return new Package(
+    return //
+    new Package(
       Integer.parseInt(string.substring(0, 8)),
       MessageRole.fromPrefix(string.charAt(8)),
       string.substring(9));

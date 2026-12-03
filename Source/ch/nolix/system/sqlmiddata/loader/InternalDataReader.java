@@ -102,7 +102,8 @@ public final class InternalDataReader implements IInternalDataReader {
    */
   @Override
   public ITime getSchemaTimestamp() {
-    return Time.fromString(
+    return //
+    Time.fromString(
       sqlConnection
         .getSingleRecordFromQuery(ENTITY_QUERY_CREATOR.createQueryToLoadSchemaTimestamp())
         .getStoredAtOneBasedIndex(1));
@@ -169,7 +170,8 @@ public final class InternalDataReader implements IInternalDataReader {
   public ExtendedIterable<Object> loadMultiValueEntries(
     final String entityId,
     final ColumnInfoDto multiValueColumnView) {
-    return sqlConnection
+    return //
+    sqlConnection
       .getRecordsFromQuery(
         MULTI_VALUE_QUERY_CREATOR.createQueryToLoadMultiValueEntries(
           entityId,
@@ -259,7 +261,8 @@ public final class InternalDataReader implements IInternalDataReader {
   private boolean multiReferenceEntryExistsForGivenColumnAndReferencedEntity(
     final String columnId,
     final String referencedEntityId) {
-    return sqlConnection.getRecordsFromQuery(
+    return //
+    sqlConnection.getRecordsFromQuery(
       MULTI_REFERENCE_QUERY_CREATOR
         .createQueryToLoadOptionalFirstMultiReferenceEntry(
           columnId,
@@ -301,7 +304,8 @@ public final class InternalDataReader implements IInternalDataReader {
   private boolean multiValueEntryExistsForGivenColumnAndValue(
     final String columnId,
     final String value) {
-    return sqlConnection.getRecordsFromQuery(
+    return //
+    sqlConnection.getRecordsFromQuery(
       MULTI_VALUE_QUERY_CREATOR.createQueryToLoadOneOrNoneMultiValueEntryForGivenColumnAndValue(
         columnId,
         value))
@@ -344,7 +348,8 @@ public final class InternalDataReader implements IInternalDataReader {
     final String tableName,
     final String singleColumnName,
     final String value) {
-    return Integer.valueOf(
+    return //
+    Integer.valueOf(
       sqlConnection.getSingleRecordFromQuery(
         ENTITY_QUERY_CREATOR.createQueryToCountEntitiesWithGivenValueAtGivenColumn(
           tableName,

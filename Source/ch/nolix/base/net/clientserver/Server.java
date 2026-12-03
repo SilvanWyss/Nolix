@@ -87,7 +87,8 @@ public final class Server extends AbstractServer<Server> implements HostHolder, 
    */
   @Override
   public IServerTarget toTarget() {
-    return ServerTarget.forHostAndPortAndSecurityModeForConnections(
+    return //
+    ServerTarget.forHostAndPortAndSecurityModeForConnections(
       getHost(),
       getPort(),
       SECURITY_MODE_FOR_CONNECTIONS);

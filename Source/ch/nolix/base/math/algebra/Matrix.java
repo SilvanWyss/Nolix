@@ -413,7 +413,8 @@ public final class Matrix implements IMatrix { // NOSONAR: A Matrix is a princip
       inverseMatrix = matrix.getPseudoInverse();
     }
 
-    return inverseMatrix
+    return //
+    inverseMatrix
       .getProduct(transposedMatrix)
       .getProduct(solutionMatrix);
   }
@@ -452,7 +453,8 @@ public final class Matrix implements IMatrix { // NOSONAR: A Matrix is a princip
     // Asserts that the current Matrix is quadratic.
     assertIsQuadratic();
 
-    return getSum(new Matrix(getRowCount())
+    return //
+    getSum(new Matrix(getRowCount())
       .setDiagonalValuesTo(0.001))
       .getInverse();
   }

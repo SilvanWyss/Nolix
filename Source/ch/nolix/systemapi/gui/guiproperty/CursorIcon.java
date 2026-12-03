@@ -33,7 +33,8 @@ public enum CursorIcon {
    * @return a CSS value representation of the current {@link CursorIcon}
    */
   public String toCssValue() {
-    return switch (this) {
+    return //
+    switch (this) {
       case ARROW ->
         "default";
       case CROSS ->
@@ -56,7 +57,8 @@ public enum CursorIcon {
    */
   public Cursor toCursor() {
     // Enumerates the current cursor icon.
-    return switch (this) {
+    return //
+    switch (this) {
       case ARROW ->
         new Cursor(Cursor.DEFAULT_CURSOR);
       case CROSS ->

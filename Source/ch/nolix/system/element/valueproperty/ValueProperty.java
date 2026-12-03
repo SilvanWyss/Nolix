@@ -67,7 +67,8 @@ public final class ValueProperty<V> extends AbstractValueProperty<V> implements 
     final String name,
     final boolean defaultValue,
     final Consumer<Boolean> setter) {
-    return new ValueProperty<>(name, defaultValue, setter, Node::getSingleChildNodeAsBoolean,
+    return //
+    new ValueProperty<>(name, defaultValue, setter, Node::getSingleChildNodeAsBoolean,
       ImmutableNode::withChildNode);
   }
 
@@ -141,7 +142,8 @@ public final class ValueProperty<V> extends AbstractValueProperty<V> implements 
     final String name,
     final String defaultValue,
     final Consumer<String> setter) {
-    return new ValueProperty<>(
+    return //
+    new ValueProperty<>(
       name,
       defaultValue,
       setter,

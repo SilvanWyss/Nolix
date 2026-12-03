@@ -170,7 +170,8 @@ implements Application<C, S> {
    *         serverTarget
    */
   private IApplicationTarget asTargetWithServerTarget(final IServerTarget serverTarget) {
-    return ApplicationTarget
+    return //
+    ApplicationTarget
       .forHostAndPortAndApplicationInstanceNameAndApplicationUrlInstanceNameAndSecurityModeForConnections(
         serverTarget.getHost(),
         serverTarget.getPort(),

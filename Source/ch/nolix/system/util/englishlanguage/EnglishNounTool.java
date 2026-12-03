@@ -66,7 +66,8 @@ public final class EnglishNounTool {
     }
 
     // Enumerates the given letter.
-    return switch (firstLetter) {
+    return //
+    switch (firstLetter) {
       case
       'A',
       'a',

@@ -25,7 +25,8 @@ public final class ComplexSequenceFactory {
    */
   public static ISequenceDefinedBy1Predecessor<IComplexNumber> createMandelbrotSequenceForIncrement(
     final IComplexNumber increment) {
-    return createMandelbrotSequenceForStartValueAndIncrement(
+    return //
+    createMandelbrotSequenceForStartValueAndIncrement(
       ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0), increment);
   }
 

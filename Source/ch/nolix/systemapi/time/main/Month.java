@@ -27,7 +27,8 @@ public enum Month {
    * @return the {@link Month} that corresponds to the given month
    */
   public static Month fromJavaMonth(final java.time.Month month) { // NOSONAR: This method is uniform.
-    return switch (month) {
+    return //
+    switch (month) {
       case JANUARY ->
         JANUARY;
       case FEBRUARY ->

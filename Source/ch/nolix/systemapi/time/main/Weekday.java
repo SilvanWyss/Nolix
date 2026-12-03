@@ -24,7 +24,8 @@ public enum Weekday {
    * @return the {@link Weekday} that corresponds to the given dayOfWeek
    */
   public static Weekday fromDayOfWeek(final DayOfWeek dayOfWeek) {
-    return switch (dayOfWeek) {
+    return //
+    switch (dayOfWeek) {
       case MONDAY ->
         MONDAY;
       case TUESDAY ->

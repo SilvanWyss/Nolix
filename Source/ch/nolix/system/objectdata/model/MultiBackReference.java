@@ -177,7 +177,8 @@ implements IMultiBackReference<E> {
    */
   @Override
   public boolean isEmpty() {
-    return localEntries.isEmpty()
+    return //
+    localEntries.isEmpty()
     && isEmptyWhenDoesNotHaveLocalEntries();
   }
 

@@ -18,7 +18,8 @@ public final class ButtonHtmlBuilder implements IControlHtmlBuilder<IButton> {
    */
   @Override
   public IHtmlElement createHtmlElementForControl(final IButton button) {
-    return HtmlElement.withTypeAndInnerText(
+    return //
+    HtmlElement.withTypeAndInnerText(
       HtmlElementTypeCatalog.BUTTON,
       button.getText());
   }

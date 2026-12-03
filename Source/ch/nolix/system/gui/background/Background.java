@@ -114,7 +114,8 @@ public final class Background extends AbstractElement implements IBackground {
   public static Background fromSpecification(final Node<?> specification) {
     final var childNode = specification.getStoredFirstChildNode();
 
-    return switch (childNode.getHeader()) {
+    return //
+    switch (childNode.getHeader()) {
       case COLOR_HEADER ->
         withColor(Color.fromSpecification(childNode));
       case COLOR_GRADIENT_HEADER ->
@@ -184,7 +185,8 @@ public final class Background extends AbstractElement implements IBackground {
    */
   @Override
   public ExtendedIterable<Node<?>> getAttributes() {
-    return switch (getType()) {
+    return //
+    switch (getType()) {
       case COLOR ->
         LinkedList.withElement(getColor().getSpecification());
       case COLOR_GRADIENT ->

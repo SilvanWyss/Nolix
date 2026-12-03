@@ -21,7 +21,8 @@ public final class UploaderHtmlBuilder implements IControlHtmlBuilder<IUploader>
    */
   @Override
   public IHtmlElement createHtmlElementForControl(final IUploader control) {
-    return HtmlElement.withTypeAndAttributes(
+    return //
+    HtmlElement.withTypeAndAttributes(
       HtmlElementTypeCatalog.INPUT,
       ImmutableList.withElements(
         HtmlAttribute.withNameAndValue(HtmlAttributeNameCatalog.TYPE, "file"),

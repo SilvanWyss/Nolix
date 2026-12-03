@@ -16,7 +16,8 @@ public final class ItemMenuExaminer implements IItemMenuExaminer {
    */
   @Override
   public boolean canAddItem(final IItemMenu<?, ?> itemMenu, final IItemMenuItem<?> item) {
-    return itemMenu != null
+    return //
+    itemMenu != null
     && item != null
     && !itemMenu.containsItemWithId(item.getId())
     && !itemMenu.containsItemWithText(item.getText());

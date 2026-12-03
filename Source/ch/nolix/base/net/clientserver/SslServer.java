@@ -104,7 +104,8 @@ public final class SslServer extends AbstractServer<SslServer> {
    */
   @Override
   public IServerTarget toTarget() {
-    return ServerTarget.forHostAndPortAndSecurityModeForConnections(
+    return //
+    ServerTarget.forHostAndPortAndSecurityModeForConnections(
       domain,
       port,
       SECURITY_MODE_FOR_CONNECTIONS);

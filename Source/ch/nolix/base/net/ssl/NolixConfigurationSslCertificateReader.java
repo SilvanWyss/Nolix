@@ -52,7 +52,8 @@ public final class NolixConfigurationSslCertificateReader {
    */
   private static String getDefaultDomainFromDefaultCertificateConfiguration(
     final Node<?> defaultSslCertificateConfiguration) {
-    return defaultSslCertificateConfiguration
+    return //
+    defaultSslCertificateConfiguration
       .getStoredFirstChildNodeWithHeader(DOMAIN_HEADER)
       .getSingleChildNodeHeader();
   }

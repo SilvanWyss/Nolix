@@ -56,7 +56,8 @@ record ServerHttpMessage(String serverIp, int serverPort) {
    */
   @Override
   public String toString() {
-    return "HTTP/1.1 200 OK\r\n"
+    return //
+    "HTTP/1.1 200 OK\r\n"
     + "Content-Type: text/html; charset=UTF-8\r\n"
     + "\r\n"
     + "<!DOCTYPE html>\n"
@@ -86,7 +87,8 @@ record ServerHttpMessage(String serverIp, int serverPort) {
    * @return the main script of the current {@link ServerHttpMessage}
    */
   private String getMainScript() {
-    return "<script>\n"
+    return //
+    "<script>\n"
     + "require(['system/application/web-application/frontend-web-client'], function (FrontendWebClient_) {"
     + "var client = FrontendWebClient_.FrontendWebClient.toIpAndPortAndApplicationFromURL("
     + getServerIpInQuotes()

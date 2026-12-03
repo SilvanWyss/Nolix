@@ -83,7 +83,8 @@ public final class SocketHandler {
     final String firstReceivedLine,
     final SocketType socketType,
     final Server server) {
-    return switch (socketType) {
+    return //
+    switch (socketType) {
       case NET_SOCKET_WITH_DEFAULT_TARGET ->
         Optional.of(createSocketEndPointWithDefaultTarget(socket, socketInputStream, socketOutputStream));
       case NET_SOCKET_WITH_CUSTOM_TARGET ->
@@ -123,7 +124,8 @@ public final class SocketHandler {
       return Optional.empty();
     }
 
-    return createOptionalBackendNetEndPointForSocketAndServer(
+    return //
+    createOptionalBackendNetEndPointForSocketAndServer(
       socket,
       socketInputStream.get(),
       socketOutputStream.get(),

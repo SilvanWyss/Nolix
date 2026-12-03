@@ -18,7 +18,8 @@ public final class LabelHtmlBuilder implements IControlHtmlBuilder<ILabel> {
    */
   @Override
   public IHtmlElement createHtmlElementForControl(final ILabel control) {
-    return HtmlElement.withTypeAndInnerText(
+    return //
+    HtmlElement.withTypeAndInnerText(
       HtmlElementTypeCatalog.DIV,
       control.getText());
   }

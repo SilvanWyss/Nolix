@@ -18,7 +18,8 @@ public final class MultiBackReferenceStatementCreator implements IMultiBackRefer
   public String createStatementToDeleteMultiBackReferenceEntries(
     final String entityId,
     final String multiBackReferenceColumnId) {
-    return "DELETE FROM "
+    return //
+    "DELETE FROM "
     + DataTable.MULTI_BACK_REFERENCE_ENTRY
     + " WHERE "
     + MultiBackReferenceEntryColumn.ENTITY_ID
@@ -39,7 +40,8 @@ public final class MultiBackReferenceStatementCreator implements IMultiBackRefer
     final String entityId,
     final String multiBackReferenceColumnId,
     final String backReferencedEntityId) {
-    return "DELETE FROM "
+    return //
+    "DELETE FROM "
     + DataTable.MULTI_BACK_REFERENCE_ENTRY
     + " WHERE "
     + MultiBackReferenceEntryColumn.ENTITY_ID
@@ -65,7 +67,8 @@ public final class MultiBackReferenceStatementCreator implements IMultiBackRefer
     final String multiBackReferenceColumnId,
     final String backReferencedEntityId,
     final String backReferencedEntityTableId) {
-    return "INSERT INTO "
+    return //
+    "INSERT INTO "
     + DataTable.MULTI_BACK_REFERENCE_ENTRY
     + " ("
     + MultiBackReferenceEntryColumn.ENTITY_ID

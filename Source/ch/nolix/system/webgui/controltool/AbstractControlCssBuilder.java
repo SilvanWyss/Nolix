@@ -320,7 +320,8 @@ implements IControlCssBuilder<C, S> {
    * @return the CSS rule of the given control for all states
    */
   private final ICssRule getCssRuleForControlAndAllStates(final C control) {
-    return CssRule.withSelectorAndProperties(
+    return //
+    CssRule.withSelectorAndProperties(
       StringCatalog.EMPTY_STRING,
       getCssPropertiesForControlAndAllStates(control));
   }
@@ -331,7 +332,8 @@ implements IControlCssBuilder<C, S> {
    * @return the CSS rule of the given control for the given state
    */
   private final ICssRule getCssRuleForControlAndState(final C control, final ControlState state) {
-    return CssRule.withSelectorAndProperties(
+    return //
+    CssRule.withSelectorAndProperties(
       StringCatalog.EMPTY_STRING,
       getCssPropertiesForControlAndState(control, state));
   }
@@ -350,7 +352,8 @@ implements IControlCssBuilder<C, S> {
    * @return the CSS selector of the given control for the given state
    */
   private String getCssSelectorForControlAndState(final C control, final ControlState state) {
-    return switch (state) {
+    return //
+    switch (state) {
       case BASE ->
         "#" + control.getInternalId();
       case FOCUS ->

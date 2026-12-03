@@ -82,7 +82,8 @@ public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMater
     final String name,
     final Class<S2> stateClass,
     final boolean defaultValue) {
-    return new CascadingProperty<>(
+    return //
+    new CascadingProperty<>(
       name,
       stateClass,
       Node::getSingleChildNodeAsBoolean,
@@ -106,7 +107,8 @@ public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMater
     final Class<S2> stateClass,
     final BiConsumer<S2, Integer> setterMethod,
     final int defaultValue) {
-    return new CascadingProperty<>(
+    return //
+    new CascadingProperty<>(
       name,
       stateClass,
       Node::getSingleChildNodeAsInt,

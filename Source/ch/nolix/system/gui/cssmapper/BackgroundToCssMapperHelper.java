@@ -54,7 +54,8 @@ public final class BackgroundToCssMapperHelper {
    * @return the degree of the given direction
    */
   private static int getDegreeOfDirection(final Direction direction) {
-    return switch (direction) {
+    return //
+    switch (direction) {
       case VERTICAL ->
         180;
       case HORIZONTAL ->

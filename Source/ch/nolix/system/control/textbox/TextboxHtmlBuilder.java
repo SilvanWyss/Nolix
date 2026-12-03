@@ -20,7 +20,8 @@ public final class TextboxHtmlBuilder implements IControlHtmlBuilder<ITextbox> {
    */
   @Override
   public HtmlElement createHtmlElementForControl(final ITextbox textbox) {
-    return HtmlElement.withTypeAndAttributes(
+    return //
+    HtmlElement.withTypeAndAttributes(
       HtmlElementTypeCatalog.INPUT,
       ImmutableList.withElements(
         HtmlAttribute.withNameAndValue(HtmlAttributeNameCatalog.VALUE, textbox.getText())));

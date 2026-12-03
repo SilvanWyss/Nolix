@@ -34,7 +34,8 @@ public final class YesNoDialogBuilder implements Builder<ILayer> {
    */
   @Override
   public ILayer build() {
-    return new Layer()
+    return //
+    new Layer()
       .setRole(LayerRole.DIALOG_LAYER)
       .setRootControl(
         new VerticalStack()

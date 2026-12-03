@@ -70,7 +70,8 @@ public final class SelectingStyle extends AbstractSelectingStyle {
     String optionalSelectorId = null;
     String optionalSelectorType = null;
 
-    return new SelectingStyle(
+    return //
+    new SelectingStyle(
       optionalSelectorId,
       optionalSelectorType,
       selectingStyle.getSelectorRoles(),
@@ -124,7 +125,8 @@ public final class SelectingStyle extends AbstractSelectingStyle {
       }
     }
 
-    return new SelectingStyle(
+    return //
+    new SelectingStyle(
       optionalSelectorId,
       optionalSelectorType,
       selectorRoles,

@@ -56,7 +56,8 @@ public final class HtmlElement implements IHtmlElement {
       return htmlAttribute;
     }
 
-    return withTypeAndAttributesAndChildElements(
+    return //
+    withTypeAndAttributesAndChildElements(
       htmlElement.getType(),
       htmlElement.getAttributes(),
       htmlElement.getChildElements());
@@ -98,7 +99,8 @@ public final class HtmlElement implements IHtmlElement {
     final String type,
     final IHtmlAttribute attribute,
     final IHtmlElement childElement) {
-    return new HtmlElement(
+    return //
+    new HtmlElement(
       type,
       ImmutableList.withElements(attribute),
       StringCatalog.EMPTY_STRING,
@@ -234,7 +236,8 @@ public final class HtmlElement implements IHtmlElement {
   @Override
   public boolean equals(final Object object) {
     if (object instanceof final HtmlElement htmlElement) {
-      return getType().equals(htmlElement.getType())
+      return //
+      getType().equals(htmlElement.getType())
       && getAttributes().containsExactlyAllEqualInSameOrder(htmlElement.getAttributes())
       && getChildElements().containsExactlyAllEqualInSameOrder(htmlElement.getChildElements())
       && getInnerText().equals(htmlElement.getInnerText());

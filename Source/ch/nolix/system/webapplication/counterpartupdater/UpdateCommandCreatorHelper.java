@@ -40,7 +40,8 @@ public final class UpdateCommandCreatorHelper {
    * @return a new command to set the given css
    */
   public static ImmutableChainedNode createSetCssCommandFromCss(final String css) {
-    return ImmutableChainedNode.withHeaderAndNextNode(
+    return //
+    ImmutableChainedNode.withHeaderAndNextNode(
       ObjectProtocol.GUI,
       ImmutableChainedNode.withHeaderAndChildNode(
         CommandProtocol.SET_CSS,
@@ -56,7 +57,8 @@ public final class UpdateCommandCreatorHelper {
   public static ImmutableChainedNode createSetHtmlElementCommandFromHtmlElement(
     final String htmlElementId,
     final IHtmlElement htmlElement) {
-    return ImmutableChainedNode.withHeaderAndNextNode(
+    return //
+    ImmutableChainedNode.withHeaderAndNextNode(
       ObjectProtocol.GUI,
       ImmutableChainedNode.withHeaderAndChildNodes(
         CommandProtocol.SET_HTML_ELEMENT,
@@ -77,7 +79,8 @@ public final class UpdateCommandCreatorHelper {
         ImmutableNode.withHeader(e.getHtmlElementId()),
         ImmutableNode.withHeader(e.getHtmlEvent())));
 
-    return ImmutableChainedNode.withHeaderAndNextNode(
+    return //
+    ImmutableChainedNode.withHeaderAndNextNode(
       ObjectProtocol.GUI,
       ImmutableChainedNode.withHeaderAndChildNodesFromNodes(
         CommandProtocol.SET_EVENT_FUNCTIONS,
@@ -89,7 +92,8 @@ public final class UpdateCommandCreatorHelper {
    * @return a new command to set the given htmlElement as root HTML element
    */
   public static ImmutableChainedNode createSetRootHtmlElementCommandFromHtmlElement(final IHtmlElement htmlElement) {
-    return ImmutableChainedNode.withHeaderAndNextNode(
+    return //
+    ImmutableChainedNode.withHeaderAndNextNode(
       ObjectProtocol.GUI,
       ImmutableChainedNode.withHeaderAndChildNode(
         CommandProtocol.SET_ROOT_HTML_ELEMENT,
@@ -112,7 +116,8 @@ public final class UpdateCommandCreatorHelper {
       }
     }
 
-    return ImmutableChainedNode.withHeaderAndNextNode(
+    return //
+    ImmutableChainedNode.withHeaderAndNextNode(
       ObjectProtocol.GUI,
       ImmutableChainedNode.withHeaderAndChildNodes(
         CommandProtocol.SET_USER_INPUT_FUNCTIONS,

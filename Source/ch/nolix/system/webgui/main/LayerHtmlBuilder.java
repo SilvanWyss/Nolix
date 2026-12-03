@@ -28,7 +28,8 @@ public final class LayerHtmlBuilder {
    * @return a new {@link IHtmlElement} for the given layer
    */
   public static IHtmlElement getHtmlElementForLayer(final ILayer layer) {
-    return HtmlElement.withTypeAndAttributesAndChildElements(
+    return //
+    HtmlElement.withTypeAndAttributesAndChildElements(
       HtmlElementTypeCatalog.DIV,
       getHtmlAttributesForLayer(layer),
       getHtmlChildElementsForLayer(layer));

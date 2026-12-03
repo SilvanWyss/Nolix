@@ -108,7 +108,8 @@ extends AbstractElement implements ITime {
 
     final var values = string.split("-");
 
-    return switch (values.length) {
+    return //
+    switch (values.length) {
       case 3 ->
         fromArrayWith3Values(values);
       case 5 ->

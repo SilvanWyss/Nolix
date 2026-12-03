@@ -23,7 +23,8 @@ public enum WebSocketFrameOpcodeMeaning {
    *                          number
    */
   public static WebSocketFrameOpcodeMeaning fromNumber(final int number) {
-    return switch (number) {
+    return //
+    switch (number) {
       case 0x0 ->
         CONTINUATION_FRAME;
       case 0x1 ->
@@ -50,7 +51,8 @@ public enum WebSocketFrameOpcodeMeaning {
    * @return the number of the current {@link WebSocketFrameOpcodeMeaning}
    */
   public int toNumber() {
-    return switch (this) {
+    return //
+    switch (this) {
       case CONTINUATION_FRAME ->
         0x0;
       case TEXT_FRAME ->

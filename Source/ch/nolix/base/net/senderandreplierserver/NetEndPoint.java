@@ -350,7 +350,8 @@ public final class NetEndPoint extends AbstractEndPoint {
       return null;
     }
 
-    return switch (response.getMessageRole()) {
+    return //
+    switch (response.getMessageRole()) {
       case SUCCESS_RESPONSE ->
         response.getStoredContent();
       case ERROR_RESPONSE ->

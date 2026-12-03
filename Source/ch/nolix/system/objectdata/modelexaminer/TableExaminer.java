@@ -19,7 +19,8 @@ public final class TableExaminer extends AbstractDatabaseObjectExaminer<ITable<E
    */
   @Override
   public boolean allNewAndEditedMandatoryFieldsAreSet(final ITable<?> table) {
-    return table
+    return //
+    table
       .getStoredEntitiesInLocalData()
       .containsMatchingOnly(
         e -> ENTITY_EXAMINER.allNewAndEditedMandatoryFieldsAreSet(e) // NOSONAR: A method reference will rise a BootstrapMethodError.
@@ -39,7 +40,8 @@ public final class TableExaminer extends AbstractDatabaseObjectExaminer<ITable<E
    */
   @Override
   public boolean canInsertGivenEntity(final ITable<?> table, final Entity entity) {
-    return canInsertEntity(table)
+    return //
+    canInsertEntity(table)
     && ENTITY_EXAMINER.canBeInsertedIntoTable(entity)
     && !hasInsertedGivenEntityInLocalData(table, entity);
   }

@@ -101,7 +101,8 @@ public final class DeepSelectingStyle extends AbstractSelectingStyle {
       }
     }
 
-    return new DeepSelectingStyle(
+    return //
+    new DeepSelectingStyle(
       optionalselectorId,
       optionalSelectorType,
       selectorRoles,

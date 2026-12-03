@@ -292,7 +292,8 @@ implements ControlStyle<S> {
     final ControlState state,
     final Image backgroundImage,
     final ImageApplication imageApplication) {
-    return forStateSetBackground(
+    return //
+    forStateSetBackground(
       state,
       Background.withImageAndImageApplication(backgroundImage, imageApplication));
   }

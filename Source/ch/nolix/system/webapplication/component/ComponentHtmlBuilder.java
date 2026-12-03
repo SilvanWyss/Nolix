@@ -21,7 +21,8 @@ public final class ComponentHtmlBuilder implements IControlHtmlBuilder<IComponen
   public IHtmlElement createHtmlElementForControl(final IComponent control) {
     final var childControls = control.getStoredChildControls();
 
-    return switch (childControls.getCount()) {
+    return //
+    switch (childControls.getCount()) {
       case 0 ->
         HtmlElement.withType(HtmlElementTypeCatalog.DIV);
       case 1 ->

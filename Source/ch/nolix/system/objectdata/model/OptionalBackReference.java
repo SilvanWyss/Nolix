@@ -218,7 +218,8 @@ implements IOptionalBackReference<E> {
    */
   @Override
   public boolean referencesBackEntity(final Entity entity) {
-    return containsAny()
+    return //
+    containsAny()
     && entity != null
     && getBackReferencedEntityId().equals(entity.getId());
   }

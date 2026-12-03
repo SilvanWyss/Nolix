@@ -158,7 +158,8 @@ public abstract class AbstractBaseEntity implements Entity {
    */
   @Override
   public final boolean isConnectedWithRealDatabase() {
-    return belongsToTable()
+    return //
+    belongsToTable()
     && getStoredParentTable().isConnectedWithRealDatabase();
   }
 

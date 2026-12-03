@@ -236,7 +236,8 @@ implements IOptionalReference<E> {
    */
   @Override
   public boolean referencesEntity(final Entity entity) {
-    return containsAny()
+    return //
+    containsAny()
     && entity != null
     && getReferencedEntityId().equals(entity.getId());
   }
@@ -246,7 +247,8 @@ implements IOptionalReference<E> {
    */
   @Override
   public boolean referencesUninsertedEntity() {
-    return containsAny()
+    return //
+    containsAny()
     && !getStoredReferencedEntity().belongsToTable();
   }
 

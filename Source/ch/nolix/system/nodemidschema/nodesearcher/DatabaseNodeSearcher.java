@@ -36,7 +36,8 @@ public final class DatabaseNodeSearcher implements IDatabaseNodeSearcher {
   public IMutableNode<?> getStoredColumnNodeByColumnIdFromNodeDatabase(
     final IMutableNode<?> nodeDatabase,
     final String columnId) {
-    return getStoredTableNodesFromNodeDatabase(nodeDatabase)
+    return //
+    getStoredTableNodesFromNodeDatabase(nodeDatabase)
       .toMultiples(TABLE_NODE_SEARCHER::getStoredColumnNodesFromTableNode)
       .getStoredFirst(
         cn -> COLUMN_NODE_SEARCHER.getStoredIdNodeFromColumnNode(cn).getStoredSingleChildNode()
@@ -66,7 +67,8 @@ public final class DatabaseNodeSearcher implements IDatabaseNodeSearcher {
   public IMutableNode<?> getStoredTableNodeByTableIdFromNodeDatabase(
     final IMutableNode<?> nodeDatabase,
     final String tableId) {
-    return getStoredTableNodesFromNodeDatabase(nodeDatabase).getStoredFirst(
+    return //
+    getStoredTableNodesFromNodeDatabase(nodeDatabase).getStoredFirst(
       tsn -> tsn.getStoredFirstChildNodeWithHeader(NodeHeaderCatalog.ID).getStoredSingleChildNode()
         .hasHeader(tableId));
   }
@@ -78,7 +80,8 @@ public final class DatabaseNodeSearcher implements IDatabaseNodeSearcher {
   public IMutableNode<?> getStoredTableNodeByTableNameFromNodeDatabase(
     final IMutableNode<?> nodeDatabase,
     final String tableName) {
-    return getStoredTableNodesFromNodeDatabase(nodeDatabase).getStoredFirst(
+    return //
+    getStoredTableNodesFromNodeDatabase(nodeDatabase).getStoredFirst(
       tsn -> tsn
         .getStoredFirstChildNodeWithHeader(NodeHeaderCatalog.NAME)
         .getStoredSingleChildNode()

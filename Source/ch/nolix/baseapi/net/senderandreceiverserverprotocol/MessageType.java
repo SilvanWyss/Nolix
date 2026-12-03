@@ -30,7 +30,8 @@ public enum MessageType {
    *                          prefix
    */
   public static MessageType forPrefix(final String prefix) {
-    return switch (prefix) {
+    return //
+    switch (prefix) {
       case MessagePrefixCatalog.TARGET_MESSAGE ->
         TARGET_MESSAGE;
       case MessagePrefixCatalog.DEFAULT_TARGET_MESSAGE ->

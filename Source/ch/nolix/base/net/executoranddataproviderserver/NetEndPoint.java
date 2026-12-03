@@ -225,7 +225,8 @@ public final class NetEndPoint extends AbstractEndPoint {
     final var reply = ImmutableNode.fromString(internalEndPoint.getReplyForMessage(message));
 
     // Enumerates the header of the reply.
-    return switch (reply.getHeader()) {
+    return //
+    switch (reply.getHeader()) {
       case MessageHeaderCatalog.MULTI_DATA_HEADER ->
         reply.getStoredChildNodes();
       case MessageHeaderCatalog.ERROR_HEADER ->

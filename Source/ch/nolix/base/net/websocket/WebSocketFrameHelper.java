@@ -29,7 +29,8 @@ public final class WebSocketFrameHelper {
   throws IOException {
     final var headerNext2Bytes = inputStream.readNBytes(2);
 
-    return new WebSocketFramePayloadLength(
+    return //
+    new WebSocketFramePayloadLength(
       (0x100L * (headerNext2Bytes[0] & 0b11111111))
       + (headerNext2Bytes[1] & 0b11111111));
   }
@@ -47,7 +48,8 @@ public final class WebSocketFrameHelper {
   throws IOException {
     final var headerNext8Bytes = inputStream.readNBytes(8);
 
-    return new WebSocketFramePayloadLength(
+    return //
+    new WebSocketFramePayloadLength(
       (0x100_000_000_000_000L * (headerNext8Bytes[0] & 0b11111111))
       + (0x1_000_000_000_000L * (headerNext8Bytes[1] & 0b11111111))
       + (0x10_000_000_000L * (headerNext8Bytes[2] & 0b11111111))
