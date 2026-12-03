@@ -663,7 +663,7 @@ implements ChainedNode {
     while (nextIndex < string.length()) {
       final var character = string.charAt(nextIndex);
 
-      if (character == ',') {
+      if (character == ',') { // NOSONAR: This if-else-block cannot be replaced with a switch expression.
         final var node2 = new ImmutableChainedNode();
         nextIndex = node2.setFromStringAndStartIndexAndGetNextIndex(string, nextIndex + 1);
         memberChildNodes.addAtEnd(node2);
