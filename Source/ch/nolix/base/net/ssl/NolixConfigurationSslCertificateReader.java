@@ -12,14 +12,6 @@ import ch.nolix.baseapi.net.ssl.ISslCertificate;
  * @author Silvan Wyss
  */
 public final class NolixConfigurationSslCertificateReader {
-  private static final String DEFAULT_SSL_CERTIFICATE_HEADER = "DefaultSSLCertificate";
-
-  private static final String DOMAIN_HEADER = "Domain";
-
-  private static final String PUBLIC_KEY_PEM_FILE_HEADER = "PublicKeyPEMFile";
-
-  private static final String PRIVATE_KEY_PEM_FILE_HEADER = "PrivateKeyPEMFile";
-
   /**
    * Prevents that an instance of the
    * {@link NolixConfigurationSslCertificateReader} can be created.
@@ -54,7 +46,7 @@ public final class NolixConfigurationSslCertificateReader {
     final Node<?> defaultSslCertificateConfiguration) {
     return //
     defaultSslCertificateConfiguration
-      .getStoredFirstChildNodeWithHeader(DOMAIN_HEADER)
+      .getStoredFirstChildNodeWithHeader(NolixConfigurationSslCertificateReaderHeaderCatalog.DOMAIN_HEADER)
       .getSingleChildNodeHeader();
   }
 
@@ -64,7 +56,8 @@ public final class NolixConfigurationSslCertificateReader {
    */
   private static String getDefaultDomainFromNolixConfiguration(final Node<?> nolixConfiguration) {
     final var defaultSslCertificateConfiguration = nolixConfiguration
-      .getStoredFirstChildNodeWithHeader(DEFAULT_SSL_CERTIFICATE_HEADER);
+      .getStoredFirstChildNodeWithHeader(
+        NolixConfigurationSslCertificateReaderHeaderCatalog.DEFAULT_SSL_CERTIFICATE_HEADER);
 
     return getDefaultDomainFromDefaultCertificateConfiguration(defaultSslCertificateConfiguration);
   }
@@ -77,11 +70,12 @@ public final class NolixConfigurationSslCertificateReader {
   private static ISslCertificate getDefaultSslCertificateFromDefaultCertificateConfiguration(
     final Node<?> defaultSslCertificateConfiguration) {
     final var publicKeyPemFilePath = defaultSslCertificateConfiguration
-      .getStoredFirstChildNodeWithHeader(PUBLIC_KEY_PEM_FILE_HEADER)
+      .getStoredFirstChildNodeWithHeader(NolixConfigurationSslCertificateReaderHeaderCatalog.PUBLIC_KEY_PEM_FILE_HEADER)
       .getSingleChildNodeHeader();
 
     final var privateKeyPemFilePath = defaultSslCertificateConfiguration
-      .getStoredFirstChildNodeWithHeader(PRIVATE_KEY_PEM_FILE_HEADER)
+      .getStoredFirstChildNodeWithHeader(
+        NolixConfigurationSslCertificateReaderHeaderCatalog.PRIVATE_KEY_PEM_FILE_HEADER)
       .getSingleChildNodeHeader();
 
     return new SslCertificate(publicKeyPemFilePath, privateKeyPemFilePath);
@@ -93,7 +87,8 @@ public final class NolixConfigurationSslCertificateReader {
    */
   private static ISslCertificate getDefaultSslCertificateFromNolixConfiguration(final Node<?> nolixConfiguration) {
     final var defaultSslCertificateConfiguration = nolixConfiguration
-      .getStoredFirstChildNodeWithHeader(DEFAULT_SSL_CERTIFICATE_HEADER);
+      .getStoredFirstChildNodeWithHeader(
+        NolixConfigurationSslCertificateReaderHeaderCatalog.DEFAULT_SSL_CERTIFICATE_HEADER);
 
     return getDefaultSslCertificateFromDefaultCertificateConfiguration(defaultSslCertificateConfiguration);
   }

@@ -9,7 +9,6 @@ import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.control.label.Label;
 import ch.nolix.system.element.proxyproperty.MultiValueProxyProperty;
 import ch.nolix.system.webgui.main.AbstractContainer;
@@ -26,8 +25,6 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
  * @author Silvan Wyss
  */
 public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements IGrid {
-  private static final String CELL_HEADER = PascalCaseVariableNameCatalog.CELL;
-
   private static final GridHtmlBuilder HTML_BUILDER = new GridHtmlBuilder();
 
   private static final GridCssBuilder CSS_BUILDER = new GridCssBuilder();
@@ -37,7 +34,7 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
   @SuppressWarnings("unused")
   private final MultiValueProxyProperty<GridCell> cellExtractor = //
   MultiValueProxyProperty.withNameAndAdderAndGetterAndValueMapperAndSpecificationMapper(
-    CELL_HEADER,
+    GridHeaderCatalog.CELL_HEADER,
     this::addCell,
     () -> cells.getViewOfStoredSelected(GridCell::containsAny),
     GridCell::fromSpecification,

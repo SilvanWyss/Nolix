@@ -20,15 +20,13 @@ extends AbstractLinearContainer<IVerticalStack, IVerticalStackStyle>
 implements IVerticalStack {
   public static final HorizontalContentAlignment DEFAULT_CONTENT_ALIGNMENT = HorizontalContentAlignment.LEFT;
 
-  private static final String CONTENT_ALIGNMENT_HEADER = "ContentAlignment";
-
   private static final VerticalStackHtmlBuilder HTML_BUILDER = new VerticalStackHtmlBuilder();
 
   private static final VerticalStackCssBuilder CSS_BUILDER = new VerticalStackCssBuilder();
 
   private final ValueProperty<HorizontalContentAlignment> contentAlignment = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    CONTENT_ALIGNMENT_HEADER,
+    VerticalStackHeaderCatalog.CONTENT_ALIGNMENT_HEADER,
     DEFAULT_CONTENT_ALIGNMENT,
     this::setContentAlignment,
     HorizontalContentAlignment::fromSpecification,

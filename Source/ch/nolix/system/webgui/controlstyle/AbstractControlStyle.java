@@ -8,7 +8,6 @@ import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.multistateconfiguration.ForwardingProperty;
 import ch.nolix.system.element.multistateconfiguration.NonCascadingProperty;
 import ch.nolix.system.graphic.color.Color;
@@ -43,49 +42,9 @@ implements ControlStyle<S> {
 
   public static final int DEFAULT_PADDING = 0;
 
-  private static final String WIDTH_HEADER = PascalCaseVariableNameCatalog.WIDTH;
-
-  private static final String HEIGHT_HEADER = PascalCaseVariableNameCatalog.HEIGHT;
-
-  private static final String CORNER_RADIUS_HEADER = "CornerRadius";
-
-  private static final String LEFT_BORDER_THICKNESS_HEADER = "LeftBorderThickness";
-
-  private static final String RIGHT_BORDER_THICKNESS_HEADER = "RightBorderThickness";
-
-  private static final String TOP_BORDER_THICKNESS_HEADER = "TopBorderThickness";
-
-  private static final String BOTTOM_BORDER_THICKNESS_HEADER = "BottomBorderThickness";
-
-  private static final String LEFT_BORDER_COLOR_HEADER = "LeftBorderColor";
-
-  private static final String RIGHT_BORDER_COLOR_HEADER = "RightBorderColor";
-
-  private static final String TOP_BORDER_COLOR_HEADER = "TopBorderColor";
-
-  private static final String BOTTOM_BORDER_COLOR_HEADER = "BottomBorderColor";
-
-  private static final String BACKGROUND_HEADER = "Background";
-
-  private static final String LEFT_PADDING_HEADER = "LeftPadding";
-
-  private static final String RIGHT_PADDING_HEADER = "RightPadding";
-
-  private static final String TOP_PADDING_HEADER = "TopPadding";
-
-  private static final String BOTTOM_PADDING_HEADER = "BottomPadding";
-
-  private static final String CORNER_SHADOWS_HEADER = "CornerShadows";
-
-  private static final String BORDER_COLOR_HEADER = "BorderColor";
-
-  private static final String BORDER_THICKNESS_HEADER = "BorderThickness";
-
-  private static final String PADDING_HEADER = "Padding";
-
   private final NonCascadingProperty<ControlState, IAbsoluteOrRelativeInt> memberWidth = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    WIDTH_HEADER,
+    ControlStyleHeaderCatalog.WIDTH_HEADER,
     ControlState.class,
     AbsoluteOrRelativeInt::fromSpecification,
     IAbsoluteOrRelativeInt::getSpecification,
@@ -94,7 +53,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IAbsoluteOrRelativeInt> memberHeight = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    HEIGHT_HEADER,
+    ControlStyleHeaderCatalog.HEIGHT_HEADER,
     ControlState.class,
     AbsoluteOrRelativeInt::fromSpecification,
     IAbsoluteOrRelativeInt::getSpecification,
@@ -103,42 +62,42 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, Integer> memberCornerRadius = //
   NonCascadingProperty.forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-    CORNER_RADIUS_HEADER,
+    ControlStyleHeaderCatalog.CORNER_RADIUS_HEADER,
     ControlState.class,
     this::forStateSetCornerRadius,
     DEFAULT_CORNER_RADIUS);
 
   private final NonCascadingProperty<ControlState, Integer> memberLeftBorderThickness = NonCascadingProperty
     .forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-      LEFT_BORDER_THICKNESS_HEADER,
+      ControlStyleHeaderCatalog.LEFT_BORDER_THICKNESS_HEADER,
       ControlState.class,
       this::forStateSetLeftBorderThickness,
       DEFAULT_BORDER_THICKNESS);
 
   private final NonCascadingProperty<ControlState, Integer> memberRightBorderThickness = NonCascadingProperty
     .forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-      RIGHT_BORDER_THICKNESS_HEADER,
+      ControlStyleHeaderCatalog.RIGHT_BORDER_THICKNESS_HEADER,
       ControlState.class,
       this::forStateSetRightBorderThickness,
       DEFAULT_BORDER_THICKNESS);
 
   private final NonCascadingProperty<ControlState, Integer> memberTopBorderThickness = NonCascadingProperty
     .forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-      TOP_BORDER_THICKNESS_HEADER,
+      ControlStyleHeaderCatalog.TOP_BORDER_THICKNESS_HEADER,
       ControlState.class,
       this::forStateSetTopBorderThickness,
       DEFAULT_BORDER_THICKNESS);
 
   private final NonCascadingProperty<ControlState, Integer> memberBottomBorderThickness = NonCascadingProperty
     .forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-      BOTTOM_BORDER_THICKNESS_HEADER,
+      ControlStyleHeaderCatalog.BOTTOM_BORDER_THICKNESS_HEADER,
       ControlState.class,
       this::forStateSetBottomBorderThickness,
       DEFAULT_BORDER_THICKNESS);
 
   private final NonCascadingProperty<ControlState, IColor> memberLeftBorderColor = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndDefaultValue(
-    LEFT_BORDER_COLOR_HEADER,
+    ControlStyleHeaderCatalog.LEFT_BORDER_COLOR_HEADER,
     ControlState.class,
     Color::fromSpecification,
     IColor::getSpecification,
@@ -146,7 +105,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IColor> memberRightBorderColor = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndDefaultValue(
-    RIGHT_BORDER_COLOR_HEADER,
+    ControlStyleHeaderCatalog.RIGHT_BORDER_COLOR_HEADER,
     ControlState.class,
     Color::fromSpecification,
     IColor::getSpecification,
@@ -154,7 +113,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IColor> memberTopBorderColor = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndDefaultValue(
-    TOP_BORDER_COLOR_HEADER,
+    ControlStyleHeaderCatalog.TOP_BORDER_COLOR_HEADER,
     ControlState.class,
     Color::fromSpecification,
     IColor::getSpecification,
@@ -162,7 +121,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IColor> memberBottomBorderColor = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndDefaultValue(
-    BOTTOM_BORDER_COLOR_HEADER,
+    ControlStyleHeaderCatalog.BOTTOM_BORDER_COLOR_HEADER,
     ControlState.class,
     Color::fromSpecification,
     IColor::getSpecification,
@@ -170,7 +129,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IBackground> memberBackground = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndDefaultValue(
-    BACKGROUND_HEADER,
+    ControlStyleHeaderCatalog.BACKGROUND_HEADER,
     ControlState.class,
     Background::fromSpecification,
     IBackground::getSpecification,
@@ -178,7 +137,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IAbsoluteOrRelativeInt> memberLeftPadding = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    LEFT_PADDING_HEADER,
+    ControlStyleHeaderCatalog.LEFT_PADDING_HEADER,
     ControlState.class,
     AbsoluteOrRelativeInt::fromSpecification,
     IAbsoluteOrRelativeInt::getSpecification,
@@ -187,7 +146,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IAbsoluteOrRelativeInt> memberRightPadding = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    RIGHT_PADDING_HEADER,
+    ControlStyleHeaderCatalog.RIGHT_PADDING_HEADER,
     ControlState.class,
     AbsoluteOrRelativeInt::fromSpecification,
     IAbsoluteOrRelativeInt::getSpecification,
@@ -196,7 +155,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IAbsoluteOrRelativeInt> memberTopPadding = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    TOP_PADDING_HEADER,
+    ControlStyleHeaderCatalog.TOP_PADDING_HEADER,
     ControlState.class,
     AbsoluteOrRelativeInt::fromSpecification,
     IAbsoluteOrRelativeInt::getSpecification,
@@ -205,7 +164,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, IAbsoluteOrRelativeInt> memberBottomPadding = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    BOTTOM_PADDING_HEADER,
+    ControlStyleHeaderCatalog.BOTTOM_PADDING_HEADER,
     ControlState.class,
     AbsoluteOrRelativeInt::fromSpecification,
     IAbsoluteOrRelativeInt::getSpecification,
@@ -214,7 +173,7 @@ implements ControlStyle<S> {
 
   private final NonCascadingProperty<ControlState, ExtendedIterable<CornerShadow>> memberCornerShadows = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    CORNER_SHADOWS_HEADER,
+    ControlStyleHeaderCatalog.CORNER_SHADOWS_HEADER,
     ControlState.class,
     s -> s.getStoredChildNodes().to(CornerShadow::fromSpecification),
     s -> ImmutableNode.withChildNodes(s.to(CornerShadow::getSpecification)),
@@ -223,21 +182,22 @@ implements ControlStyle<S> {
 
   private final ForwardingProperty<ControlState, Integer> memberBorderThickness = //
   ForwardingProperty.withNameAndForProperty(
-    BORDER_THICKNESS_HEADER,
+    ControlStyleHeaderCatalog.BORDER_THICKNESS_HEADER,
     memberLeftBorderThickness,
     memberRightBorderThickness,
     memberTopBorderThickness,
     memberBottomBorderThickness);
 
   private final ForwardingProperty<ControlState, IColor> memberBorderColor = ForwardingProperty.withNameAndForProperty(
-    BORDER_COLOR_HEADER,
+    ControlStyleHeaderCatalog.BORDER_COLOR_HEADER,
     memberLeftBorderColor,
     memberRightBorderColor,
     memberTopBorderColor,
     memberBottomBorderColor);
 
   private final ForwardingProperty<ControlState, IAbsoluteOrRelativeInt> memberPadding = //
-  ForwardingProperty.withNameAndForProperty(PADDING_HEADER, memberLeftPadding, memberRightPadding, memberTopPadding,
+  ForwardingProperty.withNameAndForProperty(ControlStyleHeaderCatalog.PADDING_HEADER, memberLeftPadding,
+    memberRightPadding, memberTopPadding,
     memberBottomPadding);
 
   /**

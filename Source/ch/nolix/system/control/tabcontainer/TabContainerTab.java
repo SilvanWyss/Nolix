@@ -31,28 +31,23 @@ public final class TabContainerTab extends AbstractMutableElementWithProperties 
 
   public static final boolean DEFAULT_SELECTION_FLAG = false;
 
-  private static final String HEADER_HEADER = PascalCaseVariableNameCatalog.HEADER;
-
-  private static final String SELECTION_FLAG_HEADER = "Selected";
-
-  private static final String ROOT_CONTROL_HEADER = "RootControl";
-
   private static final ControlTool CONTROL_TOOL = new ControlTool();
 
   private ITabContainer optionalParentTabContainer;
 
   private final ValueProperty<String> header = //
-  ValueProperty.forStringWithNameAndDefaultValueAndSetter(HEADER_HEADER, DEFAULT_HEADER, this::setHeader);
+  ValueProperty.forStringWithNameAndDefaultValueAndSetter(TabContainerTabHeaderCatalog.HEADER_HEADER, DEFAULT_HEADER,
+    this::setHeader);
 
   private final ValueProperty<Boolean> selectionFlag = //
   ValueProperty.forBooleanWithNameAndDefaultValueAndSetter(
-    SELECTION_FLAG_HEADER,
+    TabContainerTabHeaderCatalog.SELECTION_FLAG_HEADER,
     DEFAULT_SELECTION_FLAG,
     this::setSelectionFlag);
 
   private final OptionalValueProperty<Control<?, ?>> memberRootControl = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    ROOT_CONTROL_HEADER,
+    TabContainerTabHeaderCatalog.ROOT_CONTROL_HEADER,
     this::setRootControl,
     ControlFactory::createControlFromSpecification,
     Control::getSpecification);

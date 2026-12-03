@@ -8,7 +8,6 @@ import java.util.Optional;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
 import ch.nolix.systemapi.control.container.Container;
 import ch.nolix.systemapi.control.container.ContainerRole;
@@ -23,10 +22,9 @@ import ch.nolix.systemapi.webgui.main.Control;
  */
 public abstract class AbstractContainer<C extends Container<C, S>, S extends ControlStyle<S>>
 extends AbstractControl<C, S> implements Container<C, S> {
-  private static final String ROLE_HEADER = PascalCaseVariableNameCatalog.ROLE;
-
   private final OptionalValueProperty<ContainerRole> memberRole = //
-  OptionalValueProperty.forEnumWithNameAndSetter(ContainerRole.class, ROLE_HEADER, this::setRole);
+  OptionalValueProperty.forEnumWithNameAndSetter(ContainerRole.class, ContainerHeaderCatalog.ROLE_HEADER,
+    this::setRole);
 
   /**
    * {@inheritDoc}

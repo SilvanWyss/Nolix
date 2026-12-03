@@ -27,8 +27,6 @@ import ch.nolix.systemapi.element.multistateconfiguration.ValueStoringState;
 public abstract class AbstractMaterializedProperty<S extends Enum<S>, V>
 extends AbstractProperty<S>
 implements MaterializedProperty<S, V> {
-  private static final String NONE_HEADER = "None";
-
   private static final StringExaminer STRING_EXAMINER = new StringExaminer();
 
   private final Function<Node<?>, V> valueCreator;
@@ -207,7 +205,8 @@ implements MaterializedProperty<S, V> {
           break;
         case DEFINING_EMPTY:
 
-          list.addAtEnd(ImmutableNode.withHeaderAndChildNode(s.getQualifyingPrefix() + getName(), NONE_HEADER));
+          list.addAtEnd(ImmutableNode.withHeaderAndChildNode(s.getQualifyingPrefix() + getName(),
+            MaterializedPropertyHeaderCatalog.NONE_HEADER));
 
           break;
         case FORWARDING:
@@ -334,7 +333,7 @@ implements MaterializedProperty<S, V> {
    * @param specification
    */
   private void setValueFromSpecificationToState(final State<S> state, final Node<?> specification) {
-    if (specification.getSingleChildNodeHeader().equals(NONE_HEADER)) {
+    if (specification.getSingleChildNodeHeader().equals(MaterializedPropertyHeaderCatalog.NONE_HEADER)) {
       stateProperties[state.getIndex()].setEmpty();
     } else {
       setValueForStateUsingSetterMethod(state.getEnumValue(), valueCreator.apply(specification));

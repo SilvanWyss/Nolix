@@ -14,7 +14,6 @@ import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.document.node.Node;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.baseapi.web.cssmodel.ICssRule;
 import ch.nolix.baseapi.web.htmlmodel.IHtmlElement;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
@@ -50,16 +49,6 @@ implements ILayer {
 
   public static final ContentAlignment DEFAULT_CONTENT_POSITION = ContentAlignment.TOP;
 
-  private static final String ROLE_HEADER = PascalCaseVariableNameCatalog.ROLE;
-
-  private static final String OPACITY_HEADER = PascalCaseVariableNameCatalog.OPACITY;
-
-  private static final String BACKGROUND_HEADER = PascalCaseVariableNameCatalog.BACKGROUND;
-
-  private static final String CONTENT_ALIGNMENT_HEADER = "ContentAlignment";
-
-  private static final String ROOT_CONTROL_HEADER = "RootControl";
-
   private static final LayerValidator LAYER_VALIDATOR = new LayerValidator();
 
   private static final ControlAnalyzer CONTROL_ANALYZER = new ControlAnalyzer();
@@ -71,14 +60,14 @@ implements ILayer {
 
   private final OptionalValueProperty<LayerRole> memberRole = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    ROLE_HEADER,
+    LayerHeaderCatalog.ROLE_HEADER,
     this::setRole,
     LayerRole::fromSpecification,
     ImmutableNode::fromEnum);
 
   private final ValueProperty<Double> opacity = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    OPACITY_HEADER,
+    LayerHeaderCatalog.OPACITY_HEADER,
     DEFAULT_OPACITY,
     this::setOpacity,
     s -> StringTool.toProportion(s.getSingleChildNodeHeader()),
@@ -86,14 +75,14 @@ implements ILayer {
 
   private final OptionalValueProperty<IBackground> background = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    BACKGROUND_HEADER,
+    LayerHeaderCatalog.BACKGROUND_HEADER,
     this::setBackground,
     Background::fromSpecification,
     IBackground::getSpecification);
 
   private final ValueProperty<ContentAlignment> contentAlignment = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    CONTENT_ALIGNMENT_HEADER,
+    LayerHeaderCatalog.CONTENT_ALIGNMENT_HEADER,
     DEFAULT_CONTENT_POSITION,
     this::setContentAlignment,
     ContentAlignment::fromSpecification,
@@ -101,7 +90,7 @@ implements ILayer {
 
   private final OptionalValueProperty<Control<?, ?>> memberRootControl = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    ROOT_CONTROL_HEADER,
+    LayerHeaderCatalog.ROOT_CONTROL_HEADER,
     this::setRootControl,
     ControlFactory::createControlFromSpecification,
     Control::getSpecification);

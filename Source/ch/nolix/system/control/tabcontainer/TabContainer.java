@@ -9,7 +9,6 @@ import ch.nolix.base.datastructure.extendediterableview.ExtendedIterableView;
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.control.button.Button;
 import ch.nolix.system.control.button.ButtonStyle;
 import ch.nolix.system.control.horizontalstack.HorizontalStack;
@@ -39,10 +38,6 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
  */
 public final class TabContainer // NOSONAR: A TabContainer has many dependencies.
 extends AbstractContainer<ITabContainer, ITabContainerStyle> implements ITabContainer {
-  private static final String TAB_HEADER = PascalCaseVariableNameCatalog.TAB;
-
-  private static final String MENU_BUTTON_STYLE_HEADER = "MenuButtonStyle";
-
   private static final TabContainerHtmlBuilder TAB_CONTAINER_HTML_BUILDER = new TabContainerHtmlBuilder();
 
   private static final TabContainerCssBuilder TAB_CONTAINER_CSS_BUILDER = new TabContainerCssBuilder();
@@ -62,13 +57,13 @@ extends AbstractContainer<ITabContainer, ITabContainerStyle> implements ITabCont
 
   private final MultiValueProperty<ITabContainerTab> memberTabs = //
   MultiValueProperty.forElementsOfSameTypeWithNameAndAdderAndValueMapper(
-    TAB_HEADER,
+    TabContainerHeaderCatalog.TAB_HEADER,
     this::addTab,
     TabContainerTab::fromSpecification);
 
   private final ValueProperty<IButtonStyle> menuButtonStyle = //
   ValueProperty.forElementWithNameAndDefaultValueAndSetterAndValueMapper(
-    MENU_BUTTON_STYLE_HEADER,
+    TabContainerHeaderCatalog.MENU_BUTTON_STYLE_HEADER,
     new ButtonStyle(),
     this::setMenuButtonStyle,
     ButtonStyle::fromSpecification);

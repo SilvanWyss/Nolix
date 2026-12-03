@@ -14,7 +14,6 @@ import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
 import ch.nolix.system.element.valueproperty.ValueProperty;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
@@ -38,12 +37,6 @@ public final class Link extends AbstractControl<ILink, ILinkStyle> implements IL
 
   private static final LinkTarget DEFAULT_TARGET = LinkTarget.NEW_TAB;
 
-  private static final String DISPLAY_TEXT_HEADER = "DisplayText";
-
-  private static final String TARGET_HEADER = PascalCaseVariableNameCatalog.TARGET;
-
-  private static final String URL_HEADER = PascalCaseVariableNameCatalog.URL;
-
   private static final LinkHtmlBuilder LINK_HTML_BUILDER = new LinkHtmlBuilder();
 
   private static final LinkCssBuilder LINK_CSS_BUILDER = new LinkCssBuilder();
@@ -52,20 +45,20 @@ public final class Link extends AbstractControl<ILink, ILinkStyle> implements IL
 
   private final ValueProperty<String> displayText = //
   ValueProperty.forStringWithNameAndDefaultValueAndSetter(
-    DISPLAY_TEXT_HEADER,
+    LinkHeaderCatalog.DISPLAY_TEXT_HEADER,
     DEFAULT_DISPLAY_TEXT,
     this::setDisplayText);
 
   private final ValueProperty<LinkTarget> target = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    TARGET_HEADER,
+    LinkHeaderCatalog.TARGET_HEADER,
     DEFAULT_TARGET,
     this::setTarget,
     s -> LinkTarget.valueOf(s.getSingleChildNodeHeader()),
     ImmutableNode::fromEnum);
 
   private final OptionalValueProperty<String> url = //
-  OptionalValueProperty.forStringWithNameAndSetter(URL_HEADER, this::setUrl);
+  OptionalValueProperty.forStringWithNameAndSetter(LinkHeaderCatalog.URL_HEADER, this::setUrl);
 
   /**
    * Creates a new {@link Link}.

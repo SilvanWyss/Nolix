@@ -51,17 +51,9 @@ implements IWebGui<WebGui> {
 
   public static final Color DEFAULT_BACKGROUND_COLOR = X11ColorCatalog.WHITE;
 
-  private static final String TITLE_HEADER = PascalCaseVariableNameCatalog.TITLE;
-
-  private static final String ICON_HEADER = PascalCaseVariableNameCatalog.ICON;
-
-  private static final String BACKGROUND_HEADER = PascalCaseVariableNameCatalog.BACKGROUND;
-
-  private static final String LAYER_HEADER = PascalCaseVariableNameCatalog.LAYER;
-
   private final ValueProperty<String> title = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    TITLE_HEADER,
+    WebGuiHeaderCatalog.TITLE_HEADER,
     DEFAULT_TITLE,
     this::setTitle,
     Node::getSingleChildNodeHeader,
@@ -69,7 +61,7 @@ implements IWebGui<WebGui> {
 
   private final ValueProperty<ImmutableImage> icon = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    ICON_HEADER,
+    WebGuiHeaderCatalog.ICON_HEADER,
     DEFAULT_ICON,
     this::setIcon,
     ImmutableImage::fromSpecification,
@@ -77,7 +69,7 @@ implements IWebGui<WebGui> {
 
   private final OptionalValueProperty<IBackground> background = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    BACKGROUND_HEADER,
+    WebGuiHeaderCatalog.BACKGROUND_HEADER,
     this::setBackground,
     Background::fromSpecification,
     IBackground::getSpecification);
@@ -85,7 +77,7 @@ implements IWebGui<WebGui> {
   @SuppressWarnings("unused")
   private final MultiValueProxyProperty<ILayer> layerExtractor = //
   MultiValueProxyProperty.withNameAndAdderAndGetterAndValueMapperAndSpecificationMapper(
-    LAYER_HEADER,
+    WebGuiHeaderCatalog.LAYER_HEADER,
     this::pushLayer,
     this::getStoredLayers,
     Layer::fromSpecification,

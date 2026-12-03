@@ -9,7 +9,6 @@ import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.MultiValueProperty;
 import ch.nolix.system.webgui.main.AbstractControl;
 import ch.nolix.systemapi.control.itemmenu.IItemMenu;
@@ -27,15 +26,13 @@ import ch.nolix.systemapi.webgui.main.Control;
 public abstract class AbstractItemMenu // NOSONAR: A AbstractItemMenu is a principal object thus it has many methods.
 <M extends IItemMenu<M, S>, S extends IItemMenuStyle<S>>
 extends AbstractControl<M, S> implements IItemMenu<M, S> {
-  private static final String ITEM_HEADER = PascalCaseVariableNameCatalog.ITEM;
-
   private static final ItemMenuSearcher ITEM_MENU_SEARCHER = new ItemMenuSearcher();
 
   private static final ItemMenuValidator ITEM_MENU_VALIDATOR = new ItemMenuValidator();
 
   private final MultiValueProperty<IItemMenuItem<?>> memberItems = //
   MultiValueProperty.forElementsOfSameTypeWithNameAndAdderAndValueMapper(
-    ITEM_HEADER,
+    ItemMenuHeaderCatalog.ITEM_HEADER,
     this::addItem,
     ItemMenuItem::fromSpecification);
 

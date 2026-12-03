@@ -13,7 +13,6 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.ValueProperty;
 import ch.nolix.system.webgui.main.AbstractControl;
 import ch.nolix.systemapi.control.textbox.ITextbox;
@@ -34,20 +33,17 @@ public final class Textbox extends AbstractControl<ITextbox, ITextboxStyle> impl
 
   public static final TextMode DEFAULT_TEXT_MODE = TextMode.NORMAL;
 
-  private static final String TEXT_HEADER = PascalCaseVariableNameCatalog.TEXT;
-
-  private static final String TEXT_MODE_HEADER = "TextMode";
-
   private static final TextboxHtmlBuilder HTML_BUILDER = new TextboxHtmlBuilder();
 
   private static final TextboxCssBuilder CSS_BUILDER = new TextboxCssBuilder();
 
   private final ValueProperty<String> memberText = //
-  ValueProperty.forStringWithNameAndDefaultValueAndSetter(TEXT_HEADER, DEFAULT_TEXT, this::setText);
+  ValueProperty.forStringWithNameAndDefaultValueAndSetter(TextboxHeaderCatalog.TEXT_HEADER, DEFAULT_TEXT,
+    this::setText);
 
   private final ValueProperty<TextMode> textMode = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    TEXT_MODE_HEADER,
+    TextboxHeaderCatalog.TEXT_MODE_HEADER,
     DEFAULT_TEXT_MODE,
     this::setTextMode,
     TextMode::fromSpecification,

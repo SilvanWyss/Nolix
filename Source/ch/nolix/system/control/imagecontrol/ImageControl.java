@@ -12,7 +12,6 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
 import ch.nolix.system.element.valueproperty.ValueProperty;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
@@ -34,24 +33,20 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 public final class ImageControl extends AbstractControl<IImageControl, IImageControlStyle> implements IImageControl {
   public static final String DEFAULT_ALTERNATE_TEXT = StringCatalog.EMPTY_STRING;
 
-  private static final String IMAGE_HEADER = PascalCaseVariableNameCatalog.IMAGE;
-
-  private static final String ALTERNATE_TEXT_HEADER = "AlternateText";
-
   private static final ImageControlHtmlBuilder HTML_BUILDER = new ImageControlHtmlBuilder();
 
   private static final ImageControlCssBuilder CSS_BUILDER = new ImageControlCssBuilder();
 
   private final OptionalValueProperty<MutableImage> image = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    IMAGE_HEADER,
+    ImageControlHeaderCatalog.IMAGE_HEADER,
     this::setImage,
     MutableImage::fromSpecification,
     MutableImage::getSpecification);
 
   private final ValueProperty<String> alternateText = //
   ValueProperty.forStringWithNameAndDefaultValueAndSetter(
-    ALTERNATE_TEXT_HEADER,
+    ImageControlHeaderCatalog.ALTERNATE_TEXT_HEADER,
     DEFAULT_ALTERNATE_TEXT,
     this::setAlternateText);
 

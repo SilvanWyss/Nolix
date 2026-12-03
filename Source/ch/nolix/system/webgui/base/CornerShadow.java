@@ -10,7 +10,6 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.base.AbstractElement;
 import ch.nolix.system.graphic.color.Color;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
@@ -34,18 +33,6 @@ public final class CornerShadow extends AbstractElement implements ICornerShadow
   private static final int DEFAULT_BLUR_RADIUS = 0;
 
   private static final Color DEFAULT_COLOR = X11ColorCatalog.BLACK;
-
-  private static final String CORNER_HEADER = "Corner";
-
-  private static final String LOCATION_HEADER = "Location";
-
-  private static final String SIDE1_THICKNESS_HEADER = "Side1Thickness";
-
-  private static final String SIDE2_THICKNESS_HEADER = "Side2Thickness";
-
-  private static final String BLUR_RADIUS_HEADER = "BlurRadius";
-
-  private static final String COLOR_HEADER = PascalCaseVariableNameCatalog.COLOR;
 
   private final Corner corner;
 
@@ -142,22 +129,22 @@ public final class CornerShadow extends AbstractElement implements ICornerShadow
       final var header = a.getHeader();
 
       switch (header) {
-        case CORNER_HEADER:
+        case CornerShadowHeaderCatalog.CORNER_HEADER:
           corner = Corner.fromSpecification(a);
           break;
-        case LOCATION_HEADER:
+        case CornerShadowHeaderCatalog.LOCATION_HEADER:
           location = Location.fromSpecification(a);
           break;
-        case SIDE1_THICKNESS_HEADER:
+        case CornerShadowHeaderCatalog.SIDE1_THICKNESS_HEADER:
           side1Thickness = a.getSingleChildNodeAsInt();
           break;
-        case SIDE2_THICKNESS_HEADER:
+        case CornerShadowHeaderCatalog.SIDE2_THICKNESS_HEADER:
           side2Thickness = a.getSingleChildNodeAsInt();
           break;
-        case BLUR_RADIUS_HEADER:
+        case CornerShadowHeaderCatalog.BLUR_RADIUS_HEADER:
           blurRadius = a.getSingleChildNodeAsInt();
           break;
-        case COLOR_HEADER:
+        case CornerShadowHeaderCatalog.COLOR_HEADER:
           color = Color.fromSpecification(a);
           break;
         default:
@@ -210,9 +197,9 @@ public final class CornerShadow extends AbstractElement implements ICornerShadow
     ArrayList.withElements(
       ImmutableNode.fromEnum(getCorner()),
       ImmutableNode.fromEnum(getLocation()),
-      ImmutableNode.withHeaderAndChildNode(SIDE1_THICKNESS_HEADER, getSide1Thickness()),
-      ImmutableNode.withHeaderAndChildNode(SIDE2_THICKNESS_HEADER, getSide2Thickness()),
-      ImmutableNode.withHeaderAndChildNode(BLUR_RADIUS_HEADER, getBlurRadius()),
+      ImmutableNode.withHeaderAndChildNode(CornerShadowHeaderCatalog.SIDE1_THICKNESS_HEADER, getSide1Thickness()),
+      ImmutableNode.withHeaderAndChildNode(CornerShadowHeaderCatalog.SIDE2_THICKNESS_HEADER, getSide2Thickness()),
+      ImmutableNode.withHeaderAndChildNode(CornerShadowHeaderCatalog.BLUR_RADIUS_HEADER, getBlurRadius()),
       getColor().getSpecification());
   }
 

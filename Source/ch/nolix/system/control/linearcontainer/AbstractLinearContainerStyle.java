@@ -21,11 +21,9 @@ extends AbstractControlStyle<S>
 implements ILinearContainerStyle<S> {
   public static final int DEFAULT_CHILD_CONTROL_MARGIN = 0;
 
-  private static final String CHILD_CONTROL_MARGIN_HEADER = "ChildControlMargin";
-
   private final NonCascadingProperty<ControlState, Integer> childControlMargin = NonCascadingProperty
     .forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-      CHILD_CONTROL_MARGIN_HEADER,
+      LinearContainerStyleHeaderCatalog.CHILD_CONTROL_MARGIN_HEADER,
       ControlState.class,
       this::setChildControlMarginForState,
       DEFAULT_CHILD_CONTROL_MARGIN);

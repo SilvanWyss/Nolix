@@ -26,17 +26,9 @@ public final class GridStyle extends AbstractControlStyle<IGridStyle> implements
 
   public static final int DEFAULT_CHILD_CONTROL_MARGIN = 0;
 
-  private static final String GRID_TYPE_HEADER = "GridType";
-
-  private static final String GRID_THICKNESS_HEADER = "GridThickness";
-
-  private static final String GRID_COLOR_HEADER = "GridColor";
-
-  private static final String CHILD_CONTROL_MARGIN_HEADER = "ChildControlMargin";
-
   private final NonCascadingProperty<ControlState, GridType> gridType = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    GRID_TYPE_HEADER,
+    GridStyleHeaderCatalog.GRID_TYPE_HEADER,
     ControlState.class,
     GridType::fromSpecification,
     ImmutableNode::fromEnum,
@@ -46,14 +38,14 @@ public final class GridStyle extends AbstractControlStyle<IGridStyle> implements
   private final NonCascadingProperty<ControlState, Integer> gridThickness = //
   NonCascadingProperty
     .forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-      GRID_THICKNESS_HEADER,
+      GridStyleHeaderCatalog.GRID_THICKNESS_HEADER,
       ControlState.class,
       this::setGridThicknessForState,
       DEFAULT_GRID_THICKNESS);
 
   private final NonCascadingProperty<ControlState, IColor> gridColor = //
   NonCascadingProperty.withNameAndStateClassAndValueMapperAndSpecificationMapperAndSetterAndDefaultValue(
-    GRID_COLOR_HEADER,
+    GridStyleHeaderCatalog.GRID_COLOR_HEADER,
     ControlState.class,
     Color::fromSpecification,
     IColor::getSpecification,
@@ -63,7 +55,7 @@ public final class GridStyle extends AbstractControlStyle<IGridStyle> implements
   private final NonCascadingProperty<ControlState, Integer> childControlMargin = //
   NonCascadingProperty
     .forIntWithNameAndStateClassAndSetterMethodAndDefaultValue(
-      CHILD_CONTROL_MARGIN_HEADER,
+      GridStyleHeaderCatalog.CHILD_CONTROL_MARGIN_HEADER,
       ControlState.class,
       this::setChildControlMarginForState,
       DEFAULT_CHILD_CONTROL_MARGIN);

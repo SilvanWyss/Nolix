@@ -11,8 +11,6 @@ import ch.nolix.baseapi.net.websocket.IWebSocketHandShakeResponse;
  * @author Silvan Wyss
  */
 public final class WebSocketHandShakeRequest implements IWebSocketHandShakeRequest {
-  private static final String SEC_WEBSOCKET_KEY_HEADER = "Sec-WebSocket-Key";
-
   private final String secWebSocketKey;
 
   /**
@@ -22,8 +20,8 @@ public final class WebSocketHandShakeRequest implements IWebSocketHandShakeReque
    */
   private WebSocketHandShakeRequest(final ExtendedIterable<String> lines) {
     secWebSocketKey = lines
-      .getStoredFirst(l -> l.startsWith(SEC_WEBSOCKET_KEY_HEADER))
-      .substring(SEC_WEBSOCKET_KEY_HEADER.length() + 2);
+      .getStoredFirst(l -> l.startsWith(WebSocketHandShakeRequestHeaderCatalog.SEC_WEBSOCKET_KEY_HEADER))
+      .substring(WebSocketHandShakeRequestHeaderCatalog.SEC_WEBSOCKET_KEY_HEADER.length() + 2);
   }
 
   /**
@@ -40,7 +38,7 @@ public final class WebSocketHandShakeRequest implements IWebSocketHandShakeReque
    *         false otherwise
    */
   public static boolean canBe(final ExtendedIterable<String> lines) {
-    return lines.containsMatching(l -> l.contains(WebSocketHandShakeRequest.SEC_WEBSOCKET_KEY_HEADER));
+    return lines.containsMatching(l -> l.contains(WebSocketHandShakeRequestHeaderCatalog.SEC_WEBSOCKET_KEY_HEADER));
   }
 
   /**

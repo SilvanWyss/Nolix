@@ -23,11 +23,9 @@ import ch.nolix.systemapi.webgui.main.Control;
 public abstract class AbstractLinearContainer<C extends ILinearContainer<C, S>, S extends ILinearContainerStyle<S>>
 extends AbstractContainer<C, S>
 implements ILinearContainer<C, S> {
-  private static final String CHILD_CONTROL_HEADER = "ChildControl";
-
   private final MultiValueProperty<Control<?, ?>> childControls = //
   MultiValueProperty.forElementsWithNameAndAdderAndValueMapper(
-    CHILD_CONTROL_HEADER,
+    LinearContainerHeaderCatalog.CHILD_CONTROL_HEADER,
     this::addControl,
     ControlFactory::createControlFromSpecification);
 

@@ -33,14 +33,6 @@ public final class Background extends AbstractElement implements IBackground {
 
   public static final ImageApplication DEFAULT_IMAGE_APPLICATION = ImageApplication.SCALE_TO_FRAME;
 
-  private static final String COLOR_HEADER = "Color";
-
-  private static final String COLOR_GRADIENT_HEADER = "ColorGradient";
-
-  private static final String IMAGE_HEADER = "Image";
-
-  private static final String TRANSPARENCY_HEADER = "Transparency";
-
   private static final CssPropertyMapper CSS_PROPERTY_MAPPER = new CssPropertyMapper();
 
   private final IColor color;
@@ -116,15 +108,15 @@ public final class Background extends AbstractElement implements IBackground {
 
     return //
     switch (childNode.getHeader()) {
-      case COLOR_HEADER ->
+      case BackgroundHeaderCatalog.COLOR_HEADER ->
         withColor(Color.fromSpecification(childNode));
-      case COLOR_GRADIENT_HEADER ->
+      case BackgroundHeaderCatalog.COLOR_GRADIENT_HEADER ->
         withColorGradient(ColorGradient.fromSpecification(childNode));
-      case IMAGE_HEADER ->
+      case BackgroundHeaderCatalog.IMAGE_HEADER ->
         withImageAndImageApplication(
           ImmutableImage.fromSpecification(specification.getStoredChildNodeAtOneBasedIndex(1)),
           ImageApplication.fromSpecification(specification.getStoredChildNodeAtOneBasedIndex(2)));
-      case TRANSPARENCY_HEADER ->
+      case BackgroundHeaderCatalog.TRANSPARENCY_HEADER ->
         TRANSPARENT_BACKGROUND;
       default ->
         throw createExceptionForSpecificationDoesNotSpecifyBackground(specification);
@@ -193,10 +185,10 @@ public final class Background extends AbstractElement implements IBackground {
         LinkedList.withElement(getColorGradient().getSpecification());
       case IMAGE ->
         LinkedList.withElement(
-          getImage().getSpecification().withNewHeader(IMAGE_HEADER),
+          getImage().getSpecification().withNewHeader(BackgroundHeaderCatalog.IMAGE_HEADER),
           ImmutableNode.fromEnum(getImageApplication()));
       case TRANSPARENCY ->
-        LinkedList.withElement(ImmutableNode.withHeader(TRANSPARENCY_HEADER));
+        LinkedList.withElement(ImmutableNode.withHeader(BackgroundHeaderCatalog.TRANSPARENCY_HEADER));
       default ->
         throw InvalidArgumentException.forArgument(this);
     };

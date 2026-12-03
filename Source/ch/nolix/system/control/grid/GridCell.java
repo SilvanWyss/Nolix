@@ -6,7 +6,6 @@ package ch.nolix.system.control.grid;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.baseapi.generalstate.statemutation.Clearable;
 import ch.nolix.system.element.mutableelement.AbstractMutableElementWithProperties;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
@@ -18,21 +17,16 @@ import ch.nolix.systemapi.webgui.main.Control;
  * @author Silvan Wyss
  */
 public final class GridCell extends AbstractMutableElementWithProperties implements Clearable {
-  private static final String ROW_INDEX_HEADER = PascalCaseVariableNameCatalog.ROW_INDEX;
-
-  private static final String COLUMN_INDEX_HEADER = PascalCaseVariableNameCatalog.COLUMN_INDEX;
-
-  private static final String CONTROL_HEADER = "Control";
-
   private final ValueProperty<Integer> rowIndex = //
-  ValueProperty.forIntWithNameAndDefaultValueAndSetter(ROW_INDEX_HEADER, 1, this::setRowIndex);
+  ValueProperty.forIntWithNameAndDefaultValueAndSetter(GridCellHeaderCatalog.ROW_INDEX_HEADER, 1, this::setRowIndex);
 
   private final ValueProperty<Integer> columnIndex = //
-  ValueProperty.forIntWithNameAndDefaultValueAndSetter(COLUMN_INDEX_HEADER, 1, this::setColumnIndex);
+  ValueProperty.forIntWithNameAndDefaultValueAndSetter(GridCellHeaderCatalog.COLUMN_INDEX_HEADER, 1,
+    this::setColumnIndex);
 
   private final OptionalValueProperty<Control<?, ?>> control = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    CONTROL_HEADER,
+    GridCellHeaderCatalog.CONTROL_HEADER,
     this::setControl,
     ControlFactory::createControlFromSpecification,
     Control::getSpecification);

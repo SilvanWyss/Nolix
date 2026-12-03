@@ -8,7 +8,6 @@ import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.IArrayList;
-import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.system.objectschema.modelexaminer.ColumnExaminer;
 import ch.nolix.system.objectschema.modelvalidator.ColumnValidator;
@@ -25,8 +24,6 @@ import ch.nolix.systemapi.objectschema.model.ITable;
  * @author Silvan Wyss
  */
 public final class Column extends AbstractSchemaObject implements IColumn {
-  private static final String INITIAL_HEADER = StringCatalog.PASCAL_CASE_DEFAULT;
-
   private static final ColumnValidator COLUMN_VALIDATOR = new ColumnValidator();
 
   private static final ColumnExaminer COLUMN_EXAMINER = new ColumnExaminer();
@@ -37,7 +34,7 @@ public final class Column extends AbstractSchemaObject implements IColumn {
 
   private Table parentTable;
 
-  private String name = INITIAL_HEADER;
+  private String name = ColumnHeaderCatalog.INITIAL_HEADER;
 
   private FieldType fieldType = FieldType.VALUE_FIELD;
 

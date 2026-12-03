@@ -12,7 +12,6 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 import ch.nolix.system.webgui.main.AbstractControl;
@@ -30,11 +29,9 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
 public final class ValidationLabel
 extends AbstractControl<IValidationLabel, IValidationLabelStyle>
 implements IValidationLabel {
-  private static final String ERROR_HEADER = PascalCaseVariableNameCatalog.ERROR;
-
   private final OptionalValueProperty<Throwable> memberError = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    ERROR_HEADER,
+    ValidationLabelHeaderCatalog.ERROR_HEADER,
     this::showError,
     s -> GeneralException.withErrorMessage(s.getHeader()),
     e -> ImmutableNode.withHeader(e.getMessage()));

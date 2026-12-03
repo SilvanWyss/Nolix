@@ -14,7 +14,6 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentBelongsToP
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotBelongToParentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.baseapi.web.cssmodel.ICssRule;
 import ch.nolix.baseapi.web.htmlmodel.IHtmlElement;
 import ch.nolix.system.element.extensionproperty.ExtensionProperty;
@@ -48,24 +47,12 @@ implements Control<C, S> {
 
   public static final CursorIcon DEFAULT_CURSOR_ICON = CursorIcon.ARROW;
 
-  private static final String PRESENCE_HEADER = "Presence";
-
-  private static final String MIN_WIDTH_HEADER = "MinWidth";
-
-  private static final String MIN_HEIGHT_HEADER = "MinHeight";
-
-  private static final String MAX_WIDTH_HEADER = "MaxWidth";
-
-  private static final String MAX_HEIGHT_HEADER = "MaxHeight";
-
-  private static final String CURSOR_ICON_HEADER = PascalCaseVariableNameCatalog.CURSOR_ICON;
-
   // An id works correctly for CSS only when it begins with a letter.
   private final String memberInternalId = "i" + IdCreator.createIdOf10HexadecimalCharacters();
 
   private final ValueProperty<Presence> presence = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    PRESENCE_HEADER,
+    ControlHeaderCatalog.PRESENCE_HEADER,
     DEFAULT_PRESENCE,
     this::setPresence,
     Presence::fromSpecification,
@@ -73,31 +60,31 @@ implements Control<C, S> {
 
   private final OptionalValueProperty<AbsoluteOrRelativeInt> minWidth = //
   OptionalValueProperty.forElementWithNameAndSetterAndValueMapper(
-    MIN_WIDTH_HEADER,
+    ControlHeaderCatalog.MIN_WIDTH_HEADER,
     this::setMinWidth,
     AbsoluteOrRelativeInt::fromSpecification);
 
   private final OptionalValueProperty<AbsoluteOrRelativeInt> minHeight = //
   OptionalValueProperty.forElementWithNameAndSetterAndValueMapper(
-    MIN_HEIGHT_HEADER,
+    ControlHeaderCatalog.MIN_HEIGHT_HEADER,
     this::setMinHeight,
     AbsoluteOrRelativeInt::fromSpecification);
 
   private final OptionalValueProperty<AbsoluteOrRelativeInt> maxWidth = //
   OptionalValueProperty.forElementWithNameAndSetterAndValueMapper(
-    MAX_WIDTH_HEADER,
+    ControlHeaderCatalog.MAX_WIDTH_HEADER,
     this::setMaxWidth,
     AbsoluteOrRelativeInt::fromSpecification);
 
   private final OptionalValueProperty<AbsoluteOrRelativeInt> maxHeight = //
   OptionalValueProperty.forElementWithNameAndSetterAndValueMapper(
-    MAX_HEIGHT_HEADER,
+    ControlHeaderCatalog.MAX_HEIGHT_HEADER,
     this::setMaxHeight,
     AbsoluteOrRelativeInt::fromSpecification);
 
   private final ValueProperty<CursorIcon> cursorIcon = //
   ValueProperty.withNameAndDefaultValueAndSetterAndValueMapperAndSpecificationMapper(
-    CURSOR_ICON_HEADER,
+    ControlHeaderCatalog.CURSOR_ICON_HEADER,
     DEFAULT_CURSOR_ICON,
     this::setCursorIcon,
     CursorIcon::fromSpecification,

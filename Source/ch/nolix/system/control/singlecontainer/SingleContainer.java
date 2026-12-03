@@ -22,15 +22,13 @@ import ch.nolix.systemapi.webgui.main.Control;
 public final class SingleContainer
 extends AbstractContainer<ISingleContainer, ISingleContainerStyle>
 implements ISingleContainer {
-  private static final String CONTROL_HEADER = "Control";
-
   private static final SingleContainerHtmlBuilder HTML_BUILDER = new SingleContainerHtmlBuilder();
 
   private static final SingleContainerCssBuilder CSS_BUILDER = new SingleContainerCssBuilder();
 
   private final OptionalValueProperty<Control<?, ?>> memberControl = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    CONTROL_HEADER,
+    SingleContainerHeaderCatalog.CONTROL_HEADER,
     this::setControl,
     ControlFactory::createControlFromSpecification,
     Control::getSpecification);

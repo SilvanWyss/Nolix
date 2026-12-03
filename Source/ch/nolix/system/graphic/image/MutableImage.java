@@ -37,8 +37,6 @@ import ch.nolix.systemapi.graphic.image.Image;
  */
 public final class MutableImage // NOSONAR: A MutableImage is a principal object thus it has many methods.
 extends AbstractMutableElementWithProperties implements IMutableImage<MutableImage> {
-  private static final String PIXEL_ARRAY_HEADER = "PixelArray";
-
   private static final String JPG_STRING = "JPGString";
 
   private final IMatrix<IColor> pixels;
@@ -46,7 +44,7 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
   @SuppressWarnings("unused")
   private final ValueProxyProperty pixelsExtractor = //
   ValueProxyProperty.withNameAndValueSpecificationConsumerAndValueSpecificationSupplier(
-    PIXEL_ARRAY_HEADER,
+    MutableImageHeaderCatalog.PIXEL_ARRAY_HEADER,
     this::setPixelArray,
     this::getPixelArraySpecification);
 
@@ -139,7 +137,8 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
       return fromBytes(Base64.getDecoder().decode(jpgString.substring(jpgString.indexOf(',') + 1)));
     }
 
-    final var pixelArraySpecification = specification.getStoredFirstChildNodeWithHeader(PIXEL_ARRAY_HEADER);
+    final var pixelArraySpecification = specification
+      .getStoredFirstChildNodeWithHeader(MutableImageHeaderCatalog.PIXEL_ARRAY_HEADER);
 
     final var width = //
     pixelArraySpecification
@@ -621,7 +620,7 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
   private ImmutableNode generatePixelArraySpecification() {
     return //
     ImmutableNode.withHeaderAndChildNodes(
-      PIXEL_ARRAY_HEADER,
+      MutableImageHeaderCatalog.PIXEL_ARRAY_HEADER,
       ImmutableNode.withHeaderAndChildNode(PascalCaseVariableNameCatalog.WIDTH, getWidth()),
       ImmutableNode.withHeaderAndChildNode(PascalCaseVariableNameCatalog.HEIGHT, getHeight()),
       ImmutableNode.withHeaderAndChildNodes(

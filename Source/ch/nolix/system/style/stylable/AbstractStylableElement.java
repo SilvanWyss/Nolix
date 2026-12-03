@@ -6,7 +6,6 @@ package ch.nolix.system.style.stylable;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.mutableelement.AbstractMutableElementWithProperties;
 import ch.nolix.system.element.valueproperty.MultiValueProperty;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
@@ -19,15 +18,11 @@ import ch.nolix.systemapi.style.stylable.StylableElement;
 public abstract class AbstractStylableElement<E extends StylableElement<E>>
 extends AbstractMutableElementWithProperties
 implements StylableElement<E> {
-  private static final String ID_HEADER = PascalCaseVariableNameCatalog.ID;
-
-  private static final String TOKEN_HEADER = PascalCaseVariableNameCatalog.TOKEN;
-
   private final OptionalValueProperty<String> id = //
-  OptionalValueProperty.forStringWithNameAndSetter(ID_HEADER, this::setId);
+  OptionalValueProperty.forStringWithNameAndSetter(StylableElementHeaderCatalog.ID_HEADER, this::setId);
 
   private final MultiValueProperty<String> tokens = //
-  MultiValueProperty.forStringsWithNameAndAdder(TOKEN_HEADER, this::addToken);
+  MultiValueProperty.forStringsWithNameAndAdder(StylableElementHeaderCatalog.TOKEN_HEADER, this::addToken);
 
   /**
    * {@inheritDoc}

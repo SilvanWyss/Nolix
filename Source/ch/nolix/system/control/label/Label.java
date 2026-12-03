@@ -13,7 +13,6 @@ import ch.nolix.baseapi.datastructure.list.ILinkedList;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PascalCaseVariableNameCatalog;
 import ch.nolix.system.element.valueproperty.OptionalValueProperty;
 import ch.nolix.system.element.valueproperty.ValueProperty;
 import ch.nolix.system.webgui.main.AbstractControl;
@@ -32,23 +31,19 @@ import ch.nolix.systemapi.webgui.main.Control;
 public final class Label extends AbstractControl<ILabel, ILabelStyle> implements ILabel {
   public static final String DEFAULT_TEXT = StringCatalog.MINUS;
 
-  private static final String ROLE_HEADER = PascalCaseVariableNameCatalog.ROLE;
-
-  private static final String TEXT_HEADER = PascalCaseVariableNameCatalog.TEXT;
-
   private static final LabelHtmlBuilder HTML_BUILDER = new LabelHtmlBuilder();
 
   private static final LabelCssBuilder CSS_BUILDER = new LabelCssBuilder();
 
   private final OptionalValueProperty<LabelRole> memberRole = //
   OptionalValueProperty.withNameAndSetterAndValueMapperAndSpecificationMapper(
-    ROLE_HEADER,
+    LabelHeaderCatalog.ROLE_HEADER,
     this::setRole,
     LabelRole::fromSpecification,
     ImmutableNode::fromEnum);
 
   private final ValueProperty<String> text = //
-  ValueProperty.forStringWithNameAndDefaultValueAndSetter(TEXT_HEADER, DEFAULT_TEXT, this::setText);
+  ValueProperty.forStringWithNameAndDefaultValueAndSetter(LabelHeaderCatalog.TEXT_HEADER, DEFAULT_TEXT, this::setText);
 
   /**
    * Creates a new {@link Label}.
