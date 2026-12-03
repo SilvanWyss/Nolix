@@ -17,10 +17,18 @@ import ch.nolix.systemapi.gui.main.IFrontEndWriter;
  *            {@link AbstractWebClientSession}.
  */
 public abstract class AbstractWebClientSession<C extends AbstractWebClient<C, S>, S> extends AbstractSession<C, S> {
+  /**
+   * @return a new frontend reader for the parent client of the current
+   *         {@link AbstractWebClientSession}
+   */
   protected final IFrontEndReader createFrontendReader() {
     return FrontendReader.forBackendWebClient(getStoredParentClient());
   }
 
+  /**
+   * @return a new frontend writer for the parent client of the current
+   *         {@link AbstractWebClientSession}
+   */
   protected final IFrontEndWriter createFrontendWriter() {
     return FrontendWriter.forBackendWebClient(getStoredParentClient());
   }

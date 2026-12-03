@@ -25,6 +25,10 @@ final class StateExtractor<S extends Enum<S>> {
     return createStatesFromStateClass((Class<S>) state.getClass());
   }
 
+  /**
+   * @param stateEnumValues
+   * @return new states from the given stateEnumValues
+   */
   private ExtendedIterable<State<S>> createStatesFromStateEnumValues(final S[] stateEnumValues) {
     final ILinkedList<State<S>> states = LinkedList.createEmpty();
 

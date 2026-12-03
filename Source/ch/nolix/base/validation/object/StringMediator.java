@@ -9,6 +9,13 @@ package ch.nolix.base.validation.object;
  * @author Silvan Wyss
  */
 public final class StringMediator extends AbstractStringMediator {
+  /**
+   * Creates a new {@link StringMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   private StringMediator(final String argument, final String argumentName) {
     super(argument, argumentName);
   }

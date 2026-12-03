@@ -24,6 +24,12 @@ public enum FieldType {
 
   private final Cardinality cardinality;
 
+  /**
+   * Creates a new {@link FieldType} with the given baseType and cardinality.
+   * 
+   * @param baseType
+   * @param cardinality
+   */
   FieldType(final BaseFieldType baseType, final Cardinality cardinality) {
     this.baseType = baseType;
     this.cardinality = cardinality;

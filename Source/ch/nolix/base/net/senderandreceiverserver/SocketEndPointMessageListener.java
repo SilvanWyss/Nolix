@@ -15,6 +15,12 @@ public final class SocketEndPointMessageListener extends AbstractWorker {
 
   private final SocketEndPoint parentSocketEndPoint;
 
+  /**
+   * Creates a new {@link SocketEndPointMessageListener} with the given
+   * parentSocketEndPoint.
+   * 
+   * @param parentSocketEndPoint
+   */
   private SocketEndPointMessageListener(final SocketEndPoint parentSocketEndPoint) {
     Validator.assertThat(parentSocketEndPoint).thatIsNamed("parent SocketEndPoint").isNotNull();
 

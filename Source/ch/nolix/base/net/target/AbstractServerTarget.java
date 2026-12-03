@@ -19,6 +19,14 @@ public abstract class AbstractServerTarget implements IServerTarget {
 
   private final SecurityMode securityModeForConnections;
 
+  /**
+   * Creates a new {@link AbstractServerTarget} with the given host, port and
+   * securityModeForConnections.
+   * 
+   * @param host
+   * @param port
+   * @param securityModeForConnections
+   */
   protected AbstractServerTarget(
     final String host,
     final int port,
@@ -73,6 +81,10 @@ public abstract class AbstractServerTarget implements IServerTarget {
     };
   }
 
+  /**
+   * @return an HTTPS URL representation of the current
+   *         {@link AbstractServerTarget}
+   */
   private String toHttpsUrl() {
     if (getPort() == PortCatalog.HTTPS) {
       return "https://" + getHost();
@@ -81,6 +93,10 @@ public abstract class AbstractServerTarget implements IServerTarget {
     return "https://" + getHost() + ":" + getPort();
   }
 
+  /**
+   * @return an HTTP URL representation of the current
+   *         {@link AbstractServerTarget}
+   */
   private String toHttpUrl() {
     if (getPort() == PortCatalog.HTTP) {
       return "http://" + getHost();

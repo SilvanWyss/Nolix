@@ -298,6 +298,12 @@ public final class DeepSelectingStyle extends AbstractSelectingStyle {
       allSubStyles);
   }
 
+  /**
+   * Applies the current {@link DeepSelectingStyle} to the child elements of the
+   * given element.
+   * 
+   * @param element
+   */
   private void styleChildElementsOfElement(final StylableElement<?> element) {
     final var childElements = element.getStoredChildStylableElements();
 

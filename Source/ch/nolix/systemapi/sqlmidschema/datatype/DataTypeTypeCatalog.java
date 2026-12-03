@@ -13,6 +13,10 @@ public final class DataTypeTypeCatalog {
 
   public static final DataTypeDto TEXT = new DataTypeDto("NVARCHAR", "MAX");
 
+  /**
+   * Prevents that an instance of the {@link DataTypeTypeCatalog} can be
+   * created.
+   */
   private DataTypeTypeCatalog() {
   }
 }

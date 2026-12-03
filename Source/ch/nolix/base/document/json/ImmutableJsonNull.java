@@ -16,6 +16,9 @@ public final class ImmutableJsonNull // NOSONAR: ImmutableJsonNull is a singleto
 implements JsonNull {
   public static final ImmutableJsonNull INSTANCE = new ImmutableJsonNull();
 
+  /**
+   * Creates a new {@link ImmutableJsonNull}.
+   */
   private ImmutableJsonNull() {
   }
 

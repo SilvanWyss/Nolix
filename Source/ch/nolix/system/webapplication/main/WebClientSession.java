@@ -66,6 +66,9 @@ extends AbstractWebClientSession<WebClient<S>, S> {
     getStoredParentClient().updateControlsOnCounterpart(controls, updateConstellationOrStyle);
   }
 
+  /**
+   * Initializes the current {@link WebClientSession}.
+   */
   protected abstract void initialize();
 
   /**

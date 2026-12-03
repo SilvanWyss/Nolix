@@ -12,6 +12,10 @@ import ch.nolix.systemapi.gui.guiproperty.HorizontalContentAlignment;
  * @author Silvan Wyss
  */
 public final class VerticalStackCssBuilderHelper {
+  /**
+   * Prevents that an instance of the {@link VerticalStackCssBuilderHelper} can
+   * be created.
+   */
   private VerticalStackCssBuilderHelper() {
   }
 
@@ -26,6 +30,10 @@ public final class VerticalStackCssBuilderHelper {
     return createCssPropertyForContentAlignment(contentAlignment);
   }
 
+  /**
+   * @param contentAlignment
+   * @return a new CSS property for the given contentAlignment
+   */
   private static CssProperty createCssPropertyForContentAlignment(final HorizontalContentAlignment contentAlignment) {
     return //
     switch (contentAlignment) {

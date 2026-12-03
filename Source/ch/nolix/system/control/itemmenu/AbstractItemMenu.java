@@ -385,6 +385,10 @@ extends AbstractControl<M, S> implements IItemMenu<M, S> {
     }
   }
 
+  /**
+   * @return true if the current {@link AbstractItemMenu} has a select action,
+   *         false otherwise
+   */
   private boolean hasSelectAction() {
     return memberSelectAction != null;
   }

@@ -19,6 +19,11 @@ public final class ControlParent implements IControlParent {
 
   private final Control<?, ?> control;
 
+  /**
+   * Creates a new {@link ControlParent} with the given control.
+   * 
+   * @param control
+   */
   private ControlParent(final Control<?, ?> control) {
     Validator.assertThat(control).thatIsNamed(Control.class).isNotNull();
 
@@ -26,6 +31,11 @@ public final class ControlParent implements IControlParent {
     this.control = control;
   }
 
+  /**
+   * Creates a new {@link ControlParent} with the given layer.
+   * 
+   * @param layer
+   */
   private ControlParent(final ILayer layer) {
     Validator.assertThat(layer).thatIsNamed(ILayer.class).isNotNull();
 
@@ -151,18 +161,30 @@ public final class ControlParent implements IControlParent {
     return layer != null;
   }
 
+  /**
+   * @throws RuntimeException if the current {@link ControlParent} does not
+   *                          belong to a control
+   */
   private void assertBelongsToControl() {
     if (!belongsToControl()) {
       throw ArgumentDoesNotBelongToParentException.forArgumentAndParentType(this, Control.class);
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link ControlParent} is not a
+   *                          control
+   */
   private void assertIsControl() {
     if (!isControl()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not a Control");
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link ControlParent} is not a
+   *                          layer
+   */
   private void assertIsLayer() {
     if (!isLayer()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not a Control");

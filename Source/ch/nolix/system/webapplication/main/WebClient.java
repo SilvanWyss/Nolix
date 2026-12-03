@@ -28,6 +28,9 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
   private final WebClientRefreshQueue refreshQueue = //
   WebClientRefreshQueue.forCounterpartRunnerAndOpenStateRequestable(this::runOnCounterpart, this::isOpen);
 
+  /**
+   * {@inheritDoc}
+   */
   @Override
   protected Node<?> provideData(final ChainedNode request) {
     throw InvalidArgumentException.forArgumentAndArgumentName(request, LowerCaseVariableNameCatalog.REQUEST);
@@ -47,28 +50,64 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
     }
   }
 
+  /**
+   * Runs the given updateCommands on the counterpart of the current
+   * {@link WebClient}.
+   * 
+   * @param updateCommands
+   */
   void runOnCounterpart(final ExtendedIterable<? extends ChainedNode> updateCommands) {
     super.runOnCounterpart(updateCommands);
   }
 
+  /**
+   * Updates the given control on the counterpart of the current
+   * {@link WebClient}.
+   * 
+   * @param control
+   * @param updateConstellationOrStyle
+   */
   void updateControlOnCounterpart(final Control<?, ?> control, final boolean updateConstellationOrStyle) {
     refreshQueue.updateControlOnCounterpart(control, updateConstellationOrStyle);
   }
 
+  /**
+   * Updates the given controls on the counterpart of the current
+   * {@link WebClient}.
+   * 
+   * @param controls
+   * @param updateConstellationOrStyle
+   */
   void updateControlsOnCounterpart(
     final ExtendedIterable<Control<?, ?>> controls,
     final boolean updateConstellationOrStyle) {
     refreshQueue.updateControlsOnCounterpart(controls, updateConstellationOrStyle);
   }
 
+  /**
+   * Updates the counterpart of the current {@link WebClient} from the given
+   * webGui.
+   * 
+   * @param webGui
+   * @param updateConstellationOrStyle
+   */
   void updateCounterpartFromWebGui(final IWebGui<?> webGui, final boolean updateConstellationOrStyle) {
     refreshQueue.updateWebGuiOfCounterpart(webGui, updateConstellationOrStyle);
   }
 
+  /**
+   * Refreshes the GUI of the counterpart of the current {@link WebClient}.
+   */
   private void refreshCounterpartGui() {
     ((WebClientSession<S>) getStoredCurrentSession()).refresh();
   }
 
+  /**
+   * Runs the given command on the given control.
+   * 
+   * @param control
+   * @param command
+   */
   private void runCommandOnControl(final Control<?, ?> control, final ChainedNode command) {
     switch (command.getHeader()) { // NOSONAR: A switch-statement allows to add probable additional cases.
       case ControlCommandProtocol.RUN_HTML_EVENT:
@@ -91,6 +130,11 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
     }
   }
 
+  /**
+   * Runs the given guiCommand on the control the given guiCommand addresses.
+   * 
+   * @param guiCommand
+   */
   private void runControlCommand(final ChainedNode guiCommand) {
     final var command = guiCommand.getNextNode();
     final var internalControlId = guiCommand.getSingleChildNodeHeader();
@@ -105,6 +149,11 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
     }
   }
 
+  /**
+   * Runs the given guiCommand on the GUI of the current {@link WebClient}.
+   * 
+   * @param guiCommand
+   */
   private void runGuiCommand(final ChainedNode guiCommand) {
     switch (guiCommand.getHeader()) {
       case ObjectProtocol.CONTROL_BY_INTERNAL_ID:
@@ -118,6 +167,13 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
     }
   }
 
+  /**
+   * Runs the HTML event of the given htmlEventCommand on the given
+   * triggeredControl.
+   * 
+   * @param triggeredControl
+   * @param htmlEventCommand
+   */
   private void runHtmlEventCommand(final Control<?, ?> triggeredControl, final ChainedNode htmlEventCommand) {
     final var htmlEvent = htmlEventCommand.getSingleChildNodeHeader();
 
@@ -129,6 +185,12 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
       this::updateCounterpartWhenOpen);
   }
 
+  /**
+   * Sets the user inputs of the given guiCommand to the controls of the GUI of
+   * the current {@link WebClient}.
+   * 
+   * @param guiCommand
+   */
   private void runSetUserInputsCommand(final ChainedNode guiCommand) {
     final var webClientSession = (WebClientSession<S>) getStoredCurrentSession();
     final var gui = webClientSession.getStoredGui();
@@ -146,6 +208,13 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
     }
   }
 
+  /**
+   * Updates the counterpart of the current {@link WebClient} according to the
+   * refresh trigger of the given component for the case that the current
+   * {@link WebClient} is open.
+   * 
+   * @param component
+   */
   private void updateCounterpartWhenOpen(final IComponent component) {
     final var refreshBehavior = component.getRefreshTrigger();
 
@@ -163,6 +232,12 @@ public final class WebClient<S> extends AbstractWebClient<WebClient<S>, S> {
     }
   }
 
+  /**
+   * Updates the counterpart of the current {@link WebClient} for the given
+   * control for the case that the current {@link WebClient} is open.
+   * 
+   * @param control
+   */
   private void updateCounterpartWhenOpen(final Control<?, ?> control) {
     final var component = ControlHelper.getOptionalStoredParentComponentOfControl(control);
 

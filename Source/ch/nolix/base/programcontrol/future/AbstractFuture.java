@@ -46,6 +46,10 @@ public abstract class AbstractFuture implements IFuture {
     handleProbableError();
   }
 
+  /**
+   * @throws RuntimeException that describes the error the current
+   *                          {@link AbstractFuture} has caught
+   */
   private void handleError() {
     if (getError().getMessage() == null || getError().getMessage().isBlank()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(
@@ -58,6 +62,10 @@ public abstract class AbstractFuture implements IFuture {
       "has caught the error '" + getError().getClass().getName() + ": " + getError().getMessage() + "'");
   }
 
+  /**
+   * @throws RuntimeException if the current {@link AbstractFuture} has caught
+   *                          an error
+   */
   private void handleProbableError() {
     if (caughtError()) {
       handleError();

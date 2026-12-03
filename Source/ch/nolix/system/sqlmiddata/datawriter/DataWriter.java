@@ -33,6 +33,14 @@ public final class DataWriter implements IDataWriter {
 
   private final ExecutiveDataWriter executiveDataWriter;
 
+  /**
+   * Creates a new {@link DataWriter} with the given databaseName, databaseView
+   * and sqlConnection.
+   * 
+   * @param databaseName
+   * @param databaseView
+   * @param sqlConnection
+   */
   private DataWriter(
     final String databaseName,
     final DatabaseInfoDto databaseView,
@@ -257,6 +265,12 @@ public final class DataWriter implements IDataWriter {
     executiveDataWriter.updateEntityOnTable(tableName, entityUpdate);
   }
 
+  /**
+   * @param tableName
+   * @param columnName
+   * @return the column view of the column with the given columnName of the
+   *         table with the given tableName
+   */
   private ColumnInfoDto getColumnViewByTableNameAndColumnName(final String tableName, final String columnName) {
     return DATABASE_VIEW_SEARCHER.getColumnViewByTableNameAndColumnName(databaseView, tableName, columnName);
   }

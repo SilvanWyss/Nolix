@@ -88,6 +88,10 @@ public enum CharacterType {
     };
   }
 
+  /**
+   * @param nonLetterCharacter
+   * @return the {@link CharacterType} of the given nonLetterCharacter
+   */
   private static CharacterType ofNonLetterCharacter(final char nonLetterCharacter) {
     return //
     switch (nonLetterCharacter) {

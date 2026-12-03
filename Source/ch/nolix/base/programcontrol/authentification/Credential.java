@@ -15,6 +15,12 @@ public final class Credential implements ICredential {
 
   private final String password;
 
+  /**
+   * Creates a new {@link Credential} with the given loginName and password.
+   * 
+   * @param loginName
+   * @param password
+   */
   private Credential(final String loginName, final String password) {
     Validator.assertThat(loginName).thatIsNamed(LowerCaseVariableNameCatalog.LOGIN_NAME).isNotBlank();
     Validator.assertThat(password).thatIsNamed(LowerCaseVariableNameCatalog.PASSWORD).isNotBlank();

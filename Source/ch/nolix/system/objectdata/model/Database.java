@@ -30,6 +30,13 @@ public final class Database implements IDatabase {
 
   private final ICloseController closeController = CloseController.forElement(this);
 
+  /**
+   * Creates a new {@link Database} with the given entityTypeSet and
+   * midDataAdapterAndSchemaReader.
+   * 
+   * @param entityTypeSet
+   * @param midDataAdapterAndSchemaReader
+   */
   private Database(
     final IEntityTypeSet entityTypeSet,
     final DataAdapterAndSchemaReader midDataAdapterAndSchemaReader) {
@@ -217,6 +224,10 @@ public final class Database implements IDatabase {
     midDataAdapterAndSchemaReader.close();
   }
 
+  /**
+   * @return the {@link DataAdapterAndSchemaReader} of the current
+   *         {@link Database}
+   */
   DataAdapterAndSchemaReader getStoredMidDataAdapterAndSchemaReader() {
     return midDataAdapterAndSchemaReader;
   }

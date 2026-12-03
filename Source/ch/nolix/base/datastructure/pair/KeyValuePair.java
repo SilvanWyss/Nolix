@@ -19,6 +19,12 @@ public final class KeyValuePair<K, V> implements IKeyValuePair<K, V> {
   private final V value;
 
   // For a better performance, this implementation does not use all available comfort methods.
+  /**
+   * Creates a new {@link KeyValuePair} with the given key and value.
+   * 
+   * @param key
+   * @param value
+   */
   private KeyValuePair(final K key, final V value) {
     if (key == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.KEY);

@@ -12,6 +12,9 @@ import ch.nolix.systemapi.midschema.structure.TableIdentification;
 public final class TableEditor {
   private static final ColumnDtoMapper COLUMN_DTO_MAPPER = new ColumnDtoMapper();
 
+  /**
+   * Prevents that an instance of the {@link TableEditor} can be created.
+   */
   private TableEditor() {
   }
 

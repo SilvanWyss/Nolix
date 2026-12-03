@@ -16,6 +16,9 @@ extends AbstractLinearContainer<FloatContainer, FloatContainerStyle> {
 
   private static final FloatContainerCssBuilder CSS_BUILDER = new FloatContainerCssBuilder();
 
+  /**
+   * {@inheritDoc}
+   */
   @Override
   protected FloatContainerStyle createStyle() {
     return new FloatContainerStyle();

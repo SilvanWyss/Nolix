@@ -17,6 +17,13 @@ public final class ByteArrayWithStartIndexMediator implements IByteArrayWithStar
 
   private int index;
 
+  /**
+   * Creates a new {@link ByteArrayWithStartIndexMediator} with the given
+   * byteArray and startIndex.
+   * 
+   * @param byteArray
+   * @param startIndex
+   */
   private ByteArrayWithStartIndexMediator(final byte[] byteArray, final int startIndex) {
     if (byteArray == null) {
       throw ArgumentIsNullException.forArgumentName("byte array");

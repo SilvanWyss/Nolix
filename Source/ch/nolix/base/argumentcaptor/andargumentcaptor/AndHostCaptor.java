@@ -14,9 +14,17 @@ import ch.nolix.baseapi.net.netcatalog.IpV4Catalog;
  * @param <S> the type of the successor of a {@link AndHostCaptor}
  */
 public class AndHostCaptor<S> extends AbstractArgumentCaptor<String, S> implements IAndHostCaptor<S> {
+  /**
+   * Creates a new {@link AndHostCaptor}.
+   */
   public AndHostCaptor() {
   }
 
+  /**
+   * Creates a new {@link AndHostCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public AndHostCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

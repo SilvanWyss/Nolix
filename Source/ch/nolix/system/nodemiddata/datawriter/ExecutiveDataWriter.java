@@ -26,6 +26,11 @@ public final class ExecutiveDataWriter implements IExecutiveDataWriter {
 
   private int saveCount;
 
+  /**
+   * Creates a new {@link ExecutiveDataWriter} with the given nodeDatabase.
+   * 
+   * @param nodeDatabase
+   */
   private ExecutiveDataWriter(final IMutableNode<?> nodeDatabase) {
     Validator.assertThat(nodeDatabase).thatIsNamed("node database").isNotNull();
 

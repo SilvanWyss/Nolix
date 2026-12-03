@@ -19,6 +19,10 @@ import ch.nolix.systemapi.graphic.color.IColor;
 public final class X11ColorCatalogExtractor {
   private static final String STRING_CONSTANT_POSTFIX = "_STRING";
 
+  /**
+   * Prevents that an instance of the {@link X11ColorCatalogExtractor} can be
+   * created.
+   */
   private X11ColorCatalogExtractor() {
   }
 
@@ -44,16 +48,28 @@ public final class X11ColorCatalogExtractor {
     return x11Colors;
   }
 
+  /**
+   * @param field
+   * @return true if the given field declares a color, false otherwise
+   */
   private static boolean declaresColor(final Field field) {
     return //
     ReflectionTool.isStatic(field)
     && ReflectionTool.canStoreValueOfTypeOrSuperType(field, Color.class);
   }
 
+  /**
+   * @param field
+   * @return true if the given field declares a color name, false otherwise
+   */
   private static boolean declaresColorName(final Field field) {
     return ReflectionTool.isStatic(field) && field.getName().endsWith(STRING_CONSTANT_POSTFIX);
   }
 
+  /**
+   * @param paramClass
+   * @return the fields of the given paramClass that declare a color
+   */
   private static ILinkedList<Field> getColorFields(final Class<?> paramClass) {
     final ILinkedList<Field> colorFields = LinkedList.createEmpty();
 
@@ -66,6 +82,10 @@ public final class X11ColorCatalogExtractor {
     return colorFields;
   }
 
+  /**
+   * @param paramClass
+   * @return the fields of the given paramClass that declare a color name
+   */
   private static ILinkedList<Field> getColorNameConstantFields(final Class<?> paramClass) {
     final ILinkedList<Field> colorNameConstantFields = LinkedList.createEmpty();
 

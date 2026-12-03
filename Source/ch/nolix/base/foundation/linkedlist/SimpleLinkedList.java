@@ -18,6 +18,9 @@ public final class SimpleLinkedList<E> implements ISimpleLinkedList<E> {
 
   private SimpleLinkedListNode<E> endNode;
 
+  /**
+   * Creates a new {@link SimpleLinkedList}.
+   */
   private SimpleLinkedList() {
   }
 
@@ -174,6 +177,9 @@ public final class SimpleLinkedList<E> implements ISimpleLinkedList<E> {
     elementCount--;
   }
 
+  /**
+   * @throws RuntimeException if the current {@link SimpleLinkedList} is empty
+   */
   private void assertIsNotEmpty() {
     if (isEmpty()) {
       throw new IllegalStateException("The current List is empty.");

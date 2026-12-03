@@ -51,6 +51,10 @@ public final class MultiReferenceEntryTableSqlSchemaDtoCatalog {
       REFERENCED_ENTITY_COLUMN_SQL_DTO,
       REFERENCED_ENTITY_TABLE_COLUMN_SQL_DTO));
 
+  /**
+   * Prevents that an instance of the
+   * {@link MultiReferenceEntryTableSqlSchemaDtoCatalog} can be created.
+   */
   private MultiReferenceEntryTableSqlSchemaDtoCatalog() {
   }
 }

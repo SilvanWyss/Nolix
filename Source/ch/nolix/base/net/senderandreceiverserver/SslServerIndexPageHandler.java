@@ -84,6 +84,14 @@ public final class SslServerIndexPageHandler extends SimpleChannelInboundHandler
     sendHttpResponse(ctx, req, res);
   }
 
+  /**
+   * Sends the given HTTP response res for the given HTTP request req using the
+   * given ctx.
+   * 
+   * @param ctx
+   * @param req
+   * @param res
+   */
   private static void sendHttpResponse(
     final ChannelHandlerContext ctx,
     final FullHttpRequest req,

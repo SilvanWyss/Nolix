@@ -47,6 +47,10 @@ public final class DataWriterActionProvider {
 
   private static final ContentFieldNodeMapper CONTENT_FIELD_NODE_MAPPER = new ContentFieldNodeMapper();
 
+  /**
+   * Prevents that an instance of the {@link DataWriterActionProvider} can be
+   * created.
+   */
   private DataWriterActionProvider() {
   }
 
@@ -381,12 +385,27 @@ public final class DataWriterActionProvider {
     updateContentFieldsOfEntityNode(entityNode, entityUpdate, tableView);
   }
 
+  /**
+   * Deletes the index of the entity with the given entityId from the given
+   * nodeDatabase.
+   * 
+   * @param nodeDatabase
+   * @param entityId
+   */
   private static void deleteEntityIndex(final IMutableNode<?> nodeDatabase, final String entityId) {
     final var entityIndexesNode = DATABASE_NODE_SEARCHER.getStoredEntityIndexesNodeFromNodeDatabase(nodeDatabase);
 
     entityIndexesNode.removeFirstChildNodeThat(ehn -> ehn.getStoredChildNodeAtOneBasedIndex(2).hasHeader(entityId));
   }
 
+  /**
+   * Updates the content fields of the given entityNode according to the given
+   * entityUpdate.
+   * 
+   * @param entityNode
+   * @param entityUpdate
+   * @param tableView
+   */
   private static void updateContentFieldsOfEntityNode(
     final IMutableNode<?> entityNode,
     final EntityUpdateDto entityUpdate,

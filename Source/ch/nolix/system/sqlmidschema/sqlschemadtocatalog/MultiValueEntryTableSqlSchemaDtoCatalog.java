@@ -35,6 +35,10 @@ public final class MultiValueEntryTableSqlSchemaDtoCatalog {
       ENTITY_COLUMN_SQL_DTO,
       VALUE_COLUMN_SQL_DTO));
 
+  /**
+   * Prevents that an instance of the
+   * {@link MultiValueEntryTableSqlSchemaDtoCatalog} can be created.
+   */
   private MultiValueEntryTableSqlSchemaDtoCatalog() {
   }
 }

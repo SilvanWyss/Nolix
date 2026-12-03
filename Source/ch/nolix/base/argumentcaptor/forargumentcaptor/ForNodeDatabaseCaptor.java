@@ -16,9 +16,18 @@ import ch.nolix.baseapi.document.node.IMutableNode;
 public class ForNodeDatabaseCaptor<S>
 extends AbstractArgumentCaptor<IMutableNode<?>, S>
 implements IForNodeDatabaseCaptor<S> {
+  /**
+   * Creates a new {@link ForNodeDatabaseCaptor}.
+   */
   public ForNodeDatabaseCaptor() {
   }
 
+  /**
+   * Creates a new {@link ForNodeDatabaseCaptor} with the given
+   * nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public ForNodeDatabaseCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

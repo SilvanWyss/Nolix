@@ -12,6 +12,10 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
  * @author Silvan Wyss
  */
 public final class PascalCaseTransformer {
+  /**
+   * Prevents that an instance of the {@link PascalCaseTransformer} can be
+   * created.
+   */
   private PascalCaseTransformer() {
   }
 
@@ -27,6 +31,11 @@ public final class PascalCaseTransformer {
     return toPascalCaseWhenIsNotEmpty(string);
   }
 
+  /**
+   * @param string
+   * @return a Pascal case representation of the given string for the case that
+   *         the given string is not empty
+   */
   private static String toPascalCaseWhenIsNotEmpty(final String string) {
     final var stringBuilder = new StringBuilder();
 
@@ -76,6 +85,14 @@ public final class PascalCaseTransformer {
     return stringBuilder.toString();
   }
 
+  /**
+   * @param sourceCharacter
+   * @param previousCharacter
+   * @param previousCharacterType
+   * @return the target character for the given sourceCharacter for the case
+   *         that the given sourceCharacter is not at the begin and is a lower
+   *         case letter
+   */
   private static char getTargetCharacterWhenSourceCharacterIsNotAtBeginAndLowerCaseLetter(
     final char sourceCharacter,
     final char previousCharacter,
@@ -89,6 +106,14 @@ public final class PascalCaseTransformer {
     return sourceCharacter;
   }
 
+  /**
+   * @param sourceCharacter
+   * @param previousCharacter
+   * @param previousCharacterType
+   * @return the target character for the given sourceCharacter for the case
+   *         that the given sourceCharacter is not at the begin and is an upper
+   *         case letter
+   */
   private static char getTargetCharacterWhenSourceCharacterIsNotAtBeginAndUpperCaseLetter(
     final char sourceCharacter,
     final char previousCharacter,

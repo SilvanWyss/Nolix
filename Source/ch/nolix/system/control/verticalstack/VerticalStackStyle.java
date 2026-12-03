@@ -12,6 +12,9 @@ import ch.nolix.systemapi.control.verticalstack.IVerticalStackStyle;
 public final class VerticalStackStyle // NOSONAR: A VerticalStackStyle is a LinearContainerStyle.
 extends AbstractLinearContainerStyle<IVerticalStackStyle>
 implements IVerticalStackStyle {
+  /**
+   * Creates a new {@link VerticalStackStyle}.
+   */
   public VerticalStackStyle() {
     initialize();
   }

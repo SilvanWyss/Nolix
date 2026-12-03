@@ -21,6 +21,10 @@ public final class ControlHeadStyleAttributeHeaderCatalog {
 
   public static final String TEXT_LINE_DECORATION_HEADER = "TextLineDecoration";
 
+  /**
+   * Prevents that an instance of the
+   * {@link ControlHeadStyleAttributeHeaderCatalog} can be created.
+   */
   private ControlHeadStyleAttributeHeaderCatalog() {
   }
 }

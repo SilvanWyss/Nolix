@@ -13,6 +13,11 @@ import ch.nolix.baseapi.validation.performance.IObjectSupplierMediator;
  */
 public abstract class PerformanceTest { // NOSONAR: PerformanceTest does not have abstract methods.
 
+  /**
+   * @param objectSupplier
+   * @param <O> the type of the objects the given objectSupplier supplies
+   * @return a new {@link IObjectSupplierMediator} for the given objectSupplier
+   */
   protected static final <O> IObjectSupplierMediator<O> expectOnAnObjectFrom(final IntFunction<O> objectSupplier) {
     return ObjectSupplierMediator.forObjectSupplier(objectSupplier);
   }

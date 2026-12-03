@@ -32,6 +32,12 @@ implements MultiStateConfiguration<C, S> {
 
   private ExtendedIterable<AbstractProperty<S>> abstractProperties;
 
+  /**
+   * Creates a new {@link AbstractMultiStateConfiguration} with the given
+   * baseState.
+   * 
+   * @param baseState
+   */
   protected AbstractMultiStateConfiguration(final S baseState) {
     Validator.assertThat(baseState).thatIsNamed("base state").isNotNull();
 
@@ -39,6 +45,11 @@ implements MultiStateConfiguration<C, S> {
     this.baseState = availableStates.getStoredFirst(s -> s.hasEnumValue(baseState));
   }
 
+  /**
+   * @param field
+   * @return true if the given field stores an {@link AbstractProperty}, false
+   *         otherwise
+   */
   private static boolean fieldStoresProperty(final Field field) {
     return AbstractProperty.class.isAssignableFrom(field.getType());
   }
@@ -153,24 +164,47 @@ implements MultiStateConfiguration<C, S> {
     return (C) this;
   }
 
+  /**
+   * Initializes the current {@link AbstractMultiStateConfiguration}.
+   */
   protected final void initialize() {
     extractPropertiesIfNotExtracted();
   }
 
+  /**
+   * @return the available states of the current
+   *         {@link AbstractMultiStateConfiguration}
+   */
   final ExtendedIterable<State<S>> getAvailableStates() {
     return availableStates;
   }
 
+  /**
+   * @return the {@link State} object of the base state of the current
+   *         {@link AbstractMultiStateConfiguration}
+   */
   final State<S> getBaseStateObject() {
     return baseState;
   }
 
+  /**
+   * @return the properties of the current
+   *         {@link AbstractMultiStateConfiguration}
+   */
   final ExtendedIterable<AbstractProperty<S>> getStoredProperties() {
     extractPropertiesIfNotExtracted();
 
     return abstractProperties;
   }
 
+  /**
+   * @param state
+   * @return the {@link State} object of the current
+   *         {@link AbstractMultiStateConfiguration} for the given state
+   * @throws RuntimeException if the current
+   *                          {@link AbstractMultiStateConfiguration} does not
+   *                          have the given state
+   */
   final State<S> getStateObjectFor(final S state) {
     for (final var s : availableStates) {
       if (s.hasEnumValue(state)) {
@@ -181,12 +215,21 @@ implements MultiStateConfiguration<C, S> {
     throw InvalidArgumentException.forArgument(state);
   }
 
+  /**
+   * Extracts the properties of the current
+   * {@link AbstractMultiStateConfiguration} if they are not extracted yet.
+   */
   private void extractPropertiesIfNotExtracted() {
     if (!propertiesAreExtracted()) {
       extractPropertiesWhenNotExtracted();
     }
   }
 
+  /**
+   * Extracts the properties of the current
+   * {@link AbstractMultiStateConfiguration} for the case that they are not
+   * extracted yet.
+   */
   private void extractPropertiesWhenNotExtracted() {
     final ILinkedList<AbstractProperty<S>> properties = LinkedList.createEmpty();
     fillUpPropertiesIntoList(properties);
@@ -196,6 +239,13 @@ implements MultiStateConfiguration<C, S> {
     setItselsAsParentToProperties();
   }
 
+  /**
+   * Adds the property of the given field to the given list if the given field
+   * stores a property.
+   * 
+   * @param field
+   * @param list
+   */
   private void fillUpPotentialPropertyFromFieldIntoList(
     final Field field,
     final ILinkedList<AbstractProperty<S>> list) {
@@ -204,6 +254,13 @@ implements MultiStateConfiguration<C, S> {
     }
   }
 
+  /**
+   * Adds the properties of the current {@link AbstractMultiStateConfiguration}
+   * that are declared in the given paramClass to the given list.
+   * 
+   * @param paramClass
+   * @param list
+   */
   private void fillUpPropertiesFromClassIntoList(
     final Class<?> paramClass,
     final ILinkedList<AbstractProperty<S>> list) {
@@ -212,6 +269,12 @@ implements MultiStateConfiguration<C, S> {
     }
   }
 
+  /**
+   * Adds the properties of the current {@link AbstractMultiStateConfiguration}
+   * to the given list.
+   * 
+   * @param list
+   */
   private void fillUpPropertiesIntoList(final ILinkedList<AbstractProperty<S>> list) {
     Class<?> lClass = getClass();
     while (lClass != null) {
@@ -220,6 +283,12 @@ implements MultiStateConfiguration<C, S> {
     }
   }
 
+  /**
+   * @param field
+   * @return the property the given field stores in the current
+   *         {@link AbstractMultiStateConfiguration}
+   * @throws RuntimeException if the given field cannot be accessed
+   */
   private AbstractProperty<S> getPropertyFromField(final Field field) {
     try {
       field.setAccessible(true);
@@ -235,25 +304,51 @@ implements MultiStateConfiguration<C, S> {
     }
   }
 
+  /**
+   * @return the cascading properties of the current
+   *         {@link AbstractMultiStateConfiguration}
+   */
   @SuppressWarnings("unchecked")
   private ExtendedIterable<CascadingProperty<S, ?>> getStoredCascadingProperties() {
     return getStoredProperties().getStoredOfType(CascadingProperty.class);
   }
 
+  /**
+   * @return true if the properties of the current
+   *         {@link AbstractMultiStateConfiguration} are extracted, false
+   *         otherwise
+   */
   private boolean propertiesAreExtracted() {
     return abstractProperties != null;
   }
 
+  /**
+   * Removes the parent of the current {@link AbstractMultiStateConfiguration}.
+   */
   private void removeParent() {
     getStoredCascadingProperties().forEach(CascadingProperty::removeParentProperty);
   }
 
+  /**
+   * Sets the current {@link AbstractMultiStateConfiguration} as parent to its
+   * properties.
+   */
   private void setItselsAsParentToProperties() {
     for (final var p : getStoredProperties()) {
       p.setParent(this);
     }
   }
 
+  /**
+   * Sets the given parentElement as parent to the current
+   * {@link AbstractMultiStateConfiguration}.
+   * 
+   * @param parentElement
+   * @throws RuntimeException if the cascading properties of the current
+   *                          {@link AbstractMultiStateConfiguration} do not
+   *                          match the cascading properties of the given
+   *                          parentElement
+   */
   private void setParent(final AbstractMultiStateConfiguration<?, S> parentElement) {
     final var parentCascadingProperties = LinkedList.fromIterable(parentElement.getStoredCascadingProperties());
 

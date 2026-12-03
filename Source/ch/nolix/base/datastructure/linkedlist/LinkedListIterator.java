@@ -64,6 +64,10 @@ final class LinkedListIterator<E> implements CopyableIterator<E> {
     return nextWhenHasNext();
   }
 
+  /**
+   * @throws NoSuchElementException if the current {@link LinkedListIterator}
+   *                                does not have a next element
+   */
   private void assertHasNext() throws NoSuchElementException {
     if (!hasNext()) {
       throw //
@@ -72,6 +76,10 @@ final class LinkedListIterator<E> implements CopyableIterator<E> {
     }
   }
 
+  /**
+   * @return the next element of the current {@link LinkedListIterator} for the
+   *         case that the current {@link LinkedListIterator} has a next element
+   */
   private E nextWhenHasNext() {
     final var element = nextNode.getElement();
 

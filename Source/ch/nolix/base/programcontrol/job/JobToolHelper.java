@@ -10,6 +10,9 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
  * @author Silvan Wyss
  */
 public final class JobToolHelper {
+  /**
+   * Prevents that an instance of the {@link JobToolHelper} can be created.
+   */
   private JobToolHelper() {
   }
 

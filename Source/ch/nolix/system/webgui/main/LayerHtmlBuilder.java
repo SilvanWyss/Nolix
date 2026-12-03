@@ -17,6 +17,9 @@ import ch.nolix.systemapi.webgui.main.ILayer;
  * @author Silvan Wyss
  */
 public final class LayerHtmlBuilder {
+  /**
+   * Prevents that an instance of the {@link LayerHtmlBuilder} can be created.
+   */
   private LayerHtmlBuilder() {
   }
 
@@ -31,6 +34,10 @@ public final class LayerHtmlBuilder {
       getHtmlChildElementsForLayer(layer));
   }
 
+  /**
+   * @param layer
+   * @return the HTML attributes of the given layer
+   */
   private static ExtendedIterable<IHtmlAttribute> getHtmlAttributesForLayer(final ILayer layer) {
     final var idHtmlAttribute = createIdHtmlAttributeForLayer(layer);
 
@@ -45,6 +52,10 @@ public final class LayerHtmlBuilder {
     return HtmlAttribute.withNameAndValue(HtmlAttributeNameCatalog.ID, layer.getInternalId());
   }
 
+  /**
+   * @param layer
+   * @return the HTML child elements of the given layer
+   */
   private static ExtendedIterable<IHtmlElement> getHtmlChildElementsForLayer(final ILayer layer) {
     if (layer.isEmpty()) {
       return ImmutableList.createEmpty();
@@ -53,6 +64,10 @@ public final class LayerHtmlBuilder {
     return ImmutableList.withElements(getContentHtmlElementForLayer(layer));
   }
 
+  /**
+   * @param layer
+   * @return the HTML element of the root control of the given layer
+   */
   private static IHtmlElement getContentHtmlElementForLayer(final ILayer layer) {
     return layer.getStoredRootControl().getHtml();
   }

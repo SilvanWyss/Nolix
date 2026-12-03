@@ -430,6 +430,10 @@ public final class JobExecutor extends Thread implements IJobExecutor {
     running = false;
   }
 
+  /**
+   * @return true if the current {@link JobExecutor} has started, false
+   *         otherwise
+   */
   private boolean hasStarted() {
     return started;
   }
@@ -442,6 +446,12 @@ public final class JobExecutor extends Thread implements IJobExecutor {
     return hasMaxRunCount() && finishedStepRunCount >= optionalMaxStepRunCount;
   }
 
+  /**
+   * Runs the next step of the current {@link JobExecutor} if there is one.
+   * 
+   * @return true if the running of the current {@link JobExecutor} must
+   *         continue, false otherwise
+   */
   private boolean runProbableNextStepAndSayIfRunningMustContinue() {
     try {
       if (reachedProbableMaxRunCount()) {

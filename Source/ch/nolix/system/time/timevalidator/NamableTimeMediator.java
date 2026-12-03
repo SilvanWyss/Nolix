@@ -9,6 +9,11 @@ import ch.nolix.systemapi.time.main.ITime;
  * @author Silvan Wyss
  */
 public final class NamableTimeMediator extends AbstractTimeMediator {
+  /**
+   * Creates a new {@link NamableTimeMediator} with the given argument.
+   * 
+   * @param argument
+   */
   private NamableTimeMediator(final ITime argument) {
     super(argument);
   }

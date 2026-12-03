@@ -40,6 +40,10 @@ public final class ColumnTableSqlSchemaDtoCatalog {
       FIELD_TYPE_SQL_DTO,
       DATA_TYPE_SQL_DTO));
 
+  /**
+   * Prevents that an instance of the {@link ColumnTableSqlSchemaDtoCatalog} can
+   * be created.
+   */
   private ColumnTableSqlSchemaDtoCatalog() {
   }
 }

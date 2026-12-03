@@ -31,6 +31,12 @@ implements IBackendClientSessionManager<C, S> {
 
   private final LinkedList<AbstractSession<C, S>> sessionStack = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link BackendClientSessionManager} with the given
+   * parentClient.
+   * 
+   * @param parentClient
+   */
   private BackendClientSessionManager(final C parentClient) {
     // Asserts that the given parentClient is not null.
     Validator.assertThat(parentClient).thatIsNamed("parent client").isNotNull();
@@ -161,12 +167,21 @@ implements IBackendClientSessionManager<C, S> {
     pushSession(session);
   }
 
+  /**
+   * @throws RuntimeException if the current {@link BackendClientSessionManager}
+   *                          does not contain a current session
+   */
   private void assertContainsCurrentSession() {
     if (!containsCurrentSession()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "current Session");
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link BackendClientSessionManager}
+   *                          does not contain a current session that is its top
+   *                          session
+   */
   private void assertContainsCurrentSessionAsTopSession() {
     assertContainsCurrentSession();
 
@@ -179,6 +194,11 @@ implements IBackendClientSessionManager<C, S> {
     }
   }
 
+  /**
+   * Closes the parent client of the current {@link BackendClientSessionManager}
+   * if it does not contain a current session, reinitializes its current session
+   * otherwise.
+   */
   private void closeClientOrReinitializeCurrentSession() {
     if (!containsCurrentSession()) {
       parentClient.close();
@@ -187,14 +207,27 @@ implements IBackendClientSessionManager<C, S> {
     }
   }
 
+  /**
+   * @return the 1-based index of the current session of the current
+   *         {@link BackendClientSessionManager}
+   */
   private int getCurrentSessionIndex() {
     return sessionStack.getOneBasedIndexOfFirstOccurrenceOf(getStoredCurrentSession());
   }
 
+  /**
+   * @return the top session of the current {@link BackendClientSessionManager}
+   */
   private Session<C, S> getStoredTopSession() {
     return sessionStack.getStoredLast();
   }
 
+  /**
+   * Initializes the given session if the parent client of the current
+   * {@link BackendClientSessionManager} is open.
+   * 
+   * @param session
+   */
   private void initializeSession(final Session<C, S> session) {
     // Check if the parentClient is open because it could be closed before.
     if (parentClient.isOpen()) {
@@ -213,23 +246,46 @@ implements IBackendClientSessionManager<C, S> {
     }
   }
 
+  /**
+   * Pops the current session from the session stack of the current
+   * {@link BackendClientSessionManager}.
+   * 
+   * @throws RuntimeException if the current {@link BackendClientSessionManager}
+   *                          does not contain a current session that is its top
+   *                          session
+   */
   private void popCurrentSessionFromStack() {
     assertContainsCurrentSessionAsTopSession();
 
     popCurrentSessionFromStackWhenContainsCurrentSessionAsTopSession();
   }
 
+  /**
+   * Pops the current session from the session stack of the current
+   * {@link BackendClientSessionManager} for the case that the current session
+   * is the top session.
+   */
   private void popCurrentSessionFromStackWhenContainsCurrentSessionAsTopSession() {
     popTopSessionFromSessionStackWhenContainsCurrentSessionAsTopSession();
     setOrClearCurrentSessionAccordingToSessionStack();
   }
 
+  /**
+   * Pops the top session from the session stack of the current
+   * {@link BackendClientSessionManager} for the case that the current session
+   * is the top session.
+   */
   private void popTopSessionFromSessionStackWhenContainsCurrentSessionAsTopSession() {
     final var topSession = sessionStack.removeAndGetStoredLast();
 
     topSession.removeParentClient();
   }
 
+  /**
+   * Sets the current session of the current {@link BackendClientSessionManager}
+   * to the top session of its session stack or clears it if the session stack
+   * is empty.
+   */
   private void setOrClearCurrentSessionAccordingToSessionStack() {
     if (sessionStack.isEmpty()) {
       currentSession = null;

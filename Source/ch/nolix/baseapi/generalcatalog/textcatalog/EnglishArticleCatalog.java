@@ -15,6 +15,10 @@ public final class EnglishArticleCatalog {
 
   public static final String AN = "an";
 
+  /**
+   * Prevents that an instance of the {@link EnglishArticleCatalog} can be
+   * created.
+   */
   private EnglishArticleCatalog() {
   }
 }

@@ -23,6 +23,14 @@ implements IMultiValueFieldEntry<V> {
 
   private final V value;
 
+  /**
+   * Creates a new {@link MultiValueFieldEntry} with the given parentMultiValue,
+   * initialState and value.
+   * 
+   * @param parentMultiValue
+   * @param initialState
+   * @param value
+   */
   private MultiValueFieldEntry(
     final IMultiValueField<V> parentMultiValue,
     final DatabaseObjectState initialState,
@@ -141,6 +149,12 @@ implements IMultiValueFieldEntry<V> {
     return getState() == DatabaseObjectState.NEW;
   }
 
+  /**
+   * Sets the current {@link MultiValueFieldEntry} as deleted.
+   * 
+   * @throws RuntimeException if the current {@link MultiValueFieldEntry} is not
+   *                          loaded
+   */
   void setDeleted() {
     assertIsLoaded(this);
 

@@ -51,6 +51,13 @@ public final class JobPool implements IJobPool {
     return jobWrappers.containsAny();
   }
 
+  /**
+   * Removes the next fresh {@link JobWrapper} from the current {@link JobPool}
+   * if there is one.
+   * 
+   * @return the next fresh {@link JobWrapper} of the current {@link JobPool} if
+   *         there is one, an empty {@link Optional} otherwise
+   */
   synchronized Optional<JobWrapper> removeAndGetOptionalRefNextFreshJobWrapper() {
     final var nextFreshJobWrapper = jobWrappers.getOptionalStoredFirst(JobWrapper::isFresh);
 
@@ -62,10 +69,19 @@ public final class JobPool implements IJobPool {
     return Optional.of(nextFreshJobWrapper.get());
   }
 
+  /**
+   * Removes the given worker from the current {@link JobPool}.
+   * 
+   * @param worker
+   */
   synchronized void removeWorker(final Worker worker) {
     workers.removeStrictlyFirstOccurrenceOf(worker);
   }
 
+  /**
+   * Creates a new worker for the current {@link JobPool} if a new worker is
+   * needed.
+   */
   private synchronized void createNewWorkerIfNeeded() {
     if (newWorkerIsNeeded()) {
       final var worker = Worker.forJobPool(this);
@@ -74,10 +90,17 @@ public final class JobPool implements IJobPool {
     }
   }
 
+  /**
+   * @return the number of workers of the current {@link JobPool}
+   */
   private int getWorkerCount() {
     return workers.getCount();
   }
 
+  /**
+   * @return true if the current {@link JobPool} needs a new worker, false
+   *         otherwise
+   */
   private synchronized boolean newWorkerIsNeeded() {
     final var workerCount = getWorkerCount();
 

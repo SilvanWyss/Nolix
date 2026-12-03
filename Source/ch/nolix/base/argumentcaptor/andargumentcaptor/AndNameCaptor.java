@@ -13,9 +13,17 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @param <S> the type of the successor of a {@link AndNameCaptor}
  */
 public class AndNameCaptor<S> extends AbstractArgumentCaptor<String, S> implements IAndNameCaptor<S> {
+  /**
+   * Creates a new {@link AndNameCaptor}.
+   */
   public AndNameCaptor() {
   }
 
+  /**
+   * Creates a new {@link AndNameCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public AndNameCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

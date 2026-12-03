@@ -27,6 +27,14 @@ public final class SslServer extends AbstractServer {
 
   private final SslServerWorker sslServerWorker;
 
+  /**
+   * Creates a new {@link SslServer} with the given port, htmlPage and
+   * sslCertificate.
+   * 
+   * @param port
+   * @param htmlPage
+   * @param sslCertificate
+   */
   private SslServer(final int port, final String htmlPage, final ISslCertificate sslCertificate) {
     sslServerWorker = //
     SslServerWorker.forWebSocketServerAndPortAndHtmlPageAndSslCertificate(this, port, htmlPage, sslCertificate);

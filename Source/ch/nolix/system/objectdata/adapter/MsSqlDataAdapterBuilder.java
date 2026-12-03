@@ -25,6 +25,9 @@ AndPasswordCaptor< //
 AndSchemaCaptor<IEntityTypeSet, MsSqlDataAdapter>>>>>> {
   public static final int DEFAULT_PORT = PortCatalog.MS_SQL;
 
+  /**
+   * Creates a new {@link MsSqlDataAdapterBuilder}.
+   */
   private MsSqlDataAdapterBuilder() {
     super(
       new AndPortCaptor<>(
@@ -43,6 +46,10 @@ AndSchemaCaptor<IEntityTypeSet, MsSqlDataAdapter>>>>>> {
     return new MsSqlDataAdapterBuilder();
   }
 
+  /**
+   * @return a new {@link MsSqlDataAdapter} with the arguments the current
+   *         {@link MsSqlDataAdapterBuilder} has captured
+   */
   private MsSqlDataAdapter buildMsSqlDataAdapter() {
     return //
     MsSqlDataAdapter.toHostAndPortAndWithDatabaseNameAndUserNameAndUserPasswordAndEntityTypeSet(

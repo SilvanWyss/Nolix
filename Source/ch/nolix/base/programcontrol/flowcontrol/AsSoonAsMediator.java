@@ -52,6 +52,13 @@ public final class AsSoonAsMediator implements IAsSoonAsMediator {
     return Future.forJobExecutor(jobExecutor);
   }
 
+  /**
+   * Runs the given job as soon as the condition of the current
+   * {@link AsSoonAsMediator} is fulfilled.
+   * 
+   * @param job
+   * @throws RuntimeException if the given job is null
+   */
   private void runAsSoonAsConditionIsFulfilled(final Runnable job) {
     Validator.assertThat(job).thatIsNamed(LowerCaseVariableNameCatalog.JOB).isNotNull();
 

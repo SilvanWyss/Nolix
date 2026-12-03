@@ -14,9 +14,17 @@ import java.util.NoSuchElementException;
 public final class SimpleLinkedListIterator<E> implements Iterator<E> {
   private SimpleLinkedListNode<E> nextNode;
 
+  /**
+   * Creates a new {@link SimpleLinkedListIterator}.
+   */
   private SimpleLinkedListIterator() {
   }
 
+  /**
+   * Creates a new {@link SimpleLinkedListIterator} with the given startNode.
+   * 
+   * @param startNode
+   */
   private SimpleLinkedListIterator(final SimpleLinkedListNode<E> startNode) {
     this.nextNode = startNode;
   }
@@ -66,6 +74,11 @@ public final class SimpleLinkedListIterator<E> implements Iterator<E> {
     return element;
   }
 
+  /**
+   * @throws NoSuchElementException if the current
+   *                                {@link SimpleLinkedListIterator} does not
+   *                                have a next element
+   */
   private void assertHasNext() throws NoSuchElementException {
     if (nextNode == null) {
       throw new NoSuchElementException("The current ListIterator does not have a next element.");

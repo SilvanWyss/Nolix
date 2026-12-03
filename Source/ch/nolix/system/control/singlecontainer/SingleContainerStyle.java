@@ -12,6 +12,9 @@ import ch.nolix.systemapi.control.singlecontainer.ISingleContainerStyle;
 public final class SingleContainerStyle
 extends AbstractControlStyle<ISingleContainerStyle>
 implements ISingleContainerStyle {
+  /**
+   * Creates a new {@link SingleContainerStyle}.
+   */
   public SingleContainerStyle() {
     initialize();
   }

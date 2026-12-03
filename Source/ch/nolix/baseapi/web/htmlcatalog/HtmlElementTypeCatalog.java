@@ -35,6 +35,10 @@ public final class HtmlElementTypeCatalog {
 
   public static final String TR = "tr";
 
+  /**
+   * Prevents that an instance of the {@link HtmlElementTypeCatalog} can be
+   * created.
+   */
   private HtmlElementTypeCatalog() {
   }
 }

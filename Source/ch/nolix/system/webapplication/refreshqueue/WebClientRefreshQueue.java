@@ -30,6 +30,13 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
 
   private UpdateTicket memberUpdateTicket;
 
+  /**
+   * Creates a new {@link WebClientRefreshQueue} with the given
+   * counterpartRunner and openStateRequestable.
+   * 
+   * @param counterpartRunner
+   * @param openStateRequestable
+   */
   private WebClientRefreshQueue(
     final Consumer<ExtendedIterable<? extends ChainedNode>> counterpartRunner,
     final BooleanSupplier openStateRequestable) {
@@ -92,12 +99,22 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
     }
   }
 
+  /**
+   * @throws RuntimeException if updating the counterpart is not required
+   */
   private void assertUpdatingCounterpartIsRequired() {
     if (!updatingCounterpartIsRequired()) {
       throw GeneralException.withErrorMessage("Updating counterpart is not required.");
     }
   }
 
+  /**
+   * Sets the current {@link WebClientRefreshQueue} as updating the counterpart
+   * and removes its next update ticket.
+   * 
+   * @return the next update ticket of the current {@link WebClientRefreshQueue}
+   * @throws RuntimeException if updating the counterpart is not required
+   */
   private synchronized UpdateTicket getNextUpdateTicket() {
     assertUpdatingCounterpartIsRequired();
 
@@ -110,6 +127,11 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
     return localUpdateTicket;
   }
 
+  /**
+   * @param controls
+   * @return the controls of the update ticket of the current
+   *         {@link WebClientRefreshQueue} and the given controls
+   */
   private LinkedList<Control<?, ?>> getStoredAllControlsFromUpdateTicketAndGivenControls(
     final ExtendedIterable<Control<?, ?>> controls) {
     final var allControls = LinkedList.fromIterable(memberUpdateTicket.getStoredControls());
@@ -123,14 +145,28 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
     return allControls;
   }
 
+  /**
+   * @return true if the current {@link WebClientRefreshQueue} is updating the
+   *         counterpart, false otherwise
+   */
   private synchronized boolean isUpdatingCounterpart() {
     return updatingCounterpart;
   }
 
+  /**
+   * Sets the current {@link WebClientRefreshQueue} as finished updating the
+   * counterpart.
+   */
   private synchronized void setFinishedUpdateCounterpart() {
     updatingCounterpart = false;
   }
 
+  /**
+   * Sets that updating the given controls on the counterpart is required.
+   * 
+   * @param controls
+   * @param updateConstellationOrStyle
+   */
   private synchronized void setUpdatingControlsOnCounterpartAsRequired(
     final ExtendedIterable<Control<?, ?>> controls,
     final boolean updateConstellationOrStyle) {
@@ -145,6 +181,12 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
     }
   }
 
+  /**
+   * Sets that updating the counterpart from the given webGui is required.
+   * 
+   * @param webGui
+   * @param updateConstellationOrStyle
+   */
   private synchronized void setUpdatingWebGuiOfCounterpartAsRequired(
     final IWebGui<?> webGui,
     final boolean updateConstellationOrStyle) {
@@ -153,6 +195,10 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
     }
   }
 
+  /**
+   * Updates the counterpart according to the next update ticket of the current
+   * {@link WebClientRefreshQueue}.
+   */
   private void updateCounterpart() {
     final var nextUpdateTicket = getNextUpdateTicket();
 
@@ -161,6 +207,11 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
     setFinishedUpdateCounterpart();
   }
 
+  /**
+   * Updates the counterpart according to the given updateTicket.
+   * 
+   * @param updateTicket
+   */
   private void updateCounterpart(final UpdateTicket updateTicket) {
     if (updateTicket.isForWholeWebGui()) {
       WebClientCounterpartUpdater
@@ -173,16 +224,25 @@ public final class WebClientRefreshQueue implements IWebClientRefreshQueue {
     }
   }
 
+  /**
+   * Updates the counterpart as long as updating the counterpart is required.
+   */
   private void updateCounterpartAsLongAsRequired() {
     while (updatingCounterpartIsRequiredSynchronized()) {
       updateCounterpart();
     }
   }
 
+  /**
+   * @return true if updating the counterpart is required, false otherwise
+   */
   private boolean updatingCounterpartIsRequired() {
     return memberUpdateTicket != null;
   }
 
+  /**
+   * @return true if updating the counterpart is required, false otherwise
+   */
   private synchronized boolean updatingCounterpartIsRequiredSynchronized() {
     return updatingCounterpartIsRequired();
   }

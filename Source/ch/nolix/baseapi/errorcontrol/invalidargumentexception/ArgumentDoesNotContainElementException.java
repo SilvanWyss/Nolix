@@ -38,6 +38,14 @@ public final class ArgumentDoesNotContainElementException extends AbstractInvali
     super(argument, new ErrorPredicateDto("does not contain the given " + getNameOfElement(element)));
   }
 
+  /**
+   * Creates a new {@link ArgumentDoesNotContainElementException} with the given
+   * argument, argumentName and errorPredicateDto.
+   * 
+   * @param argument
+   * @param argumentName
+   * @param errorPredicateDto
+   */
   private ArgumentDoesNotContainElementException(
     final Object argument,
     final String argumentName,
@@ -116,6 +124,11 @@ public final class ArgumentDoesNotContainElementException extends AbstractInvali
     return new ArgumentDoesNotContainElementException(argument, element);
   }
 
+  /**
+   * @param elementName
+   * @return the given elementName if the given elementName is not null and not
+   *         blank, the default element name otherwise
+   */
   private static String getElementNameFromElementName(final String elementName) {
     if (elementName != null && !elementName.isBlank()) {
       return elementName;

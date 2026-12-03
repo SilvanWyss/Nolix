@@ -29,6 +29,14 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
 
   private EntityCache<E> referencedEntityCache;
 
+  /**
+   * Creates a new {@link MultiReferenceEntry} with the given
+   * parentMultiReference, initialState and referencedEntity.
+   * 
+   * @param parentMultiReference
+   * @param initialState
+   * @param referencedEntity
+   */
   private MultiReferenceEntry(
     final IMultiReference<E> parentMultiReference,
     final DatabaseObjectState initialState,
@@ -44,6 +52,16 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
     this.referencedEntityCache = new EntityCache<>(referencedEntityId, null, referencedEntity);
   }
 
+  /**
+   * Creates a new {@link MultiReferenceEntry} with the given
+   * parentMultiReference, initialState, referencedEntityId and
+   * referencedTableId.
+   * 
+   * @param parentMultiReference
+   * @param initialState
+   * @param referencedEntityId
+   * @param referencedTableId
+   */
   private MultiReferenceEntry(
     final IMultiReference<E> parentMultiReference,
     final DatabaseObjectState initialState,
@@ -287,12 +305,22 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
     return getState() == DatabaseObjectState.NEW;
   }
 
+  /**
+   * Sets the current {@link MultiReferenceEntry} as deleted.
+   * 
+   * @throws RuntimeException if the current {@link MultiReferenceEntry} is not
+   *                          loaded
+   */
   void setDeleted() {
     DATABASE_OBJECT_VALIDATOR.assertIsLoaded(this);
 
     state = DatabaseObjectState.DELETED;
   }
 
+  /**
+   * Retrieves the referenced entity of the current {@link MultiReferenceEntry}
+   * and caches it.
+   */
   private void retrieveReferencedEntity() {
     var referencedEntity = referencedEntityCache.optionalEntity();
 
@@ -305,6 +333,10 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
     }
   }
 
+  /**
+   * Retrieves the id of the table of the referenced entity of the current
+   * {@link MultiReferenceEntry} and caches it.
+   */
   private void retrieveReferencedTableId() {
     var referencedTableId = referencedEntityCache.optionalTableId();
 
@@ -317,6 +349,10 @@ final class MultiReferenceEntry<E extends Entity> implements IMultiReferenceEntr
     }
   }
 
+  /**
+   * Updates the state of the current {@link MultiReferenceEntry} according to
+   * the state of its parent multi reference.
+   */
   private void updateStateFromParentMultiReference() {
     state = //
     switch (getStoredParentMultiReference().getState()) {

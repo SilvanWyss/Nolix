@@ -29,6 +29,9 @@ public final class ShapeModeCatalog {
       EdgeModeSubStyleCatalog.TEXT_BOX_STYLE,
       EdgeModeSubStyleCatalog.TITLE_STYLE);
 
+  /**
+   * Prevents that an instance of the {@link ShapeModeCatalog} can be created.
+   */
   private ShapeModeCatalog() {
   }
 }

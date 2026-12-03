@@ -21,6 +21,9 @@ public abstract class AbstractEndPoint extends AbstractBaseEndPoint implements E
 
   private ExecutorAndDataProvider receiverController;
 
+  /**
+   * Creates a new {@link AbstractEndPoint}.
+   */
   AbstractEndPoint() {
   }
 

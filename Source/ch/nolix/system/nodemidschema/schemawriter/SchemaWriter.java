@@ -36,6 +36,11 @@ public final class SchemaWriter implements ISchemaWriter {
 
   private boolean hasChanges;
 
+  /**
+   * Creates a new {@link SchemaWriter} with the given nodeDatabase.
+   * 
+   * @param nodeDatabase
+   */
   private SchemaWriter(final IMutableNode<?> nodeDatabase) {
     Validator.assertThat(nodeDatabase).thatIsNamed("database Node").isNotNull();
 
@@ -186,6 +191,12 @@ public final class SchemaWriter implements ISchemaWriter {
     hasChanges = true;
   }
 
+  /**
+   * Sets the given schemaTimestamp to the edited node database of the current
+   * {@link SchemaWriter}.
+   * 
+   * @param schemaTimestamp
+   */
   private void setSchemaTimestamp(final ITime schemaTimestamp) {
     SchemaWriterActionProvider.setSchemaTimestamp(editedNodeDatabase, schemaTimestamp);
     hasChanges = true;

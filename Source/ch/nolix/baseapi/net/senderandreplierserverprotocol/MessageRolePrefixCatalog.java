@@ -15,6 +15,10 @@ public final class MessageRolePrefixCatalog {
 
   public static final char ERROR_RESPONSE_PREFIX = 'E';
 
+  /**
+   * Prevents that an instance of the {@link MessageRolePrefixCatalog} can be
+   * created.
+   */
   private MessageRolePrefixCatalog() {
   }
 }

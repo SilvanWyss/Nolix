@@ -19,6 +19,11 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 public final class ImmutableJsonNumber implements JsonNumber {
   private final BigDecimal number;
 
+  /**
+   * Creates a new {@link ImmutableJsonNumber} with the given number.
+   * 
+   * @param number
+   */
   private ImmutableJsonNumber(final BigDecimal number) {
     Validator.assertThat(number).thatIsNamed(LowerCaseVariableNameCatalog.NUMBER).isNotNull();
 

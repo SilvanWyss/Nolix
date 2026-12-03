@@ -22,6 +22,11 @@ public final class OptionalValueField<V> extends AbstractBaseValueField<V> imple
 
   private V internalValue;
 
+  /**
+   * Creates a new {@link OptionalValueField} with the given valueType.
+   * 
+   * @param valueType
+   */
   private OptionalValueField(final Class<V> valueType) {
     super(valueType);
   }
@@ -131,6 +136,12 @@ public final class OptionalValueField<V> extends AbstractBaseValueField<V> imple
     internalValue = (V) optionalValue;
   }
 
+  /**
+   * Sets the given value to the current {@link OptionalValueField}.
+   * 
+   * @param value
+   * @throws RuntimeException if the given value is null
+   */
   private void updateStateForSetValue(final V value) {
     Validator.assertThat(value).thatIsNamed(LowerCaseVariableNameCatalog.VALUE).isNotNull();
 

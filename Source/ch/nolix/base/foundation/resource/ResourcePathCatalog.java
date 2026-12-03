@@ -13,6 +13,10 @@ public final class ResourcePathCatalog {
 
   public static final String REQUIRE_JS = "script/require_js.js";
 
+  /**
+   * Prevents that an instance of the {@link ResourcePathCatalog} can be
+   * created.
+   */
   private ResourcePathCatalog() {
   }
 }

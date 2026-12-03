@@ -16,6 +16,12 @@ public final class ArModel extends AbstractStatisticalModel implements IArModel 
 
   private final double[] pCoefficients;
 
+  /**
+   * Creates a new {@link ArModel} with the given pOrder and inputValues.
+   * 
+   * @param pOrder
+   * @param inputValues
+   */
   private ArModel(final int pOrder, final double[] inputValues) {
     // Calls constructor of the base class.
     super(pOrder, inputValues);

@@ -34,6 +34,12 @@ public final class Table extends AbstractSchemaObject implements ITable {
 
   private final ILinkedList<Column> memberColumns = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link Table} with the given id and name.
+   * 
+   * @param id
+   * @param name
+   */
   private Table(final String id, final String name) {
     Validator.assertThat(id).thatIsNamed(LowerCaseVariableNameCatalog.ID).isNotBlank();
 
@@ -201,22 +207,49 @@ public final class Table extends AbstractSchemaObject implements ITable {
     }
   }
 
+  /**
+   * Adds the given column to the current {@link Table}.
+   * 
+   * @param column
+   */
   void addColumnAttribute(final Column column) {
     memberColumns.addAtEnd(column);
   }
 
+  /**
+   * @return the mid schema adapter of the parent database of the current
+   *         {@link Table}
+   */
   SchemaAdapter getStoredMidSchemaAdapter() {
     return getStoredParentDatabase().getStoredMidSchemaAdapter();
   }
 
+  /**
+   * Removes the given column from the current {@link Table}.
+   * 
+   * @param column
+   */
   void removeColumnAttribute(final Column column) {
     memberColumns.removeStrictlyFirstOccurrenceOf(column);
   }
 
+  /**
+   * Sets the given name to the current {@link Table}.
+   * 
+   * @param name
+   */
   void setNameAttribute(final String name) {
     memberName = name;
   }
 
+  /**
+   * Sets the given parentDatabase to the current {@link Table}.
+   * 
+   * @param parentDatabase
+   * @throws RuntimeException if the given parentDatabase is null
+   * @throws RuntimeException if the current {@link Table} belongs already to a
+   *                          database
+   */
   void setParentDatabase(final Database parentDatabase) {
     Validator.assertThat(parentDatabase).thatIsNamed("parent database").isNotNull();
     TABLE_VALIDATOR.assertDoesNotBelongToDatabase(this);
@@ -224,6 +257,10 @@ public final class Table extends AbstractSchemaObject implements ITable {
     this.parentDatabase = parentDatabase;
   }
 
+  /**
+   * @throws RuntimeException if the current {@link Table} does not belong to a
+   *                          database
+   */
   private void assertBelongsToDatabase() {
     if (!belongsToDatabase()) {
       throw ArgumentDoesNotBelongToParentException.forArgumentAndParentType(this, Database.class);

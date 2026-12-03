@@ -37,6 +37,10 @@ final class SslServerSslContextCreator {
 
   private static final SslCertificateKeyReader SSL_CERTIFICATE_KEY_READER = new SslCertificateKeyReader();
 
+  /**
+   * Prevents that an instance of the {@link SslServerSslContextCreator} can be
+   * created.
+   */
   private SslServerSslContextCreator() {
   }
 
@@ -76,6 +80,12 @@ final class SslServerSslContextCreator {
     }
   }
 
+  /**
+   * @param sslCertificate
+   * @return the X.509 certificate of the public key PEM file of the given
+   *         sslCertificate
+   * @throws CertificateException if the certificate cannot be generated
+   */
   private static X509Certificate getCert(final ISslCertificate sslCertificate) throws CertificateException {
     final var filePath = sslCertificate.getPublicKeyPemFilePath();
 
@@ -85,6 +95,13 @@ final class SslServerSslContextCreator {
       .generateCertificate(new ByteArrayInputStream(FileSystemAccessor.readFileToBytes(filePath)));
   }
 
+  /**
+   * @param sslCertificate
+   * @return the private key of the private key PEM file of the given
+   *         sslCertificate
+   * @throws InvalidKeySpecException if the private key is not valid
+   * @throws NoSuchAlgorithmException if the key algorithm is not available
+   */
   private static PrivateKey getPrivateKey(final ISslCertificate sslCertificate)
   throws InvalidKeySpecException, NoSuchAlgorithmException {
     final var privateKeyPemFilePath = sslCertificate.getPrivateKeyPemFilePath();

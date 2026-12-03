@@ -31,6 +31,10 @@ public final class ReferenceableTableSqlSchemaDtoCatalog {
     SchemaTable.REFERENCEABLE_TABLE.toString(),
     ImmutableList.withElements(PARENT_BASE_REFERENCE_COLUMN_ID_SQL_DTO, REFERENCEABLE_TABLE_ID_SQL_DTO));
 
+  /**
+   * Prevents that an instance of the
+   * {@link ReferenceableTableSqlSchemaDtoCatalog} can be created.
+   */
   private ReferenceableTableSqlSchemaDtoCatalog() {
   }
 }

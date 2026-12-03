@@ -15,6 +15,10 @@ import ch.nolix.systemapi.nodemidschema.databasestructure.NodeHeaderCatalog;
 public final class TableNodeComponentMapper {
   private static final ColumnNodeMapper COLUMN_NODE_MAPPER = new ColumnNodeMapper();
 
+  /**
+   * Prevents that an instance of the {@link TableNodeComponentMapper} can be
+   * created.
+   */
   private TableNodeComponentMapper() {
   }
 

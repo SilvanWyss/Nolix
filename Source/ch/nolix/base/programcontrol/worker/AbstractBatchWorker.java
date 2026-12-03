@@ -17,7 +17,14 @@ public abstract class AbstractBatchWorker extends AbstractWorker {
     }
   }
 
+  /**
+   * Runs a step of the current {@link AbstractBatchWorker}.
+   */
   protected abstract void runStep();
 
+  /**
+   * @return true if the current {@link AbstractBatchWorker} should run a next
+   *         step, false otherwise
+   */
   protected abstract boolean shouldRunNextStep();
 }

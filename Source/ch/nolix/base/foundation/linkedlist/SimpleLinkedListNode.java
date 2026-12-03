@@ -10,6 +10,11 @@ final class SimpleLinkedListNode<E> {
 
   private SimpleLinkedListNode<E> nextNode;
 
+  /**
+   * Creates a new {@link SimpleLinkedListNode} with the given element.
+   * 
+   * @param element
+   */
   private SimpleLinkedListNode(final E element) {
     memberElement = element;
   }
@@ -78,6 +83,10 @@ final class SimpleLinkedListNode<E> {
     this.nextNode = nextNode;
   }
 
+  /**
+   * @throws NoSuchElementException if the current {@link SimpleLinkedListNode}
+   *                                does not have a next node
+   */
   private void assertHasNextNode() {
     if (!hasNextNode()) {
       throw new NoSuchElementException("The current ListIterator does not have a next node.");

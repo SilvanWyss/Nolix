@@ -7,6 +7,11 @@ package ch.nolix.base.validation.primitive;
  * @author Silvan Wyss
  */
 public final class NamableByteMediator extends AbstractByteMediator {
+  /**
+   * Creates a new {@link NamableByteMediator} with the given argument.
+   * 
+   * @param argument
+   */
   private NamableByteMediator(final byte argument) {
     super(argument);
   }

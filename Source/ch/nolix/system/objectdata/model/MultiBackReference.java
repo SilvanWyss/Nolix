@@ -42,6 +42,13 @@ implements IMultiBackReference<E> {
 
   private final LinkedList<MultiBackReferenceEntry<E>> localEntries = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link MultiBackReference} with the given
+   * backReferenceableTableNames and backReferencedFieldName.
+   * 
+   * @param backReferenceableTableNames
+   * @param backReferencedFieldName
+   */
   private MultiBackReference(
     final ExtendedIterable<String> backReferenceableTableNames,
     final String backReferencedFieldName) {
@@ -228,6 +235,12 @@ implements IMultiBackReference<E> {
     && referencesBackEntity(field.getStoredParentEntity());
   }
 
+  /**
+   * Adds the given backReferencedEntity to the current
+   * {@link MultiBackReference}.
+   * 
+   * @param backReferencedEntity
+   */
   void addBackReferencedEntity(final Entity backReferencedEntity) {
     @SuppressWarnings("unchecked")
     final var newEntry = //
@@ -239,6 +252,12 @@ implements IMultiBackReference<E> {
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * Deletes the entry with the given backReferencedEntityId from the current
+   * {@link MultiBackReference}.
+   * 
+   * @param backReferencedEntityId
+   */
   void deleteEntryByBackReferencedEntityId(final String backReferencedEntityId) {
     final var entry = localEntries.getStoredFirst(e -> e.getBackReferencedEntityId().equals(backReferencedEntityId));
 
@@ -254,10 +273,17 @@ implements IMultiBackReference<E> {
     // Does nothing.
   }
 
+  /**
+   * @return true if the current {@link MultiBackReference} is empty for the
+   *         case that it does not have local entries, false otherwise
+   */
   private boolean isEmptyWhenDoesNotHaveLocalEntries() {
     return getAllStoredBackReferencedEntities().isEmpty();
   }
 
+  /**
+   * @return all persisted entries of the current {@link MultiBackReference}
+   */
   private ExtendedIterable<MultiBackReferenceEntry<E>> loadAllPersistedEntries() {
     final var parentTable = getStoredParentTable();
     final var tableId = parentTable.getId();
@@ -277,18 +303,30 @@ implements IMultiBackReference<E> {
       e -> MultiBackReferenceEntryMapper.mapMultiBackReferenceEntryDtoToLoadedMultiBackReferenceEntry(e, this));
   }
 
+  /**
+   * @return true if the current {@link MultiBackReference} needs to load all
+   *         persisted back referenced entity ids, false otherwise
+   */
   private boolean needsToLoadAllPersistedBackReferencedEntityIds() {
     return //
     !loadedAllPersistedReferencedEntityIds()
     && FIELD_EXAMINER.belongsToLoadedEntity(this);
   }
 
+  /**
+   * Loads all persisted entries of the current {@link MultiBackReference} and
+   * adds them to its local entries.
+   */
   private void updateStateLoadingAllPersistedBackReferencedEntityIds() {
     loadedAllPersistedBackReferencedEntityIds = true;
 
     localEntries.addAtEnd(loadAllPersistedEntries());
   }
 
+  /**
+   * Loads all persisted entries of the current {@link MultiBackReference} if
+   * they are not loaded yet.
+   */
   private void updateStateLoadingAllPersistedBackReferencedEntityIdsIfNotLoaded() {
     if (needsToLoadAllPersistedBackReferencedEntityIds()) {
       updateStateLoadingAllPersistedBackReferencedEntityIds();

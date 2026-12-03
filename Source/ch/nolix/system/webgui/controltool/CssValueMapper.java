@@ -10,6 +10,9 @@ import ch.nolix.systemapi.webgui.base.IAbsoluteOrRelativeInt;
  * @author Silvan Wyss
  */
 public final class CssValueMapper {
+  /**
+   * Prevents that an instance of the {@link CssValueMapper} can be created.
+   */
   private CssValueMapper() {
   }
 

@@ -15,6 +15,10 @@ import ch.nolix.systemapi.control.grid.IGrid;
  * @author Silvan Wyss
  */
 public final class GridHtmlBuilderHelper {
+  /**
+   * Prevents that an instance of the {@link GridHtmlBuilderHelper} can be
+   * created.
+   */
   private GridHtmlBuilderHelper() {
   }
 
@@ -40,6 +44,10 @@ public final class GridHtmlBuilderHelper {
     return HtmlElement.withTypeAndChildElements(type, childElement);
   }
 
+  /**
+   * @param grid
+   * @return new HTML elements for the rows of the given grid
+   */
   private static ExtendedIterable<IHtmlElement> createHtmlElementsForChildControlsOfGrid(final IGrid grid) {
     final ILinkedList<IHtmlElement> htmlElements = LinkedList.createEmpty();
     final var rowCount = grid.getRowCount();
@@ -51,6 +59,12 @@ public final class GridHtmlBuilderHelper {
     return htmlElements;
   }
 
+  /**
+   * @param grid
+   * @param rowIndex
+   * @return a new HTML element for the row with the given rowIndex of the given
+   *         grid
+   */
   private static HtmlElement createHtmlElementForRowOfGrid(final IGrid grid, final int rowIndex) {
     final var type = HtmlElementTypeCatalog.TR;
     final var childElements = createHtmlElementsForCellsOfRowOfGrid(grid, rowIndex);
@@ -58,6 +72,12 @@ public final class GridHtmlBuilderHelper {
     return HtmlElement.withTypeAndChildElements(type, childElements);
   }
 
+  /**
+   * @param grid
+   * @param rowIndex
+   * @return new HTML elements for the cells of the row with the given rowIndex
+   *         of the given grid
+   */
   private static ExtendedIterable<IHtmlElement> createHtmlElementsForCellsOfRowOfGrid(
     final IGrid grid,
     final int rowIndex) {
@@ -71,6 +91,13 @@ public final class GridHtmlBuilderHelper {
     return htmlElements;
   }
 
+  /**
+   * @param grid
+   * @param rowIndex
+   * @param columnIndex
+   * @return a new HTML element for the cell at the given rowIndex and the given
+   *         columnIndex of the given grid
+   */
   private static HtmlElement createHtmlElementForCellOfGrid(
     final IGrid grid,
     final int rowIndex,

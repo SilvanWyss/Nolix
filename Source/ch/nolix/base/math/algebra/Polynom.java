@@ -241,6 +241,12 @@ public final class Polynom implements IPolynom {
     return Vector.withValues(coefficients);
   }
 
+  /**
+   * Appends the constant of the current {@link Polynom} to the given
+   * stringBuilder.
+   * 
+   * @param stringBuilder
+   */
   private void appendConstantTo(final StringBuilder stringBuilder) {
     if (coefficients.length == 0) {
       stringBuilder.append("0.0");
@@ -257,6 +263,13 @@ public final class Polynom implements IPolynom {
     }
   }
 
+  /**
+   * Appends the higher coefficients of the current {@link Polynom} with the
+   * given parameterSymbol to the given stringBuilder.
+   * 
+   * @param stringBuilder
+   * @param parameterSymbol
+   */
   private void appendHigherCoefficientsTo(final StringBuilder stringBuilder, final String parameterSymbol) {
     final var degree = getDegree();
 
@@ -278,6 +291,13 @@ public final class Polynom implements IPolynom {
     }
   }
 
+  /**
+   * Appends the linear coefficient of the current {@link Polynom} with the
+   * given parameterSymbol to the given stringBuilder.
+   * 
+   * @param stringBuilder
+   * @param parameterSymbol
+   */
   private void appendLinearCoefficientTo(final StringBuilder stringBuilder, final String parameterSymbol) {
     if (coefficients.length > 1) {
       final var linearCoefficient = coefficients[coefficients.length - 2];
@@ -292,6 +312,12 @@ public final class Polynom implements IPolynom {
     }
   }
 
+  /**
+   * @param deriveCount
+   * @return a new {@link Polynom} that is derived from the current
+   *         {@link Polynom} as many times as the given deriveCount says
+   * @throws RuntimeException if the given deriveCount is negative
+   */
   private Polynom calculateDerived(final int deriveCount) {
     Validator.assertThat(deriveCount).thatIsNamed("derive count").isNotNegative();
 
@@ -316,6 +342,11 @@ public final class Polynom implements IPolynom {
     return new Polynom(derivedCoefficients);
   }
 
+  /**
+   * @param polynom
+   * @return true if the current {@link Polynom} equals the given polynom, false
+   *         otherwise
+   */
   private boolean equals(final Polynom polynom) {
     if (!hasSameDegreeAs(polynom)) {
       return false;
@@ -330,6 +361,11 @@ public final class Polynom implements IPolynom {
     return true;
   }
 
+  /**
+   * @param x
+   * @return the value of the current {@link Polynom} at the given x for the
+   *         case that the current {@link Polynom} is not a zero polynom
+   */
   private double getValueAtWhenIsNotZeroPolynom(final double x) {
     var value = coefficients[0];
 

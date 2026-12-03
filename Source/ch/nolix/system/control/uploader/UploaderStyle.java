@@ -10,6 +10,9 @@ import ch.nolix.systemapi.control.uploader.IUploaderStyle;
  * @author Silvan Wyss
  */
 public final class UploaderStyle extends AbstractControlStyle<IUploaderStyle> implements IUploaderStyle {
+  /**
+   * Creates a new {@link UploaderStyle}.
+   */
   public UploaderStyle() {
     initialize();
   }

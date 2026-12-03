@@ -18,6 +18,12 @@ import ch.nolix.systemapi.objectdata.model.Field;
 public abstract class AbstractBaseReference<E extends Entity> extends AbstractField implements BaseReference {
   private final ImmutableList<String> referenceableTableNames;
 
+  /**
+   * Creates a new {@link AbstractBaseReference} with the given
+   * referenceableTableNames.
+   * 
+   * @param referenceableTableNames
+   */
   protected AbstractBaseReference(final ExtendedIterable<String> referenceableTableNames) {
     Validator.assertThatTheStrings(referenceableTableNames).areNotBlank();
     this.referenceableTableNames = ImmutableList.fromIterable(referenceableTableNames);
@@ -63,6 +69,12 @@ public abstract class AbstractBaseReference<E extends Entity> extends AbstractFi
     return false;
   }
 
+  /**
+   * Updates the probable back reference of the given entity that references
+   * back the current {@link AbstractBaseReference}.
+   * 
+   * @param entity
+   */
   protected final void updateProbableBackReferenceForSetOrAddedEntity(final E entity) {
     for (final var p : entity.getStoredFields()) {
       switch (p.getType()) {

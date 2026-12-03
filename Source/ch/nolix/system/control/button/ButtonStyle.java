@@ -11,6 +11,9 @@ import ch.nolix.systemapi.control.button.IButtonStyle;
  * @author Silvan Wyss
  */
 public final class ButtonStyle extends AbstractControlStyle<IButtonStyle> implements IButtonStyle {
+  /**
+   * Creates a new {@link ButtonStyle}.
+   */
   public ButtonStyle() {
     initialize();
   }

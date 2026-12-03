@@ -10,6 +10,9 @@ import ch.nolix.systemapi.webgui.main.Control;
  * @author Silvan Wyss
  */
 public final class ControlToolHelper {
+  /**
+   * Prevents that an instance of the {@link ControlToolHelper} can be created.
+   */
   private ControlToolHelper() {
   }
 

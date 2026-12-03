@@ -86,6 +86,11 @@ public final class ExtendedIterableFilterViewIterator<E> implements CopyableIter
     return nextElement;
   }
 
+  /**
+   * Moves the current {@link ExtendedIterableFilterViewIterator} to the next
+   * element the selector of the current
+   * {@link ExtendedIterableFilterViewIterator} selects, if there is one.
+   */
   private void moveToOptionalNextElement() {
     optionalNextElement = null;
 

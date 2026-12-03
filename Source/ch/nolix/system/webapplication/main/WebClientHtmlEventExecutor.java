@@ -13,6 +13,10 @@ import ch.nolix.systemapi.webgui.main.Control;
  * @author Silvan Wyss
  */
 public final class WebClientHtmlEventExecutor {
+  /**
+   * Prevents that an instance of the {@link WebClientHtmlEventExecutor} can be
+   * created.
+   */
   private WebClientHtmlEventExecutor() {
   }
 
@@ -51,6 +55,13 @@ public final class WebClientHtmlEventExecutor {
     }
   }
 
+  /**
+   * @param triggeredControl
+   * @param originalLayerCount
+   * @param openStateRequester
+   * @return the {@link RefreshTrigger} after an HTML event of the given
+   *         triggeredControl
+   */
   private static RefreshTrigger getRefreshTrigger(
     final Control<?, ?> triggeredControl,
     final int originalLayerCount,
@@ -73,6 +84,11 @@ public final class WebClientHtmlEventExecutor {
     return RefreshTrigger.REFRESH_COMPONENT;
   }
 
+  /**
+   * @param triggeredControl
+   * @return the parent component of the given triggeredControl if it has one,
+   *         the given triggeredControl otherwise
+   */
   private static Control<?, ?> getStoredControlToUpdateFromTriggeredConntrol(final Control<?, ?> triggeredControl) {
     final var componentContainer = ControlHelper.getOptionalStoredParentComponentOfControl(triggeredControl);
 

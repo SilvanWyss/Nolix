@@ -22,6 +22,13 @@ public final class ComplexNumber implements IComplexNumber {
 
   private final BigDecimal imaginaryComponent;
 
+  /**
+   * Creates a new {@link ComplexNumber} with the given realComponent and
+   * imaginaryComponent.
+   * 
+   * @param realComponent
+   * @param imaginaryComponent
+   */
   private ComplexNumber(final BigDecimal realComponent, final BigDecimal imaginaryComponent) {
     Validator.assertThat(realComponent).thatIsNamed("real component").isNotNull();
     Validator.assertThat(imaginaryComponent).thatIsNamed("imaginary component").isNotNull();
@@ -32,6 +39,14 @@ public final class ComplexNumber implements IComplexNumber {
     this.imaginaryComponent = imaginaryComponent.setScale(decimalPlaceCount, RoundingMode.HALF_UP);
   }
 
+  /**
+   * Creates a new {@link ComplexNumber} with the given realComponent,
+   * imaginaryComponent and decimalPlaceCount.
+   * 
+   * @param realComponent
+   * @param imaginaryComponent
+   * @param decimalPlaceCount
+   */
   private ComplexNumber(
     final BigDecimal realComponent,
     final BigDecimal imaginaryComponent,
@@ -44,10 +59,25 @@ public final class ComplexNumber implements IComplexNumber {
     this.imaginaryComponent = imaginaryComponent.setScale(decimalPlaceCount, RoundingMode.HALF_UP);
   }
 
+  /**
+   * Creates a new {@link ComplexNumber} with the given realComponent and
+   * imaginaryComponent.
+   * 
+   * @param realComponent
+   * @param imaginaryComponent
+   */
   private ComplexNumber(final double realComponent, final double imaginaryComponent) {
     this(BigDecimal.valueOf(realComponent), BigDecimal.valueOf(imaginaryComponent), 20);
   }
 
+  /**
+   * Creates a new {@link ComplexNumber} with the given realComponent,
+   * imaginaryComponent and decimalPlaces.
+   * 
+   * @param realComponent
+   * @param imaginaryComponent
+   * @param decimalPlaces
+   */
   private ComplexNumber(final double realComponent, final double imaginaryComponent, final int decimalPlaces) {
     this(BigDecimal.valueOf(realComponent), BigDecimal.valueOf(imaginaryComponent), decimalPlaces);
   }

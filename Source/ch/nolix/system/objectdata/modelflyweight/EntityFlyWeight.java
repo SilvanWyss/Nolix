@@ -12,6 +12,11 @@ import ch.nolix.systemapi.objectdata.modelflyweight.IEntityFlyWeight;
 public final class EntityFlyWeight implements IEntityFlyWeight {
   private final Runnable insertAction;
 
+  /**
+   * Creates a new {@link EntityFlyWeight} with the given insertAction.
+   * 
+   * @param insertAction
+   */
   private EntityFlyWeight(final Runnable insertAction) {
     Validator.assertThat(insertAction).thatIsNamed("insert action").isNotNull();
 

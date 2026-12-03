@@ -9,6 +9,10 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.CharacterCatalog;
  * @author Silvan Wyss
  */
 public final class ChainedNodeStringHelper {
+  /**
+   * Prevents that an instance of the {@link ChainedNodeStringHelper} can be
+   * created.
+   */
   private ChainedNodeStringHelper() {
   }
 

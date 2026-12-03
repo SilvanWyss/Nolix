@@ -67,6 +67,9 @@ public final class Link extends AbstractControl<ILink, ILinkStyle> implements IL
   private final OptionalValueProperty<String> url = //
   OptionalValueProperty.forStringWithNameAndSetter(URL_HEADER, this::setUrl);
 
+  /**
+   * Creates a new {@link Link}.
+   */
   public Link() {
     // Info: Reset is technically optional, but required to achieve a well-defined initial state.
     reset();

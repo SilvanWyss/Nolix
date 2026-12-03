@@ -16,6 +16,12 @@ public final class SimpleImmutableListIterator<E> implements Iterator<E> {
 
   private int nextIndex;
 
+  /**
+   * Creates a new {@link SimpleImmutableListIterator} with the given
+   * parrentArray.
+   * 
+   * @param parrentArray
+   */
   private SimpleImmutableListIterator(final E[] parrentArray) {
     if (parrentArray == null) {
       throw new IllegalArgumentException("The given parent array is null.");
@@ -52,12 +58,22 @@ public final class SimpleImmutableListIterator<E> implements Iterator<E> {
     return nextWhenHasNext();
   }
 
+  /**
+   * @throws NoSuchElementException if the current
+   *                                {@link SimpleImmutableListIterator} does not
+   *                                have a next element
+   */
   private void assertHasNext() throws NoSuchElementException {
     if (!hasNext()) {
       throw new NoSuchElementException("The current ArrayIterator does not have a next element.");
     }
   }
 
+  /**
+   * @return the next element of the current {@link SimpleImmutableListIterator}
+   *         for the case that the current {@link SimpleImmutableListIterator}
+   *         has a next element
+   */
   private E nextWhenHasNext() {
     final var element = parentArray[nextIndex];
 

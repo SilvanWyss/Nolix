@@ -13,9 +13,17 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @param <S> the type of the successor of a {@link WithDatabaseCaptor}
  */
 public class WithDatabaseCaptor<S> extends AbstractArgumentCaptor<String, S> implements IWithDatabaseCaptor<S> {
+  /**
+   * Creates a new {@link WithDatabaseCaptor}.
+   */
   public WithDatabaseCaptor() {
   }
 
+  /**
+   * Creates a new {@link WithDatabaseCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public WithDatabaseCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

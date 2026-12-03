@@ -10,6 +10,9 @@ import ch.nolix.systemapi.control.textbox.ITextboxStyle;
  * @author Silvan Wyss
  */
 public final class TextboxStyle extends AbstractControlStyle<ITextboxStyle> implements ITextboxStyle {
+  /**
+   * Creates a new {@link TextboxStyle}.
+   */
   public TextboxStyle() {
     initialize();
   }

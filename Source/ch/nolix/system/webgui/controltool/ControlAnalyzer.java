@@ -22,6 +22,13 @@ public final class ControlAnalyzer implements IControlAnalyzer {
     && firstControlContainsSecondControlWhenFirstControlIsNotNull(firstControl, secondControl);
   }
 
+  /**
+   * @param firstControl
+   * @param secondControl
+   * @return true if the given firstControl contains the given secondControl
+   *         recursively for the case that the given firstControl is not null,
+   *         false otherwise
+   */
   private boolean firstControlContainsSecondControlWhenFirstControlIsNotNull(
     final Control<?, ?> firstControl,
     final Control<?, ?> secondControl) {

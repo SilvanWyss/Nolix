@@ -39,6 +39,12 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
 
   private final LinkedList<MultiReferenceEntry<E>> localEntries = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link MultiReference} with the given
+   * referenceableTableNames.
+   * 
+   * @param referenceableTableNames
+   */
   private MultiReference(final ExtendedIterable<String> referenceableTableNames) {
     super(referenceableTableNames);
   }
@@ -273,6 +279,13 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
     // Does nothing.
   }
 
+  /**
+   * Adds the given entity to the current {@link MultiReference}.
+   * 
+   * @param entity
+   * @throws RuntimeException if the current {@link MultiReference} cannot add
+   *                          the given entity
+   */
   private void addCastedEntity(final E entity) {
     assertCanAddEntity(entity);
 
@@ -285,10 +298,21 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * @param entity
+   * @throws RuntimeException if the current {@link MultiReference} cannot add
+   *                          the given entity
+   */
   private void assertCanAddEntity(final E entity) {
     MULTI_REFERENCE_VALIDATOR.assertCanAddEntity(this, entity);
   }
 
+  /**
+   * Inserts the given entity into the database of the parent entity of the
+   * current {@link MultiReference} if this is possible.
+   * 
+   * @param entity
+   */
   private void insertEntityIntoDatabaseIfPossible(final E entity) {
     if (belongsToEntity()
     && getStoredParentEntity().belongsToTable()
@@ -298,6 +322,9 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
     }
   }
 
+  /**
+   * @return all persisted entries of the current {@link MultiReference}
+   */
   private ExtendedIterable<MultiReferenceEntry<E>> loadAllPersistedReferencedEntityIds() {
     return //
     getStoredDataAndSchemaAdapter().loadMultiReferenceEntries(
@@ -311,11 +338,22 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
         e.referencedEntityTableId()));
   }
 
+  /**
+   * @return true if the current {@link MultiReference} needs to load all
+   *         persisted referenced entity ids, false otherwise
+   */
   private boolean needsToLoadAllPersistedReferencedEntityIds() {
     return !loadedAllPersistedReferencedEntityIds()
     && FIELD_EXAMINER.belongsToLoadedEntity(this);
   }
 
+  /**
+   * Removes the given entity from the current {@link MultiReference}.
+   * 
+   * @param entity
+   * @throws RuntimeException if the current {@link MultiReference} cannot
+   *                          remove the given entity
+   */
   private void removeCastedEntity(final E entity) {
     MULTI_REFERENCE_VALIDATOR.assertCanRemoveEntity(this, entity);
 
@@ -326,10 +364,22 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * Updates the potential base back reference of the given entity that
+   * references back the current {@link MultiReference}.
+   * 
+   * @param entity
+   */
   private void updatePotentialBaseBackReferenceOfEntityForAddEntity(final E entity) {
     BaseReferenceUpdater.ofBaseReferenceUpdatePotentialBaseBackReferenceForAddOrSetEntity(this, entity);
   }
 
+  /**
+   * Adds a new entry for the given entity to the local entries of the current
+   * {@link MultiReference}.
+   * 
+   * @param entity
+   */
   private void updateStateAddingEntity(final E entity) {
     MultiReferenceEntry<E> multiReferenceEntry;
 
@@ -347,12 +397,20 @@ public final class MultiReference<E extends Entity> extends AbstractBaseReferenc
     localEntries.addAtEnd(multiReferenceEntry);
   }
 
+  /**
+   * Loads all persisted entries of the current {@link MultiReference} and adds
+   * them to its local entries.
+   */
   private void updateStateLoadingAllPersistedReferencedEntityIds() {
     loadedAllPersistedReferencedEntityIds = true;
 
     localEntries.addAtEnd(loadAllPersistedReferencedEntityIds());
   }
 
+  /**
+   * Loads all persisted entries of the current {@link MultiReference} if they
+   * are not loaded yet.
+   */
   private void updateStateLoadingAllPersistedReferencedEntityIdsIfNotLoaded() {
     if (needsToLoadAllPersistedReferencedEntityIds()) {
       updateStateLoadingAllPersistedReferencedEntityIds();

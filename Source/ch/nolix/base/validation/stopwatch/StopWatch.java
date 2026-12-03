@@ -15,6 +15,9 @@ public final class StopWatch implements IStopWatch {
 
   private long latestStartInMilliseconds;
 
+  /**
+   * Creates a new {@link StopWatch}.
+   */
   private StopWatch() {
   }
 
@@ -109,12 +112,18 @@ public final class StopWatch implements IStopWatch {
     return totalRunningTimeInMilliseconds;
   }
 
+  /**
+   * @throws RuntimeException if the current {@link StopWatch} is running
+   */
   private void assertIsNotRunning() {
     if (isRunning()) {
       throw new IllegalStateException("The current StopWatch is started.");
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link StopWatch} is not running
+   */
   private void assertIsRunning() {
     if (!isRunning()) {
       throw new IllegalStateException("The current StopWatch is not running.");

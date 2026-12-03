@@ -10,6 +10,12 @@ import ch.nolix.base.validation.validator.Validator;
 final class WebEndPointMessageListener extends AbstractBatchWorker {
   private final WebSocketEndPoint parentWebEndPoint;
 
+  /**
+   * Creates a new {@link WebEndPointMessageListener} with the given
+   * parentWebEndPoint.
+   * 
+   * @param parentWebEndPoint
+   */
   private WebEndPointMessageListener(final WebSocketEndPoint parentWebEndPoint) {
     Validator.assertThat(parentWebEndPoint).thatIsNamed("parent WebEndPoint").isNotNull();
 
@@ -49,6 +55,13 @@ final class WebEndPointMessageListener extends AbstractBatchWorker {
     return parentWebEndPoint.isOpen();
   }
 
+  /**
+   * Lets the parent web end point of the current
+   * {@link WebEndPointMessageListener} receive the given message in background
+   * if the given message is not empty.
+   * 
+   * @param message
+   */
   private void receiveMessage(final String message) {
     // A web socket can send frames that contain a payload of length 0 resp. an
     // empty message.
@@ -57,6 +70,13 @@ final class WebEndPointMessageListener extends AbstractBatchWorker {
     }
   }
 
+  /**
+   * Lets the parent web end point of the current
+   * {@link WebEndPointMessageListener} receive the given message if the given
+   * message is complete.
+   * 
+   * @param message
+   */
   private void receiveMessage(final WebSocketCompleteMessage message) {
     if (message.isComplete()) {
       receiveMessage(message.getMessage());

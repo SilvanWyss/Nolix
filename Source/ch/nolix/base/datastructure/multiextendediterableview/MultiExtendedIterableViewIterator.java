@@ -19,6 +19,12 @@ public final class MultiExtendedIterableViewIterator<E> implements CopyableItera
 
   private CopyableIterator<E> currentSubIterator;
 
+  /**
+   * Creates a new {@link MultiExtendedIterableViewIterator} with the given
+   * containers.
+   * 
+   * @param containers
+   */
   private MultiExtendedIterableViewIterator(final ExtendedIterable<ExtendedIterable<E>> containers) {
     mainIterator = containers.iterator();
 
@@ -29,6 +35,13 @@ public final class MultiExtendedIterableViewIterator<E> implements CopyableItera
     forwardSubIteratorToNextOrEnd();
   }
 
+  /**
+   * Creates a new {@link MultiExtendedIterableViewIterator} with the given
+   * mainIterator and currentIterator.
+   * 
+   * @param mainIterator
+   * @param currentIterator
+   */
   private MultiExtendedIterableViewIterator(
     final CopyableIterator<ExtendedIterable<E>> mainIterator,
     final CopyableIterator<E> currentIterator) {
@@ -82,6 +95,11 @@ public final class MultiExtendedIterableViewIterator<E> implements CopyableItera
     return element;
   }
 
+  /**
+   * Forwards the current sub iterator of the current
+   * {@link MultiExtendedIterableViewIterator} to the next sub iterator that has
+   * a next element or to the end.
+   */
   private void forwardSubIteratorToNextOrEnd() {
     while (currentSubIterator != null && !currentSubIterator.hasNext()) {
       if (mainIterator.hasNext()) {

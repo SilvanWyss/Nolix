@@ -12,6 +12,9 @@ import ch.nolix.systemapi.objectschema.model.ITable;
  * @author Silvan Wyss
  */
 public final class ColumnMapper {
+  /**
+   * Prevents that an instance of the {@link ColumnMapper} can be created.
+   */
   private ColumnMapper() {
   }
 
@@ -31,6 +34,12 @@ public final class ColumnMapper {
     return midColumns.to(c -> mapMidSchemaColumnDtoToLoadedColumn(table, c, tables));
   }
 
+  /**
+   * @param parentTable
+   * @param midColumnDto
+   * @param tables
+   * @return a new loaded {@link Column} from the given midColumnDto
+   */
   private static Column mapMidSchemaColumnDtoToLoadedColumn(
     final Table parentTable,
     final ColumnDto midColumnDto,

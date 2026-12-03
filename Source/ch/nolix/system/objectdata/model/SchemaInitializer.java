@@ -28,6 +28,9 @@ public final class SchemaInitializer {
 
   private static final ColumnMapper COLUMN_MAPPER = new ColumnMapper();
 
+  /**
+   * Prevents that an instance of the {@link SchemaInitializer} can be created.
+   */
   private SchemaInitializer() {
   }
 
@@ -46,6 +49,13 @@ public final class SchemaInitializer {
     }
   }
 
+  /**
+   * Initializes the database of the given schemaAdapter with the given
+   * entityTypeSet.
+   * 
+   * @param entityTypeSet
+   * @param schemaAdapter
+   */
   private static void initializeDatabase(
     final IEntityTypeSet entityTypeSet,
     final SchemaAdapter schemaAdapter) {
@@ -60,6 +70,13 @@ public final class SchemaInitializer {
     schemaAdapter.saveChanges();
   }
 
+  /**
+   * Adds the base value columns of the entity types of the given entityTypeSet
+   * to the given tables.
+   * 
+   * @param tables
+   * @param entityTypeSet
+   */
   private static void addBaseValueColumnsToTables(
     final ExtendedIterable<ITable> tables,
     final IEntityTypeSet entityTypeSet) {
@@ -69,6 +86,12 @@ public final class SchemaInitializer {
     }
   }
 
+  /**
+   * Adds the base value columns of the given entityType to the given table.
+   * 
+   * @param table
+   * @param entityType
+   */
   private static void addBaseValueColumnsToTable(
     final ITable table,
     final Class<? extends Entity> entityType) {
@@ -87,6 +110,14 @@ public final class SchemaInitializer {
     }
   }
 
+  /**
+   * Adds the base reference columns of the entity types of the given
+   * entityTypeSet to the given tables.
+   * 
+   * @param tables
+   * @param entityTypeSet
+   * @param referencableTables
+   */
   private static void addBaseReferenceColumnsToTables(
     final ExtendedIterable<ITable> tables,
     final IEntityTypeSet entityTypeSet,
@@ -97,6 +128,13 @@ public final class SchemaInitializer {
     }
   }
 
+  /**
+   * Adds the base reference columns of the given entityType to the given table.
+   * 
+   * @param table
+   * @param entityType
+   * @param referencableTables
+   */
   private static void addBaseReferenceColumnsToTable(
     final ITable table,
     final Class<? extends Entity> entityType,
@@ -116,6 +154,14 @@ public final class SchemaInitializer {
     }
   }
 
+  /**
+   * Adds the base back reference columns of the entity types of the given
+   * entityTypeSet to the given tables.
+   * 
+   * @param tables
+   * @param entityTypeSet
+   * @param referencableTables
+   */
   private static void addBaseBackReferenceColumnsToTables(
     final ExtendedIterable<ITable> tables,
     final IEntityTypeSet entityTypeSet,
@@ -126,6 +172,14 @@ public final class SchemaInitializer {
     }
   }
 
+  /**
+   * Adds the base back reference columns of the given entityType to the given
+   * table.
+   * 
+   * @param table
+   * @param entityType
+   * @param referencableTables
+   */
   private static void addBaseBackReferenceColumnsToTable(
     final ITable table,
     final Class<? extends Entity> entityType,

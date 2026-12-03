@@ -16,6 +16,10 @@ import ch.nolix.base.errorcontrol.generalexception.WrapperException;
  * @author Silvan Wyss
  */
 public final class BufferedImageCreator {
+  /**
+   * Prevents that an instance of the {@link BufferedImageCreator} can be
+   * created.
+   */
   private BufferedImageCreator() {
   }
 

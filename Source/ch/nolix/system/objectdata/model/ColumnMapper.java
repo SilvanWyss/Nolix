@@ -14,6 +14,9 @@ import ch.nolix.systemapi.objectdata.model.ITable;
  */
 public final class ColumnMapper {
 
+  /**
+   * Prevents that an instance of the {@link ColumnMapper} can be created.
+   */
   private ColumnMapper() {
   }
 

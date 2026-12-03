@@ -43,6 +43,9 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
     GridCell::fromSpecification,
     GridCell::getSpecification);
 
+  /**
+   * Creates a new {@link Grid}.
+   */
   public Grid() {
     getStoredStyle()
       .setGridThicknessForState(ControlState.BASE, 1)
@@ -192,12 +195,24 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
     clear();
   }
 
+  /**
+   * Adds the given cell to the current {@link Grid}. Expands the current
+   * {@link Grid} if needed.
+   * 
+   * @param cell
+   */
   private void addCell(final GridCell cell) {
     expandTo(cell.getRowIndex(), cell.getColumnIndex());
 
     cells.setAtOneBasedRowIndexAndColumnIndex(cell.getRowIndex(), cell.getColumnIndex(), cell);
   }
 
+  /**
+   * Expands the columns of the current {@link Grid} to the given columnIndex.
+   * 
+   * @param columnIndex
+   * @throws RuntimeException if the given columnIndex is not positive
+   */
   private void expandColumnsTo(final int columnIndex) {
     Validator.assertThat(columnIndex).thatIsNamed(LowerCaseVariableNameCatalog.COLUMN_INDEX).isPositive();
 
@@ -216,6 +231,12 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
     }
   }
 
+  /**
+   * Expands the rows of the current {@link Grid} to the given rowIndex.
+   * 
+   * @param rowIndex
+   * @throws RuntimeException if the given rowIndex is not positive
+   */
   private void expandRowsTo(final int rowIndex) {
     Validator.assertThat(rowIndex).thatIsNamed(LowerCaseVariableNameCatalog.ROW_INDEX).isPositive();
 
@@ -234,6 +255,15 @@ public final class Grid extends AbstractContainer<IGrid, IGridStyle> implements 
     }
   }
 
+  /**
+   * Expands the current {@link Grid} to the given rowCount and the given
+   * columnCount.
+   * 
+   * @param rowCount
+   * @param columnCount
+   * @throws RuntimeException if the given rowCount or the given columnCount is
+   *                          not positive
+   */
   private void expandTo(final int rowCount, final int columnCount) {
     expandRowsTo(rowCount);
     expandColumnsTo(columnCount);

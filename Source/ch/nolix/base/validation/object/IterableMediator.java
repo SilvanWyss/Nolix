@@ -9,6 +9,13 @@ package ch.nolix.base.validation.object;
  *            {@link IterableMediator}.
  */
 public final class IterableMediator<E> extends AbstractIterableMediator<E> {
+  /**
+   * Creates a new {@link IterableMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   private IterableMediator(final Iterable<E> argument, final String argumentName) {
     super(argument, argumentName);
   }

@@ -25,6 +25,12 @@ public final class Database extends AbstractSchemaObject implements IDatabase {
 
   private final LinkedList<ITable> tables = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link Database} with the given name and midSchemaAdapter.
+   * 
+   * @param name
+   * @param midSchemaAdapter
+   */
   private Database(final String name, final SchemaAdapter midSchemaAdapter) {
     DATABASE_VALIDATOR.assertCanSetGivenNameToDatabase(name);
     Validator.assertThat(midSchemaAdapter).thatIsNamed("mid schema adapter").isNotNull();
@@ -114,24 +120,46 @@ public final class Database extends AbstractSchemaObject implements IDatabase {
     }
   }
 
+  /**
+   * Adds the given table to the current {@link Database}.
+   * 
+   * @param table
+   */
   void addTableAttribute(final ITable table) {
     tables.addAtEnd(table);
   }
 
+  /**
+   * @return the mid schema adapter of the current {@link Database}
+   * @throws RuntimeException if the current {@link Database} is not connected
+   *                          with a real database
+   */
   SchemaAdapter getStoredMidSchemaAdapter() {
     DATABASE_VALIDATOR.assertIsConnectedWithRealDatabase(this);
 
     return midSchemaAdapter;
   }
 
+  /**
+   * Removes the given table from the current {@link Database}.
+   * 
+   * @param table
+   */
   void removeTableAttribute(final Table table) {
     tables.removeStrictlyFirstOccurrenceOf(table);
   }
 
+  /**
+   * @return true if the current {@link Database} has loaded its tables from the
+   *         database, false otherwise
+   */
   private boolean hasLoadedTablesFromDatabase() {
     return loadedTablesFromDatabase;
   }
 
+  /**
+   * Loads the tables of the current {@link Database} from the database.
+   */
   private void loadTablesFromDatabase() {
     final var loadedTables = TableLoader.loadTables(getStoredMidSchemaAdapter());
 
@@ -143,12 +171,20 @@ public final class Database extends AbstractSchemaObject implements IDatabase {
     loadedTablesFromDatabase = true;
   }
 
+  /**
+   * Loads the tables of the current {@link Database} from the database if this
+   * is needed.
+   */
   private void loadTablesFromDatabaseIfNeeded() {
     if (needsToLoadTablesFromDatabase()) {
       loadTablesFromDatabase();
     }
   }
 
+  /**
+   * @return true if the current {@link Database} needs to load its tables from
+   *         the database, false otherwise
+   */
   private boolean needsToLoadTablesFromDatabase() {
     return isLoaded() && !hasLoadedTablesFromDatabase();
   }

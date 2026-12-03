@@ -27,6 +27,13 @@ public final class SqlSchemaAdapter implements SchemaAdapter {
 
   private final ISchemaWriter schemaWriter;
 
+  /**
+   * Creates a new {@link SqlSchemaAdapter} with the given databaseName and
+   * sqlConnectionPool.
+   * 
+   * @param databaseName
+   * @param sqlConnectionPool
+   */
   private SqlSchemaAdapter(final String databaseName, final ResourcePool<ISqlConnection> sqlConnectionPool) {
     sqlConnection = sqlConnectionPool.borrowResource();
 

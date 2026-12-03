@@ -14,6 +14,12 @@ import ch.nolix.baseapi.environment.license.ILongMediator;
 public final class AdditionalConditionMediator implements IAdditionalConditionMediator {
   private final ILicenseManagerUnit parentLicenseManager;
 
+  /**
+   * Creates a new {@link AdditionalConditionMediator} with the given
+   * parentLicenseManager.
+   * 
+   * @param parentLicenseManager
+   */
   private AdditionalConditionMediator(final ILicenseManagerUnit parentLicenseManager) {
     Validator.assertThat(parentLicenseManager).thatIsNamed("parent LicenseManager").isNotNull();
 

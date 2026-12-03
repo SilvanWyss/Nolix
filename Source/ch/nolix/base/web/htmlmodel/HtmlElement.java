@@ -24,6 +24,15 @@ public final class HtmlElement implements IHtmlElement {
 
   private final ExtendedIterable<HtmlElement> childElements;
 
+  /**
+   * Creates a new {@link HtmlElement} with the given type, attributes,
+   * innerText and childElements.
+   * 
+   * @param type
+   * @param attributes
+   * @param innerText
+   * @param childElements
+   */
   private HtmlElement(
     final String type,
     final ExtendedIterable<? extends IHtmlAttribute> attributes,

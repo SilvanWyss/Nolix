@@ -14,6 +14,13 @@ import ch.nolix.system.sqlmidschema.schemawriter.SchemaWriter;
  * @author Silvan Wyss
  */
 public final class SqlSchemaAdapter extends AbstractSchemaAdapter {
+  /**
+   * Creates a new {@link SqlSchemaAdapter} with the given databaseName and
+   * sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private SqlSchemaAdapter(final String databaseName, final ISqlConnection sqlConnection) {
     super(
       DatabaseInitializer.forDatabaseNameAndSqlConnection(

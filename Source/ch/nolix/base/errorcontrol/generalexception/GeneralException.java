@@ -5,6 +5,11 @@ package ch.nolix.base.errorcontrol.generalexception;
 
 @SuppressWarnings("serial")
 public final class GeneralException extends RuntimeException {
+  /**
+   * Creates a new {@link GeneralException} with the given errorMessage.
+   * 
+   * @param errorMessage
+   */
   private GeneralException(final String errorMessage) {
     super(getValidErroMessageOfErrorMessage(errorMessage));
   }
@@ -17,6 +22,11 @@ public final class GeneralException extends RuntimeException {
     return new GeneralException(errorMessage);
   }
 
+  /**
+   * @param errorMessage
+   * @return a valid error message of the given errorMessage
+   * @throws RuntimeException if the given errorMessage is null or blank
+   */
   private static String getValidErroMessageOfErrorMessage(final String errorMessage) {
     if (errorMessage == null) {
       throw new IllegalArgumentException("The given error message is null.");

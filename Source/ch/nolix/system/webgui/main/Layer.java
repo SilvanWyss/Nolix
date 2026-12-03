@@ -502,10 +502,19 @@ implements ILayer {
     memberParentGui = parentGui;
   }
 
+  /**
+   * Clears the current {@link Layer} for the case that it is not empty.
+   */
   private void clearWhenIsNotEmpty() {
     memberRootControl.clear();
   }
 
+  /**
+   * @param control
+   * @return true if the current {@link Layer} contains the given control for
+   *         the case that the current {@link Layer} contains any control, false
+   *         otherwise
+   */
   private boolean containsControlWhenContainsAny(final Control<?, ?> control) {
     final var localRootControl = getStoredRootControl();
 
@@ -516,6 +525,10 @@ implements ILayer {
     return CONTROL_ANALYZER.firstControlContainsSecondControl(localRootControl, control);
   }
 
+  /**
+   * Removes the current {@link Layer} from its parent GUI for the case that it
+   * belongs to a GUI.
+   */
   private void removeSelfFromGuiWhenBelongsToGui() {
     getStoredParentGui().removeLayer(this);
     memberParentGui = null;

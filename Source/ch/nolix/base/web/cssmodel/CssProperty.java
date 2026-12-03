@@ -16,6 +16,12 @@ public final class CssProperty implements ICssProperty {
   private final String value;
 
   // For a better performance, this implementation does not use all available comfort methods.
+  /**
+   * Creates a new {@link CssProperty} with the given name and value.
+   * 
+   * @param name
+   * @param value
+   */
   private CssProperty(final String name, final String value) {
     if (name == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.NAME);

@@ -43,6 +43,11 @@ public final class InternalDataReader implements IInternalDataReader {
 
   private final IMutableNode<?> nodeDatabase;
 
+  /**
+   * Creates a new {@link InternalDataReader} with the given nodeDatabase.
+   * 
+   * @param nodeDatabase
+   */
   private InternalDataReader(final IMutableNode<?> nodeDatabase) {
     Validator.assertThat(nodeDatabase).thatIsNamed("database node").isNotNull();
 

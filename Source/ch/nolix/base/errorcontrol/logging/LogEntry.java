@@ -20,6 +20,14 @@ public final class LogEntry implements ILogEntry {
 
   private final SimpleImmutableList<String> additionalInfoLines;
 
+  /**
+   * Creates a new {@link LogEntry} with the given harmLevel, message and
+   * additionalInfoLines.
+   * 
+   * @param harmLevel
+   * @param message
+   * @param additionalInfoLines
+   */
   private LogEntry(final HarmLevel harmLevel, final String message, final String[] additionalInfoLines) {
     creationTimeInMillisecondsSince1970 = System.currentTimeMillis();
 
@@ -59,10 +67,18 @@ public final class LogEntry implements ILogEntry {
     return new LogEntry(harmLevel, message, new String[0]);
   }
 
+  /**
+   * @param error
+   * @return the additional info lines of the given error
+   */
   private static String[] getAdditionalInfoLinesFromError(final Throwable error) {
     return StackTraceMapper.mapErrorToStackTrace(error);
   }
 
+  /**
+   * @param error
+   * @return the message of the given error
+   */
   private static String getMessageFromError(final Throwable error) {
     if (error == null) {
       return "An error occurred.";

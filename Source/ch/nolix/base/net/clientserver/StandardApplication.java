@@ -18,6 +18,16 @@ public final class StandardApplication<C extends AbstractBackendClient<C, S>, S>
 
   private final Class<?> initialSessionClass;
 
+  /**
+   * Creates a new {@link StandardApplication} with the given name,
+   * applicationService and initialSessionClass.
+   * 
+   * @param name
+   * @param applicationService
+   * @param initialSessionClass
+   * @param <T>                 the type of the initial sessions of the new
+   *                            {@link StandardApplication}
+   */
   private <T extends AbstractSession<C, S>> StandardApplication(
     final String name,
     final S applicationService,

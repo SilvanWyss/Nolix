@@ -122,6 +122,10 @@ public final class EdgeModeSubStyleCatalog {
       "BaseBottomPadding(50)",
       "BaseTextSize(50)");
 
+  /**
+   * Prevents that an instance of the {@link EdgeModeSubStyleCatalog} can be
+   * created.
+   */
   private EdgeModeSubStyleCatalog() {
   }
 }

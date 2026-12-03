@@ -14,6 +14,10 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @author Silvan Wyss
  */
 public final class BasicFlowController {
+  /**
+   * Prevents that an instance of the {@link BasicFlowController} can be
+   * created.
+   */
   private BasicFlowController() {
   }
 

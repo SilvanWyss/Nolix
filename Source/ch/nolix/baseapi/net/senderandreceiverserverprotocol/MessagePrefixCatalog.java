@@ -15,6 +15,10 @@ public final class MessagePrefixCatalog {
 
   public static final String CLOSE_MESSAGE = "C";
 
+  /**
+   * Prevents that an instance of the {@link MessagePrefixCatalog} can be
+   * created.
+   */
   private MessagePrefixCatalog() {
   }
 }

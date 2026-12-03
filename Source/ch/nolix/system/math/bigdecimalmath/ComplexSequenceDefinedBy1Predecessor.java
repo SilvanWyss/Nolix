@@ -21,6 +21,13 @@ implements ISequenceDefinedBy1Predecessor<IComplexNumber> {
 
   private final Function<IComplexNumber, IComplexNumber> nextValueFunction;
 
+  /**
+   * Creates a new {@link ComplexSequenceDefinedBy1Predecessor} with the given
+   * firstValue and nextValueFunction.
+   * 
+   * @param firstValue
+   * @param nextValueFunction
+   */
   private ComplexSequenceDefinedBy1Predecessor(
     final IComplexNumber firstValue,
     final UnaryOperator<IComplexNumber> nextValueFunction) {

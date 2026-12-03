@@ -124,12 +124,22 @@ implements StylableElement<E> {
     return asConcrete();
   }
 
+  /**
+   * @return the current {@link AbstractStylableElement} as concrete
+   *         {@link AbstractStylableElement}
+   */
   @SuppressWarnings("unchecked")
   protected final E asConcrete() {
     return (E) this;
   }
 
+  /**
+   * Resets the current {@link AbstractStylableElement}.
+   */
   protected abstract void resetStylableElement();
 
+  /**
+   * Resets the style of the current {@link AbstractStylableElement}.
+   */
   protected abstract void resetStyle();
 }

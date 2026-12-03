@@ -20,6 +20,14 @@ public final class WebSocketCompleteMessage implements CompletenessRequestable {
 
   private final LinkedList<Byte> message = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link WebSocketCompleteMessage} with the given
+   * isOpenFunction, inputStream and controlFrameTaker.
+   * 
+   * @param isOpenFunction
+   * @param inputStream
+   * @param controlFrameTaker
+   */
   private WebSocketCompleteMessage(
     final BooleanSupplier isOpenFunction,
     final InputStream inputStream,
@@ -78,6 +86,12 @@ public final class WebSocketCompleteMessage implements CompletenessRequestable {
     return complete;
   }
 
+  /**
+   * Adds the payload of the given dataFrame to the current
+   * {@link WebSocketCompleteMessage}.
+   * 
+   * @param dataFrame
+   */
   private void addDataFrame(final WebSocketFrame dataFrame) {
     for (final var b : dataFrame.getPayload()) {
       message.addAtEnd(b);
@@ -88,6 +102,14 @@ public final class WebSocketCompleteMessage implements CompletenessRequestable {
     }
   }
 
+  /**
+   * Adds the given frame to the current {@link WebSocketCompleteMessage}. Lets
+   * the given controlFrameTaker take the given frame if the given frame is a
+   * control frame.
+   * 
+   * @param frame
+   * @param controlFrameTaker
+   */
   private void addFrame(final WebSocketFrame frame, final Consumer<WebSocketFrame> controlFrameTaker) {
     final var frameType = frame.getFrameType();
 

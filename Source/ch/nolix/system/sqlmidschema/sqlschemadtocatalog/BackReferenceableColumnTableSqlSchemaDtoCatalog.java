@@ -31,6 +31,10 @@ public final class BackReferenceableColumnTableSqlSchemaDtoCatalog {
     SchemaTable.COLUMN.toString(),
     ImmutableList.withElements(PARENT_BASE_BACK_REFERENCE_COLUMN_ID_SQL_DTO, BACK_REFERENCEABLE_COLUMN_ID_SQL_DTO));
 
+  /**
+   * Prevents that an instance of the
+   * {@link BackReferenceableColumnTableSqlSchemaDtoCatalog} can be created.
+   */
   private BackReferenceableColumnTableSqlSchemaDtoCatalog() {
   }
 }

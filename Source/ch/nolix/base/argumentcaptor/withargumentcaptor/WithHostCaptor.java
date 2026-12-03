@@ -13,9 +13,17 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @param <S> the type of the successor of a {@link WithHostCaptor}
  */
 public class WithHostCaptor<S> extends AbstractArgumentCaptor<String, S> implements IWithHostCaptor<S> {
+  /**
+   * Creates a new {@link WithHostCaptor}.
+   */
   public WithHostCaptor() {
   }
 
+  /**
+   * Creates a new {@link WithHostCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public WithHostCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

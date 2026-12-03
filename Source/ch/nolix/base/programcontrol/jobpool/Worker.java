@@ -8,6 +8,11 @@ import ch.nolix.base.validation.validator.Validator;
 final class Worker extends Thread {
   private final JobPool parentJobPool;
 
+  /**
+   * Creates a new {@link Worker} with the given parentJobPool.
+   * 
+   * @param parentJobPool
+   */
   private Worker(final JobPool parentJobPool) {
     Validator.assertThat(parentJobPool).thatIsNamed("parent job bool");
 

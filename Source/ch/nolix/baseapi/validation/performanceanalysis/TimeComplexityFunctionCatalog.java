@@ -19,6 +19,10 @@ public final class TimeComplexityFunctionCatalog {
 
   public static final LongToDoubleFunction CUBIC = n -> n * n * n;
 
+  /**
+   * Prevents that an instance of the {@link TimeComplexityFunctionCatalog} can
+   * be created.
+   */
   private TimeComplexityFunctionCatalog() {
   }
 }

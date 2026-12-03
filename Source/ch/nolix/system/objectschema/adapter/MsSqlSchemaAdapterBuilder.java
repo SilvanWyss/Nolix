@@ -21,6 +21,9 @@ ToDatabaseCaptor< //
 WithLoginNameCaptor< //
 AndPasswordCaptor< //
 MsSqlSchemaAdapter>>>>> {
+  /**
+   * Creates a new {@link MsSqlSchemaAdapterBuilder}.
+   */
   private MsSqlSchemaAdapterBuilder() {
     super(
       new AndPortCaptor<>(
@@ -38,6 +41,10 @@ MsSqlSchemaAdapter>>>>> {
     return new MsSqlSchemaAdapterBuilder();
   }
 
+  /**
+   * @return a new {@link MsSqlSchemaAdapter} with the arguments the current
+   *         {@link MsSqlSchemaAdapterBuilder} has captured
+   */
   private MsSqlSchemaAdapter buildMsSqlSchemaAdapter() {
     final var databaseName = suArCa().suArCa().getDatabase();
 

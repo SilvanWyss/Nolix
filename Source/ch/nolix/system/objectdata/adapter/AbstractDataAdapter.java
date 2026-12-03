@@ -37,6 +37,15 @@ public abstract class AbstractDataAdapter implements DataAdapter {
 
   private DataAdapterAndSchemaReader midDataAdapterAndSchemaReader;
 
+  /**
+   * Creates a new {@link AbstractDataAdapter} with the given databaseName,
+   * entityTypeSet, schemaAdapter and midDataAdapterAndSchemaReader.
+   * 
+   * @param databaseName
+   * @param entityTypeSet
+   * @param schemaAdapter
+   * @param midDataAdapterAndSchemaReader
+   */
   protected AbstractDataAdapter(
     final String databaseName,
     final IEntityTypeSet entityTypeSet,
@@ -160,10 +169,17 @@ public abstract class AbstractDataAdapter implements DataAdapter {
     }
   }
 
+  /**
+   * @return the schema of the current {@link AbstractDataAdapter}
+   */
   protected final IEntityTypeSet getSchema() {
     return entityTypeSet;
   }
 
+  /**
+   * Saves the changes of the current {@link AbstractDataAdapter} and increments
+   * its save count.
+   */
   private synchronized void saveChangesAndIncrementSaveCount() {
     DATABASE_PERSISTER.persistDatabaseChangesTransactional(database, midDataAdapterAndSchemaReader);
 

@@ -12,6 +12,11 @@ import ch.nolix.systemapi.gui.main.IFrontEndReader;
 final class FrontendReader implements IFrontEndReader {
   private final AbstractWebClient<?, ?> parentBackendWebClient;
 
+  /**
+   * Creates a new {@link FrontendReader} with the given parentBackendWebClient.
+   * 
+   * @param parentBackendWebClient
+   */
   private FrontendReader(final AbstractWebClient<?, ?> parentBackendWebClient) {
     Validator.assertThat(parentBackendWebClient).thatIsNamed("parent backend web client").isNotNull();
 

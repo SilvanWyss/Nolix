@@ -16,6 +16,12 @@ public final class ValidationResponse implements IValidationResponse {
 
   private final String message;
 
+  /**
+   * Creates a new {@link ValidationResponse} with the given ok and message.
+   * 
+   * @param ok
+   * @param message
+   */
   private ValidationResponse(final boolean ok, final String message) {
     if (message == null) {
       throw new IllegalArgumentException("The given message is null.");

@@ -12,6 +12,9 @@ import ch.nolix.systemapi.webgui.main.Control;
 public final class ControlFactory {
   private static final ControlFactoryUnit CONTROL_FACTORY = new ControlFactoryUnit();
 
+  /**
+   * Prevents that an instance of the {@link ControlFactory} can be created.
+   */
   private ControlFactory() {
   }
 

@@ -201,10 +201,18 @@ public abstract class AbstractField implements Field {
     fieldFlyWeight = FieldFlyWeight.withUpdateAction(updateAction);
   }
 
+  /**
+   * @return the {@link DataAdapterAndSchemaReader} of the parent entity of the
+   *         current {@link AbstractField}
+   */
   protected final DataAdapterAndSchemaReader getStoredDataAndSchemaAdapter() {
     return getStoredParentEntity().getStoredMidDataAdapterAndSchemaReader();
   }
 
+  /**
+   * Sets the current {@link AbstractField} as edited and runs its update action
+   * if it has one.
+   */
   protected final void setAsEditedAndRunPossibleUpdateAction() {
     if (belongsToEntity()) {
       getStoredParentEntity().setEdited();
@@ -215,6 +223,9 @@ public abstract class AbstractField implements Field {
     fieldFlyWeight.noteUpdate();
   }
 
+  /**
+   * Notes that the current {@link AbstractField} is inserted into a database.
+   */
   protected abstract void noteInsertIntoDatabase();
 
   /**
@@ -238,6 +249,11 @@ public abstract class AbstractField implements Field {
     memberParentColumn = parentColumn;
   }
 
+  /**
+   * Sets the column of the parent table of the parent entity of the current
+   * {@link AbstractField} that has the name of the current
+   * {@link AbstractField} as its parent column.
+   */
   final void setParentColumnFromParentTable() {
     final var name = getName();
 
@@ -263,6 +279,10 @@ public abstract class AbstractField implements Field {
     setParentColumnFromParentTableIfParentEntityBelongsToTable(parentEntity);
   }
 
+  /**
+   * @return the state of the current {@link AbstractField} for the case that it
+   *         belongs to an entity
+   */
   private DatabaseObjectState getStateWhenBelongsToEntity() {
     final var parentEntityState = getStoredParentEntity().getState();
 
@@ -284,6 +304,10 @@ public abstract class AbstractField implements Field {
     };
   }
 
+  /**
+   * @return the state of the current {@link AbstractField} for the case that
+   *         its parent entity is edited
+   */
   private DatabaseObjectState getStateWhenParentFieldIsEdited() {
     if (!edited) {
       return DatabaseObjectState.UNEDITED;
@@ -292,6 +316,13 @@ public abstract class AbstractField implements Field {
     return DatabaseObjectState.EDITED;
   }
 
+  /**
+   * Sets the parent column of the current {@link AbstractField} from the parent
+   * table of the given parentEntity if the given parentEntity belongs to a
+   * table.
+   * 
+   * @param parentEntity
+   */
   private void setParentColumnFromParentTableIfParentEntityBelongsToTable(final Entity parentEntity) {
     if (parentEntity.belongsToTable()) {
       setParentColumnFromParentTable();

@@ -11,6 +11,10 @@ import ch.nolix.systemapi.objectdata.model.ITable;
  * @author Silvan Wyss
  */
 public final class FieldFromTableCreator {
+  /**
+   * Prevents that an instance of the {@link FieldFromTableCreator} can be
+   * created.
+   */
   private FieldFromTableCreator() {
   }
 

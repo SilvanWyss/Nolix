@@ -13,6 +13,9 @@ public final class RequestProtocol {
 
   public static final String GET_URL_PARARAMETER_VALUE = "GetURLParameterValueByURLParameterName";
 
+  /**
+   * Prevents that an instance of the {@link RequestProtocol} can be created.
+   */
   private RequestProtocol() {
   }
 }

@@ -12,10 +12,22 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentExc
 public abstract class AbstractByteMediator extends AbstractMediator {
   private final byte argument;
 
+  /**
+   * Creates a new {@link AbstractByteMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractByteMediator(final byte argument) {
     this.argument = argument;
   }
 
+  /**
+   * Creates a new {@link AbstractByteMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   protected AbstractByteMediator(final byte argument, final String argumentName) {
     super(argumentName);
 
@@ -46,6 +58,9 @@ public abstract class AbstractByteMediator extends AbstractMediator {
     }
   }
 
+  /**
+   * @return the argument of the current {@link AbstractByteMediator}
+   */
   protected final byte getArgument() {
     return argument;
   }

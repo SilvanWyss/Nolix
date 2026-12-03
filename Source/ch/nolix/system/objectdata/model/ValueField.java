@@ -20,6 +20,11 @@ public final class ValueField<V> extends AbstractBaseValueField<V> implements IV
 
   private V internalValue;
 
+  /**
+   * Creates a new {@link ValueField} with the given valueType.
+   * 
+   * @param valueType
+   */
   private ValueField(final Class<V> valueType) {
     super(valueType);
   }
@@ -117,6 +122,11 @@ public final class ValueField<V> extends AbstractBaseValueField<V> implements IV
     internalValue = (V) optionalValue;
   }
 
+  /**
+   * Sets the given value to the current {@link ValueField}.
+   * 
+   * @param value
+   */
   private void updateStateForSetValue(final V value) {
     internalValue = value;
   }

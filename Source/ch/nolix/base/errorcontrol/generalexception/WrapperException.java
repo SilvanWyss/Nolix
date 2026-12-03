@@ -7,10 +7,22 @@ package ch.nolix.base.errorcontrol.generalexception;
 public final class WrapperException extends RuntimeException {
   public static final String DEFAULT_ERROR_MESSAGE = "An error occurred.";
 
+  /**
+   * Creates a new {@link WrapperException} with the given error.
+   * 
+   * @param error
+   */
   private WrapperException(final Throwable error) {
     this(DEFAULT_ERROR_MESSAGE, error);
   }
 
+  /**
+   * Creates a new {@link WrapperException} with the given errorMessage and
+   * error.
+   * 
+   * @param errorMessage
+   * @param error
+   */
   private WrapperException(final String errorMessage, final Throwable error) {
     super(errorMessage, error);
   }

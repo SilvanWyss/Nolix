@@ -13,6 +13,11 @@ import ch.nolix.baseapi.validation.primitive.IBooleanMediator;
 public final class BooleanMediator extends AbstractMediator implements IBooleanMediator {
   private final boolean argument;
 
+  /**
+   * Creates a new {@link BooleanMediator} with the given argument.
+   * 
+   * @param argument
+   */
   private BooleanMediator(final boolean argument) {
     this.argument = argument;
   }

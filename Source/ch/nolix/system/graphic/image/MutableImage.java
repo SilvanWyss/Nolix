@@ -58,6 +58,11 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
 
   private BufferedImage optionalBufferedImage;
 
+  /**
+   * Creates a new {@link MutableImage} with the given pixels.
+   * 
+   * @param pixels
+   */
   private MutableImage(final MutableMatrix<IColor> pixels) {
     this.pixels = pixels;
   }
@@ -567,14 +572,23 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
     return toScaledImage((double) width / getWidth(), (double) height / getHeight());
   }
 
+  /**
+   * @return a new Base64 JPG string of the current {@link MutableImage}
+   */
   private String generateBase64JpgString() {
     return Base64.getEncoder().encodeToString(toJpg());
   }
 
+  /**
+   * @return a new Base64 PNG string of the current {@link MutableImage}
+   */
   private String generateBase64PngString() {
     return Base64.getEncoder().encodeToString(toPng());
   }
 
+  /**
+   * @return a new {@link BufferedImage} of the current {@link MutableImage}
+   */
   private BufferedImage generateBufferedImage() {
     final var bufferedImage = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_4BYTE_ABGR_PRE);
     for (var y = 0; y < getHeight(); y++) {
@@ -588,6 +602,9 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
     return bufferedImage;
   }
 
+  /**
+   * @return a new JPG {@link BufferedImage} of the current {@link MutableImage}
+   */
   private BufferedImage generateJpgBufferedImage() {
     final var bufferedImage = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_RGB);
     for (var y = 0; y < getHeight(); y++) {
@@ -601,6 +618,9 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
     return bufferedImage;
   }
 
+  /**
+   * @return a new pixel array specification of the current {@link MutableImage}
+   */
   private ImmutableNode generatePixelArraySpecification() {
     return //
     ImmutableNode.withHeaderAndChildNodes(
@@ -612,6 +632,9 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
         pixels.getViewOf(p -> ImmutableNode.withHeader(p.toHexadecimalStringWithAlphaValue()))));
   }
 
+  /**
+   * @return the pixel array specification of the current {@link MutableImage}
+   */
   private ImmutableNode getPixelArraySpecification() {
     if (optionalPixelArraySpecification == null) {
       optionalPixelArraySpecification = generatePixelArraySpecification();
@@ -620,6 +643,9 @@ extends AbstractMutableElementWithProperties implements IMutableImage<MutableIma
     return optionalPixelArraySpecification;
   }
 
+  /**
+   * Removes the generated outputs of the current {@link MutableImage}.
+   */
   private void removeGeneratedOutputs() {
     optionalBase64JpgString = null;
     optionalBase64PngString = null;

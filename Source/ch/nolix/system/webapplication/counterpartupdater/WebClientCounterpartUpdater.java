@@ -22,6 +22,13 @@ public final class WebClientCounterpartUpdater implements IWebClientCounterpartU
 
   private final Consumer<ExtendedIterable<? extends ChainedNode>> counterpartRunner;
 
+  /**
+   * Creates a new {@link WebClientCounterpartUpdater} with the given
+   * counterpartRunner and openStateRequestable.
+   * 
+   * @param counterpartRunner
+   * @param openStateRequestable
+   */
   private WebClientCounterpartUpdater(
     final Consumer<ExtendedIterable<? extends ChainedNode>> counterpartRunner,
     final BooleanSupplier openStateRequestable) {

@@ -61,14 +61,26 @@ abstract class AbstractSchemaObject implements DatabaseObject {
     return getState() == DatabaseObjectState.NEW;
   }
 
+  /**
+   * Notes that the current {@link AbstractSchemaObject} is closed.
+   */
   protected abstract void noteClose();
 
+  /**
+   * Closes the current {@link AbstractSchemaObject}.
+   */
   final void close() {
     state = DatabaseObjectState.CLOSED;
 
     noteClose();
   }
 
+  /**
+   * Sets the current {@link AbstractSchemaObject} as deleted.
+   * 
+   * @throws RuntimeException if the current {@link AbstractSchemaObject} cannot
+   *                          be deleted in its current state
+   */
   final void setDeleted() {
     state = switch (getState()) {
       case NEW ->
@@ -84,6 +96,12 @@ abstract class AbstractSchemaObject implements DatabaseObject {
     };
   }
 
+  /**
+   * Sets the current {@link AbstractSchemaObject} as edited.
+   * 
+   * @throws RuntimeException if the current {@link AbstractSchemaObject} cannot
+   *                          be edited in its current state
+   */
   final void setEdited() {
     final var localState = getState();
 
@@ -104,6 +122,12 @@ abstract class AbstractSchemaObject implements DatabaseObject {
     }
   }
 
+  /**
+   * Sets the current {@link AbstractSchemaObject} as loaded.
+   * 
+   * @throws RuntimeException if the current {@link AbstractSchemaObject} is not
+   *                          new
+   */
   final void setLoaded() {
     state = switch (getState()) {
       case NEW ->

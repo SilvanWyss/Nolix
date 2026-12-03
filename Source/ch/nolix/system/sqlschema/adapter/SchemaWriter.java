@@ -35,6 +35,13 @@ public final class SchemaWriter implements ISchemaWriter {
 
   private int saveCount;
 
+  /**
+   * Creates a new {@link SchemaWriter} with the given databaseName and
+   * sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private SchemaWriter(final String databaseName, final ISqlConnection sqlConnection) {
     Validator.assertThat(databaseName).thatIsNamed(LowerCaseVariableNameCatalog.DATABASE_NAME).isNotBlank();
     ResourceValidator.assertIsOpen(sqlConnection);

@@ -68,6 +68,9 @@ public final class GridStyle extends AbstractControlStyle<IGridStyle> implements
       this::setChildControlMarginForState,
       DEFAULT_CHILD_CONTROL_MARGIN);
 
+  /**
+   * Creates a new {@link GridStyle}.
+   */
   public GridStyle() {
     initialize();
   }

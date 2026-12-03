@@ -89,6 +89,10 @@ public final class CssPropertyNameCatalog {
 
   public static final String Z_INDEX = "z-index";
 
+  /**
+   * Prevents that an instance of the {@link CssPropertyNameCatalog} can be
+   * created.
+   */
   private CssPropertyNameCatalog() {
   }
 }

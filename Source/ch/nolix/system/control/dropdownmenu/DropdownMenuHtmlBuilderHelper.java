@@ -18,6 +18,10 @@ import ch.nolix.systemapi.control.itemmenu.IItemMenuItem;
  * @author Silvan Wyss
  */
 public final class DropdownMenuHtmlBuilderHelper {
+  /**
+   * Prevents that an instance of the {@link DropdownMenuHtmlBuilderHelper} can
+   * be created.
+   */
   private DropdownMenuHtmlBuilderHelper() {
   }
 
@@ -30,11 +34,19 @@ public final class DropdownMenuHtmlBuilderHelper {
     return createHtmlElementsFromItems(dropdownMenu.getStoredItems());
   }
 
+  /**
+   * @param items
+   * @return new HTML elements for the given items
+   */
   private static ExtendedIterable<IHtmlElement> createHtmlElementsFromItems(
     final ExtendedIterable<? extends IItemMenuItem<?>> items) {
     return items.to(DropdownMenuHtmlBuilderHelper::createHtmlElementForItem);
   }
 
+  /**
+   * @param item
+   * @return a new HTML element for the given item
+   */
   private static IHtmlElement createHtmlElementForItem(final IItemMenuItem<?> item) {
     return HtmlElement.withTypeAndAttributesAndInnerText(
       HtmlElementTypeCatalog.OPTION,
@@ -42,6 +54,10 @@ public final class DropdownMenuHtmlBuilderHelper {
       item.getText());
   }
 
+  /**
+   * @param dropdownMenuItem
+   * @return new HTML attributes for the given dropdownMenuItem
+   */
   private static ExtendedIterable<IHtmlAttribute> createHtmlAttributesForDropdownMenuItem(
     final IItemMenuItem<?> dropdownMenuItem) {
     final ILinkedList<IHtmlAttribute> htmlAttributes = LinkedList.createEmpty();

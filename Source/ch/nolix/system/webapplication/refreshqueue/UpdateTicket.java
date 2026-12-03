@@ -21,6 +21,13 @@ public final class UpdateTicket implements IUpdateTicket {
 
   private final ImmutableList<Control<?, ?>> controls;
 
+  /**
+   * Creates a new {@link UpdateTicket} with the given webGui and
+   * updateConstellationOrStyle.
+   * 
+   * @param webGui
+   * @param updateConstellationOrStyle
+   */
   private UpdateTicket(final IWebGui<?> webGui, final boolean updateConstellationOrStyle) {
     Validator.assertThat(webGui).thatIsNamed(IWebGui.class).isNotNull();
 
@@ -29,6 +36,13 @@ public final class UpdateTicket implements IUpdateTicket {
     controls = null;
   }
 
+  /**
+   * Creates a new {@link UpdateTicket} with the given controls and
+   * updateConstellationOrStyle.
+   * 
+   * @param controls
+   * @param updateConstellationOrStyle
+   */
   private UpdateTicket(final ExtendedIterable<Control<?, ?>> controls, final boolean updateConstellationOrStyle) {
     this.updateConstellationOrStyle = updateConstellationOrStyle;
     webGui = null;
@@ -101,12 +115,20 @@ public final class UpdateTicket implements IUpdateTicket {
     return updateConstellationOrStyle;
   }
 
+  /**
+   * @throws RuntimeException if the current {@link UpdateTicket} is not for
+   *                          specific controls
+   */
   private void assertIsForSpecificControls() {
     if (!isForSpecificControls()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not for specifici controls");
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link UpdateTicket} is not for the
+   *                          whole web GUI
+   */
   private void assertIsForWholeWebGui() {
     if (!isForWholeWebGui()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is not for whole web GUI");

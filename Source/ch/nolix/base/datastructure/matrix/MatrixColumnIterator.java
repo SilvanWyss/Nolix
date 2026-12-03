@@ -16,12 +16,25 @@ final class MatrixColumnIterator<E> implements CopyableIterator<E> {
 
   private int nextElementOneBasedRowIndex = 1;
 
+  /**
+   * Creates a new {@link MatrixColumnIterator} with the given
+   * parentMatrixColumn.
+   * 
+   * @param parentMatrixColumn
+   */
   private MatrixColumnIterator(final MatrixColumn<E> parentMatrixColumn) {
     Validator.assertThat(parentMatrixColumn).thatIsNamed("parent MatrixColumn").isNotNull();
 
     this.parentMatrixColumn = parentMatrixColumn;
   }
 
+  /**
+   * Creates a new {@link MatrixColumnIterator} with the given
+   * parentMatrixColumn and nextElementOneBasedRowIndex.
+   * 
+   * @param parentMatrixColumn
+   * @param nextElementOneBasedRowIndex
+   */
   private MatrixColumnIterator(final IMatrixColumn<E> parentMatrixColumn, final int nextElementOneBasedRowIndex) {
     Validator.assertThat(parentMatrixColumn).thatIsNamed("parent MatrixColumn").isNotNull();
 
@@ -69,6 +82,10 @@ final class MatrixColumnIterator<E> implements CopyableIterator<E> {
     return nextWhenHasNext();
   }
 
+  /**
+   * @throws NoSuchElementException if the current {@link MatrixColumnIterator}
+   *                                does not have a next element
+   */
   private void assertHasNext() throws NoSuchElementException {
     if (!hasNext()) {
       throw //
@@ -77,6 +94,11 @@ final class MatrixColumnIterator<E> implements CopyableIterator<E> {
     }
   }
 
+  /**
+   * @return the next element of the current {@link MatrixColumnIterator} for
+   *         the case that the current {@link MatrixColumnIterator} has a next
+   *         element
+   */
   private E nextWhenHasNext() {
     final var element = parentMatrixColumn.getStoredAtOneBasedIndex(nextElementOneBasedRowIndex);
 

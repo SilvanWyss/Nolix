@@ -37,6 +37,13 @@ public final class ExecutiveDataWriter implements IExecutiveDataWriter {
 
   private final ISqlConnection sqlConnection;
 
+  /**
+   * Creates a new {@link ExecutiveDataWriter} with the given databaseName and
+   * sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private ExecutiveDataWriter(final String databaseName, final ISqlConnection sqlConnection) {
     Validator.assertThat(sqlConnection).thatIsNamed(AbstractSqlConnection.class).isNotNull();
 

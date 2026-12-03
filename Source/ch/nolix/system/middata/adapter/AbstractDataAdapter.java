@@ -34,6 +34,13 @@ public abstract class AbstractDataAdapter implements DataAdapter {
 
   private final IDataWriter dataWriter;
 
+  /**
+   * Creates a new {@link AbstractDataAdapter} with the given dataReader and
+   * dataWriter.
+   * 
+   * @param dataReader
+   * @param dataWriter
+   */
   protected AbstractDataAdapter(final IDataReader dataReader, final IDataWriter dataWriter) {
     Validator.assertThat(dataReader).thatIsNamed(IDataReader.class).isNotNull();
     Validator.assertThat(dataWriter).thatIsNamed(IDataWriter.class).isNotNull();

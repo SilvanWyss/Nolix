@@ -43,6 +43,11 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
 
   private final ExtendedIterable<IFuture> futures;
 
+  /**
+   * Creates a new {@link ImageGenerator} with the given fractal.
+   * 
+   * @param fractal
+   */
   private ImageGenerator(final IFractal fractal) {
     Validator.assertThat(fractal).thatIsNamed(Fractal.class).isNotNull();
 
@@ -129,6 +134,13 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
     }
   }
 
+  /**
+   * Fills the pixel at the given x and the given y of the image of the current
+   * {@link ImageGenerator}.
+   * 
+   * @param x
+   * @param y
+   */
   private void fillImagePixel(final int x, final int y) {
     final var color = Color.createAverageFromColors(
       getColorOfPixel(x - 0.75, y - 0.75),
@@ -139,18 +151,36 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
     image.setPixel(x, y, color);
   }
 
+  /**
+   * Fills the row with the given y of the image of the current
+   * {@link ImageGenerator}.
+   * 
+   * @param y
+   */
   private void fillImageRow(final int y) {
     for (var x = 1; x <= image.getWidth(); x++) {
       fillImagePixel(x, y);
     }
   }
 
+  /**
+   * Fills the rows from the given startImageRow to the given endImageRow of the
+   * image of the current {@link ImageGenerator}.
+   * 
+   * @param startImageRow
+   * @param endImageRow
+   */
   private void fillImageRows(final int startImageRow, final int endImageRow) {
     for (var y = startImageRow; y <= endImageRow; y++) {
       fillImageRow(y);
     }
   }
 
+  /**
+   * @param x
+   * @param y
+   * @return the color of the pixel at the given x and the given y
+   */
   private IColor getColorOfPixel(final double x, final double y) {
     final var z = getComplexNumberOfPixel(x, y);
 
@@ -159,6 +189,12 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
     return fractal.getColorForIterationCountWhereValueMagnitudeExceedsMaxMagnitude(iterationCount);
   }
 
+  /**
+   * @param x
+   * @param y
+   * @return the complex number the pixel at the given x and the given y
+   *         represents
+   */
   private IComplexNumber getComplexNumberOfPixel(final double x, final double y) {
     final var realComponent = //
     FRACTAL_TOOL.getMinX(fractal).add(FRACTAL_TOOL.getUnitsForHorizontalPixelCount(fractal, x));
@@ -169,6 +205,12 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
     return ComplexNumber.withRealComponentAndImaginaryComponent(realComponent, imaginaryComponent);
   }
 
+  /**
+   * @param complexNumber
+   * @return the number of iterations for the given complexNumber until the
+   *         squared magnitude of the value exceeds the limit, or -1 if it does
+   *         not exceed the limit
+   */
   private int getIterationCountForComplexNumberUntilValueSquaredMagnitudeExceedsLimitOrMinusOne(
     final IComplexNumber complexNumber) {
     return FRACTAL_TOOL.getIterationCountForStartNumberWhereSquaredMagnitudeOfValueExceedsLimitOrMinusOne(
@@ -177,6 +219,13 @@ public final class ImageGenerator extends AbstractFuture implements IImageGenera
       squaredMinMagnitudeForDivergence);
   }
 
+  /**
+   * Starts to fill the image of the current {@link ImageGenerator} in
+   * background.
+   * 
+   * @return the futures of the jobs that fill the image of the current
+   *         {@link ImageGenerator}
+   */
   private ILinkedList<IFuture> startFillImageAndGetFutures() {
     final ILinkedList<IFuture> lFutures = LinkedList.createEmpty();
 

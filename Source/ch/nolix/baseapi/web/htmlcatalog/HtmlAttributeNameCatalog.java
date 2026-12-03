@@ -23,6 +23,10 @@ public final class HtmlAttributeNameCatalog {
 
   public static final String VALUE = "value";
 
+  /**
+   * Prevents that an instance of the {@link HtmlAttributeNameCatalog} can be
+   * created.
+   */
   private HtmlAttributeNameCatalog() {
   }
 }

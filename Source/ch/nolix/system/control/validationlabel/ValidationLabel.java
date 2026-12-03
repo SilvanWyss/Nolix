@@ -39,6 +39,9 @@ implements IValidationLabel {
     s -> GeneralException.withErrorMessage(s.getHeader()),
     e -> ImmutableNode.withHeader(e.getMessage()));
 
+  /**
+   * Creates a new {@link ValidationLabel}.
+   */
   public ValidationLabel() {
     // A reset is required to achieve a well-defined initial state, although everything would work without a reset.
     reset();

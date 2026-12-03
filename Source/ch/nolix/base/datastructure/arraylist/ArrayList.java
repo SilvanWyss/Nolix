@@ -95,6 +95,10 @@ public final class ArrayList<E> extends AbstractExtendedIterable<E> implements I
     return withInitialCapacity(initialCapacity);
   }
 
+  /**
+   * @param iterable
+   * @return the number of elements of the given iterable
+   */
   private static int getCountOfIterable(final Iterable<?> iterable) {
     if (iterable instanceof final ExtendedIterable<?> container) {
       return container.getCount();

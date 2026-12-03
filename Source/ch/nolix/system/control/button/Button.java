@@ -59,6 +59,9 @@ public final class Button extends AbstractControl<IButton, IButtonStyle> impleme
 
   private Consumer<IButton> leftMouseButtonReleaseAction;
 
+  /**
+   * Creates a new {@link Button}.
+   */
   public Button() {
     // A reset is required to achieve a well-defined initial state, although everything would work without a reset.
     reset();
@@ -336,10 +339,18 @@ public final class Button extends AbstractControl<IButton, IButtonStyle> impleme
     setCursorIcon(CursorIcon.HAND);
   }
 
+  /**
+   * @return true if the current {@link Button} has a left mouse button press
+   *         action, false otherwise
+   */
   private boolean hasLeftMouseButtonPressAction() {
     return leftMouseButtonPressAction != null;
   }
 
+  /**
+   * @return true if the current {@link Button} has a left mouse button release
+   *         action, false otherwise
+   */
   private boolean hasLeftMouseButtonReleaseAction() {
     return leftMouseButtonReleaseAction != null;
   }

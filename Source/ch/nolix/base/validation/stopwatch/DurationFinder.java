@@ -7,6 +7,9 @@ package ch.nolix.base.validation.stopwatch;
  * @author Silvan Wyss
  */
 public final class DurationFinder {
+  /**
+   * Prevents that an instance of the {@link DurationFinder} can be created.
+   */
   private DurationFinder() {
   }
 

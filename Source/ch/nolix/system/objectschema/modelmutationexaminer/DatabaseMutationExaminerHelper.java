@@ -19,6 +19,10 @@ public final class DatabaseMutationExaminerHelper {
 
   private static final ColumnSearcher COLUMN_SEARCHER = new ColumnSearcher();
 
+  /**
+   * Prevents that an instance of the {@link DatabaseMutationExaminerHelper} can
+   * be created.
+   */
   private DatabaseMutationExaminerHelper() {
   }
 

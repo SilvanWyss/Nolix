@@ -9,6 +9,9 @@ package ch.nolix.baseapi.sql.syntax;
 public final class SqlKeywordCatalog {
   public static final String NULL = "NULL";
 
+  /**
+   * Prevents that an instance of the {@link SqlKeywordCatalog} can be created.
+   */
   private SqlKeywordCatalog() {
   }
 }

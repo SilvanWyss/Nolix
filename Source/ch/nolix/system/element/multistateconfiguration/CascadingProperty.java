@@ -21,6 +21,16 @@ public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMater
 
   private CascadingProperty<S, V> parentProperty;
 
+  /**
+   * Creates a new {@link CascadingProperty} with the given name, stateClass,
+   * valueCreator, specificationCreator and defaultValue.
+   * 
+   * @param name
+   * @param stateClass
+   * @param valueCreator
+   * @param specificationCreator
+   * @param defaultValue
+   */
   private CascadingProperty(
     final String name,
     final Class<S> stateClass,
@@ -34,6 +44,17 @@ public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMater
     this.defaultValue = defaultValue;
   }
 
+  /**
+   * Creates a new {@link CascadingProperty} with the given name, stateClass,
+   * valueCreator, specificationCreator, setterMethod and defaultValue.
+   * 
+   * @param name
+   * @param stateClass
+   * @param valueCreator
+   * @param specificationCreator
+   * @param setterMethod
+   * @param defaultValue
+   */
   private CascadingProperty(
     final String name,
     final Class<S> stateClass,
@@ -182,10 +203,19 @@ public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMater
     return hasParentProperty() && parentProperty.hasValueWhenHasState(state);
   }
 
+  /**
+   * Removes the parent property of the current {@link CascadingProperty}.
+   */
   void removeParentProperty() {
     parentProperty = null;
   }
 
+  /**
+   * Sets the given parentProperty to the current {@link CascadingProperty}.
+   * 
+   * @param parentProperty
+   * @throws RuntimeException if the given parentProperty is null
+   */
   @SuppressWarnings("unchecked")
   void setParentProperty(final CascadingProperty<S, ?> parentProperty) {
     Validator.assertThat(parentProperty).thatIsNamed("parent property").isNotNull();
@@ -193,6 +223,10 @@ public final class CascadingProperty<S extends Enum<S>, V> extends AbstractMater
     this.parentProperty = (CascadingProperty<S, V>) parentProperty;
   }
 
+  /**
+   * @return true if the current {@link CascadingProperty} has a parent
+   *         property, false otherwise
+   */
   private boolean hasParentProperty() {
     return parentProperty != null;
   }

@@ -13,6 +13,11 @@ public enum Cardinality {
 
   private final BaseCardinality baseCardinality;
 
+  /**
+   * Creates a new {@link Cardinality} with the given baseCardinality.
+   * 
+   * @param baseCardinality
+   */
   Cardinality(final BaseCardinality baseCardinality) {
     this.baseCardinality = baseCardinality;
   }

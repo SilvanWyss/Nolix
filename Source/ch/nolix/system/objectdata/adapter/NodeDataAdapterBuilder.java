@@ -13,6 +13,9 @@ import ch.nolix.systemapi.objectdata.model.IEntityTypeSet;
  */
 public final class NodeDataAdapterBuilder
 extends ForNodeDatabaseCaptor<WithNameCaptor<AndSchemaCaptor<IEntityTypeSet, NodeDataAdapter>>> {
+  /**
+   * Creates a new {@link NodeDataAdapterBuilder}.
+   */
   private NodeDataAdapterBuilder() {
     super(new WithNameCaptor<>(new AndSchemaCaptor<>()));
 
@@ -26,6 +29,10 @@ extends ForNodeDatabaseCaptor<WithNameCaptor<AndSchemaCaptor<IEntityTypeSet, Nod
     return new NodeDataAdapterBuilder();
   }
 
+  /**
+   * @return a new {@link NodeDataAdapter} with the arguments the current
+   *         {@link NodeDataAdapterBuilder} has captured
+   */
   private NodeDataAdapter buildNodeDataAdapter() {
     return NodeDataAdapter.forDatabaseNameAndNodeDatabaseAndSchema(
       suArCa().getName(),

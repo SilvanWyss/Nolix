@@ -43,6 +43,9 @@ public final class ArchUnitRuleCatalog {
     .haveModifier(JavaModifier.FINAL)
     .should(
       new ArchCondition<JavaConstructor>("should not contain parameters.") {
+        /**
+         * {@inheritDoc}
+         */
         @Override
         public void check(final JavaConstructor item, final ConditionEvents events) {
           if (!item.getParameters().isEmpty()) {
@@ -62,6 +65,9 @@ public final class ArchUnitRuleCatalog {
     .and()
     .areNestedClasses()
     .should(new ArchCondition<JavaClass>("should not belong to public classes.") {
+      /**
+       * {@inheritDoc}
+       */
       @Override
       public void check(JavaClass item, ConditionEvents events) {
         final var optionalEnclosingClass = item.getEnclosingClass();

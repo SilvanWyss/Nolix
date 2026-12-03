@@ -9,6 +9,11 @@ package ch.nolix.base.validation.primitive;
 public final class NamableBitMediator extends AbstractBitMediator {
   private final boolean argument;
 
+  /**
+   * Creates a new {@link NamableBitMediator} with the given argument.
+   * 
+   * @param argument
+   */
   private NamableBitMediator(boolean argument) {
     super(argument);
 

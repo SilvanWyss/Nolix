@@ -16,6 +16,11 @@ public final class XmlAttribute implements IXmlAttribute {
 
   private final String value;
 
+  /**
+   * Creates a new {@link XmlAttribute} with the given name.
+   * 
+   * @param name
+   */
   private XmlAttribute(final String name) {
     Validator.assertThat(name).thatIsNamed(LowerCaseVariableNameCatalog.NAME).isNotBlank();
 
@@ -23,6 +28,12 @@ public final class XmlAttribute implements IXmlAttribute {
     this.value = StringCatalog.EMPTY_STRING;
   }
 
+  /**
+   * Creates a new {@link XmlAttribute} with the given name and value.
+   * 
+   * @param name
+   * @param value
+   */
   private XmlAttribute(final String name, final String value) {
     Validator.assertThat(name).thatIsNamed(LowerCaseVariableNameCatalog.NAME).isNotBlank();
     Validator.assertThat(value).thatIsNamed(LowerCaseVariableNameCatalog.VALUE).isNotNull();

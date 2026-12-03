@@ -11,6 +11,9 @@ public final class ObjectProtocol {
 
   public static final String GUI = "GUI";
 
+  /**
+   * Prevents that an instance of the {@link ObjectProtocol} can be created.
+   */
   private ObjectProtocol() {
   }
 }

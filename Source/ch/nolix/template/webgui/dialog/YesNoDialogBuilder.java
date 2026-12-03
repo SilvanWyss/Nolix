@@ -86,10 +86,16 @@ public final class YesNoDialogBuilder implements Builder<ILayer> {
     return this;
   }
 
+  /**
+   * @return the confirm action of the current {@link YesNoDialogBuilder}
+   */
   private Runnable getConfirmAction() {
     return confirmAction;
   }
 
+  /**
+   * @return the yes no question of the current {@link YesNoDialogBuilder}
+   */
   private String getYesNoQuestion() {
     return yesNoQuestion;
   }

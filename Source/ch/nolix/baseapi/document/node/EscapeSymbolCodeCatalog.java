@@ -19,6 +19,10 @@ public final class EscapeSymbolCodeCatalog {
 
   public static final String SPACE = "$S";
 
+  /**
+   * Prevents that an instance of the {@link EscapeSymbolCodeCatalog} can be
+   * created.
+   */
   private EscapeSymbolCodeCatalog() {
   }
 }

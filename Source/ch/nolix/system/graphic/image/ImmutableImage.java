@@ -21,6 +21,11 @@ import ch.nolix.systemapi.graphic.image.Image;
 public final class ImmutableImage extends AbstractElement implements Image {
   private final MutableImage internalImage;
 
+  /**
+   * Creates a new {@link ImmutableImage} with the given internalImage.
+   * 
+   * @param internalImage
+   */
   private ImmutableImage(final MutableImage internalImage) {
     Validator.assertThat(internalImage).thatIsNamed("internal image").isNotNull();
 

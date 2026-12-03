@@ -16,6 +16,14 @@ import ch.nolix.systemapi.objectdata.model.IEntityTypeSet;
 public final class NodeDataAdapter extends AbstractDataAdapter {
   private final IMutableNode<?> nodeDatabase;
 
+  /**
+   * Creates a new {@link NodeDataAdapter} with the given databaseName,
+   * nodeDatabase and entityTypeSet.
+   * 
+   * @param databaseName
+   * @param nodeDatabase
+   * @param entityTypeSet
+   */
   private NodeDataAdapter(
     final String databaseName,
     final IMutableNode<?> nodeDatabase,

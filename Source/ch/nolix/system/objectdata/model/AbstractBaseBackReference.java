@@ -17,6 +17,13 @@ public abstract class AbstractBaseBackReference extends AbstractField implements
 
   private final String backReferencedFieldName;
 
+  /**
+   * Creates a new {@link AbstractBaseBackReference} with the given
+   * backReferenceableTableNames and backReferencedFieldName.
+   * 
+   * @param backReferenceableTableNames
+   * @param backReferencedFieldName
+   */
   protected AbstractBaseBackReference(
     final ExtendedIterable<String> backReferenceableTableNames,
     final String backReferencedFieldName) {

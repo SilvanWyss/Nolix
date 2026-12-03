@@ -13,6 +13,10 @@ public final class ButtonAttributeHeaderCatalog {
 
   public static final String TEXT_HEADER = PascalCaseVariableNameCatalog.TEXT;
 
+  /**
+   * Prevents that an instance of the {@link ButtonAttributeHeaderCatalog} can
+   * be created.
+   */
   private ButtonAttributeHeaderCatalog() {
   }
 }

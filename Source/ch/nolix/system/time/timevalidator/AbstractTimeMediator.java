@@ -8,10 +8,22 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 import ch.nolix.systemapi.time.main.ITime;
 
 public abstract class AbstractTimeMediator extends AbstractObjectMediator<ITime> {
+  /**
+   * Creates a new {@link AbstractTimeMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractTimeMediator(final ITime argument) {
     super(argument);
   }
 
+  /**
+   * Creates a new {@link AbstractTimeMediator} with the given argumentName and
+   * argument.
+   * 
+   * @param argumentName
+   * @param argument
+   */
   protected AbstractTimeMediator(final String argumentName, final ITime argument) {
     super(argument, argumentName);
   }

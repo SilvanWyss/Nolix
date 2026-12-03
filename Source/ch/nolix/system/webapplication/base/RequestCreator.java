@@ -10,6 +10,9 @@ import ch.nolix.systemapi.webapplication.basewebclientprotocol.RequestProtocol;
  * @author Silvan Wyss
  */
 public final class RequestCreator {
+  /**
+   * Prevents that an instance of the {@link RequestCreator} can be created.
+   */
   private RequestCreator() {
   }
 

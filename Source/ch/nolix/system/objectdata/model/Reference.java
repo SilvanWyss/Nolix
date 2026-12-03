@@ -39,6 +39,11 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
 
   private EntityCache<E> optionalReferencedEntityCache;
 
+  /**
+   * Creates a new {@link Reference} with the given referenceableTableNames.
+   * 
+   * @param referenceableTableNames
+   */
   private Reference(final ExtendedIterable<String> referenceableTableNames) {
     super(referenceableTableNames);
   }
@@ -281,12 +286,19 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     ReferenceHelper.createEntityCacheFromIdAndTableId(optionalValue, optionalAdditionalValue);
   }
 
+  /**
+   * Clears the current {@link Reference} if it contains any entity.
+   */
   private void clear() {
     if (containsAny()) {
       clearWhenContainsAny();
     }
   }
 
+  /**
+   * Clears the current {@link Reference} for the case that it contains any
+   * entity.
+   */
   private void clearWhenContainsAny() {
     updateProbableBackReferencingFieldForClear();
 
@@ -295,6 +307,12 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * @param entity
+   * @return the field of the given entity that has the same name as the current
+   *         {@link Reference} and is back referenced, if there is one, an empty
+   *         {@link Optional} otherwise
+   */
   private Optional<? extends Field> getOptionalPendantReferencingFieldToEntity(final E entity) {
     return //
     ENTITY_SEARCHER
@@ -302,6 +320,12 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
       .getOptionalStoredFirst(rp -> rp.hasName(getName()));
   }
 
+  /**
+   * Inserts the given entity into the database of the parent entity of the
+   * current {@link Reference} if this is possible.
+   * 
+   * @param entity
+   */
   private void insertEntityIntoDatabaseIfPossible(final E entity) {
     if (belongsToEntity()
     && getStoredParentEntity().belongsToTable()
@@ -311,6 +335,12 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     }
   }
 
+  /**
+   * Retrieves the referenced entity of the current {@link Reference} and caches
+   * it.
+   * 
+   * @throws RuntimeException if the current {@link Reference} is empty
+   */
   private void retrieveReferencedEntity() {
     REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
@@ -325,6 +355,12 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     }
   }
 
+  /**
+   * Retrieves the id of the table of the referenced entity of the current
+   * {@link Reference} and caches it.
+   * 
+   * @throws RuntimeException if the current {@link Reference} is empty
+   */
   private void retrieveReferencedTableId() {
     REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
@@ -340,6 +376,13 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     }
   }
 
+  /**
+   * Sets the given entity to the current {@link Reference}.
+   * 
+   * @param entity
+   * @throws RuntimeException if the current {@link Reference} cannot set the
+   *                          given entity
+   */
   private void setCastedEntity(final E entity) {
     REFERENCE_VALIDATOR.assertCanSetEntity(this, entity);
 
@@ -356,10 +399,20 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * Updates the potential base back reference of the given entity that
+   * references back the current {@link Reference}.
+   * 
+   * @param entity
+   */
   private void updatePotentialBaseBackReferenceOfEntityForSetEntity(final E entity) {
     BaseReferenceUpdater.ofBaseReferenceUpdatePotentialBaseBackReferenceForAddOrSetEntity(this, entity);
   }
 
+  /**
+   * Updates the base back references that reference back the current
+   * {@link Reference} for a clear.
+   */
   private void updateProbableBackReferencingFieldForClear() {
     final var backReferencedEntityId = getStoredParentEntity().getId();
 
@@ -368,6 +421,11 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     }
   }
 
+  /**
+   * Clears the probable pendant referencing field of the given entity.
+   * 
+   * @param entity
+   */
   private void updatePropableBackReferencingFieldOfEntityForClear(final E entity) {
     for (final var b : getStoredBaseBackReferencesWhoReferencesBackThis()) {
       if (FIELD_EXAMINER.isForSingleContent(b)) {
@@ -381,10 +439,19 @@ public final class Reference<E extends Entity> extends AbstractBaseReference<E> 
     }
   }
 
+  /**
+   * Removes the referenced entity from the current {@link Reference}.
+   */
   private void updateStateForClear() {
     optionalReferencedEntityCache = null;
   }
 
+  /**
+   * Sets the given entity as referenced entity to the current
+   * {@link Reference}.
+   * 
+   * @param entity
+   */
   private void updateStateForSetEntity(final E entity) {
     final var id = entity.getId();
 

@@ -11,6 +11,10 @@ public final class ControlCommandProtocol {
 
   public static final String SET_FILE = "SetFile";
 
+  /**
+   * Prevents that an instance of the {@link ControlCommandProtocol} can be
+   * created.
+   */
   private ControlCommandProtocol() {
   }
 }

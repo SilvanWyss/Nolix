@@ -12,6 +12,10 @@ import ch.nolix.systemapi.math.bigdecimalmath.ISequenceDefinedBy1Predecessor;
  * @author Silvan Wyss
  */
 public final class ComplexSequenceFactory {
+  /**
+   * Prevents that an instance of the {@link ComplexSequenceFactory} can be
+   * created.
+   */
   private ComplexSequenceFactory() {
   }
 

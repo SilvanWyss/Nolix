@@ -23,6 +23,14 @@ implements ISequenceDefinedBy2Predecessor<IComplexNumber> {
 
   private final BiFunction<IComplexNumber, IComplexNumber, IComplexNumber> nextValueSupplier;
 
+  /**
+   * Creates a new {@link ComplexSequenceDefinedBy2Predecessor} with the given
+   * firstValue, secondValue and nextValueSupplier.
+   * 
+   * @param firstValue
+   * @param secondValue
+   * @param nextValueSupplier
+   */
   private ComplexSequenceDefinedBy2Predecessor(
     final IComplexNumber firstValue,
     final IComplexNumber secondValue,

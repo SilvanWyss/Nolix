@@ -11,6 +11,9 @@ package ch.nolix.template.webgui.textcatalog;
 public final class TextCatalog {
   public static final String OK = "Ok";
 
+  /**
+   * Prevents that an instance of the {@link TextCatalog} can be created.
+   */
   private TextCatalog() {
   }
 }

@@ -137,6 +137,10 @@ public final class ParchmentModeSubStyleCatalog {
     .withSelectorType(ValidationLabel.class)
     .withAttachingAttributes("BaseTextColor(Red)");
 
+  /**
+   * Prevents that an instance of the {@link ParchmentModeSubStyleCatalog} can
+   * be created.
+   */
   private ParchmentModeSubStyleCatalog() {
   }
 }

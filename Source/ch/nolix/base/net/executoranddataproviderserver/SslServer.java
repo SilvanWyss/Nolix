@@ -14,6 +14,14 @@ import ch.nolix.baseapi.net.ssl.ISslCertificate;
 public final class SslServer extends AbstractServer {
   private final ch.nolix.base.net.senderandreplierserver.SslServer internalWebSocketServer;
 
+  /**
+   * Creates a new {@link SslServer} with the given port, htmlPage and
+   * sslCertificate.
+   * 
+   * @param port
+   * @param htmlPage
+   * @param sslCertificate
+   */
   private SslServer(final int port, final String htmlPage, final ISslCertificate sslCertificate) {
     internalWebSocketServer = //
     ch.nolix.base.net.senderandreplierserver.SslServer.forPortAndHtmlPageAndSslCertificate(

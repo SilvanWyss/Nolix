@@ -14,6 +14,11 @@ import ch.nolix.baseapi.web.cssmodel.ICssRule;
 public final class Css implements ICss {
   private final ExtendedIterable<ICssRule> rules;
 
+  /**
+   * Creates a new {@link Css} with the given rules.
+   * 
+   * @param rules
+   */
   private Css(final ExtendedIterable<ICssRule> rules) {
     this.rules = rules.to(CssRule::fromCssRule);
   }

@@ -26,17 +26,33 @@ public final class BackgroundToCssMapperHelper {
   public static final ImmutableList<ICssProperty> TRANSPARENT_BACKGROUND_CSS_PROPERTIES = ImmutableList
     .withElements(TRANSPARENT_BACKGROUND_CSS_PROPERTY);
 
+  /**
+   * Prevents that an instance of the {@link BackgroundToCssMapperHelper} can be
+   * created.
+   */
   private BackgroundToCssMapperHelper() {
   }
 
+  /**
+   * @param colorGradient
+   * @return the CSS degree code of the given colorGradient
+   */
   private static String getDegreeCodeOfColorGradient(final IColorGradient colorGradient) {
     return getDegreeOfColorGradient(colorGradient) + "deg";
   }
 
+  /**
+   * @param colorGradient
+   * @return the degree of the given colorGradient
+   */
   private static int getDegreeOfColorGradient(final IColorGradient colorGradient) {
     return getDegreeOfDirection(colorGradient.getDirection());
   }
 
+  /**
+   * @param direction
+   * @return the degree of the given direction
+   */
   private static int getDegreeOfDirection(final Direction direction) {
     return switch (direction) {
       case VERTICAL ->

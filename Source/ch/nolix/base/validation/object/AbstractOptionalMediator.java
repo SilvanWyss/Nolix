@@ -19,12 +19,24 @@ import ch.nolix.baseapi.validation.object.IOptionalMediator;
  */
 public abstract class AbstractOptionalMediator<T> extends AbstractObjectMediator<Optional<T>>
 implements IOptionalMediator {
+  /**
+   * Creates a new {@link AbstractOptionalMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractOptionalMediator(
     final Optional<T> argument // NOSONAR: An Optional is the argument of an OptionalMediator.
   ) {
     super(argument);
   }
 
+  /**
+   * Creates a new {@link AbstractOptionalMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   protected AbstractOptionalMediator(
     final Optional<T> argument, // NOSONAR: An Optional is the argument of an OptionalMediator.
     final String argumentName) {

@@ -16,6 +16,13 @@ public final class LongMediator implements ILongMediator {
 
   private final long memberValue;
 
+  /**
+   * Creates a new {@link LongMediator} with the given parentLicenseManager and
+   * value.
+   * 
+   * @param parentLicenseManager
+   * @param value
+   */
   private LongMediator(final ILicenseManagerUnit parentLicenseManager, final long value) {
     Validator.assertThat(parentLicenseManager).thatIsNamed("parent LicenseManager").isNotNull();
 

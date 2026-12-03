@@ -23,6 +23,9 @@ public final class CommandProtocol {
 
   public static final String WRITE_TEXT_TO_CLIPBOARD = "WriteTextToClipBoard";
 
+  /**
+   * Prevents that an instance of the {@link CommandProtocol} can be created.
+   */
   private CommandProtocol() {
   }
 }

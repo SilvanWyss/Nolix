@@ -22,6 +22,9 @@ public final class UnderConstructionPageSession extends WebClientSession<Object>
 
   private static final ImmutableImage CRANE_IMAGE = ImmutableImage.fromResource(CRANE_IMAGE_RESOURCE_PATH);
 
+  /**
+   * {@inheritDoc}
+   */
   @Override
   protected void initialize() {
     getStoredGui()

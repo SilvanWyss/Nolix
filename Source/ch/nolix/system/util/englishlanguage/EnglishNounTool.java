@@ -14,6 +14,9 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 public final class EnglishNounTool {
   private static final EnglishWordEndExaminer ENGLISH_WORD_END_EXAMINER = new EnglishWordEndExaminer();
 
+  /**
+   * Prevents that an instance of the {@link EnglishNounTool} can be created.
+   */
   private EnglishNounTool() {
   }
 
@@ -49,6 +52,11 @@ public final class EnglishNounTool {
     };
   }
 
+  /**
+   * @param firstLetter
+   * @return the article of a noun that starts with the given firstLetter
+   * @throws RuntimeException if the given firstLetter is not a letter
+   */
   private static String getArticleOfNounWithFirstLetter(final char firstLetter) {
     // Asserts that the given letter is valid.
     if (firstLetter < 65
@@ -76,6 +84,11 @@ public final class EnglishNounTool {
     };
   }
 
+  /**
+   * @param noun
+   * @return the plural of the given noun depending on its ending
+   * @throws RuntimeException if the given noun is null or blank
+   */
   private static String getPluralOfNounDependingOnEnding(final String noun) {
     Validator.assertThat(noun).thatIsNamed(LowerCaseVariableNameCatalog.NOUN).isNotBlank();
 
@@ -110,6 +123,11 @@ public final class EnglishNounTool {
     return noun + "s";
   }
 
+  /**
+   * @param noun
+   * @return true if the plural of the given noun ends with 'es', false
+   *         otherwise
+   */
   private static boolean pluralOfNounEndsWithEs(final String noun) {
     return //
     noun.endsWith("sh")

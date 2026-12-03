@@ -17,6 +17,13 @@ public final class ConditionMediator implements IConditionMediator {
 
   private final boolean condition;
 
+  /**
+   * Creates a new {@link ConditionMediator} with the given parentLicenseManager
+   * and condition.
+   * 
+   * @param parentLicenseManager
+   * @param condition
+   */
   private ConditionMediator(final ILicenseManagerUnit parentLicenseManager, final boolean condition) {
     Validator.assertThat(parentLicenseManager).thatIsNamed("parent LicenseManager").isNotNull();
 

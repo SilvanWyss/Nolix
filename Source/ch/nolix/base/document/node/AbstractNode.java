@@ -396,6 +396,14 @@ public abstract class AbstractNode<N extends AbstractNode<N>> implements Node<N>
     return xmlNode;
   }
 
+  /**
+   * Appends a formatted string representation of the child nodes of the current
+   * {@link AbstractNode} to the given stringBuilder.
+   * 
+   * @param leadingTabulators
+   * @param indentationSymbol
+   * @param stringBuilder
+   */
   private void appendFormattedStringRepresentationOfChildNodesToStringBuilder(
     final int leadingTabulators,
     final String indentationSymbol,

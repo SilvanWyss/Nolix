@@ -25,6 +25,13 @@ public final class ActionMediator<O> implements IActionMediator {
 
   private final Consumer<O> action;
 
+  /**
+   * Creates a new {@link ActionMediator} with the given objectSupplier and
+   * action.
+   * 
+   * @param objectSupplier
+   * @param action
+   */
   private ActionMediator(final IntFunction<O> objectSupplier, final Consumer<O> action) {
     Validator.assertThat(objectSupplier).thatIsNamed("object supplier").isNotNull();
     Validator.assertThat(action).thatIsNamed(LowerCaseVariableNameCatalog.ACTION).isNotNull();

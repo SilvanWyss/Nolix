@@ -10,6 +10,9 @@ import ch.nolix.systemapi.objectdata.model.ITable;
  * @author Silvan Wyss
  */
 public final class FieldMapper {
+  /**
+   * Prevents that an instance of the {@link FieldMapper} can be created.
+   */
   private FieldMapper() {
   }
 
@@ -25,6 +28,10 @@ public final class FieldMapper {
     return field;
   }
 
+  /**
+   * @param column
+   * @return a new unlinked field for the given column
+   */
   private static AbstractField mapColumnToUnlinkedField(final IColumn column) {
     final var fieldType = column.getFieldType();
 
@@ -51,6 +58,10 @@ public final class FieldMapper {
     };
   }
 
+  /**
+   * @param column
+   * @return a new {@link Reference} for the given column
+   */
   private static Reference<AbstractBaseEntity> createReferenceFromAbstractReferenceModelView(
     final IColumn column) {
     final var referenceableTableNames = column.getStoredReferenceableTables().to(ITable::getName);
@@ -58,6 +69,10 @@ public final class FieldMapper {
     return Reference.forReferenceableTableNames(referenceableTableNames);
   }
 
+  /**
+   * @param column
+   * @return a new {@link OptionalReference} for the given column
+   */
   private static OptionalReference<AbstractBaseEntity> createOptionalReferenceFromAbstractReferenceModelView(
     final IColumn column) {
     final var referenceableTableNames = column.getStoredReferenceableTables().to(ITable::getName);
@@ -65,6 +80,10 @@ public final class FieldMapper {
     return OptionalReference.forReferenceableTableNames(referenceableTableNames);
   }
 
+  /**
+   * @param column
+   * @return a new {@link MultiReference} for the given column
+   */
   private static MultiReference<AbstractBaseEntity> createMultiReferenceFromAbstractReferenceModelView(
     final IColumn column) {
     final var referenceableTableNames = column.getStoredReferenceableTables().to(ITable::getName);
@@ -72,6 +91,10 @@ public final class FieldMapper {
     return MultiReference.forReferenceableTableNames(referenceableTableNames);
   }
 
+  /**
+   * @param column
+   * @return a new {@link BackReference} for the given column
+   */
   private static BackReference<AbstractBaseEntity> createBackReferenceFromAbstractBackReferenceModelView(
     final IColumn column) {
 
@@ -86,6 +109,10 @@ public final class FieldMapper {
       backReferenceableTableNames);
   }
 
+  /**
+   * @param column
+   * @return a new {@link OptionalBackReference} for the given column
+   */
   private static OptionalBackReference<AbstractBaseEntity> //
   createOptionalBackReferenceFromAbstractBackReferenceModelView(
     final IColumn column) {
@@ -101,6 +128,10 @@ public final class FieldMapper {
       backReferenceableTableNamesView);
   }
 
+  /**
+   * @param column
+   * @return a new {@link MultiBackReference} for the given column
+   */
   private static MultiBackReference<AbstractBaseEntity> createMultiBackReferenceFromAbstractBackReferenceModelView(
     final IColumn column) {
 

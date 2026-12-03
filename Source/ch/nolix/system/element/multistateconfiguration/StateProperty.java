@@ -18,6 +18,9 @@ public final class StateProperty<V> implements IStateProperty<V> {
 
   private V value;
 
+  /**
+   * Creates a new {@link StateProperty}.
+   */
   private StateProperty() {
   }
 

@@ -19,6 +19,15 @@ final class WebSocketFrameFirstWord {
 
   private final int m7BitPayloadLength;
 
+  /**
+   * Creates a new {@link WebSocketFrameFirstWord} with the given mFinBit,
+   * opcodeMeaning, maskBit and payloadLength.
+   * 
+   * @param mFinBit
+   * @param opcodeMeaning
+   * @param maskBit
+   * @param payloadLength
+   */
   private WebSocketFrameFirstWord(
     final boolean mFinBit,
     final WebSocketFrameOpcodeMeaning opcodeMeaning,
@@ -38,6 +47,13 @@ final class WebSocketFrameFirstWord {
     }
   }
 
+  /**
+   * Creates a new {@link WebSocketFrameFirstWord} with the given byte1 and
+   * byte2.
+   * 
+   * @param byte1
+   * @param byte2
+   */
   private WebSocketFrameFirstWord(final byte byte1, final byte byte2) {
     final var wrapperByte1 = UnsignedByte.fromByte(byte1);
     final var wrapperByte2 = UnsignedByte.fromByte(byte2);

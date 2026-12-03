@@ -642,6 +642,15 @@ implements ChainedNode {
     }
   }
 
+  /**
+   * Maps the child nodes and the potential next node of the current
+   * {@link ImmutableChainedNode} from the given string, starting at the given
+   * startIndex.
+   * 
+   * @param string
+   * @param startIndex
+   * @return the index after the mapped part of the given string
+   */
   private int mapChildNodesAndPotentialNextNodeFromStingAndStartIndexAndGetNextIndex(
     final String string,
     final int startIndex) {
@@ -674,6 +683,14 @@ implements ChainedNode {
     return nextIndex;
   }
 
+  /**
+   * Maps the next node of the current {@link ImmutableChainedNode} from the
+   * given string, starting at the given startIndex.
+   * 
+   * @param string
+   * @param startIndex
+   * @return the index after the mapped part of the given string
+   */
   private int mapNextNodeFromStringAndStartIndexAndGetNextIndex(final String string, final int startIndex) {
     nextNode = new ImmutableChainedNode();
 

@@ -8,6 +8,10 @@ import ch.nolix.system.objectschema.midschemamodelmapper.TableDtoMapper;
 final class DatabaseMutationExecutor {
   private static final TableDtoMapper TABLE_DTO_MAPPER = new TableDtoMapper();
 
+  /**
+   * Prevents that an instance of the {@link DatabaseMutationExecutor} can be
+   * created.
+   */
   private DatabaseMutationExecutor() {
   }
 

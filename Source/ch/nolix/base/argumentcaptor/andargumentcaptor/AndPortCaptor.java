@@ -14,9 +14,17 @@ import ch.nolix.baseapi.net.netcatalog.PortCatalog;
  * @param <S> the type of the successor of a {@link AndPortCaptor}
  */
 public class AndPortCaptor<S> extends AbstractArgumentCaptor<Integer, S> implements IAndPortCaptor<S> {
+  /**
+   * Creates a new {@link AndPortCaptor}.
+   */
   public AndPortCaptor() {
   }
 
+  /**
+   * Creates a new {@link AndPortCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public AndPortCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

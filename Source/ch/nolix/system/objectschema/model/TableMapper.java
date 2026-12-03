@@ -10,6 +10,9 @@ import ch.nolix.systemapi.midschema.model.TableDto;
  * @author Silvan Wyss
  */
 public final class TableMapper {
+  /**
+   * Prevents that an instance of the {@link TableMapper} can be created.
+   */
   private TableMapper() {
   }
 
@@ -32,11 +35,19 @@ public final class TableMapper {
     return tables;
   }
 
+  /**
+   * @param midSchemaTableDtos
+   * @return new empty loaded tables from the given midSchemaTableDtos
+   */
   private static ExtendedIterable<Table> mapMidSchemaTableDtosToEmptyLoadedTables(
     final ExtendedIterable<TableDto> midSchemaTableDtos) {
     return midSchemaTableDtos.to(TableMapper::mapMidSchemaTableDtoToEmptyTable);
   }
 
+  /**
+   * @param midSchemaTableDto
+   * @return a new empty loaded {@link Table} from the given midSchemaTableDto
+   */
   private static Table mapMidSchemaTableDtoToEmptyTable(final TableDto midSchemaTableDto) {
     final var id = midSchemaTableDto.id();
     final var name = midSchemaTableDto.name();

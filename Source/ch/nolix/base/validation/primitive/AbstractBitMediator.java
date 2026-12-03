@@ -12,10 +12,22 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 public abstract class AbstractBitMediator extends AbstractMediator {
   private final boolean argument;
 
+  /**
+   * Creates a new {@link AbstractBitMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractBitMediator(final boolean argument) {
     this.argument = argument;
   }
 
+  /**
+   * Creates a new {@link AbstractBitMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   protected AbstractBitMediator(final boolean argument, final String argumentName) {
     super(argumentName);
 

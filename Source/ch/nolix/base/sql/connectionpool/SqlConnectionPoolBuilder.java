@@ -21,6 +21,9 @@ AndDatabaseCaptor< //
 WithSqlDatabaseEngineCaptor< //
 AndLoginNameCaptor< //
 AndPasswordCaptor<SqlConnectionPool>>>>>> {
+  /**
+   * Creates a new {@link SqlConnectionPoolBuilder}.
+   */
   private SqlConnectionPoolBuilder() {
     super(
       new AndPortCaptor<>(
@@ -39,6 +42,10 @@ AndPasswordCaptor<SqlConnectionPool>>>>>> {
     return new SqlConnectionPoolBuilder();
   }
 
+  /**
+   * @return a new {@link SqlConnectionPool} with the arguments the current
+   *         {@link SqlConnectionPoolBuilder} has captured
+   */
   private SqlConnectionPool buildSqlConnectionPool() {
     return //
     SqlConnectionPool.withHostAndPortAndDatabaseNameAndSqlDatabaseEngineAndLoginNameAndLoginPassword(

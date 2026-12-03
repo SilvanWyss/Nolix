@@ -20,6 +20,10 @@ import ch.nolix.systemapi.webgui.main.Control;
  * @author Silvan Wyss
  */
 public final class UpdateCommandCreatorHelper {
+  /**
+   * Prevents that an instance of the {@link UpdateCommandCreatorHelper} can be
+   * created.
+   */
   private UpdateCommandCreatorHelper() {
   }
 

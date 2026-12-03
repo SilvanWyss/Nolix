@@ -13,10 +13,22 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentExc
  * @author Silvan Wyss
  */
 public abstract class AbstractBigDecimalMediator extends AbstractObjectMediator<BigDecimal> {
+  /**
+   * Creates a new {@link AbstractBigDecimalMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractBigDecimalMediator(final BigDecimal argument) {
     super(argument);
   }
 
+  /**
+   * Creates a new {@link AbstractBigDecimalMediator} with the given argument
+   * and argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   protected AbstractBigDecimalMediator(final BigDecimal argument, final String argumentName) {
     super(argument, argumentName);
   }

@@ -12,6 +12,13 @@ record ServerHttpMessage(String serverIp, int serverPort) {
 
   private static final String NOLIX_SCRIPT = RunningJar.getResource(ResourcePathCatalog.NOLIX_JS);
 
+  /**
+   * Creates a new {@link ServerHttpMessage} with the given serverIp and
+   * serverPort.
+   * 
+   * @param serverIp
+   * @param serverPort
+   */
   public ServerHttpMessage( // NOSONAR: This constructor does more than the default one.
     final String serverIp,
     final int serverPort) {
@@ -75,6 +82,9 @@ record ServerHttpMessage(String serverIp, int serverPort) {
     + "</html>\r\n";
   }
 
+  /**
+   * @return the main script of the current {@link ServerHttpMessage}
+   */
   private String getMainScript() {
     return "<script>\n"
     + "require(['system/application/web-application/frontend-web-client'], function (FrontendWebClient_) {"

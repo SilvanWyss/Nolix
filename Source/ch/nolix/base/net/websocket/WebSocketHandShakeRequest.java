@@ -15,6 +15,11 @@ public final class WebSocketHandShakeRequest implements IWebSocketHandShakeReque
 
   private final String secWebSocketKey;
 
+  /**
+   * Creates a new {@link WebSocketHandShakeRequest} with the given lines.
+   * 
+   * @param lines
+   */
   private WebSocketHandShakeRequest(final ExtendedIterable<String> lines) {
     secWebSocketKey = lines
       .getStoredFirst(l -> l.startsWith(SEC_WEBSOCKET_KEY_HEADER))

@@ -11,6 +11,11 @@ import ch.nolix.baseapi.commontype.arraytool.INextIndexMediator;
 public final class NextIndexMediator implements INextIndexMediator {
   private final int nextIndex;
 
+  /**
+   * Creates a new {@link NextIndexMediator} with the given nextIndex.
+   * 
+   * @param nextIndex
+   */
   private NextIndexMediator(final int nextIndex) {
     this.nextIndex = nextIndex;
   }

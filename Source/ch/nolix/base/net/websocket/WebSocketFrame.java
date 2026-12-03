@@ -34,6 +34,15 @@ public final class WebSocketFrame implements IWebSocketFrame {
 
   private final byte[] maskingKey;
 
+  /**
+   * Creates a new {@link WebSocketFrame} with the given mFinBit, opcode,
+   * maskBit and payload.
+   * 
+   * @param mFinBit
+   * @param opcode
+   * @param maskBit
+   * @param payload
+   */
   private WebSocketFrame(
     final boolean mFinBit,
     final WebSocketFrameOpcodeMeaning opcode,
@@ -53,6 +62,15 @@ public final class WebSocketFrame implements IWebSocketFrame {
     maskingKey = null;
   }
 
+  /**
+   * Creates a new {@link WebSocketFrame} with the given mFinBit, opcode,
+   * maskBit and payload.
+   * 
+   * @param mFinBit
+   * @param opcode
+   * @param maskBit
+   * @param payload
+   */
   private WebSocketFrame(
     final boolean mFinBit,
     final WebSocketFrameOpcodeMeaning opcode,
@@ -61,6 +79,11 @@ public final class WebSocketFrame implements IWebSocketFrame {
     this(mFinBit, opcode, maskBit, payload.getBytes(StandardCharsets.UTF_8));
   }
 
+  /**
+   * Creates a new {@link WebSocketFrame} with the given inputStream.
+   * 
+   * @param inputStream
+   */
   private WebSocketFrame(final InputStream inputStream) {
     try {
       firstNibble = WebSocketFrameFirstWord.fromBytes(inputStream.readNBytes(2));
@@ -364,6 +387,12 @@ public final class WebSocketFrame implements IWebSocketFrame {
     return bytes;
   }
 
+  /**
+   * @param inputStream
+   * @return the payload length of the current {@link WebSocketFrame}
+   * @throws IOException if an error occurs while reading from the given
+   *                     inputStream
+   */
   private WebSocketFramePayloadLength calculatePayloadLength(final InputStream inputStream) throws IOException {
     return switch (getPayloadLengthType()) {
       case BITS_7 ->
@@ -377,6 +406,10 @@ public final class WebSocketFrame implements IWebSocketFrame {
     };
   }
 
+  /**
+   * @return the payload length of the current {@link WebSocketFrame} for the
+   *         case that the payload length is 7 bits
+   */
   private WebSocketFramePayloadLength calculatePayloadLengthWhenPayloadLengthIs7Bits() {
     return new WebSocketFramePayloadLength(firstNibble.get7BitsPayloadLength());
   }

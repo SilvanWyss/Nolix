@@ -27,6 +27,13 @@ public final class SchemaReader implements ISchemaReader {
 
   private final ISqlConnection sqlConnection;
 
+  /**
+   * Creates a new {@link SchemaReader} with the given databaseName and
+   * sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private SchemaReader(final String databaseName, final ISqlConnection sqlConnection) {
     Validator.assertThat(databaseName).thatIsNamed(LowerCaseVariableNameCatalog.DATABASE_NAME).isNotBlank();
     ResourceValidator.assertIsOpen(sqlConnection);

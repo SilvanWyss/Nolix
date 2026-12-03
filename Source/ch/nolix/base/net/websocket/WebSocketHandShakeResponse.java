@@ -26,6 +26,12 @@ public final class WebSocketHandShakeResponse implements IWebSocketHandShakeResp
 
   private final String secWebSocketAccept;
 
+  /**
+   * Creates a new {@link WebSocketHandShakeResponse} with the given
+   * secWebSocketKey.
+   * 
+   * @param secWebSocketKey
+   */
   private WebSocketHandShakeResponse(final String secWebSocketKey) {
     Validator.assertThat(secWebSocketKey).thatIsNamed("sec web socket key").isNotNull();
 

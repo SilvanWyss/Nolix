@@ -47,6 +47,17 @@ public final class Column extends AbstractSchemaObject implements IColumn {
 
   private final IArrayList<IColumn> backReferenceableColumns = ArrayList.createEmpty();
 
+  /**
+   * Creates a new {@link Column} with the given id, name, fieldType, dataType,
+   * referenceableTables and backReferenceableColumns.
+   * 
+   * @param id
+   * @param name
+   * @param fieldType
+   * @param dataType
+   * @param referenceableTables
+   * @param backReferenceableColumns
+   */
   private Column(
     final String id,
     final String name,
@@ -255,6 +266,9 @@ public final class Column extends AbstractSchemaObject implements IColumn {
     // Does nothing.
   }
 
+  /**
+   * @return the columns that reference back the current {@link Column}
+   */
   ExtendedIterable<? extends IColumn> getStoredBackReferencingColumns() {
     if (!COLUMN_EXAMINER.isBaseReferenceColumn(this)) {
       return LinkedList.createEmpty();
@@ -263,10 +277,24 @@ public final class Column extends AbstractSchemaObject implements IColumn {
     return getStoredBackReferencingColumnsWhenIsReferenceColumn();
   }
 
+  /**
+   * @return the mid schema adapter of the parent database of the current
+   *         {@link Column}
+   */
   SchemaAdapter getStoredMidSchemaAdapter() {
     return ((Database) getStoredParentDatabase()).getStoredMidSchemaAdapter();
   }
 
+  /**
+   * Sets the given content model attributes to the current {@link Column}.
+   * 
+   * @param fieldType
+   * @param dataType
+   * @param referenceableTables
+   * @param backReferenceableColumns
+   * @throws RuntimeException if the current {@link Column} cannot set the given
+   *                          content model attributes
+   */
   void setContentModelAttribute(
     final FieldType fieldType,
     final DataType dataType,
@@ -283,6 +311,9 @@ public final class Column extends AbstractSchemaObject implements IColumn {
     this.backReferenceableColumns.addAtEnd(backReferenceableColumns);
   }
 
+  /**
+   * Sets the content model of the current {@link Column} to the database.
+   */
   void setContentModelToDatabase() {
     final var table = getStoredParentTable();
     final var tableId = table.getId();
@@ -305,14 +336,28 @@ public final class Column extends AbstractSchemaObject implements IColumn {
       backReferenceableColumnIdsView);
   }
 
+  /**
+   * Sets the given header as name to the current {@link Column}.
+   * 
+   * @param header
+   */
   void setNameAttribute(final String header) {
     this.name = header;
   }
 
+  /**
+   * Sets the given parentTable to the current {@link Column}.
+   * 
+   * @param parentTable
+   */
   void setParentTableAttribute(final Table parentTable) {
     this.parentTable = parentTable;
   }
 
+  /**
+   * @return the columns that reference back the current {@link Column} for the
+   *         case that the current {@link Column} is a reference column
+   */
   private ExtendedIterable<? extends IColumn> getStoredBackReferencingColumnsWhenIsReferenceColumn() {
     if (belongsToDatabase()) {
       return //
@@ -328,6 +373,10 @@ public final class Column extends AbstractSchemaObject implements IColumn {
     return LinkedList.createEmpty();
   }
 
+  /**
+   * @return true if the current {@link Column} is back referenced for the case
+   *         that it is any reference column, false otherwise
+   */
   private boolean isBackReferencedWhenIsAnyReferenceColumn() {
     if (belongsToDatabase()) {
       return //

@@ -15,6 +15,9 @@ import ch.nolix.systemapi.objectdata.model.ITable;
  * @author Silvan Wyss
  */
 public final class TableLoader {
+  /**
+   * Prevents that an instance of the {@link TableLoader} can be created.
+   */
   private TableLoader() {
   }
 
@@ -34,6 +37,12 @@ public final class TableLoader {
     return ImmutableList.fromIterable(tables);
   }
 
+  /**
+   * Adds the base value columns of the given midTables to the given tables.
+   * 
+   * @param tables
+   * @param midTables
+   */
   private static void addBaseValueColumnsToTablesFromMidTables(
     final ExtendedIterable<Table<Entity>> tables,
     final ExtendedIterable<TableDto> midTables) {
@@ -44,6 +53,12 @@ public final class TableLoader {
     }
   }
 
+  /**
+   * Adds the base value columns of the given midTable to the given table.
+   * 
+   * @param table
+   * @param midTable
+   */
   private static void addBaseValueColumnsToTableFromMidTable(
     final Table<Entity> table,
     final TableDto midTable) {
@@ -59,6 +74,13 @@ public final class TableLoader {
     }
   }
 
+  /**
+   * Adds the base reference columns of the given midTables to the given tables.
+   * 
+   * @param tables
+   * @param midTables
+   * @param referencableTables
+   */
   private static void addBaseReferenceColumnsToTablesFromMidTables(
     final ExtendedIterable<Table<Entity>> tables,
     final ExtendedIterable<TableDto> midTables,
@@ -70,6 +92,13 @@ public final class TableLoader {
     }
   }
 
+  /**
+   * Adds the base reference columns of the given midTable to the given table.
+   * 
+   * @param table
+   * @param midTable
+   * @param referencableTables
+   */
   private static void addBaseReferenceColumnsToTableFromMidTable(
     final Table<Entity> table,
     final TableDto midTable,
@@ -86,6 +115,14 @@ public final class TableLoader {
     }
   }
 
+  /**
+   * Adds the base back reference columns of the given midTables to the given
+   * tables.
+   * 
+   * @param tables
+   * @param midTables
+   * @param referencableTables
+   */
   private static void addBaseBackReferenceColumnsToTablesFromMidTables(
     final ExtendedIterable<Table<Entity>> tables,
     final ExtendedIterable<TableDto> midTables,
@@ -97,6 +134,14 @@ public final class TableLoader {
     }
   }
 
+  /**
+   * Adds the base back reference columns of the given midTable to the given
+   * table.
+   * 
+   * @param table
+   * @param midTable
+   * @param referencableTables
+   */
   private static void addBaseBackReferenceColumnsToTableFromMidTable(
     final Table<Entity> table,
     final TableDto midTable,
@@ -113,14 +158,29 @@ public final class TableLoader {
     }
   }
 
+  /**
+   * @param columnDto
+   * @return true if the given columnDto describes a base back reference, false
+   *         otherwise
+   */
   private static boolean isBaseBackReference(final ColumnDto columnDto) {
     return columnDto.fieldType().getBaseType() == BaseFieldType.BASE_BACK_REFERENCE;
   }
 
+  /**
+   * @param columnDto
+   * @return true if the given columnDto describes a base reference, false
+   *         otherwise
+   */
   private static boolean isBaseReference(final ColumnDto columnDto) {
     return columnDto.fieldType().getBaseType() == BaseFieldType.BASE_REFERENCE;
   }
 
+  /**
+   * @param columnDto
+   * @return true if the given columnDto describes a base value field, false
+   *         otherwise
+   */
   private static boolean isBaseValue(final ColumnDto columnDto) {
     return columnDto.fieldType().getBaseType() == BaseFieldType.BASE_VALUE_FIELD;
   }

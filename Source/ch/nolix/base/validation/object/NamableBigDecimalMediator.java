@@ -9,6 +9,11 @@ import java.math.BigDecimal;
  * @author Silvan Wyss
  */
 public final class NamableBigDecimalMediator extends AbstractBigDecimalMediator {
+  /**
+   * Creates a new {@link NamableBigDecimalMediator} with the given argument.
+   * 
+   * @param argument
+   */
   private NamableBigDecimalMediator(final BigDecimal argument) {
     super(argument);
   }

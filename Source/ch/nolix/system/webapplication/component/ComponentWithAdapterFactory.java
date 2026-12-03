@@ -44,6 +44,14 @@ implements IComponent {
 
   private Control<?, ?> childControl;
 
+  /**
+   * Creates a new {@link ComponentWithAdapterFactory} with the given
+   * controller, initialAdapter and webClientSession.
+   * 
+   * @param controller
+   * @param initialAdapter
+   * @param webClientSession
+   */
   protected ComponentWithAdapterFactory(
     final C controller,
     final A initialAdapter,
@@ -157,8 +165,17 @@ implements IComponent {
     throw ArgumentDoesNotSupportMethodException.forArgumentAndMethodName(this, "setUserInput");
   }
 
+  /**
+   * @param controller
+   * @param adapter
+   * @return a new control for the current {@link ComponentWithAdapterFactory}
+   *         using the given controller and adapter
+   */
   protected abstract Control<?, ?> createControl(C controller, A adapter);
 
+  /**
+   * {@inheritDoc}
+   */
   @Override
   protected IComponentStyle createStyle() {
     return new ComponentStyle();
@@ -180,14 +197,25 @@ implements IComponent {
     return HTML_BUILDER;
   }
 
+  /**
+   * @return the application service of the controller of the current
+   *         {@link ComponentWithAdapterFactory}
+   */
   protected final F getStoredApplicationService() {
     return getStoredController().getStoredApplicationService();
   }
 
+  /**
+   * @return the controller of the current {@link ComponentWithAdapterFactory}
+   */
   protected final C getStoredController() {
     return memberController;
   }
 
+  /**
+   * @return the web client session of the controller of the current
+   *         {@link ComponentWithAdapterFactory}
+   */
   protected final WebClientSession<F> getStoredWebClientSession() {
     return getStoredController().getStoredWebClientSession();
   }
@@ -200,10 +228,20 @@ implements IComponent {
     rebuild();
   }
 
+  /**
+   * @return a new adapter from the application service of the current
+   *         {@link ComponentWithAdapterFactory}
+   */
   private A createAdapter() {
     return getStoredApplicationService().createAdapter();
   }
 
+  /**
+   * Rebuilds the child control of the current
+   * {@link ComponentWithAdapterFactory} using the given adapter.
+   * 
+   * @param adapter
+   */
   private void rebuild(final A adapter) {
     final var controlParent = ControlParent.forControl(this);
 

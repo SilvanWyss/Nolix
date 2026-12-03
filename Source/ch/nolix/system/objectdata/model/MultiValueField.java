@@ -28,6 +28,11 @@ public final class MultiValueField<V> extends AbstractBaseValueField<V> implemen
 
   private final LinkedList<MultiValueFieldEntry<V>> localEntries = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link MultiValueField} with the given valueType.
+   * 
+   * @param valueType
+   */
   private MultiValueField(final Class<V> valueType) {
     super(valueType);
   }
@@ -157,10 +162,19 @@ public final class MultiValueField<V> extends AbstractBaseValueField<V> implemen
     // Does nothing.
   }
 
+  /**
+   * @param value
+   * @throws RuntimeException if the current {@link MultiValueField} cannot add
+   *                          the given value
+   */
   private void assertCanAddValue(final V value) {
     MULTI_VALUE_VALIDATOR.assertCanAddValue(this, value);
   }
 
+  /**
+   * @return the values of the local entries of the current
+   *         {@link MultiValueField} that are new, loaded or edited
+   */
   private ExtendedIterable<V> getStoredValuesFromAllNewOrLoadedOrEditedLocalEntries() {
     final ILinkedList<V> values = LinkedList.createEmpty();
 
@@ -173,10 +187,17 @@ public final class MultiValueField<V> extends AbstractBaseValueField<V> implemen
     return values;
   }
 
+  /**
+   * @return true if the current {@link MultiValueField} is empty for the case
+   *         that it does not have local entries, false otherwise
+   */
   private boolean isEmptyWhenDoesNotHaveLocalEntries() {
     return getAllStoredValues().isEmpty();
   }
 
+  /**
+   * @return all persisted entries of the current {@link MultiValueField}
+   */
   @SuppressWarnings("unchecked")
   private ExtendedIterable<MultiValueFieldEntry<V>> loadAllPersistedValues() {
     return //
@@ -187,24 +208,44 @@ public final class MultiValueField<V> extends AbstractBaseValueField<V> implemen
       .to(mve -> MultiValueFieldEntry.loadedEntryForMultiValueAndValue(this, (V) mve));
   }
 
+  /**
+   * Adds a new entry for the given value to the local entries of the current
+   * {@link MultiValueField}.
+   * 
+   * @param value
+   */
   private void updateStateForAddValue(final V value) {
     final var newEntry = MultiValueFieldEntry.newEntryForMultiValueAndValue(this, value);
 
     localEntries.addAtEnd(newEntry);
   }
 
+  /**
+   * Loads all persisted entries of the current {@link MultiValueField} and adds
+   * them to its local entries.
+   */
   private void updateStateForLoadAllPersistedValues() {
     loadedAllPersistedValues = true;
 
     localEntries.addAtEnd(loadAllPersistedValues());
   }
 
+  /**
+   * Loads all persisted entries of the current {@link MultiValueField} if they
+   * are not loaded yet.
+   */
   private void updateStateForLoadAllPersistedValuesIfNotLoaded() {
     if (!loadedAllPersistedValues()) {
       updateStateForLoadAllPersistedValues();
     }
   }
 
+  /**
+   * Sets the entry of the given value of the current {@link MultiValueField} as
+   * deleted.
+   * 
+   * @param value
+   */
   private void updateStateForRemoveValue(final V value) {
     final var entry = localEntries.getStoredFirst(e -> e.getStoredValue() == value);
 

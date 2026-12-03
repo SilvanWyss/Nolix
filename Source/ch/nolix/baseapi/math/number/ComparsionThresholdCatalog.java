@@ -11,6 +11,10 @@ public final class ComparsionThresholdCatalog {
 
   public static final float COMMON_FLOAT_COMPARSION_THRESHOLD = 0.001F; //10E-3
 
+  /**
+   * Prevents that an instance of the {@link ComparsionThresholdCatalog} can be
+   * created.
+   */
   private ComparsionThresholdCatalog() {
   }
 }

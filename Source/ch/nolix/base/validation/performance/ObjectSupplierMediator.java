@@ -18,6 +18,11 @@ import ch.nolix.baseapi.validation.performance.IObjectSupplierMediator;
 public final class ObjectSupplierMediator<O> implements IObjectSupplierMediator<O> {
   private final IntFunction<O> objectSupplier;
 
+  /**
+   * Creates a new {@link ObjectSupplierMediator} with the given objectSupplier.
+   * 
+   * @param objectSupplier
+   */
   private ObjectSupplierMediator(final IntFunction<O> objectSupplier) {
     Validator.assertThat(objectSupplier).thatIsNamed("object supplier").isNotNull();
 

@@ -37,6 +37,13 @@ implements IOptionalBackReference<E> {
 
   private EntityCache<E> optionalBackReferencedEntityCache;
 
+  /**
+   * Creates a new {@link OptionalBackReference} with the given
+   * backReferenceableTableNamese and backReferencedFieldName.
+   * 
+   * @param backReferenceableTableNamese
+   * @param backReferencedFieldName
+   */
   private OptionalBackReference(
     final ExtendedIterable<String> backReferenceableTableNamese,
     final String backReferencedFieldName) {
@@ -238,11 +245,20 @@ implements IOptionalBackReference<E> {
     && getBackReferencedEntityId().equals(field.getStoredParentEntity().getId());
   }
 
+  /**
+   * Clears the current {@link OptionalBackReference}.
+   */
   void clear() {
     optionalBackReferencedEntityCache = null;
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * Sets the given entity as back referenced entity to the current
+   * {@link OptionalBackReference} without updating the back referenced field.
+   * 
+   * @param entity
+   */
   @SuppressWarnings("unchecked")
   void setBackReferencedEntityOnly(final Entity entity) {
     final var entityId = entity.getId();
@@ -279,6 +295,13 @@ implements IOptionalBackReference<E> {
     }
   }
 
+  /**
+   * Retrieves the id of the table of the back referenced entity of the current
+   * {@link OptionalBackReference} and caches it.
+   * 
+   * @throws RuntimeException if the current {@link OptionalBackReference} is
+   *                          empty
+   */
   private void retrieveBackReferencedTableId() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 

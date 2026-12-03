@@ -57,6 +57,15 @@ public final class Table<E extends Entity> implements ITable<E> {
 
   private final LinkedList<E> entitiesInLocalData = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link Table} with the given parentDatabase, name, id and
+   * entityClass.
+   * 
+   * @param parentDatabase
+   * @param name
+   * @param id
+   * @param entityClass
+   */
   private Table(
     final Database parentDatabase,
     final String name,
@@ -73,6 +82,15 @@ public final class Table<E extends Entity> implements ITable<E> {
     this.entityClass = entityClass;
   }
 
+  /**
+   * @param parentDatabase
+   * @param name
+   * @param id
+   * @param entityType
+   * @param <T> the type of the entities of the new {@link Table}
+   * @return a new {@link Table} with the given parentDatabase, name, id and
+   *         entityType
+   */
   static <T extends Entity> Table<T> withParentDatabaseAndNameAndIdAndEntityType(
     final Database parentDatabase,
     final String name,
@@ -299,6 +317,11 @@ public final class Table<E extends Entity> implements ITable<E> {
     return false;
   }
 
+  /**
+   * Adds the given column to the current {@link Table}.
+   * 
+   * @param column
+   */
   void addColumn(final IColumn column) {
     memberColumns.addAtEnd(column);
   }
@@ -314,26 +337,52 @@ public final class Table<E extends Entity> implements ITable<E> {
     }
   }
 
+  /**
+   * @return the {@link DataAdapterAndSchemaReader} of the parent database of
+   *         the current {@link Table}
+   */
   DataAdapterAndSchemaReader getStoredMidDataDataAdapterAndSchemaReader() {
     return parentDatabase.getStoredMidDataAdapterAndSchemaReader();
   }
 
+  /**
+   * Loads the entity with the given id and adds it to the current {@link Table}
+   * for the case that it is not added yet.
+   * 
+   * @param id
+   */
   private void addEntityWithIdWhenIsNotAdded(final String id) {
     final var entity = EntityLoader.loadEntityById(this, id, getStoredMidDataDataAdapterAndSchemaReader());
 
     entitiesInLocalData.addAtEnd(entity);
   }
 
+  /**
+   * Inserts the given entity into the current {@link Table}.
+   * 
+   * @param entity
+   */
   private void executeInsertEntity(final E entity) {
     entitiesInLocalData.addAtEnd(entity);
 
     ((AbstractBaseEntity) entity).noteInsertIntoDatabase();
   }
 
+  /**
+   * @param id
+   * @return the entity with the given id of the current {@link Table} for the
+   *         case that it is in the local data
+   */
   private E getStoredEntityByIdWhenIsInLocalData(final String id) {
     return getStoredEntitiesInLocalData().getStoredFirst(e -> e.hasId(id));
   }
 
+  /**
+   * Creates an entity from the given loadedEntity and inserts it into the local
+   * data of the current {@link Table} if it is not inserted yet.
+   * 
+   * @param loadedEntity
+   */
   private void insertEntityFromGivenLoadedEntityDtoInLocalDataIfNotInserted(final EntityLoadingDto loadedEntity) {
     if (!TABLE_EXAMINER.containsEntityWithGivenIdInLocalData(this, loadedEntity.id())) {
       final var entity = ENTITY_CREATOR.createEmptyEntityForEntityType(getEntityType());
@@ -347,12 +396,20 @@ public final class Table<E extends Entity> implements ITable<E> {
     }
   }
 
+  /**
+   * Loads all entities of the current {@link Table} into its local data if they
+   * are not loaded yet.
+   */
   private void loadAllEntitiesInLocalDataIfNotLoaded() {
     if (!loadedAllEntitiesInLocalData()) {
       loadAllEntitiesInLocalDataWhenNotLoadedAll();
     }
   }
 
+  /**
+   * Loads all entities of the current {@link Table} into its local data for the
+   * case that they are not loaded yet.
+   */
   private void loadAllEntitiesInLocalDataWhenNotLoadedAll() {
     for (final var r : getStoredMidDataDataAdapterAndSchemaReader().loadEntities(getName())) {
       insertEntityFromGivenLoadedEntityDtoInLocalDataIfNotInserted(r);
@@ -361,6 +418,10 @@ public final class Table<E extends Entity> implements ITable<E> {
     loadedAllEntitiesInLocalData = true;
   }
 
+  /**
+   * @return true if the current {@link Table} has loaded all its entities into
+   *         its local data, false otherwise
+   */
   private boolean loadedAllEntitiesInLocalData() {
     return loadedAllEntitiesInLocalData;
   }

@@ -51,6 +51,9 @@ public final class Background extends AbstractElement implements IBackground {
 
   private final ImageApplication imageApplication;
 
+  /**
+   * Creates a new {@link Background}.
+   */
   private Background() {
     color = null;
     colorGradient = null;
@@ -58,6 +61,11 @@ public final class Background extends AbstractElement implements IBackground {
     imageApplication = null;
   }
 
+  /**
+   * Creates a new {@link Background} with the given color.
+   * 
+   * @param color
+   */
   private Background(final IColor color) {
     Validator.assertThat(color).thatIsNamed(IColor.class).isNotNull();
 
@@ -67,6 +75,11 @@ public final class Background extends AbstractElement implements IBackground {
     imageApplication = null;
   }
 
+  /**
+   * Creates a new {@link Background} with the given colorGradient.
+   * 
+   * @param colorGradient
+   */
   private Background(final IColorGradient colorGradient) {
     Validator.assertThat(colorGradient).thatIsNamed(IColorGradient.class).isNotNull();
 
@@ -76,6 +89,12 @@ public final class Background extends AbstractElement implements IBackground {
     imageApplication = null;
   }
 
+  /**
+   * Creates a new {@link Background} with the given image and imageApplication.
+   * 
+   * @param image
+   * @param imageApplication
+   */
   private Background(final Image image, final ImageApplication imageApplication) {
     Validator.assertThat(image).thatIsNamed(Image.class).isNotNull();
     Validator.assertThat(imageApplication).thatIsNamed(ImageApplication.class).isNotNull();
@@ -146,6 +165,11 @@ public final class Background extends AbstractElement implements IBackground {
     return new Background(image, imageApplication);
   }
 
+  /**
+   * @param specification
+   * @return a new {@link UnrepresentingArgumentException} for the given
+   *         specification that does not specify a {@link Background}
+   */
   private static UnrepresentingArgumentException createExceptionForSpecificationDoesNotSpecifyBackground(
     final Node<?> specification) {
     return //
@@ -275,18 +299,28 @@ public final class Background extends AbstractElement implements IBackground {
     return CSS_PROPERTY_MAPPER.mapBackgroundToCssProperties(this);
   }
 
+  /**
+   * @throws RuntimeException if the current {@link Background} is not a color
+   */
   private void assertIsColor() {
     if (!isColor()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeType(this, IColor.class);
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link Background} is not a color
+   *                          gradient
+   */
   private void assertIsColorGradient() {
     if (!isColorGradient()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeType(this, IColorGradient.class);
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link Background} is not an image
+   */
   private void assertIsImage() {
     if (!isImage()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeType(this, Image.class);

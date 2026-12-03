@@ -223,10 +223,18 @@ public abstract class AbstractBaseEntity implements Entity {
     return getShortDescription();
   }
 
+  /**
+   * Initializes the current {@link AbstractBaseEntity}.
+   */
   protected final void initialize() {
     extractFieldsIfNotExtracted();
   }
 
+  /**
+   * Sets the given insertAction to the current {@link AbstractBaseEntity}.
+   * 
+   * @param insertAction
+   */
   protected final void setInsertAction(final Runnable insertAction) {
     entityFlyweight = EntityFlyWeight.withInsertAction(insertAction);
   }
@@ -238,12 +246,23 @@ public abstract class AbstractBaseEntity implements Entity {
     state = DatabaseObjectState.CLOSED;
   }
 
+  /**
+   * @return the fields of the current {@link AbstractBaseEntity}
+   */
   abstract ExtendedIterable<AbstractField> findFields();
 
+  /**
+   * @return the {@link DataAdapterAndSchemaReader} of the parent table of the
+   *         current {@link AbstractBaseEntity}
+   */
   final DataAdapterAndSchemaReader getStoredMidDataAdapterAndSchemaReader() {
     return ((Table<?>) getStoredParentTable()).getStoredMidDataDataAdapterAndSchemaReader();
   }
 
+  /**
+   * Notes that the current {@link AbstractBaseEntity} is inserted into a
+   * database.
+   */
   final void noteInsertIntoDatabase() {
     getStoredFields().forEach(AbstractField::noteInsertIntoDatabase);
 
@@ -314,22 +333,41 @@ public abstract class AbstractBaseEntity implements Entity {
     getStoredFields().forEach(AbstractField::setParentColumnFromParentTable);
   }
 
+  /**
+   * @return true if the fields of the current {@link AbstractBaseEntity} are
+   *         extracted, false otherwise
+   */
   private boolean extractedFields() {
     return fields != null;
   }
 
+  /**
+   * Extracts the fields of the current {@link AbstractBaseEntity} if they are
+   * not extracted yet.
+   */
   private void extractFieldsIfNotExtracted() {
     if (!extractedFields()) {
       extractFieldsWhenNotExtracted();
     }
   }
 
+  /**
+   * Extracts the fields of the current {@link AbstractBaseEntity} for the case
+   * that they are not extracted yet.
+   */
   private void extractFieldsWhenNotExtracted() {
     fields = findFields();
 
     fields.forEach(f -> f.setParentEntity(this));
   }
 
+  /**
+   * @param entitiesToIgnoreIds
+   * @return true if the current {@link AbstractBaseEntity} is referenced in the
+   *         persisted data, ignoring the entities with the given
+   *         entitiesToIgnoreIds, for the case that the current
+   *         {@link AbstractBaseEntity} belongs to a table, false otherwise
+   */
   private boolean isReferencedInPersistedDataIgnoringGivenEntitiesWhenBelongsToTable(
     final ExtendedIterable<String> entitiesToIgnoreIds) {
     final var localId = getId();
@@ -340,6 +378,11 @@ public abstract class AbstractBaseEntity implements Entity {
       .containsMatching(c -> c.containsValueInPersistedDataIgnoringEntities(localId, entitiesToIgnoreIds));
   }
 
+  /**
+   * @return true if the current {@link AbstractBaseEntity} is referenced in the
+   *         persisted data for the case that it belongs to a table, false
+   *         otherwise
+   */
   private boolean isReferencedInPersistedDataWhenBelongsToTable() {
     final var localId = getId();
 

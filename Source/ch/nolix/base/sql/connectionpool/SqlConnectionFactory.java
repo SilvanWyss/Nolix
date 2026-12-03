@@ -12,6 +12,10 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnsupportedCaseExc
  * @author Silvan Wyss
  */
 public final class SqlConnectionFactory {
+  /**
+   * Prevents that an instance of the {@link SqlConnectionFactory} can be
+   * created.
+   */
   private SqlConnectionFactory() {
   }
 
@@ -31,6 +35,10 @@ public final class SqlConnectionFactory {
     };
   }
 
+  /**
+   * @param sqlConnectionPool
+   * @return a new MSSQL connection for the given sqlConnectionPool
+   */
   private static MsSqlConnection createMsSqlConnectionForSqlConnectionPool(final SqlConnectionPool sqlConnectionPool) {
     return //
     MsSqlConnection.toHostAndPortAndWithUserNameAndUserPassword(

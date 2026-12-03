@@ -31,6 +31,14 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
 
   private EntityCache<E> backReferencedEntityCache;
 
+  /**
+   * Creates a new {@link MultiBackReferenceEntry} with the given
+   * parentMultiBackReference, initialState and backReferencedEntity.
+   * 
+   * @param parentMultiBackReference
+   * @param initialState
+   * @param backReferencedEntity
+   */
   private MultiBackReferenceEntry(
     final IMultiBackReference<E> parentMultiBackReference,
     final DatabaseObjectState initialState,
@@ -46,6 +54,16 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
     this.backReferencedEntityCache = new EntityCache<>(backReferencedEntityId, null, backReferencedEntity);
   }
 
+  /**
+   * Creates a new {@link MultiBackReferenceEntry} with the given
+   * parentMultiBackReference, initialState, backReferencedEntityId and
+   * backReferencedTableId.
+   * 
+   * @param parentMultiBackReference
+   * @param initialState
+   * @param backReferencedEntityId
+   * @param backReferencedTableId
+   */
   private MultiBackReferenceEntry(
     final IMultiBackReference<E> parentMultiBackReference,
     final DatabaseObjectState initialState,
@@ -277,12 +295,22 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
     return getState() == DatabaseObjectState.NEW;
   }
 
+  /**
+   * Sets the current {@link MultiBackReferenceEntry} as deleted.
+   * 
+   * @throws RuntimeException if the current {@link MultiBackReferenceEntry} is
+   *                          not loaded
+   */
   void setDeleted() {
     DATABASE_OBJECT_VALIDATOR.assertIsLoaded(this);
 
     state = DatabaseObjectState.DELETED;
   }
 
+  /**
+   * Retrieves the back referenced entity of the current
+   * {@link MultiBackReferenceEntry} and caches it.
+   */
   private void retrieveBackReferencedEntity() {
     var backReferencedEntity = backReferencedEntityCache.optionalEntity();
 
@@ -296,6 +324,10 @@ public final class MultiBackReferenceEntry<E extends Entity> implements IMultiBa
     }
   }
 
+  /**
+   * Retrieves the id of the table of the back referenced entity of the current
+   * {@link MultiBackReferenceEntry} and caches it.
+   */
   private void retrieveBackReferencedTableId() {
     var backReferencedTableId = backReferencedEntityCache.optionalTableId();
 

@@ -29,6 +29,11 @@ public final class SchemaDataWriter implements ISchemaDataWriter {
 
   private final ISqlCollector sqlCollector;
 
+  /**
+   * Creates a new {@link SchemaDataWriter} with the given sqlCollector.
+   * 
+   * @param sqlCollector
+   */
   private SchemaDataWriter(final ISqlCollector sqlCollector) {
     Validator.assertThat(sqlCollector).thatIsNamed(SqlCollector.class).isNotNull();
 

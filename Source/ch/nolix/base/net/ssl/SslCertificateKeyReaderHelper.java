@@ -9,6 +9,10 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
  * @author Silvan Wyss
  */
 public final class SslCertificateKeyReaderHelper {
+  /**
+   * Prevents that an instance of the {@link SslCertificateKeyReaderHelper} can
+   * be created.
+   */
   private SslCertificateKeyReaderHelper() {
   }
 

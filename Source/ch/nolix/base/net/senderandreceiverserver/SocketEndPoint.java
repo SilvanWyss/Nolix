@@ -304,10 +304,17 @@ public final class SocketEndPoint extends AbstractNetEndPoint {
     }
   }
 
+  /**
+   * @return the input stream of the current {@link SocketEndPoint}
+   */
   InputStream getStoredInputStream() {
     return socketInputStream;
   }
 
+  /**
+   * @return true if the socket of the current {@link SocketEndPoint} is not
+   *         closed, false otherwise
+   */
   private boolean canWork() {
     return !socket.isClosed();
   }

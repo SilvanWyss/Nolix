@@ -15,6 +15,12 @@ final class SslServerChannelInboundHandler extends SimpleChannelInboundHandler<W
 
   private SslServerEndPoint parentWebSocketServerEndPoint;
 
+  /**
+   * Creates a new {@link SslServerChannelInboundHandler} with the given
+   * parentWebSocketServer.
+   * 
+   * @param parentWebSocketServer
+   */
   private SslServerChannelInboundHandler(final SslServer parentWebSocketServer) {
     Validator.assertThat(parentWebSocketServer).thatIsNamed("parent web-socket server").isNotNull();
 

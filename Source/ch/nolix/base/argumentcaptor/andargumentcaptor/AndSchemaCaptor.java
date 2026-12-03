@@ -12,9 +12,17 @@ import ch.nolix.baseapi.argumentcaptor.andargumentcaptor.IAndSchemaCaptor;
  * @param <S> the type of the successor of a {@link AndSchemaCaptor}
  */
 public class AndSchemaCaptor<T, S> extends AbstractArgumentCaptor<T, S> implements IAndSchemaCaptor<T, S> {
+  /**
+   * Creates a new {@link AndSchemaCaptor}.
+   */
   public AndSchemaCaptor() {
   }
 
+  /**
+   * Creates a new {@link AndSchemaCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public AndSchemaCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

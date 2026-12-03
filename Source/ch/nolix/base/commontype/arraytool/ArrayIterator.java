@@ -19,6 +19,11 @@ public final class ArrayIterator<E> implements CopyableIterator<E> {
 
   private int nextIndex;
 
+  /**
+   * Creates a new {@link ArrayIterator} with the given array.
+   * 
+   * @param array
+   */
   private ArrayIterator(final E[] array) {
     if (array == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ARRAY);
@@ -28,6 +33,12 @@ public final class ArrayIterator<E> implements CopyableIterator<E> {
     this.nextIndex = 0;
   }
 
+  /**
+   * Creates a new {@link ArrayIterator} with the given array and startIndex.
+   * 
+   * @param array
+   * @param startIndex
+   */
   private ArrayIterator(final E[] array, final int startIndex) {
     if (array == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ARRAY);

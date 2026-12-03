@@ -12,6 +12,13 @@ import ch.nolix.baseapi.document.node.IMutableNode;
  * @author Silvan Wyss
  */
 public final class NodeSchemaAdapter extends AbstractSchemaAdapter {
+  /**
+   * Creates a new {@link NodeSchemaAdapter} with the given databaseName and
+   * nodeDatabase.
+   * 
+   * @param databaseName
+   * @param nodeDatabase
+   */
   private NodeSchemaAdapter(final String databaseName, final IMutableNode<?> nodeDatabase) {
     super(databaseName, ch.nolix.system.nodemidschema.adapter.NodeSchemaAdapter.forNodeDatabase(nodeDatabase));
   }

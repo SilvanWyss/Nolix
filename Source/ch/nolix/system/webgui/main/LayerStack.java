@@ -25,6 +25,11 @@ public final class LayerStack implements ILayerStack {
   // multi-atribute
   private final ILinkedList<Layer> layers = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link LayerStack} with the given parentGui.
+   * 
+   * @param parentGui
+   */
   private LayerStack(final IWebGui<?> parentGui) {
     Validator.assertThat(parentGui).thatIsNamed("parent gui").isNotNull();
 
@@ -173,6 +178,10 @@ public final class LayerStack implements ILayerStack {
     return this;
   }
 
+  /**
+   * Runs the remove layer action of the current {@link LayerStack} if it has
+   * one.
+   */
   private void runProbableRemoveLayerAction() {
     if (hasRemoveLayerAction()) {
       removeLayerAction.run();

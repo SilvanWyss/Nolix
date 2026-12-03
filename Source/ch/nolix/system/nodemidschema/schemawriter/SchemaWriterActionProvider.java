@@ -39,6 +39,10 @@ public final class SchemaWriterActionProvider {
 
   private static final ColumnNodeMapper COLUMN_NODE_MAPPER = new ColumnNodeMapper();
 
+  /**
+   * Prevents that an instance of the {@link SchemaWriterActionProvider} can be
+   * created.
+   */
   private SchemaWriterActionProvider() {
   }
 

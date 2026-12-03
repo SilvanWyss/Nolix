@@ -15,6 +15,12 @@ import ch.nolix.systemapi.middata.adapter.DataAdapterAndSchemaReader;
 public final class NodeDataAdapterAndSchemaReader extends AbstractDataAdapterAndSchemaReader {
   private final IMutableNode<?> nodeDatabase;
 
+  /**
+   * Creates a new {@link NodeDataAdapterAndSchemaReader} with the given
+   * nodeDatabase.
+   * 
+   * @param nodeDatabase
+   */
   private NodeDataAdapterAndSchemaReader(final IMutableNode<?> nodeDatabase) {
     super(NodeDataAdapter.forNodeDatabase(nodeDatabase), NodeSchemaAdapter.forNodeDatabase(nodeDatabase));
 

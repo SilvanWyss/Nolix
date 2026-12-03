@@ -23,6 +23,9 @@ public final class CommandProtocol {
 
   public static final String SET_USER_INPUTS = "SetUserInputs";
 
+  /**
+   * Prevents that an instance of the {@link CommandProtocol} can be created.
+   */
   private CommandProtocol() {
   }
 }

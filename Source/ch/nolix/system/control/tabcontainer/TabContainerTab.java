@@ -57,6 +57,9 @@ public final class TabContainerTab extends AbstractMutableElementWithProperties 
     ControlFactory::createControlFromSpecification,
     Control::getSpecification);
 
+  /**
+   * Creates a new {@link TabContainerTab}.
+   */
   public TabContainerTab() {
     optionalParentTabContainer = null;
   }

@@ -31,6 +31,9 @@ public final class Uploader extends AbstractControl<IUploader, IUploaderStyle> i
 
   private byte[] memberFile;
 
+  /**
+   * Creates a new {@link Uploader}.
+   */
   public Uploader() {
     // A reset is required to achieve a well-defined initial state, although everything would work without a reset.
     reset();
@@ -160,12 +163,19 @@ public final class Uploader extends AbstractControl<IUploader, IUploaderStyle> i
     removeFile();
   }
 
+  /**
+   * @throws RuntimeException if the current {@link Uploader} does not have a
+   *                          file
+   */
   private void assertHasFile() {
     if (!hasFile()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, LowerCaseVariableNameCatalog.FILE);
     }
   }
 
+  /**
+   * Removes the file of the current {@link Uploader}.
+   */
   private void removeFile() {
     memberFile = null;
   }

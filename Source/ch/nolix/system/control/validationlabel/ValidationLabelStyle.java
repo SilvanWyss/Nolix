@@ -12,6 +12,9 @@ import ch.nolix.systemapi.control.validationlabel.IValidationLabelStyle;
 public final class ValidationLabelStyle
 extends AbstractControlStyle<IValidationLabelStyle>
 implements IValidationLabelStyle {
+  /**
+   * Creates a new {@link ValidationLabelStyle}.
+   */
   public ValidationLabelStyle() {
     initialize();
   }

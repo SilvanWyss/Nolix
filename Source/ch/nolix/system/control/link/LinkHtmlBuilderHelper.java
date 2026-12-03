@@ -18,6 +18,10 @@ import ch.nolix.systemapi.control.link.LinkTarget;
  * @author Silvan Wyss
  */
 public final class LinkHtmlBuilderHelper {
+  /**
+   * Prevents that an instance of the {@link LinkHtmlBuilderHelper} can be
+   * created.
+   */
   private LinkHtmlBuilderHelper() {
   }
 
@@ -37,12 +41,20 @@ public final class LinkHtmlBuilderHelper {
     return htmlAttribtues;
   }
 
+  /**
+   * @param control
+   * @return a new target HTML attribute for the target of the given control
+   */
   private static HtmlAttribute createTargetHtmlAttributeForControl(final ILink control) {
     final var target = control.getTarget();
 
     return createTargetHtmlAttributeForTarget(target);
   }
 
+  /**
+   * @param target
+   * @return a new target HTML attribute for the given target
+   */
   private static HtmlAttribute createTargetHtmlAttributeForTarget(final LinkTarget target) {
     return //
     switch (target) {

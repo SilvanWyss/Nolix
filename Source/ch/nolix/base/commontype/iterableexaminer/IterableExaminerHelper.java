@@ -12,6 +12,10 @@ import java.util.function.Predicate;
  * @author Silvan Wyss
  */
 public final class IterableExaminerHelper {
+  /**
+   * Prevents that an instance of the {@link IterableExaminerHelper} can be
+   * created.
+   */
   private IterableExaminerHelper() {
   }
 

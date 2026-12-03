@@ -21,6 +21,13 @@ public final class ArrayListIterator<E> implements CopyableIterator<E> {
 
   private int nextIndex;
 
+  /**
+   * Creates a new {@link ArrayListIterator} with the given parrentArray and
+   * maxNextIndex.
+   * 
+   * @param parrentArray
+   * @param maxNextIndex
+   */
   private ArrayListIterator(final E[] parrentArray, final int maxNextIndex) {
     Validator.assertThat(parrentArray).thatIsNamed("parent array").isNotNull();
     Validator.assertThat(maxNextIndex).thatIsNamed("max next index").isNotNegative();
@@ -30,6 +37,14 @@ public final class ArrayListIterator<E> implements CopyableIterator<E> {
     nextIndex = 0;
   }
 
+  /**
+   * Creates a new {@link ArrayListIterator} with the given parrentArray,
+   * startIndex and maxNexIndex.
+   * 
+   * @param parrentArray
+   * @param startIndex
+   * @param maxNexIndex
+   */
   private ArrayListIterator(final E[] parrentArray, final int startIndex, final int maxNexIndex) {
     Validator.assertThat(parrentArray).thatIsNamed("parent array").isNotNull();
     Validator.assertThat(startIndex).thatIsNamed("start index").isNotNegative();
@@ -92,10 +107,18 @@ public final class ArrayListIterator<E> implements CopyableIterator<E> {
     return nextWhenHasNext();
   }
 
+  /**
+   * @throws RuntimeException if the current {@link ArrayListIterator} does not
+   *                          have a next element
+   */
   private void assertHasNext() {
     ITERATOR_VALIDATOR.assertHasNext(this);
   }
 
+  /**
+   * @return the next element of the current {@link ArrayListIterator} for the
+   *         case that the current {@link ArrayListIterator} has a next element
+   */
   private E nextWhenHasNext() {
     final var element = parentArray[nextIndex];
 

@@ -13,6 +13,11 @@ public enum ConnectionType {
 
   private final BaseConnectionType baseType;
 
+  /**
+   * Creates a new {@link ConnectionType} with the given baseType.
+   * 
+   * @param baseType
+   */
   ConnectionType(final BaseConnectionType baseType) {
     this.baseType = baseType;
   }

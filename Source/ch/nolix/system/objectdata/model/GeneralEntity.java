@@ -11,6 +11,11 @@ import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 public final class GeneralEntity extends AbstractBaseEntity {
   private final String tableName;
 
+  /**
+   * Creates a new {@link GeneralEntity} with the given table.
+   * 
+   * @param table
+   */
   private GeneralEntity(final Table<GeneralEntity> table) {
     tableName = table.getName();
   }

@@ -19,6 +19,9 @@ import ch.nolix.systemapi.webgui.main.ILayer;
  * @author Silvan Wyss
  */
 public final class LayerCssBuilder {
+  /**
+   * Prevents that an instance of the {@link LayerCssBuilder} can be created.
+   */
   private LayerCssBuilder() {
   }
 
@@ -30,10 +33,18 @@ public final class LayerCssBuilder {
     return CssRule.withSelectorAndProperties(getCssSelectorForLayer(layer), getCssPropertiesForLayer(layer));
   }
 
+  /**
+   * @param layer
+   * @return the CSS selector of the given layer
+   */
   private static String getCssSelectorForLayer(final ILayer layer) {
     return "#" + layer.getInternalId();
   }
 
+  /**
+   * @param layer
+   * @return the CSS properties of the given layer
+   */
   private static ExtendedIterable<ICssProperty> getCssPropertiesForLayer(final ILayer layer) {
     final ILinkedList<ICssProperty> cssProperties = LinkedList.createEmpty();
 
@@ -62,10 +73,18 @@ public final class LayerCssBuilder {
     return cssProperties;
   }
 
+  /**
+   * @param layer
+   * @return the z-index CSS property of the given layer
+   */
   private static CssProperty getZIndexCssPropertyForLayer(final ILayer layer) {
     return CssProperty.withNameAndValue(CssPropertyNameCatalog.Z_INDEX, getCssZIndexForLayer(layer));
   }
 
+  /**
+   * @param layer
+   * @return the CSS z-index of the given layer
+   */
   private static int getCssZIndexForLayer(final ILayer layer) {
     if (!layer.belongsToGui()) {
       return 0;
@@ -74,10 +93,18 @@ public final class LayerCssBuilder {
     return layer.getStoredParentGui().getStoredLayers().getOneBasedIndexOfFirstOccurrenceOf(layer);
   }
 
+  /**
+   * @param layer
+   * @return the justify content CSS property of the given layer
+   */
   private static CssProperty getJustifyContentCssPropertyForLayer(final ILayer layer) {
     return getJustifyContentCssPropertyForContentAlignment(layer.getContentAlignment());
   }
 
+  /**
+   * @param contentAlignment
+   * @return the justify content CSS property for the given contentAlignment
+   */
   private static CssProperty getJustifyContentCssPropertyForContentAlignment(final ContentAlignment contentAlignment) {
     return switch (contentAlignment) {
       case TOP_LEFT, LEFT, BOTTOM_LEFT ->
@@ -91,10 +118,18 @@ public final class LayerCssBuilder {
     };
   }
 
+  /**
+   * @param layer
+   * @return the align items CSS property of the given layer
+   */
   private static CssProperty getAlignItemsCssPropertyForLayer(final ILayer layer) {
     return getAlignItemsCssPropertyForContentAlignment(layer.getContentAlignment());
   }
 
+  /**
+   * @param contentAlignment
+   * @return the align items CSS property for the given contentAlignment
+   */
   private static CssProperty getAlignItemsCssPropertyForContentAlignment(final ContentAlignment contentAlignment) {
     return switch (contentAlignment) {
       case BOTTOM, BOTTOM_LEFT, BOTTOM_RIGHT ->

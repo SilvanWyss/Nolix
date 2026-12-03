@@ -31,6 +31,17 @@ implements ISqlDatabaseTarget {
 
   private final Credential credential;
 
+  /**
+   * Creates a new {@link SqlConnectionPool} with the given host, port,
+   * databaseName, sqlDatabaseEngine, loginName and loginPassword.
+   * 
+   * @param host
+   * @param port
+   * @param databaseName
+   * @param sqlDatabaseEngine
+   * @param loginName
+   * @param loginPassword
+   */
   private SqlConnectionPool(
     final String host,
     final int port,

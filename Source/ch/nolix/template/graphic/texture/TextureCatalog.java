@@ -19,6 +19,9 @@ public final class TextureCatalog {
 
   public static final ImmutableImage WHITE_MARBLE_TEXTURE = TextureCreator.createWhiteMarbleTexture();
 
+  /**
+   * Prevents that an instance of the {@link TextureCatalog} can be created.
+   */
   private TextureCatalog() {
   }
 }

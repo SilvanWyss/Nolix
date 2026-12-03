@@ -22,6 +22,12 @@ public final class SslServerPage implements ISslServerPage {
 
   private final int port;
 
+  /**
+   * Creates a new {@link SslServerPage} with the given domain and port.
+   * 
+   * @param domain
+   * @param port
+   */
   private SslServerPage(final String domain, final int port) {
     Validator.assertThat(domain).thatIsNamed(LowerCaseVariableNameCatalog.DOMAIN).isNotBlank();
     Validator.assertThat(port).thatIsNamed(LowerCaseVariableNameCatalog.PORT).isPort();
@@ -83,10 +89,17 @@ public final class SslServerPage implements ISslServerPage {
     + "</html>\n";
   }
 
+  /**
+   * @return the domain of the server of the current {@link SslServerPage} in
+   *         quotes
+   */
   private String getServerDomainInQuotes() {
     return StringTool.getInSingleQuotes(getDomain());
   }
 
+  /**
+   * @return the start script of the current {@link SslServerPage}
+   */
   private String getStartScript() {
     return "<script>\n"
     + "require(['System/Application/WebApplication/FrontendWebClient'], function (FrontendWebClient_) {"

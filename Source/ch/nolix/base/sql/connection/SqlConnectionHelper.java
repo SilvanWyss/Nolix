@@ -18,6 +18,10 @@ import ch.nolix.baseapi.sql.model.ISqlRecord;
  * @author Silvan Wyss
  */
 public final class SqlConnectionHelper {
+  /**
+   * Prevents that an instance of the {@link SqlConnectionHelper} can be
+   * created.
+   */
   private SqlConnectionHelper() {
   }
 
@@ -37,6 +41,11 @@ public final class SqlConnectionHelper {
     }
   }
 
+  /**
+   * @param resultSet
+   * @return the records of the given resultSet
+   * @throws SQLException if an error occurs while reading the given resultSet
+   */
   private static ExtendedIterable<ISqlRecord> getRecordsFromResultSet(final ResultSet resultSet)
   throws SQLException {
     final ILinkedList<ISqlRecord> sqlRecords = LinkedList.createEmpty();

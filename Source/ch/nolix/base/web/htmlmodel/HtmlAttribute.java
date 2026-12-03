@@ -16,6 +16,12 @@ public final class HtmlAttribute implements IHtmlAttribute {
   private final String value;
 
   // For a better performance, this implementation does not use all available comfort methods.
+  /**
+   * Creates a new {@link HtmlAttribute} with the given name and value.
+   * 
+   * @param name
+   * @param value
+   */
   private HtmlAttribute(final String name, final String value) {
     if (name == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.KEY);

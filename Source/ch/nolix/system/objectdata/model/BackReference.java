@@ -36,6 +36,13 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
 
   private EntityCache<E> optionalBackReferencedEntityCache;
 
+  /**
+   * Creates a new {@link BackReference} with the given
+   * backReferenceableTableNames and backReferencedFieldName.
+   * 
+   * @param backReferenceableTableNames
+   * @param backReferencedFieldName
+   */
   private BackReference(
     final ExtendedIterable<String> backReferenceableTableNames,
     final String backReferencedFieldName) {
@@ -247,11 +254,20 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
     && getBackReferencedEntityId().equals(field.getStoredParentEntity().getId());
   }
 
+  /**
+   * Clears the current {@link BackReference}.
+   */
   void clear() {
     optionalBackReferencedEntityCache = null;
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * Sets the given entity as back referenced entity to the current
+   * {@link BackReference} without updating the back referenced field.
+   * 
+   * @param entity
+   */
   @SuppressWarnings("unchecked")
   void setBackReferencedEntityOnly(final Entity entity) {
     final var entityId = entity.getId();
@@ -286,6 +302,12 @@ public final class BackReference<E extends Entity> extends AbstractBaseBackRefer
     optionalBackReferencedEntityCache = new EntityCache<>(id, tableId, null);
   }
 
+  /**
+   * Retrieves the id of the table of the back referenced entity of the current
+   * {@link BackReference} and caches it.
+   * 
+   * @throws RuntimeException if the current {@link BackReference} is empty
+   */
   private void retrieveBackReferencedTableId() {
     FIELD_VALIDATOR.assertIsNotEmpty(this);
 

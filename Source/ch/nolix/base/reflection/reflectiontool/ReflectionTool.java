@@ -32,6 +32,9 @@ public final class ReflectionTool {
 
   private static final ObjectTool OBJECT_TOOL = new ObjectTool();
 
+  /**
+   * Prevents that an instance of the {@link ReflectionTool} can be created.
+   */
   private ReflectionTool() {
   }
 

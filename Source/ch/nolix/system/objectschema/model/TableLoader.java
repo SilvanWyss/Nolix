@@ -10,6 +10,9 @@ import ch.nolix.systemapi.midschema.adapter.ISchemaReader;
  * @author Silvan Wyss
  */
 public final class TableLoader {
+  /**
+   * Prevents that an instance of the {@link TableLoader} can be created.
+   */
   private TableLoader() {
   }
 

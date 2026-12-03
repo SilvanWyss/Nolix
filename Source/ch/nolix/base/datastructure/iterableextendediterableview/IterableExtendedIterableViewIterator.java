@@ -20,6 +20,12 @@ public final class IterableExtendedIterableViewIterator<E> implements CopyableIt
 
   private int iterationCount;
 
+  /**
+   * Creates a new {@link IterableExtendedIterableViewIterator} with the given
+   * parentIterable.
+   * 
+   * @param parentIterable
+   */
   private IterableExtendedIterableViewIterator(final Iterable<E> parentIterable) {
     Validator.assertThat(parentIterable).thatIsNamed("parent iterable").isNotNull();
 
@@ -28,6 +34,13 @@ public final class IterableExtendedIterableViewIterator<E> implements CopyableIt
     iterationCount = 0;
   }
 
+  /**
+   * Creates a new {@link IterableExtendedIterableViewIterator} with the given
+   * parentIterable and iterationCount.
+   * 
+   * @param parentIterable
+   * @param iterationCount
+   */
   private IterableExtendedIterableViewIterator(final Iterable<E> parentIterable, final int iterationCount) {
     Validator.assertThat(iterationCount).thatIsNamed("iteration count").isNotNegative();
 

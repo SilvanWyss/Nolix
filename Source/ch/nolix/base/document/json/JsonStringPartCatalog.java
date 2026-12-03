@@ -25,6 +25,10 @@ public final class JsonStringPartCatalog {
 
   public static final String NAME_VALUE_PAIR_FLAT_MIDDLE = StringCatalog.COLON + StringCatalog.SPACE;
 
+  /**
+   * Prevents that an instance of the {@link JsonStringPartCatalog} can be
+   * created.
+   */
   private JsonStringPartCatalog() {
   }
 }

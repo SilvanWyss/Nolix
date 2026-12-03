@@ -48,14 +48,34 @@ abstract class AbstractSequence<V> implements ISequence<V> {
     return valuesAndSquaredMagnitudes.get(oneBasedIndex - 1).getStoredElement1();
   }
 
+  /**
+   * @param value
+   * @return the squared magnitude of the given value
+   */
   protected abstract BigDecimal calculateSquaredMagnitudeForValue(V value);
 
+  /**
+   * @param index
+   * @return the value of the current {@link AbstractSequence} at the given
+   *         index
+   */
   protected abstract V calculateValue(int index);
 
+  /**
+   * @param index
+   * @return the value of the current {@link AbstractSequence} at the given
+   *         index for the case that it is calculated
+   */
   protected V getValueAtIndexWhenCalculated(final int index) {
     return valuesAndSquaredMagnitudes.get(index - 1).getStoredElement1();
   }
 
+  /**
+   * Calculates the values and their squared magnitudes of the current
+   * {@link AbstractSequence} up to the given index.
+   * 
+   * @param index
+   */
   private void calculateValuesAndSquaredMagnitudesToIndex(final int index) {
     for (var i = valuesAndSquaredMagnitudes.size() + 1; i <= index; i++) {
       final var value = calculateValue(i);

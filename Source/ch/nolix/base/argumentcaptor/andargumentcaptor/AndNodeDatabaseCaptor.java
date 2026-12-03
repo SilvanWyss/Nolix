@@ -16,9 +16,18 @@ import ch.nolix.baseapi.document.node.IMutableNode;
 public class AndNodeDatabaseCaptor<S>
 extends AbstractArgumentCaptor<IMutableNode<?>, S>
 implements IAndNodeDatabaseCaptor<S> {
+  /**
+   * Creates a new {@link AndNodeDatabaseCaptor}.
+   */
   public AndNodeDatabaseCaptor() {
   }
 
+  /**
+   * Creates a new {@link AndNodeDatabaseCaptor} with the given
+   * nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public AndNodeDatabaseCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

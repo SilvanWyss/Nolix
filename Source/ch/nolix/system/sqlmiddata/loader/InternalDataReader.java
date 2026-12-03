@@ -49,6 +49,13 @@ public final class InternalDataReader implements IInternalDataReader {
 
   private final ISqlConnection sqlConnection;
 
+  /**
+   * Creates a new {@link InternalDataReader} with the given databaseName and
+   * sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private InternalDataReader(final String databaseName, final ISqlConnection sqlConnection) {
     Validator.assertThat(databaseName).thatIsNamed("database name").isNotBlank();
     Validator.assertThat(sqlConnection).thatIsNamed(AbstractSqlConnection.class).isNotNull();
@@ -243,6 +250,12 @@ public final class InternalDataReader implements IInternalDataReader {
     };
   }
 
+  /**
+   * @param columnId
+   * @param referencedEntityId
+   * @return true if there exists a multi reference entry for the given columnId
+   *         and the given referencedEntityId, false otherwise
+   */
   private boolean multiReferenceEntryExistsForGivenColumnAndReferencedEntity(
     final String columnId,
     final String referencedEntityId) {
@@ -254,6 +267,14 @@ public final class InternalDataReader implements IInternalDataReader {
       .containsAny();
   }
 
+  /**
+   * @param columnId
+   * @param referencedEntityId
+   * @param entitiesToIgnoreIds
+   * @return true if there exists a multi reference entry for the given columnId
+   *         and the given referencedEntityId, ignoring the entities with the
+   *         given entitiesToIgnoreIds, false otherwise
+   */
   private boolean multiReferenceEntryExistsForGivenColumnAndReferencedEntityIgnoringGivenEntities(
     final String columnId,
     final String referencedEntityId,
@@ -271,6 +292,12 @@ public final class InternalDataReader implements IInternalDataReader {
     return entityCount > 0;
   }
 
+  /**
+   * @param columnId
+   * @param value
+   * @return true if there exists a multi value entry for the given columnId and
+   *         the given value, false otherwise
+   */
   private boolean multiValueEntryExistsForGivenColumnAndValue(
     final String columnId,
     final String value) {
@@ -281,6 +308,14 @@ public final class InternalDataReader implements IInternalDataReader {
       .containsAny();
   }
 
+  /**
+   * @param columnId
+   * @param value
+   * @param entitiesToIgnoreIds
+   * @return true if there exists a multi value entry for the given columnId and
+   *         the given value, ignoring the entities with the given
+   *         entitiesToIgnoreIds, false otherwise
+   */
   private boolean multiValueEntryExistsForGivenColumnAndValueIgnoringGivenEntities(
     final String columnId,
     final String value,
@@ -297,6 +332,14 @@ public final class InternalDataReader implements IInternalDataReader {
     return entityCount > 0;
   }
 
+  /**
+   * @param tableName
+   * @param singleColumnName
+   * @param value
+   * @return true if the table with the given tableName contains an entity with
+   *         the given value at the single column with the given
+   *         singleColumnName, false otherwise
+   */
   private boolean tableContainsEntityWithGivenValueAtGivenSingleColumn(
     final String tableName,
     final String singleColumnName,
@@ -310,6 +353,16 @@ public final class InternalDataReader implements IInternalDataReader {
         .getStoredAtOneBasedIndex(1)) > 0;
   }
 
+  /**
+   * @param tableName
+   * @param columnName
+   * @param value
+   * @param entitiesToIgnoreIds
+   * @return true if the table with the given tableName contains an entity with
+   *         the given value at the single column with the given columnName,
+   *         ignoring the entities with the given entitiesToIgnoreIds, false
+   *         otherwise
+   */
   private boolean tableContainsEntityWithGivenValueAtGivenSingleColumnIgnoringGivenEntities(
     final String tableName,
     final String columnName,

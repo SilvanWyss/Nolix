@@ -29,6 +29,13 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
 
   private final ICloseController closeController = CloseController.forElement(this);
 
+  /**
+   * Creates a new {@link AbstractSqlConnection} with the given
+   * sqlDatabaseEngine and connection.
+   * 
+   * @param sqlDatabaseEngine
+   * @param connection
+   */
   protected AbstractSqlConnection(final SqlDatabaseEngine sqlDatabaseEngine, final Connection connection) {
     Validator.assertThat(sqlDatabaseEngine).thatIsNamed(SqlDatabaseEngine.class).isNotNull();
     Validator.assertThat(connection).thatIsNamed(Connection.class).isNotNull();
@@ -37,6 +44,15 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
     this.connection = connection;
   }
 
+  /**
+   * Creates a new {@link AbstractSqlConnection} with the given
+   * sqlDatabaseEngine, port, userName and userPassword.
+   * 
+   * @param sqlDatabaseEngine
+   * @param port
+   * @param userName
+   * @param userPassword
+   */
   protected AbstractSqlConnection(
     final SqlDatabaseEngine sqlDatabaseEngine,
     final int port,
@@ -50,6 +66,16 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
       userPassword);
   }
 
+  /**
+   * Creates a new {@link AbstractSqlConnection} with the given
+   * sqlDatabaseEngine, ip, port, userName and userPassword.
+   * 
+   * @param sqlDatabaseEngine
+   * @param ip
+   * @param port
+   * @param userName
+   * @param userPassword
+   */
   protected AbstractSqlConnection(
     final SqlDatabaseEngine sqlDatabaseEngine,
     final String ip,
@@ -174,8 +200,18 @@ public abstract class AbstractSqlConnection implements ISqlConnection {
     // Does nothing.
   }
 
+  /**
+   * @return the name of the class of the driver of the SQL database engine of
+   *         the current {@link AbstractSqlConnection}
+   */
   protected abstract String getSqlDatabaseEngineDriverClass();
 
+  /**
+   * Registers the driver of the SQL database engine of the current
+   * {@link AbstractSqlConnection}.
+   * 
+   * @throws RuntimeException if the driver class cannot be loaded
+   */
   private void registerSqlDatabaseEngineDriver() {
     try {
       Class.forName( // NOSONAR: Dynamic class loading is needed to gain driver class.

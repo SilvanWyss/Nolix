@@ -12,9 +12,17 @@ import ch.nolix.baseapi.argumentcaptor.forargumentcaptor.IForSchemaCaptor;
  * @param <S> the type of the successor of a {@link ForSchemaCaptor}
  */
 public class ForSchemaCaptor<T, S> extends AbstractArgumentCaptor<T, S> implements IForSchemaCaptor<T, S> {
+  /**
+   * Creates a new {@link ForSchemaCaptor}.
+   */
   public ForSchemaCaptor() {
   }
 
+  /**
+   * Creates a new {@link ForSchemaCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public ForSchemaCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

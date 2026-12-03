@@ -19,11 +19,20 @@ public abstract class Controller<S> { // NOSONAR: A Controller is a base class w
 
   private WebClientSession<S> memberWebClientSession;
 
+  /**
+   * @return the application service of the web client session of the current
+   *         {@link Controller}
+   */
   protected final S getStoredApplicationService() {
     return getStoredWebClientSession().getStoredApplicationService();
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
+  /**
+   * @return the web client session of the current {@link Controller}
+   * @throws RuntimeException if the current {@link Controller} does not have a
+   *                          web client session
+   */
   protected final WebClientSession<S> getStoredWebClientSession() {
     if (memberWebClientSession == null) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeType(this, WebClientSession.class);
@@ -32,6 +41,12 @@ public abstract class Controller<S> { // NOSONAR: A Controller is a base class w
     return memberWebClientSession;
   }
 
+  /**
+   * Sets the given webClientSession to the current {@link Controller}.
+   * 
+   * @param webClientSession
+   * @throws RuntimeException if the given webClientSession is null
+   */
   final void setWebClientSession(final WebClientSession<S> webClientSession) {
     Validator.assertThat(webClientSession).thatIsNamed(WebClientSession.class).isNotNull();
 

@@ -37,6 +37,9 @@ public final class GridCell extends AbstractMutableElementWithProperties impleme
     ControlFactory::createControlFromSpecification,
     Control::getSpecification);
 
+  /**
+   * Creates a new {@link GridCell}.
+   */
   private GridCell() {
   }
 
@@ -122,12 +125,24 @@ public final class GridCell extends AbstractMutableElementWithProperties impleme
     this.control.setValue(control);
   }
 
+  /**
+   * Sets the given columnIndex to the current {@link GridCell}.
+   * 
+   * @param columnIndex
+   * @throws RuntimeException if the given columnIndex is not positive
+   */
   private void setColumnIndex(final int columnIndex) {
     Validator.assertThat(columnIndex).thatIsNamed(LowerCaseVariableNameCatalog.COLUMN_INDEX).isPositive();
 
     this.columnIndex.setValue(columnIndex);
   }
 
+  /**
+   * Sets the given rowIndex to the current {@link GridCell}.
+   * 
+   * @param rowIndex
+   * @throws RuntimeException if the given rowIndex is not positive
+   */
   private void setRowIndex(final int rowIndex) {
     Validator.assertThat(rowIndex).thatIsNamed(LowerCaseVariableNameCatalog.ROW_INDEX).isPositive();
 

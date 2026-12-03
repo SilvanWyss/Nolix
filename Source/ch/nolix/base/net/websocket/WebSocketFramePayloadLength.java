@@ -11,6 +11,11 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
 import ch.nolix.baseapi.net.websocket.WebSocketFramePayloadLengthType;
 
 public record WebSocketFramePayloadLength(long value) {
+  /**
+   * Creates a new {@link WebSocketFramePayloadLength} with the given value.
+   * 
+   * @param value
+   */
   public WebSocketFramePayloadLength(final long value) { // NOSONAR: This constructor does more than the default one.
 
     Validator.assertThat(value).thatIsNamed(LowerCaseVariableNameCatalog.VALUE).isNotNegative();
@@ -49,6 +54,10 @@ public record WebSocketFramePayloadLength(long value) {
     };
   }
 
+  /**
+   * @return the bytes of the current {@link WebSocketFramePayloadLength} for
+   *         the case that it is 16 bits
+   */
   private byte[] toBytesWhen16Bits() {
     final var byteArray = BigInteger.valueOf(value).toByteArray();
 
@@ -63,6 +72,10 @@ public record WebSocketFramePayloadLength(long value) {
     return new byte[] { byteArray[1], byteArray[2] };
   }
 
+  /**
+   * @return the bytes of the current {@link WebSocketFramePayloadLength} for
+   *         the case that it is 64 bits
+   */
   private byte[] toBytesWhen64Bits() {
     final var byteArray = BigInteger.valueOf(value).toByteArray();
 
@@ -75,6 +88,10 @@ public record WebSocketFramePayloadLength(long value) {
     return result;
   }
 
+  /**
+   * @return the bytes of the current {@link WebSocketFramePayloadLength} for
+   *         the case that it is 7 bits
+   */
   private byte[] toBytesWhen7Bits() {
     final var byteArray = BigInteger.valueOf(value).toByteArray();
 

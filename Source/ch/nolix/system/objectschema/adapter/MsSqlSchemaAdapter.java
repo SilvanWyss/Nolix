@@ -12,6 +12,13 @@ import ch.nolix.baseapi.sql.connection.ISqlConnection;
 public final class MsSqlSchemaAdapter extends AbstractSchemaAdapter {
   public static final int DEFAULT_PORT = PortCatalog.MS_SQL;
 
+  /**
+   * Creates a new {@link MsSqlSchemaAdapter} with the given databaseName and
+   * msSqlSchemaAdapter.
+   * 
+   * @param databaseName
+   * @param msSqlSchemaAdapter
+   */
   private MsSqlSchemaAdapter(
     String databaseName,
     final ch.nolix.system.sqlmidschema.adapter.SqlSchemaAdapter msSqlSchemaAdapter) {

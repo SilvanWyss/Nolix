@@ -14,10 +14,22 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @author Silvan Wyss
  */
 public abstract class AbstractMethodMediator extends AbstractObjectMediator<Method> {
+  /**
+   * Creates a new {@link AbstractMethodMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractMethodMediator(final Method argument) {
     super(argument, LowerCaseVariableNameCatalog.METHOD);
   }
 
+  /**
+   * Creates a new {@link AbstractMethodMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   protected AbstractMethodMediator(final Method argument, final String argumentName) {
     super(argument, argumentName);
   }

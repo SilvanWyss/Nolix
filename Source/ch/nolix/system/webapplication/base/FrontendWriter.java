@@ -10,6 +10,11 @@ import ch.nolix.systemapi.gui.main.IFrontEndWriter;
 final class FrontendWriter implements IFrontEndWriter {
   private final AbstractWebClient<?, ?> parentBackendWebClient;
 
+  /**
+   * Creates a new {@link FrontendWriter} with the given parentBackendWebClient.
+   * 
+   * @param parentBackendWebClient
+   */
   private FrontendWriter(final AbstractWebClient<?, ?> parentBackendWebClient) {
     Validator.assertThat(parentBackendWebClient).thatIsNamed("parent backend web client").isNotNull();
 

@@ -97,6 +97,9 @@ implements IWebGui<WebGui> {
 
   private IFrontEndWriter frontEndWriter;
 
+  /**
+   * Creates a new {@link WebGui}.
+   */
   public WebGui() {
     reset();
 
@@ -466,6 +469,12 @@ implements IWebGui<WebGui> {
     }
   }
 
+  /**
+   * Registers the HTML element events of the controls of the current
+   * {@link WebGui} at the given htmlElementEventRegistrations.
+   * 
+   * @param htmlElementEventRegistrations
+   */
   private void registerHtmlElementEventsAt(final ILinkedList<IHtmlElementEvent> htmlElementEventRegistrations) {
     for (final var c : getStoredStructureControls()) {
       c.registerHtmlElementEventsAt(htmlElementEventRegistrations);

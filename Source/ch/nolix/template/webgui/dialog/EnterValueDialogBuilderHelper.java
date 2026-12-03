@@ -13,6 +13,10 @@ import ch.nolix.systemapi.control.textbox.ITextbox;
  * @author Silvan Wyss
  */
 public final class EnterValueDialogBuilderHelper {
+  /**
+   * Prevents that an instance of the {@link EnterValueDialogBuilderHelper} can
+   * be created.
+   */
   private EnterValueDialogBuilderHelper() {
   }
 

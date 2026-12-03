@@ -43,6 +43,12 @@ implements IOptionalReference<E> {
 
   private EntityCache<E> optionalReferencedEntityCache;
 
+  /**
+   * Creates a new {@link OptionalReference} with the given
+   * referenceableTableNames.
+   * 
+   * @param referenceableTableNames
+   */
   private OptionalReference(final ExtendedIterable<String> referenceableTableNames) {
     super(referenceableTableNames);
   }
@@ -295,14 +301,30 @@ implements IOptionalReference<E> {
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link OptionalReference} cannot be
+   *                          cleared
+   */
   private void assertCanBeCleared() {
     OPTIONAL_REFERENCE_VALIDATOR.assertCanBeCleared(this);
   }
 
+  /**
+   * @param entity
+   * @throws RuntimeException if the current {@link OptionalReference} cannot
+   *                          set the given entity
+   */
   private void assertCanSetEntity(final E entity) {
     OPTIONAL_REFERENCE_VALIDATOR.assertCanSetEntity(this, entity);
   }
 
+  /**
+   * Clears the current {@link OptionalReference} for the case that it contains
+   * any entity.
+   * 
+   * @throws RuntimeException if the current {@link OptionalReference} cannot be
+   *                          cleared
+   */
   private void clearWhenContainsAny() {
     assertCanBeCleared();
 
@@ -313,6 +335,12 @@ implements IOptionalReference<E> {
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * @param entity
+   * @return the field of the given entity that has the same name as the current
+   *         {@link OptionalReference} and is back referenced, if there is one,
+   *         an empty {@link Optional} otherwise
+   */
   private Optional<? extends Field> getOptionalPendantReferencingFieldToEntity(final E entity) {
     return //
     ENTITY_SEARCHER
@@ -320,6 +348,12 @@ implements IOptionalReference<E> {
       .getOptionalStoredFirst(f -> f.hasName(getName()));
   }
 
+  /**
+   * Inserts the given entity into the database of the parent entity of the
+   * current {@link OptionalReference} if this is possible.
+   * 
+   * @param entity
+   */
   private void insertEntityIntoDatabaseIfPossible(final E entity) {
     if (belongsToEntity()
     && getStoredParentEntity().belongsToTable()
@@ -329,6 +363,12 @@ implements IOptionalReference<E> {
     }
   }
 
+  /**
+   * Retrieves the referenced entity of the current {@link OptionalReference}
+   * and caches it.
+   * 
+   * @throws RuntimeException if the current {@link OptionalReference} is empty
+   */
   private void retrieveReferencedEntity() {
     OPTIONAL_REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
@@ -343,6 +383,12 @@ implements IOptionalReference<E> {
     }
   }
 
+  /**
+   * Retrieves the id of the table of the referenced entity of the current
+   * {@link OptionalReference} and caches it.
+   * 
+   * @throws RuntimeException if the current {@link OptionalReference} is empty
+   */
   private void retrieveReferencedTableId() {
     OPTIONAL_REFERENCE_VALIDATOR.assertIsNotEmpty(this);
 
@@ -358,6 +404,13 @@ implements IOptionalReference<E> {
     }
   }
 
+  /**
+   * Sets the given entity to the current {@link OptionalReference}.
+   * 
+   * @param entity
+   * @throws RuntimeException if the current {@link OptionalReference} cannot
+   *                          set the given entity
+   */
   private void setCastedEntity(final E entity) {
     assertCanSetEntity(entity);
 
@@ -374,16 +427,32 @@ implements IOptionalReference<E> {
     setAsEditedAndRunPossibleUpdateAction();
   }
 
+  /**
+   * Updates the potential base back reference of the given entity that
+   * references back the current {@link OptionalReference}.
+   * 
+   * @param entity
+   */
   private void updatePotentialBaseBackReferenceOfEntityForSetEntity(final E entity) {
     BaseReferenceUpdater.ofBaseReferenceUpdatePotentialBaseBackReferenceForAddOrSetEntity(this, entity);
   }
 
+  /**
+   * Updates the probable back referencing field of the current
+   * {@link OptionalReference} for a clear if the current
+   * {@link OptionalReference} contains any entity.
+   */
   private void updateProbableBackReferencingFieldForClear() {
     if (containsAny()) {
       updateProbableBackReferencingFieldForClearWhenIsNotEmpty();
     }
   }
 
+  /**
+   * Updates the probable back referencing field of the current
+   * {@link OptionalReference} for a clear for the case that the current
+   * {@link OptionalReference} is not empty.
+   */
   private void updateProbableBackReferencingFieldForClearWhenIsNotEmpty() {
     final var backReferencingField = OPTIONAL_REFERENCE_TOOL.getOptionalStoredBaseBackReference(this);
     final var backReferencedEntityId = getStoredParentEntity().getId();
@@ -395,6 +464,11 @@ implements IOptionalReference<E> {
     }
   }
 
+  /**
+   * Clears the probable pendant referencing field of the given entity.
+   * 
+   * @param entity
+   */
   private void updatePropbableBackReferencingFieldOfEntityForClear(final E entity) {
     final var pendantReferencingField = getOptionalPendantReferencingFieldToEntity(entity);
 
@@ -404,10 +478,19 @@ implements IOptionalReference<E> {
     }
   }
 
+  /**
+   * Removes the referenced entity from the current {@link OptionalReference}.
+   */
   private void updateStateForClear() {
     optionalReferencedEntityCache = null;
   }
 
+  /**
+   * Sets the given entity as referenced entity to the current
+   * {@link OptionalReference}.
+   * 
+   * @param entity
+   */
   private void updateStateForSetEntity(final E entity) {
     final var id = entity.getId();
 

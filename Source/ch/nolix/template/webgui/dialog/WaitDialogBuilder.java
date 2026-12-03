@@ -70,10 +70,16 @@ public final class WaitDialogBuilder implements Builder<ILayer> {
     return this;
   }
 
+  /**
+   * @return the job of the current {@link WaitDialogBuilder}
+   */
   private Runnable getJob() {
     return job;
   }
 
+  /**
+   * @return the terminal action of the current {@link WaitDialogBuilder}
+   */
   private Runnable getTerminalAction() {
     return terminalAction;
   }

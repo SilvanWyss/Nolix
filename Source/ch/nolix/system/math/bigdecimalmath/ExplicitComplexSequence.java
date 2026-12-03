@@ -16,6 +16,11 @@ import ch.nolix.systemapi.math.bigdecimalmath.IComplexNumber;
 public final class ExplicitComplexSequence extends AbstractSequence<IComplexNumber> {
   private final IntFunction<IComplexNumber> valueSupplier;
 
+  /**
+   * Creates a new {@link ExplicitComplexSequence} with the given valueSupplier.
+   * 
+   * @param valueSupplier
+   */
   private ExplicitComplexSequence(final IntFunction<IComplexNumber> valueSupplier) {
     Validator.assertThat(valueSupplier).thatIsNamed(LowerCaseVariableNameCatalog.VALUE_SUPPLIER).isNotNull();
 

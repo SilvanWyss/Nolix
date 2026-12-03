@@ -13,6 +13,9 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.CharacterCatalog;
  * @author Silvan Wyss
  */
 public final class MutableNodeParser {
+  /**
+   * Prevents that an instance of the {@link MutableNodeParser} can be created.
+   */
   private MutableNodeParser() {
   }
 
@@ -35,6 +38,15 @@ public final class MutableNodeParser {
     }
   }
 
+  /**
+   * Sets the given mutableNode from the given string, starting at the given
+   * startIndex.
+   * 
+   * @param mutableNode
+   * @param string
+   * @param startIndex
+   * @return the index after the parsed part of the given string
+   */
   private static int setMutableNodeFromStringAndStartIndexAndGetEndIndex(
     final IMutableNode<?> mutableNode,
     final String string,
@@ -82,6 +94,12 @@ public final class MutableNodeParser {
     throw UnrepresentingArgumentException.forArgumentAndType(string, ImmutableNode.class);
   }
 
+  /**
+   * @param string
+   * @param startIndex
+   * @return the length of the header in the given string that starts at the
+   *         given startIndex
+   */
   private static int getHeaderLengthFromStringAndStartIndex(final String string, final int startIndex) {
     for (var index = startIndex; index < string.length(); index++) {
       final var character = string.charAt(index);

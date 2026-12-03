@@ -12,11 +12,19 @@ import java.util.Iterator;
 public final class SimpleImmutableList<E> implements Iterable<E> {
   private final E[] elements;
 
+  /**
+   * Creates a new {@link SimpleImmutableList}.
+   */
   @SuppressWarnings("unchecked")
   private SimpleImmutableList() {
     elements = (E[]) new Object[0];
   }
 
+  /**
+   * Creates a new {@link SimpleImmutableList} with the given paramElements.
+   * 
+   * @param paramElements
+   */
   private SimpleImmutableList(final E[] paramElements) {
     elements = paramElements.clone();
   }

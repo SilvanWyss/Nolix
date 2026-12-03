@@ -19,6 +19,9 @@ import ch.nolix.systemapi.webgui.main.IWebGui;
  * @author Silvan Wyss
  */
 public final class WebGuiCssBuilder {
+  /**
+   * Prevents that an instance of the {@link WebGuiCssBuilder} can be created.
+   */
   private WebGuiCssBuilder() {
   }
 
@@ -34,6 +37,12 @@ public final class WebGuiCssBuilder {
     return Css.withRules(cssRules);
   }
 
+  /**
+   * Adds the CSS rules of the given webGui to the given cssRules.
+   * 
+   * @param webGui
+   * @param cssRules
+   */
   private static void fillUpCssRulesOfWebGuiIntoList(
     final IWebGui<?> webGui,
     final ILinkedList<ICssRule> cssRules) {
@@ -57,6 +66,12 @@ public final class WebGuiCssBuilder {
     fillUpCssRulesOfLayersOfWebGuiIntoList(webGui, cssRules);
   }
 
+  /**
+   * Adds the CSS rules of the layers of the given webGui to the given cssRules.
+   * 
+   * @param webGui
+   * @param cssRules
+   */
   private static void fillUpCssRulesOfLayersOfWebGuiIntoList(
     final IWebGui<?> webGui,
     final ILinkedList<ICssRule> cssRules) {
@@ -65,6 +80,13 @@ public final class WebGuiCssBuilder {
     }
   }
 
+  /**
+   * Adds the CSS rules of the given layer and of its controls to the given
+   * cssRules.
+   * 
+   * @param layer
+   * @param cssRules
+   */
   private static void fillUpCssRulesOfLayerIntoList(final ILayer layer, final ILinkedList<ICssRule> cssRules) {
     cssRules.addAtEnd(layer.getCssRule());
 

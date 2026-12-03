@@ -8,6 +8,13 @@ package ch.nolix.base.validation.object;
  * @param <T> the type a {@link TypeMediator} is for
  */
 public final class TypeMediator<T> extends AbstractTypeMediator<T> {
+  /**
+   * Creates a new {@link TypeMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   private TypeMediator(Class<T> argument, String argumentName) {
     super(argument, argumentName);
   }

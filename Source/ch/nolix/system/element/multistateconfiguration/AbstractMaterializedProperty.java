@@ -36,6 +36,15 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
 
   protected final StateProperty<V>[] stateProperties;
 
+  /**
+   * Creates a new {@link AbstractMaterializedProperty} with the given name,
+   * stateClass, valueCreator and specificationCreator.
+   * 
+   * @param name
+   * @param stateClass
+   * @param valueCreator
+   * @param specificationCreator
+   */
   @SuppressWarnings("unchecked")
   protected AbstractMaterializedProperty(
     final String name,
@@ -55,6 +64,16 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
     extractStateProperties();
   }
 
+  /**
+   * Creates a new {@link AbstractMaterializedProperty} with the given name,
+   * stateClass, valueCreator, specificationCreator and setterMethod.
+   * 
+   * @param name
+   * @param stateClass
+   * @param valueCreator
+   * @param specificationCreator
+   * @param setterMethod
+   */
   @SuppressWarnings("unchecked")
   protected AbstractMaterializedProperty(
     final String name,
@@ -211,19 +230,41 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
     }
   }
 
+  /**
+   * @return the state property of the base state of the current
+   *         {@link AbstractMaterializedProperty}
+   */
   protected final StateProperty<V> getStoredBaseStateProperty() {
     return stateProperties[parent.getBaseStateObject().getIndex()];
   }
 
+  /**
+   * @param state
+   * @return the {@link State} object of the given state
+   */
   protected final State<S> getStateOf(final S state) {
     return parent.getStateObjectFor(state);
   }
 
+  /**
+   * @param state
+   * @return the value of the current {@link AbstractMaterializedProperty} for
+   *         the given state for the case that it has the given state
+   */
   protected abstract V getValueWhenHasState(State<S> state);
 
   // mehod declaration
+  /**
+   * @param currentStateObject
+   * @return true if the current {@link AbstractMaterializedProperty} has a
+   *         value for the given currentStateObject for the case that it has the
+   *         given currentStateObject, false otherwise
+   */
   protected abstract boolean hasValueWhenHasState(State<S> currentStateObject);
 
+  /**
+   * {@inheritDoc}
+   */
   @Override
   @SuppressWarnings("unchecked")
   protected void setFrom(final AbstractProperty<S> property) {
@@ -246,12 +287,22 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
     InvalidArgumentException.forArgumentAndArgumentName(specification, LowerCaseVariableNameCatalog.SPECIFICATION);
   }
 
+  /**
+   * Creates an undefined state property for each state of the current
+   * {@link AbstractMaterializedProperty}.
+   */
   private void extractStateProperties() {
     for (var i = 0; i < stateProperties.length; i++) {
       stateProperties[i] = StateProperty.createUndefinedStateProperty();
     }
   }
 
+  /**
+   * Sets the values of the given materializedProperty to the current
+   * {@link AbstractMaterializedProperty}.
+   * 
+   * @param materializedProperty
+   */
   private void setFrom(final AbstractMaterializedProperty<S, V> materializedProperty) {
     for (var i = 0; i < stateProperties.length; i++) {
       final var assignemntType = materializedProperty.stateProperties[i].getAssignmentType();
@@ -273,6 +324,13 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
+  /**
+   * Sets the given value for the given state to the current
+   * {@link AbstractMaterializedProperty} using its setter method if it has one.
+   * 
+   * @param state
+   * @param value
+   */
   private void setValueForStateUsingSetterMethod(final S state, final V value) {
     if (setterMethod == null) {
       setValueForState(state, value);
@@ -281,6 +339,13 @@ public abstract class AbstractMaterializedProperty<S extends Enum<S>, V> extends
     }
   }
 
+  /**
+   * Sets the value from the given specification for the given state to the
+   * current {@link AbstractMaterializedProperty}.
+   * 
+   * @param state
+   * @param specification
+   */
   private void setValueFromSpecificationToState(final State<S> state, final Node<?> specification) {
     if (specification.getSingleChildNodeHeader().equals(NONE_HEADER)) {
       stateProperties[state.getIndex()].setEmpty();

@@ -39,6 +39,13 @@ public final class DataWriter implements IDataWriter {
 
   private final ExecutiveDataWriter executiveDataWriter;
 
+  /**
+   * Creates a new {@link DataWriter} with the given nodeDatabase and
+   * databaseView.
+   * 
+   * @param nodeDatabase
+   * @param databaseView
+   */
   private DataWriter(final IMutableNode<?> nodeDatabase, final DatabaseInfoDto databaseView) {
     databaseInfoSearcherForDatabaseInfo = DatabaseInfoSearcherForDatabaseView.forDatabaseView(databaseView);
     executiveDataWriter = ExecutiveDataWriter.forNodeDatabase(nodeDatabase);

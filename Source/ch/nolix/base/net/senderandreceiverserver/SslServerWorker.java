@@ -28,6 +28,15 @@ final class SslServerWorker extends AbstractWorker {
 
   private Channel channel;
 
+  /**
+   * Creates a new {@link SslServerWorker} with the given parentWebSocketServer,
+   * port, htmlPage and sslCertificate.
+   * 
+   * @param parentWebSocketServer
+   * @param port
+   * @param htmlPage
+   * @param sslCertificate
+   */
   private SslServerWorker(
     final SslServer parentWebSocketServer,
     final int port,
@@ -91,6 +100,10 @@ final class SslServerWorker extends AbstractWorker {
     }
   }
 
+  /**
+   * Stops the current {@link SslServerWorker} by closing its channel and the
+   * parent of its channel.
+   */
   void stop() {
     channel.close();
     channel.parent().close();

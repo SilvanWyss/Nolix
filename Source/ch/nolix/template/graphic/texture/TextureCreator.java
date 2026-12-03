@@ -11,6 +11,9 @@ import ch.nolix.system.graphic.image.MutableImage;
  * @author Silvan Wyss
  */
 public final class TextureCreator {
+  /**
+   * Prevents that an instance of the {@link TextureCreator} can be created.
+   */
   private TextureCreator() {
   }
 

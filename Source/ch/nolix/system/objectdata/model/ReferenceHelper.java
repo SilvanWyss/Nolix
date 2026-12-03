@@ -14,6 +14,9 @@ import ch.nolix.systemapi.objectdata.structure.EntityCache;
  * @author Silvan Wyss
  */
 public final class ReferenceHelper {
+  /**
+   * Prevents that an instance of the {@link ReferenceHelper} can be created.
+   */
   private ReferenceHelper() {
   }
 

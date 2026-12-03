@@ -18,6 +18,13 @@ public final class State<S extends Enum<S>> implements IState<S> {
 
   private final S memberEnumValue;
 
+  /**
+   * Creates a new {@link State} with the given prefix, index and enumValue.
+   * 
+   * @param prefix
+   * @param index
+   * @param enumValue
+   */
   private State(final String prefix, final int index, final S enumValue) {
     Validator.assertThat(prefix).thatIsNamed(LowerCaseVariableNameCatalog.PREFIX).isNotBlank();
     Validator.assertThat(index).thatIsNamed(LowerCaseVariableNameCatalog.INDEX).isNotNegative();

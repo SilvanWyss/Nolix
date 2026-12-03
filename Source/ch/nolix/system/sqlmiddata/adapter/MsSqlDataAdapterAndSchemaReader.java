@@ -14,6 +14,13 @@ import ch.nolix.systemapi.middata.adapter.DataAdapterAndSchemaReader;
 public final class MsSqlDataAdapterAndSchemaReader extends AbstractDataAdapterAndSchemaReader {
   private final ISqlConnection sqlConnection;
 
+  /**
+   * Creates a new {@link MsSqlDataAdapterAndSchemaReader} with the given
+   * databaseName and sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private MsSqlDataAdapterAndSchemaReader(
     final String databaseName,
     final ISqlConnection sqlConnection) {

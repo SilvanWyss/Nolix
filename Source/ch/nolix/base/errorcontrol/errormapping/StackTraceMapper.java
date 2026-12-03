@@ -11,6 +11,9 @@ import ch.nolix.base.foundation.linkedlist.SimpleLinkedList;
 public final class StackTraceMapper {
   private static final ErrorMessageExtractor ERROR_MESSAGE_EXTRACTOR = new ErrorMessageExtractor();
 
+  /**
+   * Prevents that an instance of the {@link StackTraceMapper} can be created.
+   */
   private StackTraceMapper() {
   }
 
@@ -32,6 +35,12 @@ public final class StackTraceMapper {
     return SimpleLinkedList.createArrayFromList(list);
   }
 
+  /**
+   * Maps the stack trace of the given cause into the given list.
+   * 
+   * @param cause
+   * @param list
+   */
   private static void mapCauseStackTraceIntoList(final Throwable cause, final SimpleLinkedList<String> list) {
     final var errorMessage = ERROR_MESSAGE_EXTRACTOR.getMessageOfError(cause);
 
@@ -40,6 +49,12 @@ public final class StackTraceMapper {
     mapStackTraceElementsOfErrorIntoList(cause, list);
   }
 
+  /**
+   * Maps the stack trace elements of the given error into the given list.
+   * 
+   * @param error
+   * @param list
+   */
   private static void mapStackTraceElementsOfErrorIntoList(
     final Throwable error,
     final SimpleLinkedList<String> list) {

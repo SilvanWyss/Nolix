@@ -13,6 +13,10 @@ import ch.nolix.systemapi.webgui.main.Control;
  * @author Silvan Wyss
  */
 public final class VerticalStackHtmlBuilderHelper {
+  /**
+   * Prevents that an instance of the {@link VerticalStackHtmlBuilderHelper} can
+   * be created.
+   */
   private VerticalStackHtmlBuilderHelper() {
   }
 
@@ -26,6 +30,10 @@ public final class VerticalStackHtmlBuilderHelper {
     return verticalStack.getStoredChildControls().to(VerticalStackHtmlBuilderHelper::createHtmlElementsForChildControl);
   }
 
+  /**
+   * @param childControl
+   * @return a new HTML element that contains the HTML of the given childControl
+   */
   private static HtmlElement createHtmlElementsForChildControl(final Control<?, ?> childControl) {
     return HtmlElement.withTypeAndChildElement(HtmlElementTypeCatalog.DIV, childControl.getHtml());
   }

@@ -15,6 +15,16 @@ public final class ApplicationTarget extends AbstractServerTarget implements IAp
 
   private final String urlApplicationName;
 
+  /**
+   * Creates a new {@link ApplicationTarget} with the given host, port,
+   * applicationName, urlApplicationName and securityModeForConnections.
+   * 
+   * @param host
+   * @param port
+   * @param applicationName
+   * @param urlApplicationName
+   * @param securityModeForConnections
+   */
   protected ApplicationTarget(
     final String host,
     final int port,

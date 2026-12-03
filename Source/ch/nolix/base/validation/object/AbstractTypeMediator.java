@@ -13,10 +13,22 @@ import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableName
  * @param <T> the type a {@link AbstractTypeMediator} is for.
  */
 public abstract class AbstractTypeMediator<T> extends AbstractObjectMediator<Class<T>> {
+  /**
+   * Creates a new {@link AbstractTypeMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractTypeMediator(final Class<T> argument) {
     super(argument, LowerCaseVariableNameCatalog.TYPE);
   }
 
+  /**
+   * Creates a new {@link AbstractTypeMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   protected AbstractTypeMediator(final Class<T> argument, final String argumentName) {
     super(argument, argumentName);
   }

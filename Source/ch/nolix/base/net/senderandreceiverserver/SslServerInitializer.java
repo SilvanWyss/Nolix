@@ -20,6 +20,14 @@ final class SslServerInitializer extends ChannelInitializer<SocketChannel> {
 
   private final SslContext sslContext;
 
+  /**
+   * Creates a new {@link SslServerInitializer} with the given parentSslServer,
+   * htmlPage and sslContext.
+   * 
+   * @param parentSslServer
+   * @param htmlPage
+   * @param sslContext
+   */
   private SslServerInitializer(
     final SslServer parentSslServer,
     final String htmlPage,

@@ -20,6 +20,11 @@ public final class EntityTypeSet implements IEntityTypeSet {
 
   private final ImmutableList<Class<? extends Entity>> entityTypes;
 
+  /**
+   * Creates a new {@link EntityTypeSet} with the given entityTypes.
+   * 
+   * @param entityTypes
+   */
   private EntityTypeSet(final ExtendedIterable<Class<? extends Entity>> entityTypes) {
     Validator.assertThat(entityTypes)
       .thatIsNamed(PluralLowerCaseVariableNameCatalog.ENTITY_TYPES)

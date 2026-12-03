@@ -25,6 +25,10 @@ public final class DatabasePropertyTableSqlSchemaDtoCatalog {
     MetaDataTable.DATABASE_PROPERTY.toString(),
     ImmutableList.withElements(KEY_COLUMN_SQL_DTO, VALUE_COLUMN_SQL_DTO));
 
+  /**
+   * Prevents that an instance of the
+   * {@link DatabasePropertyTableSqlSchemaDtoCatalog} can be created.
+   */
   private DatabasePropertyTableSqlSchemaDtoCatalog() {
   }
 }

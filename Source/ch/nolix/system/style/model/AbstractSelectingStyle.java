@@ -37,6 +37,18 @@ implements ISelectingStyleWithSelectors {
 
   private final ImmutableList<String> memberSelectorTokens;
 
+  /**
+   * Creates a new {@link AbstractSelectingStyle} with the given
+   * optionalSelectorId, optionalSelectorType, selectorRoles, selectorTokens,
+   * attachingAttributes and subStyles.
+   * 
+   * @param optionalSelectorId
+   * @param optionalSelectorType
+   * @param selectorRoles
+   * @param selectorTokens
+   * @param attachingAttributes
+   * @param subStyles
+   */
   protected AbstractSelectingStyle(
     final String optionalSelectorId,
     final String optionalSelectorType,
@@ -289,30 +301,62 @@ implements ISelectingStyleWithSelectors {
     return withSelectorType(selectorType.getSimpleName());
   }
 
+  /**
+   * @throws RuntimeException if the current {@link AbstractSelectingStyle} does
+   *                          not have a selector id
+   */
   private void assertHasSelectorId() {
     if (!hasSelectorId()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "selector id");
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link AbstractSelectingStyle} does
+   *                          not have a selector type
+   */
   private void assertHasSelectorType() {
     if (!hasSelectorType()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "selector type");
     }
   }
 
+  /**
+   * @param element
+   * @return true if the selector id of the current
+   *         {@link AbstractSelectingStyle} allows to select the given element,
+   *         false otherwise
+   */
   private boolean selectorIdAllowsToSelectElement(final StylableElement<?> element) {
     return !hasSelectorId() || element.hasId(getSelectorId());
   }
 
+  /**
+   * @param element
+   * @return true if the selector roles of the current
+   *         {@link AbstractSelectingStyle} allow to select the given element,
+   *         false otherwise
+   */
   private boolean selectorRolesAllowToSelectElement(final StylableElement<?> element) {
     return !containsSelectorRoles() || getSelectorRoles().containsMatching(element::hasRole);
   }
 
+  /**
+   * @param element
+   * @return true if the selector tokens of the current
+   *         {@link AbstractSelectingStyle} allow to select the given element,
+   *         false otherwise
+   */
   private boolean selectorTokensAllowToSelectElement(final StylableElement<?> element) {
     return !containsSelectorTokens() || getSelectorTokens().containsAny(element.getTokens());
   }
 
+  /**
+   * @param element
+   * @return true if the selector type of the current
+   *         {@link AbstractSelectingStyle} allows to select the given element,
+   *         false otherwise
+   */
   private boolean selectorTypeAllowsToSelectElement(final StylableElement<?> element) {
     return !hasSelectorType() || element.isOfType(getSelectorType());
   }

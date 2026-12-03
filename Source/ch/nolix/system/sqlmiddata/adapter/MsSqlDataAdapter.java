@@ -10,6 +10,13 @@ import ch.nolix.system.sqlmidschema.adapter.SqlSchemaAdapter;
  * @author Silvan Wyss
  */
 public final class MsSqlDataAdapter extends AbstractSqlDataAdapter {
+  /**
+   * Creates a new {@link MsSqlDataAdapter} with the given databaseName and
+   * sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private MsSqlDataAdapter(final String databaseName, final ISqlConnection sqlConnection) {
     super(
       databaseName,

@@ -15,9 +15,18 @@ import ch.nolix.baseapi.sql.sqlproperty.SqlDatabaseEngine;
 public class ForSqlDatabaseEngineCaptor<S>
 extends AbstractArgumentCaptor<SqlDatabaseEngine, S>
 implements IForSqlDatabaseEngineCaptor<S> {
+  /**
+   * Creates a new {@link ForSqlDatabaseEngineCaptor}.
+   */
   public ForSqlDatabaseEngineCaptor() {
   }
 
+  /**
+   * Creates a new {@link ForSqlDatabaseEngineCaptor} with the given
+   * nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public ForSqlDatabaseEngineCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

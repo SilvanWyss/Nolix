@@ -26,6 +26,11 @@ public record HttpRequest(String content) {
     && lines.containsMatching(l -> l.contains(ACCEPT_HEADER + ": text/html"));
   }
 
+  /**
+   * Creates a new {@link HttpRequest} with the given content.
+   * 
+   * @param content
+   */
   public HttpRequest(final String content) { // NOSONAR: This constructor does more than the default one.
 
     Validator.assertThat(content).thatIsNamed(LowerCaseVariableNameCatalog.CONTENT).isNotBlank();

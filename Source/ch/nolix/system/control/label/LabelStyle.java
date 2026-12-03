@@ -10,6 +10,9 @@ import ch.nolix.systemapi.control.label.ILabelStyle;
  * @author Silvan Wyss
  */
 public final class LabelStyle extends AbstractControlStyle<ILabelStyle> implements ILabelStyle {
+  /**
+   * Creates a new {@link LabelStyle}.
+   */
   public LabelStyle() {
     initialize();
   }

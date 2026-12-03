@@ -28,10 +28,22 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
 
   private static final IterableSearcher ITERABLE_SEARCHER = new IterableSearcher();
 
+  /**
+   * Creates a new {@link AbstractIterableMediator} with the given argument.
+   * 
+   * @param argument
+   */
   protected AbstractIterableMediator(final Iterable<E> argument) {
     super(argument);
   }
 
+  /**
+   * Creates a new {@link AbstractIterableMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   protected AbstractIterableMediator(final Iterable<E> argument, final String argumentName) {
     super(argument, argumentName);
   }
@@ -391,6 +403,11 @@ public abstract class AbstractIterableMediator<E> extends AbstractObjectMediator
     }
   }
 
+  /**
+   * @throws RuntimeException if the argument of the current
+   *                          {@link AbstractIterableMediator} is null or
+   *                          contains a null element
+   */
   private void containsNonNullElementsOnly() {
     isNotNull();
 

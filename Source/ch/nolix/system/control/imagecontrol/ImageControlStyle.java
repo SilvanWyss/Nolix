@@ -10,6 +10,9 @@ import ch.nolix.systemapi.control.imagecontrol.IImageControlStyle;
  * @author Silvan Wyss
  */
 public final class ImageControlStyle extends AbstractControlStyle<IImageControlStyle> implements IImageControlStyle {
+  /**
+   * Creates a new {@link ImageControlStyle}.
+   */
   public ImageControlStyle() {
     initialize();
   }

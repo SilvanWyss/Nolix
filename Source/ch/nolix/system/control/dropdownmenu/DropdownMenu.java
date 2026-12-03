@@ -27,6 +27,9 @@ public final class DropdownMenu extends AbstractItemMenu<IDropdownMenu, IDropdow
 
   private static final DropdownMenuCssBuilder CSS_BUILDER = new DropdownMenuCssBuilder();
 
+  /**
+   * Creates a new {@link DropdownMenu}.
+   */
   public DropdownMenu() {
     // A reset is required to achieve a well-defined initial state, although everything would work without a reset.
     reset();

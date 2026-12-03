@@ -19,6 +19,12 @@ public final class CssRule implements ICssRule {
 
   private final ExtendedIterable<CssProperty> properties;
 
+  /**
+   * Creates a new {@link CssRule} with the given selector and properties.
+   * 
+   * @param selector
+   * @param properties
+   */
   private CssRule(final String selector, final ExtendedIterable<? extends ICssProperty> properties) {
     Validator.assertThat(selector).thatIsNamed(LowerCaseVariableNameCatalog.SELECTOR).isNotNull();
 

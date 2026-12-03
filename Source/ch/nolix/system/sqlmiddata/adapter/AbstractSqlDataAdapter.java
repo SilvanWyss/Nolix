@@ -17,6 +17,14 @@ import ch.nolix.systemapi.midschemainfo.model.DatabaseInfoDto;
 public abstract class AbstractSqlDataAdapter extends AbstractDataAdapter {
   private static final DatabaseSchemaViewLoader DATABASE_SCHEMA_VIEW_LOADER = new DatabaseSchemaViewLoader();
 
+  /**
+   * Creates a new {@link AbstractSqlDataAdapter} with the given databaseName,
+   * sqlConnection and schemaReader.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   * @param schemaReader
+   */
   protected AbstractSqlDataAdapter(
     final String databaseName,
     final ISqlConnection sqlConnection,
@@ -29,6 +37,14 @@ public abstract class AbstractSqlDataAdapter extends AbstractDataAdapter {
     schemaReader.close();
   }
 
+  /**
+   * Creates a new {@link AbstractSqlDataAdapter} with the given databaseName,
+   * databaseSchemaView and sqlConnection.
+   * 
+   * @param databaseName
+   * @param databaseSchemaView
+   * @param sqlConnection
+   */
   private AbstractSqlDataAdapter(
     final String databaseName,
     final DatabaseInfoDto databaseSchemaView,

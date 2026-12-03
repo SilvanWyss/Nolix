@@ -10,6 +10,9 @@ import ch.nolix.system.control.linearcontainer.AbstractLinearContainerStyle;
  */
 public final class FloatContainerStyle // NOSONAR: A FloatContainerStyle is a LinearContainerStyle.
 extends AbstractLinearContainerStyle<FloatContainerStyle> {
+  /**
+   * Creates a new {@link FloatContainerStyle}.
+   */
   public FloatContainerStyle() {
     initialize();
   }

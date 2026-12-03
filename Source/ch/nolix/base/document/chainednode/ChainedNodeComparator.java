@@ -9,6 +9,10 @@ import ch.nolix.baseapi.document.chainednode.ChainedNode;
  * @author Silvan Wyss
  */
 public final class ChainedNodeComparator {
+  /**
+   * Prevents that an instance of the {@link ChainedNodeComparator} can be
+   * created.
+   */
   private ChainedNodeComparator() {
   }
 
@@ -28,12 +32,25 @@ public final class ChainedNodeComparator {
     && areEqualWhenNotNull(chainedNode1, chainedNode2);
   }
 
+  /**
+   * @param chainedNode1
+   * @param chainedNode2
+   * @return true if the given chainedNode1 and the given chainedNode2 are equal
+   *         for the case that they are not null, false otherwise
+   */
   private static boolean areEqualWhenNotNull(final ChainedNode chainedNode1, final ChainedNode chainedNode2) {
     return //
     canEqualBecauseOfHeaderWhenNotNull(chainedNode1, chainedNode2)
     && canEqualBecauseOfChildNodesWhenNotNull(chainedNode1, chainedNode2);
   }
 
+  /**
+   * @param chainedNode1
+   * @param chainedNode2
+   * @return true if the given chainedNode1 and the given chainedNode2 can be
+   *         equal because of their header for the case that they are not null,
+   *         false otherwise
+   */
   private static boolean canEqualBecauseOfHeaderWhenNotNull(
     final ChainedNode chainedNode1,
     final ChainedNode chainedNode2) {
@@ -44,6 +61,13 @@ public final class ChainedNodeComparator {
     return chainedNode2.hasHeader(chainedNode1.getHeader());
   }
 
+  /**
+   * @param chainedNode1
+   * @param chainedNode2
+   * @return true if the given chainedNode1 and the given chainedNode2 can be
+   *         equal because of their child nodes for the case that they are not
+   *         null, false otherwise
+   */
   private static boolean canEqualBecauseOfChildNodesWhenNotNull(
     final ChainedNode chainedNode1,
     final ChainedNode chainedNode2) {

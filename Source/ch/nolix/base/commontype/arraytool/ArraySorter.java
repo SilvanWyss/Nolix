@@ -11,6 +11,9 @@ import java.util.function.Function;
  * @author Silvan Wyss
  */
 public final class ArraySorter {
+  /**
+   * Prevents that an instance of the {@link ArraySorter} can be created.
+   */
   private ArraySorter() {
   }
 
@@ -38,6 +41,15 @@ public final class ArraySorter {
     sortSection(array, comparableArray, 0, zeroBasedEndIndex, workElementArray, workComparableArray);
   }
 
+  /**
+   * @param array
+   * @param oneBasedEndIndex
+   * @param comparableMapper
+   * @param <E> the type of the elements of the given array
+   * @param <C> the type of the comparables the given comparableMapper maps
+   * @return a new array with the comparables of the elements of the given array
+   *         until the given oneBasedEndIndex
+   */
   private static <E, C extends Comparable<C>> C[] createComparableArray(
     final E[] array,
     final int oneBasedEndIndex,
@@ -52,6 +64,19 @@ public final class ArraySorter {
     return comparableArray;
   }
 
+  /**
+   * Sorts the section of the given elementArray and the given comparableArray
+   * from the given zeroBasedBeginIndex to the given zeroBasedEndIndex.
+   * 
+   * @param elementArray
+   * @param comparableArray
+   * @param zeroBasedBeginIndex
+   * @param zeroBasedEndIndex
+   * @param workElementArray
+   * @param workComparableArray
+   * @param <E> the type of the elements of the given elementArray
+   * @param <C> the type of the comparables of the given comparableArray
+   */
   private static <E, C extends Comparable<C>> void sortSection(
     final E[] elementArray,
     final C[] comparableArray,
@@ -82,6 +107,14 @@ public final class ArraySorter {
     }
   }
 
+  /**
+   * Swaps the elements at the given zeroBasedBeginIndex and the given
+   * zeroBasedEndIndex of the given array.
+   * 
+   * @param array
+   * @param zeroBasedBeginIndex
+   * @param zeroBasedEndIndex
+   */
   private static void swapElements(final Object[] array, final int zeroBasedBeginIndex,
     final int zeroBasedEndIndex) {
     final var leftElement = array[zeroBasedBeginIndex];
@@ -90,6 +123,20 @@ public final class ArraySorter {
     array[zeroBasedEndIndex] = leftElement;
   }
 
+  /**
+   * Sorts the section of the given elementArray and the given comparableArray
+   * from the given zeroBasedBeginIndex to the given zeroBasedEndIndex for the
+   * case that the section contains more than two elements.
+   * 
+   * @param elementArray
+   * @param comparableArray
+   * @param zeroBasedBeginIndex
+   * @param zeroBasedEndIndex
+   * @param workElementArray
+   * @param workComparableArray
+   * @param <E> the type of the elements of the given elementArray
+   * @param <C> the type of the comparables of the given comparableArray
+   */
   private static <E, C extends Comparable<C>> void sortSectionWhenContainsMoreThanTwoElements(
     final E[] elementArray,
     final C[] comparableArray,
@@ -127,6 +174,20 @@ public final class ArraySorter {
       workComparableArray);
   }
 
+  /**
+   * Merges the sorted left section and the sorted right section of the given
+   * elementsArray and the given comparablesArray.
+   * 
+   * @param elementsArray
+   * @param comparablesArray
+   * @param leftSectionStartIndex
+   * @param leftSectionEndIndex
+   * @param rightSectionEndIndex
+   * @param elementsWorkArray
+   * @param comparablesWorkArray
+   * @param <E> the type of the elements of the given elementsArray
+   * @param <C> the type of the comparables of the given comparablesArray
+   */
   private static <E, C extends Comparable<C>> void mergeSortedSections(
     final E[] elementsArray,
     final C[] comparablesArray,

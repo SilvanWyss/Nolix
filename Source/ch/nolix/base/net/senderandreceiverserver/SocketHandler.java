@@ -30,6 +30,9 @@ import ch.nolix.baseapi.net.senderandreceiverserverprotocol.MessageType;
 public final class SocketHandler {
   private static final InputStreamTool INPUT_STREAM_TOOL = new InputStreamTool();
 
+  /**
+   * Prevents that an instance of the {@link SocketHandler} can be created.
+   */
   private SocketHandler() {
   }
 
@@ -49,6 +52,12 @@ public final class SocketHandler {
     }
   }
 
+  /**
+   * Closes the given socket.
+   * 
+   * @param socket
+   * @throws RuntimeException if an error occurs
+   */
   private static void closeSocket(final Socket socket) {
     try {
       socket.close();
@@ -57,6 +66,16 @@ public final class SocketHandler {
     }
   }
 
+  /**
+   * @param socket
+   * @param socketInputStream
+   * @param socketOutputStream
+   * @param firstReveivedLine
+   * @param socketType
+   * @param server
+   * @return a new optional backend {@link EndPoint} for the given socket
+   *         according to the given socketType
+   */
   private static Optional<EndPoint> createOptionalBackendNetEndPointForSocketAndServer(
     final Socket socket,
     final InputStream socketInputStream,
@@ -76,6 +95,12 @@ public final class SocketHandler {
     };
   }
 
+  /**
+   * @param socket
+   * @param server
+   * @return a new optional backend {@link EndPoint} for the given socket and
+   *         server
+   */
   private static Optional<EndPoint> createOptionalBackendNetEndPointForSocketAndServer(
     final Socket socket,
     final Server server) {
@@ -107,6 +132,15 @@ public final class SocketHandler {
       server);
   }
 
+  /**
+   * @param socket
+   * @param socketInputStream
+   * @param socketOutputStream
+   * @param firstReveivedLine
+   * @param server
+   * @return a new optional backend {@link EndPoint} for the given socket for
+   *         the case that the given socket is an HTTP socket or a web socket
+   */
   private static Optional<EndPoint> createOptionalBackendNetEndPointForSocketAndServerWhenIsHttpSocketOrWebSocket(
     final Socket socket,
     final InputStream socketInputStream,
@@ -149,6 +183,14 @@ public final class SocketHandler {
     return Optional.empty();
   }
 
+  /**
+   * @param socket
+   * @param socketInputStream
+   * @param socketOutputStream
+   * @param firstReveivedLine
+   * @return a new {@link SocketEndPoint} with the custom target of the given
+   *         firstReveivedLine
+   */
   private static SocketEndPoint createSocketEndPointWithCustomTarget(
     final Socket socket,
     final InputStream socketInputStream,
@@ -162,6 +204,12 @@ public final class SocketHandler {
       ImmutableNode.fromString(firstReveivedLine.substring(1)).getHeader());
   }
 
+  /**
+   * @param socket
+   * @param socketInputStream
+   * @param socketOutputStream
+   * @return a new {@link SocketEndPoint} with the default target
+   */
   private static SocketEndPoint createSocketEndPointWithDefaultTarget(
     final Socket socket,
     final InputStream socketInputStream,
@@ -170,6 +218,15 @@ public final class SocketHandler {
     SocketEndPoint.withSocketAndSocketInputStreamAndSocketOutputStream(socket, socketInputStream, socketOutputStream);
   }
 
+  /**
+   * Reads lines from the given inputStream and adds them to the given lines
+   * until an empty line is received.
+   * 
+   * @param lines
+   * @param inputStream
+   * @throws RuntimeException if the given inputStream ends before an empty line
+   *                          is received
+   */
   private static void fillUpLinesIntoListUntilReceivesEmptyLine(
     final LinkedList<String> lines,
     final InputStream inputStream) {
@@ -188,6 +245,11 @@ public final class SocketHandler {
     }
   }
 
+  /**
+   * @param socket
+   * @return the input stream of the given socket if it can be retrieved, an
+   *         empty {@link Optional} otherwise
+   */
   private static Optional<InputStream> getOptionalInputStreamOfSocket(final Socket socket) {
     try {
       return Optional.of(socket.getInputStream());
@@ -198,6 +260,11 @@ public final class SocketHandler {
     }
   }
 
+  /**
+   * @param socket
+   * @return the output stream of the given socket if it can be retrieved, an
+   *         empty {@link Optional} otherwise
+   */
   private static Optional<OutputStream> getOptionalOutputStreamOfSocket(final Socket socket) {
     try {
       return Optional.of(socket.getOutputStream());
@@ -208,6 +275,11 @@ public final class SocketHandler {
     }
   }
 
+  /**
+   * @param firstReceivedLine
+   * @return the {@link SocketType} the given firstReceivedLine indicates if
+   *         there is one, an empty {@link Optional} otherwise
+   */
   private static Optional<SocketType> getSocketTypeFromFirstReceivedLine(
     final String firstReceivedLine) {
     if (firstReceivedLine.equals(MessageType.DEFAULT_TARGET_MESSAGE.getPrefix())) {
@@ -225,6 +297,13 @@ public final class SocketHandler {
     return Optional.empty();
   }
 
+  /**
+   * Sends the given rawMessage to the given outputStream.
+   * 
+   * @param outputStream
+   * @param rawMessage
+   * @throws RuntimeException if an error occurs
+   */
   private static void sendRawMessageToOutputStream(final OutputStream outputStream, final String rawMessage) {
     try {
       outputStream.write(rawMessage.getBytes(StandardCharsets.UTF_8));

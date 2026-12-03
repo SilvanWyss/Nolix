@@ -18,6 +18,9 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
  * @author Silvan Wyss
  */
 public final class RunningJar {
+  /**
+   * Prevents that an instance of the {@link RunningJar} can be created.
+   */
   private RunningJar() {
   }
 

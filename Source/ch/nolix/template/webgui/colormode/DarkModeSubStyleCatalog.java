@@ -92,6 +92,10 @@ public final class DarkModeSubStyleCatalog {
     .withSelectorType(ValidationLabel.class)
     .withAttachingAttributes("BaseTextColor(Red)");
 
+  /**
+   * Prevents that an instance of the {@link DarkModeSubStyleCatalog} can be
+   * created.
+   */
   private DarkModeSubStyleCatalog() {
   }
 }

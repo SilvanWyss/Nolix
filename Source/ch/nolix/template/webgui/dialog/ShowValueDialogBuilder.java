@@ -116,30 +116,53 @@ public final class ShowValueDialogBuilder implements Builder<ILayer> {
     return this;
   }
 
+  /**
+   * @throws RuntimeException if the current {@link ShowValueDialogBuilder} does
+   *                          not have a value copier
+   */
   private void assertHasValueCopier() {
     if (!hasValueCopier()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "value copier");
     }
   }
 
+  /**
+   * @return the confirm button text of the current
+   *         {@link ShowValueDialogBuilder}
+   */
   private String getConfirmButtonText() {
     return confirmButtonText;
   }
 
+  /**
+   * @return the value of the current {@link ShowValueDialogBuilder}
+   */
   private String getValue() {
     return value;
   }
 
+  /**
+   * @return the value copier of the current {@link ShowValueDialogBuilder}
+   * @throws RuntimeException if the current {@link ShowValueDialogBuilder} does
+   *                          not have a value copier
+   */
   private Consumer<String> getValueCopier() {
     assertHasValueCopier();
 
     return valueCopier;
   }
 
+  /**
+   * @return the value name of the current {@link ShowValueDialogBuilder}
+   */
   private String getValueName() {
     return valueName;
   }
 
+  /**
+   * @return true if the current {@link ShowValueDialogBuilder} has a value
+   *         copier, false otherwise
+   */
   private boolean hasValueCopier() {
     return valueCopier != null;
   }

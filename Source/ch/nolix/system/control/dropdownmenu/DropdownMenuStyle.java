@@ -12,6 +12,9 @@ import ch.nolix.systemapi.control.dropdownmenu.IDropdownMenuStyle;
 public final class DropdownMenuStyle // NOSONAR: A DropdownMenuStyle is a ItemMenuStyle.
 extends AbstractItemMenuStyle<IDropdownMenuStyle>
 implements IDropdownMenuStyle {
+  /**
+   * Creates a new {@link DropdownMenuStyle}.
+   */
   public DropdownMenuStyle() {
     initialize();
   }

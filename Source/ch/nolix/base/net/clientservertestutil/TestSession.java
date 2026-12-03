@@ -19,6 +19,11 @@ import ch.nolix.base.validation.validator.Validator;
 public final class TestSession<C extends AbstractBackendClient<C, S>, S> extends AbstractSession<C, S> {
   private final Class<?> clientClass;
 
+  /**
+   * Creates a new {@link TestSession} with the given clientClass.
+   * 
+   * @param clientClass
+   */
   private TestSession(final Class<?> clientClass) {
     Validator.assertThat(clientClass).thatIsNamed("client class").isNotNull();
 

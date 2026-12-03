@@ -514,14 +514,29 @@ implements Control<C, S> {
     return asConcrete();
   }
 
+  /**
+   * @return a new style for the current {@link AbstractControl}
+   */
   protected abstract S createStyle();
 
+  /**
+   * @return the CSS builder of the current {@link AbstractControl}
+   */
   protected abstract IControlCssBuilder<C, S> getCssBuilder();
 
+  /**
+   * @return the HTML builder of the current {@link AbstractControl}
+   */
   protected abstract IControlHtmlBuilder<C> getHtmlBuilder();
 
+  /**
+   * Resets the current {@link AbstractControl}.
+   */
   protected abstract void resetControl();
 
+  /**
+   * {@inheritDoc}
+   */
   @Override
   protected final void resetStylableElement() {
     setVisible();
@@ -553,12 +568,20 @@ implements Control<C, S> {
     parent = null;
   }
 
+  /**
+   * @throws RuntimeException if the current {@link AbstractControl} does not
+   *                          belong to a parent
+   */
   private void assertBelongsToParent() {
     if (!belongsToParent()) {
       throw ArgumentDoesNotBelongToParentException.forArgument(this);
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link AbstractControl} belongs to
+   *                          a parent
+   */
   private void assertDoesNotBelongToParent() {
     if (belongsToParent()) {
       if (parent.isControl()) {
@@ -571,44 +594,88 @@ implements Control<C, S> {
     }
   }
 
+  /**
+   * @return true if the current {@link AbstractControl} belongs to a parent,
+   *         false otherwise
+   */
   private boolean belongsToParent() {
     return parent != null;
   }
 
+  /**
+   * @return the parent of the current {@link AbstractControl}
+   * @throws RuntimeException if the current {@link AbstractControl} does not
+   *                          belong to a parent
+   */
   private IControlParent getStoredParent() {
     assertBelongsToParent();
 
     return parent;
   }
 
+  /**
+   * Sets the given maxHeight to the current {@link AbstractControl}.
+   * 
+   * @param maxHeight
+   * @throws RuntimeException if the given maxHeight is not positive
+   */
   private void setMaxHeight(final AbsoluteOrRelativeInt maxHeight) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(maxHeight);
 
     this.maxHeight.setValue(maxHeight);
   }
 
+  /**
+   * Sets the given maxWidth to the current {@link AbstractControl}.
+   * 
+   * @param maxWidth
+   * @throws RuntimeException if the given maxWidth is not positive
+   */
   private void setMaxWidth(final AbsoluteOrRelativeInt maxWidth) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(maxWidth);
 
     this.maxWidth.setValue(maxWidth);
   }
 
+  /**
+   * Sets the given minHeight to the current {@link AbstractControl}.
+   * 
+   * @param minHeight
+   * @throws RuntimeException if the given minHeight is not positive
+   */
   private void setMinHeight(final AbsoluteOrRelativeInt minHeight) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(minHeight);
 
     this.minHeight.setValue(minHeight);
   }
 
+  /**
+   * Sets the given minWidth to the current {@link AbstractControl}.
+   * 
+   * @param minWidth
+   * @throws RuntimeException if the given minWidth is not positive
+   */
   private void setMinWidth(final AbsoluteOrRelativeInt minWidth) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(minWidth);
 
     this.minWidth.setValue(minWidth);
   }
 
+  /**
+   * Sets the given presence to the current {@link AbstractControl}.
+   * 
+   * @param presence
+   */
   private void setPresence(final Presence presence) {
     this.presence.setValue(presence);
   }
 
+  /**
+   * Sets the current {@link AbstractControl} visible if the given visible is
+   * true, invisible otherwise.
+   * 
+   * @param visible
+   */
   private void voidSetVisibility(final boolean visible) {
     if (!visible) {
       setInvisible();

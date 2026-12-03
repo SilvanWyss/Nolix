@@ -9,6 +9,9 @@ import ch.nolix.base.validation.validator.Validator;
  * @author Silvan Wyss
  */
 public final class OpacityHelper {
+  /**
+   * Prevents that an instance of the {@link OpacityHelper} can be created.
+   */
   private OpacityHelper() {
   }
 

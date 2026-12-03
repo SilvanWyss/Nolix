@@ -12,6 +12,9 @@ import ch.nolix.systemapi.control.horizontalstack.IHorizontalStackStyle;
 public final class HorizontalStackStyle // NOSONAR: A HorizontalStackStyle is a LinearContainerStyle.
 extends AbstractLinearContainerStyle<IHorizontalStackStyle>
 implements IHorizontalStackStyle {
+  /**
+   * Creates a new {@link HorizontalStackStyle}.
+   */
   public HorizontalStackStyle() {
     initialize();
   }

@@ -16,10 +16,22 @@ import ch.nolix.systemapi.midschemainfo.model.DatabaseInfoDto;
 public final class NodeDataAdapter extends AbstractDataAdapter {
   private static final DatabaseSchemaViewDtoMapper DATABASE_SCHEMA_VIEW_DTO_MAPPER = new DatabaseSchemaViewDtoMapper();
 
+  /**
+   * Creates a new {@link NodeDataAdapter} with the given nodeDatabase.
+   * 
+   * @param nodeDatabase
+   */
   private NodeDataAdapter(final IMutableNode<?> nodeDatabase) {
     this(nodeDatabase, DATABASE_SCHEMA_VIEW_DTO_MAPPER.mapTableNodeToTableViewDto(nodeDatabase));
   }
 
+  /**
+   * Creates a new {@link NodeDataAdapter} with the given nodeDatabase and
+   * databaseSchemaView.
+   * 
+   * @param nodeDatabase
+   * @param databaseSchemaView
+   */
   private NodeDataAdapter(final IMutableNode<?> nodeDatabase, final DatabaseInfoDto databaseSchemaView) {
     super(
       DataReader.forNodeDatabaseAndDatabaseView(nodeDatabase, databaseSchemaView),

@@ -12,6 +12,11 @@ import ch.nolix.systemapi.objectdata.modelflyweight.IFieldFlyWeight;
 public final class FieldFlyWeight implements IFieldFlyWeight {
   private final Runnable updateAction;
 
+  /**
+   * Creates a new {@link FieldFlyWeight} with the given updateAction.
+   * 
+   * @param updateAction
+   */
   private FieldFlyWeight(final Runnable updateAction) {
     Validator.assertThat(updateAction).thatIsNamed("update action").isNotNull();
 

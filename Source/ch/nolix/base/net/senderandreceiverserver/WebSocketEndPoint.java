@@ -32,6 +32,14 @@ final class WebSocketEndPoint extends AbstractNetEndPoint {
 
   private final OutputStream socketOutputStream;
 
+  /**
+   * Creates a new {@link WebSocketEndPoint} with the given socket,
+   * socketInputStream and socketOutputStream.
+   * 
+   * @param socket
+   * @param socketInputStream
+   * @param socketOutputStream
+   */
   private WebSocketEndPoint(
     final Socket socket,
     final InputStream socketInputStream,
@@ -119,10 +127,18 @@ final class WebSocketEndPoint extends AbstractNetEndPoint {
     sendFrame(webSocketFrame);
   }
 
+  /**
+   * @return the input stream of the current {@link WebSocketEndPoint}
+   */
   InputStream getStoredInputStream() {
     return socketInputStream;
   }
 
+  /**
+   * Lets the current {@link WebSocketEndPoint} receive the given controlFrame.
+   * 
+   * @param controlFrame
+   */
   void receiveControlFrame(final WebSocketFrame controlFrame) {
     switch (controlFrame.getOpcodeMeaning()) {
       case PING:
@@ -136,16 +152,30 @@ final class WebSocketEndPoint extends AbstractNetEndPoint {
     }
   }
 
+  /**
+   * @return true if the socket of the current {@link WebSocketEndPoint} is not
+   *         closed, false otherwise
+   */
   private boolean canWork() {
     return !socket.isClosed();
   }
 
+  /**
+   * Creates a message listener for the current {@link WebSocketEndPoint} and
+   * waits until the current {@link WebSocketEndPoint} has a target info.
+   */
   private void createMessageListenerAndWaitToTargetInfo() {
     WebEndPointMessageListener.forWebEndPoint(this);
 
     waitToTargetInfo();
   }
 
+  /**
+   * Sends the given bytes.
+   * 
+   * @param bytes
+   * @throws RuntimeException if the current {@link WebSocketEndPoint} is closed
+   */
   private void sendBytes(final byte[] bytes) {
     assertIsOpen();
 
@@ -157,14 +187,30 @@ final class WebSocketEndPoint extends AbstractNetEndPoint {
     }
   }
 
+  /**
+   * Sends the given frame.
+   * 
+   * @param frame
+   */
   private void sendFrame(final IWebSocketFrame frame) {
     sendBytes(frame.toBytes());
   }
 
+  /**
+   * Sends a pong frame for the given pingFrame.
+   * 
+   * @param pingFrame
+   */
   private void sendPongFrameForPingFrame(final WebSocketFrame pingFrame) {
     sendFrame(pingFrame.createPongFrame());
   }
 
+  /**
+   * Waits until the current {@link WebSocketEndPoint} has a target info.
+   * 
+   * @throws RuntimeException if the current {@link WebSocketEndPoint} does not
+   *                          receive a target info before the timeout
+   */
   private void waitToTargetInfo() {
     FlowController.forMaxMilliseconds(CONNECT_TIMEOUT_IN_MILLISECONDS).waitUntil(this::hasTargetInfo);
 

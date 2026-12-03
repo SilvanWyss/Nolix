@@ -14,6 +14,10 @@ import ch.nolix.systemapi.objectdata.model.Entity;
 public final class BaseBackReferenceUpdater {
   private static final EntitySearcher ENTITY_SEARCHER = new EntitySearcher();
 
+  /**
+   * Prevents that an instance of the {@link BaseBackReferenceUpdater} can be
+   * created.
+   */
   private BaseBackReferenceUpdater() {
   }
 

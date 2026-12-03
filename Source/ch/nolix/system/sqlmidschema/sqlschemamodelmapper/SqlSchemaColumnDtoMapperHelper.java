@@ -13,6 +13,10 @@ import ch.nolix.systemapi.sqlschema.model.ColumnConstraintDto;
  * @author Silvan Wyss
  */
 public final class SqlSchemaColumnDtoMapperHelper {
+  /**
+   * Prevents that an instance of the {@link SqlSchemaColumnDtoMapperHelper} can
+   * be created.
+   */
   private SqlSchemaColumnDtoMapperHelper() {
   }
 

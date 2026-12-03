@@ -22,10 +22,18 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.CharacterCatalog;
 public final class MultiExtendedIterableView<E> extends AbstractExtendedIterable<E> {
   private final ExtendedIterable<ExtendedIterable<E>> wellOrderContainers;
 
+  /**
+   * Creates a new {@link MultiExtendedIterableView}.
+   */
   private MultiExtendedIterableView() {
     wellOrderContainers = ImmutableList.createEmpty();
   }
 
+  /**
+   * Creates a new {@link MultiExtendedIterableView} with the given arrays.
+   * 
+   * @param arrays
+   */
   @SuppressWarnings("unchecked")
   private MultiExtendedIterableView(final E[]... arrays) {
     final IArrayList<ExtendedIterable<E>> localContainers = ArrayList.createEmpty();
@@ -37,6 +45,11 @@ public final class MultiExtendedIterableView<E> extends AbstractExtendedIterable
     wellOrderContainers = localContainers;
   }
 
+  /**
+   * Creates a new {@link MultiExtendedIterableView} with the given iterables.
+   * 
+   * @param iterables
+   */
   @SuppressWarnings("unchecked")
   private MultiExtendedIterableView(final Iterable<? extends E>... iterables) {
     final IArrayList<ExtendedIterable<E>> localContainers = ArrayList.createEmpty();

@@ -19,6 +19,9 @@ public final class Logger {
   // static multi-attribute
   private static final SimpleLinkedList<AbstractLogHandler> abstractLogHandlers = SimpleLinkedList.createEmpty();
 
+  /**
+   * Prevents that an instance of the {@link Logger} can be created.
+   */
   private Logger() {
   }
 
@@ -259,12 +262,20 @@ public final class Logger {
     }
   }
 
+  /**
+   * Lets all log handlers of the {@link Logger} take the given logEntry.
+   * 
+   * @param logEntry
+   */
   static void takeLogEntry(final LogEntry logEntry) {
     for (final AbstractLogHandler lh : abstractLogHandlers) {
       lh.takeLogEntry(logEntry);
     }
   }
 
+  /**
+   * Removes the log worker of the {@link Logger}.
+   */
   static synchronized void removeLogWorker() {
     logWorker = null;
   }

@@ -50,6 +50,9 @@ public final class Label extends AbstractControl<ILabel, ILabelStyle> implements
   private final ValueProperty<String> text = //
   ValueProperty.forStringWithNameAndDefaultValueAndSetter(TEXT_HEADER, DEFAULT_TEXT, this::setText);
 
+  /**
+   * Creates a new {@link Label}.
+   */
   public Label() {
     // A reset is required to achieve a well-defined initial state, although everything would work without a reset.
     reset();

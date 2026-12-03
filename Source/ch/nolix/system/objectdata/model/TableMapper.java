@@ -13,6 +13,9 @@ import ch.nolix.systemapi.objectdata.model.Entity;
 public final class TableMapper {
   private static final SchemaSearcher SCHEMA_SEARCHER = new SchemaSearcher();
 
+  /**
+   * Prevents that an instance of the {@link TableMapper} can be created.
+   */
   private TableMapper() {
   }
 

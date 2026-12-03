@@ -18,6 +18,13 @@ public record HtmlElementEvent(String htmlElementId, String htmlEvent) implement
     return new HtmlElementEvent(htmlElementId, htmlEvent);
   }
 
+  /**
+   * Creates a new {@link HtmlElementEvent} with the given htmlElementId and
+   * htmlEvent.
+   * 
+   * @param htmlElementId
+   * @param htmlEvent
+   */
   public HtmlElementEvent( // NOSONAR: This constructor does more than the default one.
     final String htmlElementId,
     final String htmlEvent) {

@@ -7,6 +7,12 @@ package ch.nolix.base.validation.primitive;
  * @author Silvan Wyss
  */
 public final class BitMediator extends AbstractBitMediator {
+  /**
+   * Creates a new {@link BitMediator} with the given argument and argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   private BitMediator(final boolean argument, final String argumentName) {
     super(argument, argumentName);
   }

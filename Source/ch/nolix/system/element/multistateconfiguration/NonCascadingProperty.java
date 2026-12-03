@@ -21,6 +21,16 @@ public final class NonCascadingProperty<S extends Enum<S>, V> extends AbstractMa
 implements INonCascadingProperty<S, V> {
   private final V defaultValue;
 
+  /**
+   * Creates a new {@link NonCascadingProperty} with the given name, stateClass,
+   * valueCreator, specificationCreator and defaultValue.
+   * 
+   * @param name
+   * @param stateClass
+   * @param valueCreator
+   * @param specificationCreator
+   * @param defaultValue
+   */
   private NonCascadingProperty(
     final String name,
     final Class<S> stateClass,
@@ -34,6 +44,17 @@ implements INonCascadingProperty<S, V> {
     this.defaultValue = defaultValue;
   }
 
+  /**
+   * Creates a new {@link NonCascadingProperty} with the given name, stateClass,
+   * valueCreator, specificationCreator, setterMethod and defaultValue.
+   * 
+   * @param name
+   * @param stateClass
+   * @param valueCreator
+   * @param specificationCreator
+   * @param setterMethod
+   * @param defaultValue
+   */
   private NonCascadingProperty(
     final String name,
     final Class<S> stateClass,

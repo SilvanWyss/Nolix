@@ -13,6 +13,11 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullExce
 public final class ByteArrayMediator implements IByteArrayMediator {
   private final byte[] byteArray;
 
+  /**
+   * Creates a new {@link ByteArrayMediator} with the given byteArray.
+   * 
+   * @param byteArray
+   */
   private ByteArrayMediator(final byte[] byteArray) {
     if (byteArray == null) {
       throw ArgumentIsNullException.forArgumentName("byte array");

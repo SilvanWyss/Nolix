@@ -13,10 +13,27 @@ public final class MsSqlConnection extends AbstractSqlConnection {
 
   private static final String MSSQL_DATABASE_ENINGE_DRIVER_CLASS = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
 
+  /**
+   * Creates a new {@link MsSqlConnection} with the given port, userName and
+   * userPassword.
+   * 
+   * @param port
+   * @param userName
+   * @param userPassword
+   */
   private MsSqlConnection(final int port, final String userName, final String userPassword) {
     super(SQL_DATABASE_ENGINE, port, userName, userPassword);
   }
 
+  /**
+   * Creates a new {@link MsSqlConnection} with the given host, port, userName
+   * and userPassword.
+   * 
+   * @param host
+   * @param port
+   * @param userName
+   * @param userPassword
+   */
   private MsSqlConnection(final String host, final int port, final String userName, final String userPassword) {
     super(SQL_DATABASE_ENGINE, host, port, userName, userPassword);
   }

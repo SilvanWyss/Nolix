@@ -12,6 +12,9 @@ import ch.nolix.base.errorcontrol.generalexception.WrapperException;
  * @author Silvan Wyss
  */
 public final class LocalComputer {
+  /**
+   * Prevents that an instance of the {@link LocalComputer} can be created.
+   */
   private LocalComputer() {
   }
 

@@ -12,6 +12,10 @@ import ch.nolix.systemapi.webgui.main.Control;
  * @author Silvan Wyss
  */
 public final class FloatContainerHtmlBuilderHelper {
+  /**
+   * Prevents that an instance of the {@link FloatContainerHtmlBuilderHelper}
+   * can be created.
+   */
   private FloatContainerHtmlBuilderHelper() {
   }
 
@@ -26,6 +30,10 @@ public final class FloatContainerHtmlBuilderHelper {
     floatContainer.getStoredChildControls().to(FloatContainerHtmlBuilderHelper::createHtmlElementsForChildControl);
   }
 
+  /**
+   * @param childControl
+   * @return a new HTML element that contains the HTML of the given childControl
+   */
   private static HtmlElement createHtmlElementsForChildControl(final Control<?, ?> childControl) {
     return HtmlElement.withTypeAndChildElement(HtmlElementTypeCatalog.DIV, childControl.getHtml());
   }

@@ -41,6 +41,9 @@ public final class ColorModeCatalog {
       ParchmentModeSubStyleCatalog.TITLE_STYLE,
       ParchmentModeSubStyleCatalog.VALIDATION_LABEL_STYLE);
 
+  /**
+   * Prevents that an instance of the {@link ColorModeCatalog} can be created.
+   */
   private ColorModeCatalog() {
   }
 }

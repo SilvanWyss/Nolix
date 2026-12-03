@@ -9,6 +9,10 @@ import java.lang.reflect.Executable;
  * @author Silvan Wyss
  */
 public final class ExecutableExaminerHelper {
+  /**
+   * Prevents that an instance of the {@link ExecutableExaminerHelper} can be
+   * created.
+   */
   private ExecutableExaminerHelper() {
   }
 

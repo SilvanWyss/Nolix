@@ -84,6 +84,9 @@ implements ControlBaseStyle<C> {
     IColor::getSpecification,
     DEFAULT_TEXT_COLOR);
 
+  /**
+   * Creates a new {@link AbstractControlBaseStyle}.
+   */
   protected AbstractControlBaseStyle() {
     super(ControlState.BASE);
 

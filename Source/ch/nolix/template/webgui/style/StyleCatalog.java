@@ -18,6 +18,9 @@ public final class StyleCatalog {
   public static final IStyle PARCHMENT_EDGE_STYLE = //
   ShapeModeCatalog.EDGE_STYLE.withStyle(ColorModeCatalog.PARCHMENT_MODE);
 
+  /**
+   * Prevents that an instance of the {@link StyleCatalog} can be created.
+   */
   private StyleCatalog() {
   }
 }

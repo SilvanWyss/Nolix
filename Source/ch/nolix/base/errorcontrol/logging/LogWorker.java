@@ -10,6 +10,9 @@ final class LogWorker extends Thread {
 
   private final SimpleLinkedList<LogEntry> logEntries = SimpleLinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link LogWorker}.
+   */
   public LogWorker() {
     start();
   }
@@ -65,6 +68,11 @@ final class LogWorker extends Thread {
     logEntries.addAtEnd(logEntry);
   }
 
+  /**
+   * Removes the next log entry from the current {@link LogWorker}.
+   * 
+   * @return the next log entry of the current {@link LogWorker}
+   */
   private synchronized LogEntry getAndRemoveNextLogEntry() {
     final var logEntry = logEntries.getStoredFirst();
     logEntries.removeFirst();

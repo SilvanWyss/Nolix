@@ -44,10 +44,18 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
 
   private final Consumer<IItemMenuItem<?>> optionalSelectAction;
 
+  /**
+   * Creates a new {@link ItemMenuItem}.
+   */
   private ItemMenuItem() {
     optionalSelectAction = null;
   }
 
+  /**
+   * Creates a new {@link ItemMenuItem} with the given selectAction.
+   * 
+   * @param selectAction
+   */
   private ItemMenuItem(final Consumer<IItemMenuItem<?>> selectAction) {
     Validator.assertThat(selectAction).thatIsNamed("select action").isNotNull();
 
@@ -247,16 +255,28 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
     this.optionalParentMenu = parentMenu;
   }
 
+  /**
+   * @return true if the current {@link ItemMenuItem} has a select action, false
+   *         otherwise
+   */
   private boolean hasSelectAction() {
     return optionalSelectAction != null;
   }
 
+  /**
+   * Runs the select action of the current {@link ItemMenuItem} if it has one.
+   */
   private void runOptionalSelectAction() {
     if (hasSelectAction()) {
       optionalSelectAction.accept(this);
     }
   }
 
+  /**
+   * Selects the current {@link ItemMenuItem} for the case that it is not
+   * selected. Unselects the other items of the parent menu of the current
+   * {@link ItemMenuItem}.
+   */
   private void selectWhenNotSelected() {
     unselectItemsOfOptionalParentMenu();
 
@@ -269,12 +289,24 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
     runOptionalSelectAction();
   }
 
+  /**
+   * Sets the given id to the current {@link ItemMenuItem}.
+   * 
+   * @param id
+   * @throws RuntimeException if the given id is null or blank
+   */
   private void setId(final String id) {
     Validator.assertThat(id).thatIsNamed(LowerCaseVariableNameCatalog.ID).isNotBlank();
 
     this.id.setValue(id);
   }
 
+  /**
+   * Selects the current {@link ItemMenuItem} if the given selected is true,
+   * unselects it otherwise.
+   * 
+   * @param selected
+   */
   private void setSelectionFlag(final boolean selected) {
     if (selected) {
       select();
@@ -283,10 +315,19 @@ public final class ItemMenuItem extends AbstractMutableElementWithProperties imp
     }
   }
 
+  /**
+   * Sets the given text to the current {@link ItemMenuItem}.
+   * 
+   * @param text
+   */
   private void setText(final String text) {
     this.text.setValue(text);
   }
 
+  /**
+   * Unselects the items of the parent menu of the current {@link ItemMenuItem}
+   * if it belongs to a menu.
+   */
   private void unselectItemsOfOptionalParentMenu() {
     if (belongsToMenu()) {
       optionalParentMenu.getStoredItems().forEach(IItemMenuItem::unselect);

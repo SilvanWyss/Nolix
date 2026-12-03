@@ -11,6 +11,11 @@ import java.util.Optional;
  *            {@link NamableOptionalMediator}.
  */
 public final class NamableOptionalMediator<T> extends AbstractOptionalMediator<T> {
+  /**
+   * Creates a new {@link NamableOptionalMediator} with the given argument.
+   * 
+   * @param argument
+   */
   private NamableOptionalMediator(
     final Optional<T> argument // NOSONAR: An Optional is the argument of an ExtendedOptionalMediator.
   ) {

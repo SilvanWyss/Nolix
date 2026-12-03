@@ -19,6 +19,11 @@ import ch.nolix.systemapi.objectdata.model.Field;
 public abstract class AbstractBaseValueField<V> extends AbstractField implements BaseValueField<V> {
   private final Class<V> valueType;
 
+  /**
+   * Creates a new {@link AbstractBaseValueField} with the given valueType.
+   * 
+   * @param valueType
+   */
   protected AbstractBaseValueField(final Class<V> valueType) {
     Validator.assertThat(valueType).thatIsNamed("value type").isNotNull();
 

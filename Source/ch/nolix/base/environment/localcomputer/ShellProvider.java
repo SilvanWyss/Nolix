@@ -19,6 +19,9 @@ import ch.nolix.baseapi.net.netcatalog.PortCatalog;
  * @author Silvan Wyss
  */
 public final class ShellProvider {
+  /**
+   * Prevents that an instance of the {@link ShellProvider} can be created.
+   */
   private ShellProvider() {
   }
 
@@ -107,12 +110,20 @@ public final class ShellProvider {
     startFirefox(IpV4Catalog.LOOP_BACK_ADDRESS, port);
   }
 
+  /**
+   * @param command
+   * @return a new runtime command that runs the given command in the shell
+   */
   private static String[] createRuntimeCommandFromCommand(final String[] command) {
     final var preCommand = new String[] { "cmd.exe", "/c" };
 
     return ExtendedIterableView.forArrays(preCommand, command).toStringArray();
   }
 
+  /**
+   * @param url
+   * @return the given url with an HTTP prefix
+   */
   private static String getUrlWithHttpPrefix(final String url) {
     if (!url.startsWith("http://")) {
       return "http://" + url;
@@ -121,6 +132,12 @@ public final class ShellProvider {
     return url;
   }
 
+  /**
+   * Runs the given runtimeCommand.
+   * 
+   * @param runtimeCommand
+   * @throws RuntimeException if an error occurs
+   */
   private static void runRuntimeCommand(final String[] runtimeCommand) {
     try {
       Runtime.getRuntime().exec(runtimeCommand);

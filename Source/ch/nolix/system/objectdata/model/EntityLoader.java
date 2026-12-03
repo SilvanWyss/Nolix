@@ -16,6 +16,9 @@ public final class EntityLoader {
 
   private static final EntityFiller ENTITY_FILLER = new EntityFiller();
 
+  /**
+   * Prevents that an instance of the {@link EntityLoader} can be created.
+   */
   private EntityLoader() {
   }
 

@@ -20,6 +20,11 @@ public abstract class AbstractProperty<S extends Enum<S>> implements NameHolder 
 
   protected AbstractMultiStateConfiguration<?, S> parent;
 
+  /**
+   * Creates a new {@link AbstractProperty} with the given name.
+   * 
+   * @param name
+   */
   protected AbstractProperty(final String name) {
     Validator.assertThat(name).thatIsNamed(LowerCaseVariableNameCatalog.NAME).isNotBlank();
 
@@ -34,14 +39,41 @@ public abstract class AbstractProperty<S extends Enum<S>> implements NameHolder 
     return name;
   }
 
+  /**
+   * Adds the specification of the values of the current
+   * {@link AbstractProperty} to the given list.
+   * 
+   * @param list
+   */
   protected abstract void fillUpValuesSpecificationInto(ILinkedList<Node<?>> list);
 
+  /**
+   * Sets the values of the given property to the current
+   * {@link AbstractProperty}.
+   * 
+   * @param property
+   */
   protected abstract void setFrom(AbstractProperty<S> property);
 
+  /**
+   * Sets the current {@link AbstractProperty} undefined.
+   */
   protected abstract void setUndefined();
 
+  /**
+   * Sets the value from the given specification to the current
+   * {@link AbstractProperty}.
+   * 
+   * @param specification
+   */
   protected abstract void setValueFromSpecification(Node<?> specification);
 
+  /**
+   * Sets the given parent to the current {@link AbstractProperty}.
+   * 
+   * @param parent
+   * @throws RuntimeException if the given parent is null
+   */
   final void setParent(final AbstractMultiStateConfiguration<?, S> parent) {
     Validator.assertThat(parent).thatIsNamed(LowerCaseVariableNameCatalog.PARENT).isNotNull();
 

@@ -20,6 +20,10 @@ public final class NolixConfigurationSslCertificateReader {
 
   private static final String PRIVATE_KEY_PEM_FILE_HEADER = "PrivateKeyPEMFile";
 
+  /**
+   * Prevents that an instance of the
+   * {@link NolixConfigurationSslCertificateReader} can be created.
+   */
   private NolixConfigurationSslCertificateReader() {
   }
 
@@ -42,6 +46,10 @@ public final class NolixConfigurationSslCertificateReader {
     return getDefaultDomainFromNolixConfiguration(localNolixConfiguration);
   }
 
+  /**
+   * @param defaultSslCertificateConfiguration
+   * @return the default domain of the given defaultSslCertificateConfiguration
+   */
   private static String getDefaultDomainFromDefaultCertificateConfiguration(
     final Node<?> defaultSslCertificateConfiguration) {
     return defaultSslCertificateConfiguration
@@ -49,6 +57,10 @@ public final class NolixConfigurationSslCertificateReader {
       .getSingleChildNodeHeader();
   }
 
+  /**
+   * @param nolixConfiguration
+   * @return the default domain of the given nolixConfiguration
+   */
   private static String getDefaultDomainFromNolixConfiguration(final Node<?> nolixConfiguration) {
     final var defaultSslCertificateConfiguration = nolixConfiguration
       .getStoredFirstChildNodeWithHeader(DEFAULT_SSL_CERTIFICATE_HEADER);
@@ -56,6 +68,11 @@ public final class NolixConfigurationSslCertificateReader {
     return getDefaultDomainFromDefaultCertificateConfiguration(defaultSslCertificateConfiguration);
   }
 
+  /**
+   * @param defaultSslCertificateConfiguration
+   * @return the default SSL certificate of the given
+   *         defaultSslCertificateConfiguration
+   */
   private static ISslCertificate getDefaultSslCertificateFromDefaultCertificateConfiguration(
     final Node<?> defaultSslCertificateConfiguration) {
     final var publicKeyPemFilePath = defaultSslCertificateConfiguration
@@ -69,6 +86,10 @@ public final class NolixConfigurationSslCertificateReader {
     return new SslCertificate(publicKeyPemFilePath, privateKeyPemFilePath);
   }
 
+  /**
+   * @param nolixConfiguration
+   * @return the default SSL certificate of the given nolixConfiguration
+   */
   private static ISslCertificate getDefaultSslCertificateFromNolixConfiguration(final Node<?> nolixConfiguration) {
     final var defaultSslCertificateConfiguration = nolixConfiguration
       .getStoredFirstChildNodeWithHeader(DEFAULT_SSL_CERTIFICATE_HEADER);
@@ -76,6 +97,9 @@ public final class NolixConfigurationSslCertificateReader {
     return getDefaultSslCertificateFromDefaultCertificateConfiguration(defaultSslCertificateConfiguration);
   }
 
+  /**
+   * @return the Nolix configuration of the local machine
+   */
   private static Node<?> getNolixConfiguration() {
     return ImmutableNode.fromFile(NolixEnvironmentService.getNolixConfigurationFilePath());
   }

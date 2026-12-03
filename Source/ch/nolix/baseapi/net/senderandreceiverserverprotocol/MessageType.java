@@ -14,6 +14,11 @@ public enum MessageType {
 
   private final String prefix;
 
+  /**
+   * Creates a new {@link MessageType} with the given prefix.
+   * 
+   * @param prefix
+   */
   MessageType(final String prefix) {
     this.prefix = prefix;
   }

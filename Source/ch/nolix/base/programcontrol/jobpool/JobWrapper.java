@@ -18,6 +18,11 @@ final class JobWrapper implements Runnable {
 
   private Throwable error;
 
+  /**
+   * Creates a new {@link JobWrapper} with the given job.
+   * 
+   * @param job
+   */
   private JobWrapper(final Runnable job) {
     Validator.assertThat(job).thatIsNamed(LowerCaseVariableNameCatalog.JOB).isNotNull();
 
@@ -118,6 +123,9 @@ final class JobWrapper implements Runnable {
     }
   }
 
+  /**
+   * @throws RuntimeException if the current {@link JobWrapper} is not fresh
+   */
   private void assertIsFresh() {
     if (isRunning()) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "is already running");

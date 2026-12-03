@@ -11,6 +11,13 @@ import java.lang.reflect.Method;
  * @author Silvan Wyss
  */
 public final class MethodMediator extends AbstractMethodMediator {
+  /**
+   * Creates a new {@link MethodMediator} with the given argument and
+   * argumentName.
+   * 
+   * @param argument
+   * @param argumentName
+   */
   private MethodMediator(final Method argument, final String argumentName) {
     super(argument, argumentName);
   }

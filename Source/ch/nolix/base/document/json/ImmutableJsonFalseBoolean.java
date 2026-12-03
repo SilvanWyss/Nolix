@@ -16,6 +16,9 @@ public final class ImmutableJsonFalseBoolean // NOSONAR: ImmutableJsonFalseBoole
 implements JsonBoolean {
   public static final ImmutableJsonFalseBoolean INSTANCE = new ImmutableJsonFalseBoolean();
 
+  /**
+   * Creates a new {@link ImmutableJsonFalseBoolean}.
+   */
   private ImmutableJsonFalseBoolean() {
   }
 

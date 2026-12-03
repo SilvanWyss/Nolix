@@ -68,6 +68,11 @@ public final class ControlFactoryUnit implements IControlFactoryUnit {
     }
   }
 
+  /**
+   * @param name
+   * @throws RuntimeException if the current {@link ControlFactoryUnit} contains
+   *                          a control class with the given name
+   */
   private void assertDoesNotContainControlClassWithName(final String name) {
     if (containsControlClassWithName(name)) {
       throw InvalidArgumentException.forArgumentAndErrorPredicate(
@@ -76,10 +81,20 @@ public final class ControlFactoryUnit implements IControlFactoryUnit {
     }
   }
 
+  /**
+   * @param name
+   * @return true if the current {@link ControlFactoryUnit} contains a control
+   *         class with the given name, false otherwise
+   */
   private boolean containsControlClassWithName(final String name) {
     return memberControlClasses.containsMatching(cc -> cc.getSimpleName().equals(name));
   }
 
+  /**
+   * @param name
+   * @return the control class with the given name of the current
+   *         {@link ControlFactoryUnit}
+   */
   private Class<? extends Control<?, ?>> getControlClassByName(final String name) {
     return memberControlClasses.getStoredFirst(cc -> cc.getSimpleName().equals(name));
   }

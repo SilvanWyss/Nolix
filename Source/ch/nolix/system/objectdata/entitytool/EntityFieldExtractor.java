@@ -16,6 +16,13 @@ import ch.nolix.systemapi.objectdata.model.Field;
  * @author Silvan Wyss
  */
 public final class EntityFieldExtractor implements IEntityFieldExtractor {
+  /**
+   * @param entity
+   * @param fieldClass
+   * @param <F> the type of the fields to extract
+   * @return the fields of the given fieldClass of the given entity for the case
+   *         that the given entity is not null
+   */
   private static <F extends Field> ExtendedIterable<F> extractStoredFieldsFromEntityWhenEntityIsNotNull(
     final Object entity,
     final Class<F> fieldClass) {
@@ -26,6 +33,15 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
     return fields;
   }
 
+  /**
+   * Adds the fields of the given fieldClass of the given entity to the given
+   * list.
+   * 
+   * @param entity
+   * @param fieldClass
+   * @param list
+   * @param <F> the type of the fields to add
+   */
   private static <F extends Field> void fillUpFieldsFromEntityIntoList(
     final Object entity,
     final Class<F> fieldClass,
@@ -39,6 +55,16 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
     }
   }
 
+  /**
+   * Adds the fields of the given fieldClass of the given entity that are
+   * declared in the given entityClass to the given list.
+   * 
+   * @param entity
+   * @param entityClass
+   * @param fieldClass
+   * @param list
+   * @param <F> the type of the fields to add
+   */
   private static <F extends Field> void fillUpFieldsFromEntityAndEntityClassIntoList(
     final Object entity,
     final Class<?> entityClass,
@@ -51,10 +77,27 @@ public final class EntityFieldExtractor implements IEntityFieldExtractor {
     }
   }
 
+  /**
+   * @param javaField
+   * @param fieldClass
+   * @param <F> the type of the given fieldClass
+   * @return true if the given javaField can store a field of the given
+   *         fieldClass, false otherwise
+   */
   private static <F extends Field> boolean isField(final java.lang.reflect.Field javaField, final Class<F> fieldClass) {
     return ReflectionTool.canStoreValueOfTypeOrSuperType(javaField, fieldClass);
   }
 
+  /**
+   * Adds the field the given javaField stores in the given entity to the given
+   * list.
+   * 
+   * @param entity
+   * @param javaField
+   * @param list
+   * @param <F> the type of the field to add
+   * @throws RuntimeException if the given javaField cannot be accessed
+   */
   private static <F extends Field> void fillUpFieldFromEntityAndJavaFieldIntoList(
     final Object entity,
     final java.lang.reflect.Field javaField,

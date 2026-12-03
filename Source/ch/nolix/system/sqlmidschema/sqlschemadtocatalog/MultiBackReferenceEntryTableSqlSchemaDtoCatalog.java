@@ -40,6 +40,10 @@ public final class MultiBackReferenceEntryTableSqlSchemaDtoCatalog {
       MULTI_BACK_REFERENCE_COLUMN_COLUMN_SQL_DTO,
       BACK_REFERENCED_ENTITY_COLUMN_SQL_DTO));
 
+  /**
+   * Prevents that an instance of the
+   * {@link MultiBackReferenceEntryTableSqlSchemaDtoCatalog} can be created.
+   */
   private MultiBackReferenceEntryTableSqlSchemaDtoCatalog() {
   }
 }

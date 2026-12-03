@@ -19,6 +19,13 @@ public final class ForwardingProperty<S extends Enum<S>, V> extends AbstractProp
 implements IForwardingProperty<S, V> {
   private final ExtendedIterable<AbstractMaterializedProperty<S, V>> abstractMaterializedProperties;
 
+  /**
+   * Creates a new {@link ForwardingProperty} with the given name and
+   * materializedProperties.
+   * 
+   * @param name
+   * @param materializedProperties
+   */
   @SafeVarargs
   private ForwardingProperty(
     final String name,
@@ -26,6 +33,13 @@ implements IForwardingProperty<S, V> {
     this(name, ImmutableList.fromArray(materializedProperties));
   }
 
+  /**
+   * Creates a new {@link ForwardingProperty} with the given name and
+   * materializedProperties.
+   * 
+   * @param name
+   * @param materializedProperties
+   */
   private ForwardingProperty(
     final String name,
     final ExtendedIterable<AbstractMaterializedProperty<S, V>> materializedProperties) {

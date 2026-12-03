@@ -18,6 +18,17 @@ import ch.nolix.systemapi.objectdata.model.IEntityTypeSet;
 public final class MsSqlDataAdapter extends AbstractDataAdapter {
   private final ResourcePool<? extends ISqlConnection> sqlConnectionPool;
 
+  /**
+   * Creates a new {@link MsSqlDataAdapter} with the given host, port,
+   * databaseName, loginName, loginPassword and entityTypeSet.
+   * 
+   * @param host
+   * @param port
+   * @param databaseName
+   * @param loginName
+   * @param loginPassword
+   * @param entityTypeSet
+   */
   private MsSqlDataAdapter(
     final String host,
     final int port,
@@ -38,6 +49,14 @@ public final class MsSqlDataAdapter extends AbstractDataAdapter {
         .andPassword(loginPassword));
   }
 
+  /**
+   * Creates a new {@link MsSqlDataAdapter} with the given databaseName,
+   * entityTypeSet and sqlConnectionPool.
+   * 
+   * @param databaseName
+   * @param entityTypeSet
+   * @param sqlConnectionPool
+   */
   private MsSqlDataAdapter(
     final String databaseName,
     final IEntityTypeSet entityTypeSet,
@@ -45,6 +64,15 @@ public final class MsSqlDataAdapter extends AbstractDataAdapter {
     this(databaseName, entityTypeSet, sqlConnectionPool, sqlConnectionPool.borrowResource());
   }
 
+  /**
+   * Creates a new {@link MsSqlDataAdapter} with the given databaseName,
+   * entityTypeSet, sqlConnectionPool and sqlConnection.
+   * 
+   * @param databaseName
+   * @param entityTypeSet
+   * @param sqlConnectionPool
+   * @param sqlConnection
+   */
   private MsSqlDataAdapter(
     final String databaseName,
     final IEntityTypeSet entityTypeSet,

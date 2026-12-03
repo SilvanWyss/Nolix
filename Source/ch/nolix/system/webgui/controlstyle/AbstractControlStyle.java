@@ -852,36 +852,84 @@ implements ControlStyle<S> {
     memberWidth.setUndefined();
   }
 
+  /**
+   * Sets the given bottomPadding for the given state to the current
+   * {@link AbstractControlStyle}.
+   * 
+   * @param state
+   * @param bottomPadding
+   * @throws RuntimeException if the given bottomPadding is not positive
+   */
   private void setBottomPaddingForState(final ControlState state, final IAbsoluteOrRelativeInt bottomPadding) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(bottomPadding);
 
     memberBottomPadding.setValueForState(state, bottomPadding);
   }
 
+  /**
+   * Sets the given height for the given state to the current
+   * {@link AbstractControlStyle}.
+   * 
+   * @param state
+   * @param height
+   * @throws RuntimeException if the given height is not positive
+   */
   private void setHeightForState(final ControlState state, final IAbsoluteOrRelativeInt height) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(height);
 
     memberHeight.setValueForState(state, height);
   }
 
+  /**
+   * Sets the given leftPadding for the given state to the current
+   * {@link AbstractControlStyle}.
+   * 
+   * @param state
+   * @param leftPadding
+   * @throws RuntimeException if the given leftPadding is not positive
+   */
   private void setLeftPaddingForState(final ControlState state, final IAbsoluteOrRelativeInt leftPadding) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(leftPadding);
 
     memberLeftPadding.setValueForState(state, leftPadding);
   }
 
+  /**
+   * Sets the given rightPadding for the given state to the current
+   * {@link AbstractControlStyle}.
+   * 
+   * @param state
+   * @param rightPadding
+   * @throws RuntimeException if the given rightPadding is not positive
+   */
   private void setRightPaddingForState(final ControlState state, final IAbsoluteOrRelativeInt rightPadding) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(rightPadding);
 
     memberRightPadding.setValueForState(state, rightPadding);
   }
 
+  /**
+   * Sets the given topPadding for the given state to the current
+   * {@link AbstractControlStyle}.
+   * 
+   * @param state
+   * @param topPadding
+   * @throws RuntimeException if the given topPadding is not positive
+   */
   private void setTopPaddingForState(final ControlState state, final IAbsoluteOrRelativeInt topPadding) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(topPadding);
 
     memberTopPadding.setValueForState(state, topPadding);
   }
 
+  /**
+   * Sets the given width for the given state to the current
+   * {@link AbstractControlStyle}.
+   * 
+   * @param state
+   * @param width
+   * @throws RuntimeException if the given width is not positive
+   */
   private void setWidthForState(final ControlState state, final IAbsoluteOrRelativeInt width) {
     AbsoluteOrRelativeIntValidator.assertIsPositive(width);
 

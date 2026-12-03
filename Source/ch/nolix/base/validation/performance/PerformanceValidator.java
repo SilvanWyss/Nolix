@@ -11,6 +11,10 @@ import ch.nolix.baseapi.validation.performance.IObjectSupplierMediator;
  * @author Silvan Wyss
  */
 public final class PerformanceValidator {
+  /**
+   * Prevents that an instance of the {@link PerformanceValidator} can be
+   * created.
+   */
   private PerformanceValidator() {
   }
 

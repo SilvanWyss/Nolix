@@ -14,6 +14,11 @@ import ch.nolix.system.nodemidschema.schemawriter.SchemaWriter;
  * @author Silvan Wyss
  */
 public final class NodeSchemaAdapter extends AbstractSchemaAdapter {
+  /**
+   * Creates a new {@link NodeSchemaAdapter} with the given nodeDatabase.
+   * 
+   * @param nodeDatabase
+   */
   private NodeSchemaAdapter(final IMutableNode<?> nodeDatabase) {
     super(
       DatabaseInitializer.forDatabaseNameAndNodeDatabase("database", nodeDatabase),

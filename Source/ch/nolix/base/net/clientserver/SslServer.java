@@ -23,6 +23,14 @@ public final class SslServer extends AbstractServer<SslServer> {
 
   private final int port;
 
+  /**
+   * Creates a new {@link SslServer} with the given port, domain and
+   * sslCertificate.
+   * 
+   * @param port
+   * @param domain
+   * @param sslCertificate
+   */
   private SslServer(final int port, final String domain, final ISslCertificate sslCertificate) {
     final var htmlPage = SslServerPage.forDomainAndPort(domain, port);
     final var htmlPageAsString = htmlPage.toString();

@@ -22,6 +22,11 @@ public final class SchematicEntityLoader implements ISchematicEntityLoader {
 
   private final ISqlConnection sqlConnection;
 
+  /**
+   * Creates a new {@link SchematicEntityLoader} with the given sqlConnection.
+   * 
+   * @param sqlConnection
+   */
   private SchematicEntityLoader(final ISqlConnection sqlConnection) {
     Validator.assertThat(sqlConnection).thatIsNamed(ISqlConnection.class).isNotNull();
 

@@ -30,6 +30,13 @@ public abstract class AbstractSchemaAdapter implements SchemaAdapter {
 
   private int saveCount;
 
+  /**
+   * Creates a new {@link AbstractSchemaAdapter} with the given databaseName and
+   * midSchemaAdapter.
+   * 
+   * @param databaseName
+   * @param midSchemaAdapter
+   */
   protected AbstractSchemaAdapter(
     final String databaseName,
     final ch.nolix.systemapi.midschema.adapter.SchemaAdapter midSchemaAdapter) {
@@ -140,6 +147,12 @@ public abstract class AbstractSchemaAdapter implements SchemaAdapter {
     }
   }
 
+  /**
+   * Resets the current {@link AbstractSchemaAdapter} using the database with
+   * the given databaseName.
+   * 
+   * @param databaseName
+   */
   private void resetUsingDatabaseName(final String databaseName) {
     database = Database.withNameAndMidSchemaAdapter(databaseName, midSchemaAdapter);
     midSchemaAdapter.reset();

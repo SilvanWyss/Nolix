@@ -83,12 +83,24 @@ public final class SqlCollector implements ISqlCollector {
     return memberSqlStatements.isEmpty();
   }
 
+  /**
+   * Adds the given sqlstatement to the current {@link SqlCollector}.
+   * 
+   * @param sqlstatement
+   * @throws RuntimeException if the given sqlstatement is null or blank
+   */
   private void addSingleSqlStatement(final String sqlstatement) {
     Validator.assertThat(sqlstatement).thatIsNamed("SQL statement").isNotBlank();
 
     memberSqlStatements.addAtEnd(sqlstatement);
   }
 
+  /**
+   * Executes the SQL statements of the current {@link SqlCollector} using the
+   * given sqlConnection.
+   * 
+   * @param sqlConnection
+   */
   private void executeUsingConnection(final ISqlConnection sqlConnection) {
     sqlConnection.executeStatements(memberSqlStatements);
   }

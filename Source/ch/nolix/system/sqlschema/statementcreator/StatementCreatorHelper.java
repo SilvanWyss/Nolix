@@ -12,6 +12,10 @@ import ch.nolix.systemapi.sqlschema.model.DataTypeDto;
  * @author Silvan Wyss
  */
 public final class StatementCreatorHelper {
+  /**
+   * Prevents that an instance of the {@link StatementCreatorHelper} can be
+   * created.
+   */
   private StatementCreatorHelper() {
   }
 
@@ -29,6 +33,10 @@ public final class StatementCreatorHelper {
     return sql;
   }
 
+  /**
+   * @param constraint
+   * @return the SQL of the given constraint
+   */
   private static String getConstraintAsSql(final ColumnConstraintDto constraint) {
     var sql = constraint.constraint().toString().replace(StringCatalog.UNDERSCORE, StringCatalog.SPACE);
 
@@ -39,14 +47,26 @@ public final class StatementCreatorHelper {
     return sql;
   }
 
+  /**
+   * @param column
+   * @return the SQL of the constraints of the given column
+   */
   private static String getConstraintsAsSql(final ColumnDto column) {
     return column.constraints().getViewOf(StatementCreatorHelper::getConstraintAsSql).toStringWithDelimiter(",");
   }
 
+  /**
+   * @param constraint
+   * @return the SQL of the parameters of the given constraint
+   */
   private static String getConstraintParametersAsSql(final ColumnConstraintDto constraint) {
     return "(" + constraint.parameters().toStringWithDelimiter(",") + ")";
   }
 
+  /**
+   * @param dataType
+   * @return the SQL of the given dataType
+   */
   private static String getDataTypeAsSql(final DataTypeDto dataType) {
     final var parameter = dataType.optionalParameter();
 

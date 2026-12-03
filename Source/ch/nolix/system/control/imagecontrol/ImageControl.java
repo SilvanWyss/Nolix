@@ -59,6 +59,9 @@ public final class ImageControl extends AbstractControl<IImageControl, IImageCon
 
   private Consumer<IImageControl> leftMouseButtonReleaseAction;
 
+  /**
+   * Creates a new {@link ImageControl}.
+   */
   public ImageControl() {
     // A reset is required to achieve a well-defined initial state, although everything would work without a reset.
     reset();

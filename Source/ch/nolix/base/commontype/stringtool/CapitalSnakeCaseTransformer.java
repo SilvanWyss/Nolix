@@ -12,6 +12,10 @@ import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
  * @author Silvan Wyss
  */
 public final class CapitalSnakeCaseTransformer {
+  /**
+   * Prevents that an instance of the {@link CapitalSnakeCaseTransformer} can be
+   * created.
+   */
   private CapitalSnakeCaseTransformer() {
   }
 
@@ -27,6 +31,11 @@ public final class CapitalSnakeCaseTransformer {
     return toCapitalSnakeCaseWhenStringNotEmpty(string);
   }
 
+  /**
+   * @param string
+   * @return a capital snake case representation of the given string for the
+   *         case that the given string is not empty
+   */
   private static String toCapitalSnakeCaseWhenStringNotEmpty(final String string) {
     final var stringBuilder = new StringBuilder();
     final var firstCharacter = string.charAt(0);
@@ -69,6 +78,14 @@ public final class CapitalSnakeCaseTransformer {
     return stringBuilder.toString();
   }
 
+  /**
+   * Appends the first target character according to the given firstCharacter to
+   * the given stringBuilder.
+   * 
+   * @param firstCharacter
+   * @param stringBuilder
+   * @return the {@link CharacterType} of the given firstCharacter
+   */
   private static CharacterType appendFirstTargetCharacterAccordingToFirstCharacterAndGetFirstCharacterType(
     final char firstCharacter,
     final StringBuilder stringBuilder) {

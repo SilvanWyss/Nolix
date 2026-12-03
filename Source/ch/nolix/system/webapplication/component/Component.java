@@ -42,6 +42,13 @@ implements IComponent {
 
   private Control<?, ?> childControl;
 
+  /**
+   * Creates a new {@link Component} with the given controller and
+   * webClientSession.
+   * 
+   * @param controller
+   * @param webClientSession
+   */
   protected Component(final C controller, final WebClientSession<S> webClientSession) {
     Validator.assertThat(controller).thatIsNamed(Controller.class).isNotNull();
 
@@ -153,8 +160,16 @@ implements IComponent {
     throw ArgumentDoesNotSupportMethodException.forArgumentAndMethodName(this, "setUserInput");
   }
 
+  /**
+   * @param controller
+   * @return a new control for the current {@link Component} using the given
+   *         controller
+   */
   protected abstract Control<?, ?> createControl(C controller);
 
+  /**
+   * {@inheritDoc}
+   */
   @Override
   protected final IComponentStyle createStyle() {
     return new ComponentStyle();
@@ -176,14 +191,25 @@ implements IComponent {
     return HTML_BUILDER;
   }
 
+  /**
+   * @return the application service of the controller of the current
+   *         {@link Component}
+   */
   protected final S getStoredApplicationService() {
     return getStoredController().getStoredApplicationService();
   }
 
+  /**
+   * @return the controller of the current {@link Component}
+   */
   protected final C getStoredController() {
     return memberController;
   }
 
+  /**
+   * @return the web client session of the controller of the current
+   *         {@link Component}
+   */
   protected final WebClientSession<S> getStoredWebClientSession() {
     return getStoredController().getStoredWebClientSession();
   }

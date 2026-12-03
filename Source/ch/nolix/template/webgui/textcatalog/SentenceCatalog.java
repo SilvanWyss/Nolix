@@ -13,6 +13,9 @@ public final class SentenceCatalog {
 
   public static final String THIS_PAGE_USES_COOKIES = "This page uses cookies.";
 
+  /**
+   * Prevents that an instance of the {@link SentenceCatalog} can be created.
+   */
   private SentenceCatalog() {
   }
 }

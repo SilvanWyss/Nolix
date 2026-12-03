@@ -90,56 +90,118 @@ implements ICookieManager {
     }
   }
 
+  /**
+   * Runs the given command on the current {@link AbstractWebClient}.
+   * 
+   * @param command
+   */
   protected abstract void runHereOnBaseBackendWebClient(ChainedNode command);
 
+  /**
+   * @return the files from the clipboard of the counterpart of the current
+   *         {@link AbstractWebClient}
+   * @throws RuntimeException because the current {@link AbstractWebClient} does
+   *                          not support this method
+   */
   final ExtendedIterable<byte[]> getFilesFromClipboardOfCounterpart() {
     throw ArgumentDoesNotSupportMethodException.forArgumentAndMethodName(this, "getFilesFromClipboard");
   }
 
+  /**
+   * @return the text from the clipboard of the counterpart of the current
+   *         {@link AbstractWebClient}
+   */
   final String getTextFromClipboardOfCounterpart() {
     final var getTextFromClipBoardCommand = RequestCreator.createGetTextFromClipboardRequest();
 
     return getDataFromCounterpart(getTextFromClipBoardCommand).getHeader();
   }
 
+  /**
+   * Opens a new tab with the given url on the counterpart of the current
+   * {@link AbstractWebClient}.
+   * 
+   * @param url
+   */
   final void openNewTabOnCounterpartWithUrl(final String url) {
     final var openNewTabCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createOpenNewTabCommand(url);
 
     runOnCounterpart(openNewTabCommand);
   }
 
+  /**
+   * @return the file the user selects on the counterpart of the current
+   *         {@link AbstractWebClient} if the user selects one, an empty
+   *         {@link Optional} otherwise
+   */
   final Optional<byte[]> readOptionalFileFromCounterpart() {
     return fileReader.readOptionalFileFromCounterpart();
   }
 
+  /**
+   * Redirects the counterpart of the current {@link AbstractWebClient} to the
+   * given applicationTarget.
+   * 
+   * @param applicationTarget
+   */
   final void redirectCounterpartTo(final IApplicationTarget applicationTarget) {
     final var redirectCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createRedirectCommand(applicationTarget);
 
     runOnCounterpart(redirectCommand);
   }
 
+  /**
+   * Redirects the counterpart of the current {@link AbstractWebClient} to the
+   * given url.
+   * 
+   * @param url
+   */
   final void redirectCounterpartToUrl(final String url) {
     final var redirectToUrlCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createRedirectCommand(url);
 
     runOnCounterpart(redirectToUrlCommand);
   }
 
+  /**
+   * Runs the given command on the counterpart of the current
+   * {@link AbstractWebClient}.
+   * 
+   * @param command
+   */
   final void runOnCounterpart(final ImmutableChainedNode command) {
     super.runOnCounterpart(command);
   }
 
+  /**
+   * Saves the given bytes as file on the counterpart of the current
+   * {@link AbstractWebClient}.
+   * 
+   * @param bytes
+   */
   final void saveFileOnCounterpart(final byte[] bytes) {
     final var saveFileCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createSaveFileCommand(bytes);
 
     runOnCounterpart(saveFileCommand);
   }
 
+  /**
+   * Writes the given text to the clipboard of the counterpart of the current
+   * {@link AbstractWebClient}.
+   * 
+   * @param text
+   */
   final void writeTextToClipboardOfCounterpart(final String text) {
     final var writeTextToClipboardCommand = BACKEND_WEB_CLIENT_COMMAND_CREATOR.createWriteTextToClipBoardCommand(text);
 
     runOnCounterpart(writeTextToClipboardCommand);
   }
 
+  /**
+   * Receives the optional file of the given receiveOptionalFileCommand from the
+   * counterpart of the current {@link AbstractWebClient}.
+   * 
+   * @param receiveOptionalFileCommand
+   */
   private void receiveOptionalFileFromCounterpart(final ChainedNode receiveOptionalFileCommand) {
     fileReader.receiveOptionalFileFromCounterpart(receiveOptionalFileCommand);
   }

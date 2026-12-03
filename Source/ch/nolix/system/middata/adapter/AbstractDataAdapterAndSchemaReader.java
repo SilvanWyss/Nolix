@@ -18,6 +18,13 @@ extends AbstractDataAdapter
 implements DataAdapterAndSchemaReader {
   private final ISchemaReader schemaReader;
 
+  /**
+   * Creates a new {@link AbstractDataAdapterAndSchemaReader} with the given
+   * dataAdapter and schemaReader.
+   * 
+   * @param dataAdapter
+   * @param schemaReader
+   */
   protected AbstractDataAdapterAndSchemaReader(final DataAdapter dataAdapter, final ISchemaReader schemaReader) {
     super(dataAdapter, dataAdapter);
 

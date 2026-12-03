@@ -27,6 +27,13 @@ public final class SchemaReader implements ISchemaReader {
 
   private final ch.nolix.systemapi.sqlschema.adapter.ISchemaReader sqlSchemaReader;
 
+  /**
+   * Creates a new {@link SchemaReader} with the given databaseName and
+   * sqlConnection.
+   * 
+   * @param databaseName
+   * @param sqlConnection
+   */
   private SchemaReader(final String databaseName, final ISqlConnection sqlConnection) {
     this.sqlSchemaReader = //
     ch.nolix.system.sqlschema.adapter.SchemaReader.forDatabaseNameAndSqlConnection(

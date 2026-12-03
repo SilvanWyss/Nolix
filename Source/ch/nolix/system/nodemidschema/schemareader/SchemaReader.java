@@ -32,6 +32,11 @@ public final class SchemaReader implements ISchemaReader {
 
   private final IMutableNode<?> nodeDatabase;
 
+  /**
+   * Creates a new {@link SchemaReader} with the given nodeDatabase.
+   * 
+   * @param nodeDatabase
+   */
   private SchemaReader(final IMutableNode<?> nodeDatabase) {
     Validator.assertThat(nodeDatabase).thatIsNamed("node database").isNotNull();
 

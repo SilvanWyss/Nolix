@@ -10,6 +10,9 @@ import ch.nolix.systemapi.control.link.ILinkStyle;
  * @author Silvan Wyss
  */
 public final class LinkStyle extends AbstractControlStyle<ILinkStyle> implements ILinkStyle {
+  /**
+   * Creates a new {@link LinkStyle}.
+   */
   public LinkStyle() {
     initialize();
   }

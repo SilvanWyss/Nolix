@@ -238,6 +238,9 @@ public final class NetEndPoint extends AbstractEndPoint {
     receive(Package.createPackageFromString(message));
   }
 
+  /**
+   * @return the received packages of the current {@link NetEndPoint}
+   */
   LinkedList<Package> getStoredReceivedPackages() {
     return receivedPackages;
   }

@@ -31,6 +31,14 @@ public abstract class AbstractSchemaAdapter implements SchemaAdapter {
 
   private final ISchemaWriter schemaWriter;
 
+  /**
+   * Creates a new {@link AbstractSchemaAdapter} with the given
+   * databaseInitializer, schemaReaderCreator and schemaWriterCreator.
+   * 
+   * @param databaseInitializer
+   * @param schemaReaderCreator
+   * @param schemaWriterCreator
+   */
   protected AbstractSchemaAdapter(
     final IDatabaseInitializer databaseInitializer,
     final Supplier<ISchemaReader> schemaReaderCreator,

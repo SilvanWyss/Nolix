@@ -12,9 +12,17 @@ import ch.nolix.baseapi.argumentcaptor.withargumentcaptor.IWithSchemaCaptor;
  * @param <S> the type of the successor of a {@link WithSchemaCaptor}
  */
 public class WithSchemaCaptor<T, S> extends AbstractArgumentCaptor<T, S> implements IWithSchemaCaptor<T, S> {
+  /**
+   * Creates a new {@link WithSchemaCaptor}.
+   */
   public WithSchemaCaptor() {
   }
 
+  /**
+   * Creates a new {@link WithSchemaCaptor} with the given nextArgumentCaptor.
+   * 
+   * @param nextArgumentCaptor
+   */
   public WithSchemaCaptor(final S nextArgumentCaptor) {
     super(nextArgumentCaptor);
   }

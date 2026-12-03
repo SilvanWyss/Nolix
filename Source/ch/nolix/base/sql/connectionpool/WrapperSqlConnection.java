@@ -16,6 +16,12 @@ import ch.nolix.baseapi.sql.sqlproperty.SqlDatabaseEngine;
 public final class WrapperSqlConnection
 extends AbstractWrapperResource<WrapperSqlConnection, AbstractSqlConnection>
 implements ISqlConnection {
+  /**
+   * Creates a new {@link WrapperSqlConnection} with the given
+   * abstractSqlConnection.
+   * 
+   * @param abstractSqlConnection
+   */
   private WrapperSqlConnection(final AbstractSqlConnection abstractSqlConnection) {
     super(abstractSqlConnection);
   }

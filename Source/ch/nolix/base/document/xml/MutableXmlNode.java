@@ -26,6 +26,9 @@ public final class MutableXmlNode implements IMutableXmlNode {
 
   private final LinkedList<IMutableXmlNode> memberChildNodes = LinkedList.createEmpty();
 
+  /**
+   * Creates a new {@link MutableXmlNode}.
+   */
   private MutableXmlNode() {
   }
 
@@ -60,6 +63,12 @@ public final class MutableXmlNode implements IMutableXmlNode {
     return mutableXmlNode;
   }
 
+  /**
+   * @param mutableXmlNode
+   * @param leadingTabulatorCount
+   * @return a formatted string representation of the given mutableXmlNode with
+   *         the given leadingTabulatorCount
+   */
   private static String toFormattedString(final IMutableXmlNode mutableXmlNode, final int leadingTabulatorCount) {
     final var stringBuilder = new StringBuilder();
 
@@ -382,6 +391,10 @@ public final class MutableXmlNode implements IMutableXmlNode {
     return stringBuilder.toString();
   }
 
+  /**
+   * @throws RuntimeException if the current {@link MutableXmlNode} does not
+   *                          have a value
+   */
   private void supposeHasValue() {
     if (!hasValue()) {
       throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, LowerCaseVariableNameCatalog.VALUE);

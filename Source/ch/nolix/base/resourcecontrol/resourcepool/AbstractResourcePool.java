@@ -51,16 +51,34 @@ implements ResourcePool<W> {
     resources.forEach(Closeable::close);
   }
 
+  /**
+   * @return a new resource for the current {@link AbstractResourcePool}
+   */
   protected abstract R createResource();
 
+  /**
+   * @param resource
+   * @return a new wrapper resource with the given resource
+   */
   protected abstract W createWrapperResourceWithResource(R resource);
 
+  /**
+   * Takes back the given resource to the current {@link AbstractResourcePool}.
+   * The given resource becomes available again if it is open.
+   * 
+   * @param resource
+   */
   final synchronized void takeBackResource(final R resource) {
     if (resource.isOpen()) {
       availableResources.addAtEnd(resource);
     }
   }
 
+  /**
+   * @param resource
+   * @return a new wrapper resource with the given resource that belongs to the
+   *         current {@link AbstractResourcePool}
+   */
   private W createWrapperResourceWithCurrentResourcePoolAndResource(final R resource) {
     final var wrapperResource = createWrapperResourceWithResource(resource);
 
@@ -69,6 +87,12 @@ implements ResourcePool<W> {
     return wrapperResource;
   }
 
+  /**
+   * Creates a new resource and adds it to the current
+   * {@link AbstractResourcePool}.
+   * 
+   * @return the new resource
+   */
   private R provideNewResource() {
     final var resource = createResource();
 
@@ -77,6 +101,10 @@ implements ResourcePool<W> {
     return resource;
   }
 
+  /**
+   * @return an available resource of the current {@link AbstractResourcePool}
+   *         if there is one, a new resource otherwise
+   */
   private R provideResource() {
     if (availableResources.containsAny()) {
       return availableResources.removeAndGetStoredLast();
