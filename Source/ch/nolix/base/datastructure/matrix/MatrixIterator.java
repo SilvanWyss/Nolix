@@ -63,7 +63,6 @@ public final class MatrixIterator<E> implements CopyableIterator<E> {
     return new MatrixIterator<>(matrix);
   }
 
-  // static method
   /**
    * @param matrix
    * @param oneBasedStartIndex

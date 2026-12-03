@@ -241,7 +241,6 @@ implements MaterializedProperty<S, V> {
    */
   protected abstract V getValueWhenHasState(State<S> state);
 
-  // method declaration
   /**
    * @param currentStateObject
    * @return true if the current {@link AbstractMaterializedProperty} has a value

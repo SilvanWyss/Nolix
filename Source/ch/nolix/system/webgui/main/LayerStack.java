@@ -165,7 +165,6 @@ public final class LayerStack implements ILayerStack {
     runProbableRemoveLayerAction();
   }
 
-  // method
   /**
    * {@inheritDoc}
    */
