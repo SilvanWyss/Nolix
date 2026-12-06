@@ -32,7 +32,7 @@ implements IIterableMediator<E> {
   private static final IterableSearcher ITERABLE_SEARCHER = new IterableSearcher();
 
   /**
-   * Creates a new {@link AbstractIterableMediator} with the given argument.
+   * Creates a new {@link AbstractIterableMediator} for the given argument.
    * 
    * @param argument
    */
@@ -41,11 +41,12 @@ implements IIterableMediator<E> {
   }
 
   /**
-   * Creates a new {@link AbstractIterableMediator} with the given argument and
+   * Creates a new {@link AbstractIterableMediator} for the given argument and
    * argumentName.
    * 
    * @param argument
    * @param argumentName
+   * @throws RuntimeException if the given argumentName is null or blank
    */
   protected AbstractIterableMediator(final Iterable<E> argument, final String argumentName) {
     super(argument, argumentName);
