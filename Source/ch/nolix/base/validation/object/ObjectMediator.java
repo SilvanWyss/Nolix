@@ -11,6 +11,15 @@ package ch.nolix.base.validation.object;
  */
 public final class ObjectMediator<A> extends AbstractObjectMediator<A> {
   /**
+   * Creates a new {@link ObjectMediator} for the given argument.
+   * 
+   * @param argument
+   */
+  private ObjectMediator(final A argument) {
+    super(argument);
+  }
+
+  /**
    * Creates a new {@link ObjectMediator} for the given argument and argumentName.
    * 
    * @param argument
@@ -19,6 +28,15 @@ public final class ObjectMediator<A> extends AbstractObjectMediator<A> {
    */
   private ObjectMediator(final A argument, final String argumentName) {
     super(argument, argumentName);
+  }
+
+  /**
+   * @param argument
+   * @param <T>      the type of the given argument
+   * @return a new {@link ObjectMediator} for the given argument
+   */
+  public static <T> ObjectMediator<T> forArgument(final T argument) {
+    return new ObjectMediator<>(argument);
   }
 
   /**
