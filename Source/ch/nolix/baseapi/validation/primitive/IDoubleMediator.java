@@ -9,12 +9,12 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentExc
 /**
  * @author Silvan Wyss
  */
-public interface DoubleMediator {
+public interface IDoubleMediator {
   /**
    * @param min
    * @param max
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is not between the given min
+   *                          {@link IDoubleMediator} is not between the given min
    *                          and max
    */
   void isBetween(double min, double max);
@@ -22,7 +22,7 @@ public interface DoubleMediator {
   /**
    * @param value
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is not bigger than the given
+   *                          {@link IDoubleMediator} is not bigger than the given
    *                          value
    */
   void isBiggerThan(double value);
@@ -30,21 +30,21 @@ public interface DoubleMediator {
   /**
    * @param value
    * @throws UnequalArgumentException if the argument of the current
-   *                                  {@link DoubleMediator} does not equal the
+   *                                  {@link IDoubleMediator} does not equal the
    *                                  given value
    */
   void isEqualTo(double value);
 
   /**
    * @throws NonNegativeArgumentException if the argument of the current
-   *                                      {@link DoubleMediator} is not negative
+   *                                      {@link IDoubleMediator} is not negative
    */
   void isNegative();
 
   /**
    * @param value
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is bigger than the given
+   *                          {@link IDoubleMediator} is bigger than the given
    *                          value
    */
   void isNotBiggerThan(double value);
@@ -52,19 +52,19 @@ public interface DoubleMediator {
   /**
    * @param value
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} equals the given value
+   *                          {@link IDoubleMediator} equals the given value
    */
   void isNotEqualTo(double value);
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is negative
+   *                          {@link IDoubleMediator} is negative
    */
   void isNotNegative();
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is positive
+   *                          {@link IDoubleMediator} is positive
    */
   void isNotPositive();
 
@@ -77,14 +77,14 @@ public interface DoubleMediator {
 
   /**
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is not positive
+   *                          {@link IDoubleMediator} is not positive
    */
   void isPositive();
 
   /**
    * @param value
    * @throws RuntimeException if the argument of the current
-   *                          {@link DoubleMediator} is not smaller than the given
+   *                          {@link IDoubleMediator} is not smaller than the given
    *                          value
    */
   void isSmallerThan(double value);
@@ -92,7 +92,7 @@ public interface DoubleMediator {
   /**
    * @param maxDeviation
    * @return a new {@link IDoubleDeviationMediator} for the argument and
-   *         argumentName of the current {@link DoubleMediator} and the given
+   *         argumentName of the current {@link IDoubleMediator} and the given
    *         maxDeviation
    * @throws RuntimeException if the given maxDeviation is negative
    */

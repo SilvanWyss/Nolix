@@ -14,13 +14,13 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonNegativeArgumen
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
-import ch.nolix.baseapi.validation.primitive.DoubleMediator;
+import ch.nolix.baseapi.validation.primitive.IDoubleMediator;
 import ch.nolix.baseapi.validation.primitive.IDoubleDeviationMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractDoubleMediator extends AbstractMediator implements DoubleMediator {
+public abstract class AbstractDoubleMediator extends AbstractMediator implements IDoubleMediator {
   private final double argument;
 
   /**

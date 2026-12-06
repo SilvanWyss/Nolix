@@ -5,12 +5,12 @@ package ch.nolix.base.validation.primitive;
 
 import ch.nolix.base.validation.base.AbstractMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
-import ch.nolix.baseapi.validation.primitive.BitMediator;
+import ch.nolix.baseapi.validation.primitive.IBitMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractBitMediator extends AbstractMediator implements BitMediator {
+public abstract class AbstractBitMediator extends AbstractMediator implements IBitMediator {
   private final boolean argument;
 
   /**

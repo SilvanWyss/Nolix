@@ -5,12 +5,12 @@ package ch.nolix.base.validation.primitive;
 
 import ch.nolix.base.validation.base.AbstractMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
-import ch.nolix.baseapi.validation.primitive.ByteMediator;
+import ch.nolix.baseapi.validation.primitive.IByteMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractByteMediator extends AbstractMediator implements ByteMediator {
+public abstract class AbstractByteMediator extends AbstractMediator implements IByteMediator {
   private final byte argument;
 
   /**

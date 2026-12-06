@@ -6,10 +6,10 @@ package ch.nolix.baseapi.validation.multi;
 /**
  * @author Silvan Wyss
  */
-public interface MultiArgumentMediator {
+public interface IMultiArgumentMediator {
   /**
    * @throws RuntimeException if one of the arguments of the current
-   *                          {@link MultiArgumentMediator} is null
+   *                          {@link IMultiArgumentMediator} is null
    */
   void areNotNull();
 }

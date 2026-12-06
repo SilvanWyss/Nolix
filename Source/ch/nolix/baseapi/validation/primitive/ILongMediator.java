@@ -9,7 +9,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentExc
 /**
  * @author Silvan Wyss
  */
-public interface LongMediator {
+public interface ILongMediator {
   /**
    * @param min
    * @param max

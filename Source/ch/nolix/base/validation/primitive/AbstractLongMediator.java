@@ -19,12 +19,12 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentExc
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.net.netcatalog.PortCatalog;
-import ch.nolix.baseapi.validation.primitive.LongMediator;
+import ch.nolix.baseapi.validation.primitive.ILongMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractLongMediator extends AbstractMediator implements LongMediator {
+public abstract class AbstractLongMediator extends AbstractMediator implements ILongMediator {
   private final long argument;
 
   /**
@@ -268,7 +268,7 @@ public abstract class AbstractLongMediator extends AbstractMediator implements L
   }
 
   /**
-   * @return the argument of the current {@link LongMediator}
+   * @return the argument of the current {@link ILongMediator}
    */
   protected final long getArgument() {
     return argument;
