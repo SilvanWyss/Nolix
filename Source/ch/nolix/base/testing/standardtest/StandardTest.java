@@ -7,18 +7,25 @@ import java.util.Optional;
 
 import ch.nolix.base.validation.multi.MultiDoubleMediator;
 import ch.nolix.base.validation.multi.MultiLongMediator;
-import ch.nolix.base.validation.object.NamableIterableMediator;
-import ch.nolix.base.validation.object.NamableObjectMediator;
-import ch.nolix.base.validation.object.NamableStringMediator;
+import ch.nolix.base.validation.object.IterableMediator;
+import ch.nolix.base.validation.object.ObjectMediator;
 import ch.nolix.base.validation.object.OptionalMediator;
+import ch.nolix.base.validation.object.StringMediator;
 import ch.nolix.base.validation.primitive.BooleanMediator;
 import ch.nolix.base.validation.primitive.ByteMediator;
+import ch.nolix.base.validation.primitive.DoubleMediator;
 import ch.nolix.base.validation.primitive.LongMediator;
-import ch.nolix.base.validation.primitive.NamableDoubleMediator;
 import ch.nolix.baseapi.testing.standardtest.IClosureMediator;
 import ch.nolix.baseapi.validation.multi.IMultiDoubleMediator;
 import ch.nolix.baseapi.validation.multi.IMultiLongMediator;
+import ch.nolix.baseapi.validation.object.IIterableMediator;
+import ch.nolix.baseapi.validation.object.IObjectMediator;
+import ch.nolix.baseapi.validation.object.IOptionalMediator;
+import ch.nolix.baseapi.validation.object.IStringMediator;
 import ch.nolix.baseapi.validation.primitive.IBooleanMediator;
+import ch.nolix.baseapi.validation.primitive.IByteMediator;
+import ch.nolix.baseapi.validation.primitive.IDoubleMediator;
+import ch.nolix.baseapi.validation.primitive.ILongMediator;
 
 /**
  * @author Silvan Wyss
@@ -36,7 +43,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @param argument
    * @return a new {@link ByteMediator} for the given argument
    */
-  protected static final ByteMediator expect(final byte argument) {
+  protected static final IByteMediator expect(final byte argument) {
     return ByteMediator.forArgument(argument);
   }
 
@@ -45,8 +52,8 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new double mediator that belongs to this test and is for the given
    *         argument
    */
-  protected static final NamableDoubleMediator expect(final double argument) {
-    return NamableDoubleMediator.forArgument(argument);
+  protected static final IDoubleMediator expect(final double argument) {
+    return DoubleMediator.forArgument(argument);
   }
 
   /**
@@ -54,8 +61,8 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new double mediator that belongs to this test and is for the given
    *         argument
    */
-  protected static final NamableDoubleMediator expect(final Double argument) {
-    return NamableDoubleMediator.forArgument(argument);
+  protected static final IDoubleMediator expect(final Double argument) {
+    return DoubleMediator.forArgument(argument);
   }
 
   /**
@@ -63,7 +70,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new long mediator that belongs to this test and is for the given
    *         argument
    */
-  protected static final LongMediator expect(final int argument) {
+  protected static final ILongMediator expect(final int argument) {
     return LongMediator.forArgument(argument);
   }
 
@@ -72,17 +79,17 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new long mediator that belongs to this test and is for the given
    *         argument
    */
-  protected static final LongMediator expect(final Integer argument) {
+  protected static final ILongMediator expect(final Integer argument) {
     return LongMediator.forArgument(argument);
   }
 
   /**
    * @param argument
    * @param <E>      the type of the elements of the given argument
-   * @return a new {@link NamableIterableMediator} for the given argument
+   * @return a new {@link IterableMediator} for the given argument
    */
-  protected static final <E> NamableIterableMediator<E> expect(final Iterable<E> argument) {
-    return NamableIterableMediator.forArgument(argument);
+  protected static final <E> IIterableMediator<E> expect(final Iterable<E> argument) {
+    return IterableMediator.forArgument(argument);
   }
 
   /**
@@ -90,7 +97,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new long mediator that belongs to this test and is for the given
    *         argument
    */
-  protected static final LongMediator expect(final long argument) {
+  protected static final ILongMediator expect(final long argument) {
     return LongMediator.forArgument(argument);
   }
 
@@ -99,7 +106,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new long mediator that belongs to this test and is for the given
    *         argument
    */
-  protected static final LongMediator expect(final Long argument) {
+  protected static final ILongMediator expect(final Long argument) {
     return LongMediator.forArgument(argument);
   }
 
@@ -109,7 +116,7 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    *                 argument
    * @return a new {@link OptionalMediator} for the given argument
    */
-  protected static final <T> OptionalMediator<T> expect(
+  protected static final <T> IOptionalMediator expect(
     final Optional<T> argument // NOSONAR: An Optional is the argument of an OptionalMediator.
   ) {
     return OptionalMediator.forArgumentAndArgumentName(argument, Optional.class.getSimpleName());
@@ -118,10 +125,10 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
   /**
    * @param argument
    * @param <A>      the type of the given argument
-   * @return a new {@link NamableObjectMediator} for the given argument
+   * @return a new {@link ObjectMediator} for the given argument
    */
-  protected static final <A> NamableObjectMediator<A> expect(final A argument) {
-    return NamableObjectMediator.forArgument(argument);
+  protected static final <A> IObjectMediator<A> expect(final A argument) {
+    return ObjectMediator.forArgument(argument);
   }
 
   /**
@@ -129,8 +136,8 @@ public abstract class StandardTest { // NOSONAR: StandardTest does not have abst
    * @return a new string mediator that belongs to this nolix test and has the
    *         given argument
    */
-  protected static final NamableStringMediator expect(final String argument) {
-    return NamableStringMediator.forArgument(argument);
+  protected static final IStringMediator expect(final String argument) {
+    return StringMediator.forArgument(argument);
   }
 
   /**
