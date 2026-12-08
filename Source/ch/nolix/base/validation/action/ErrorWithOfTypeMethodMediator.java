@@ -1,47 +1,47 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.base.testing.standardtest;
+package ch.nolix.base.validation.action;
 
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.testing.standardtest.IExtendedThrownExceptionMediator;
-import ch.nolix.baseapi.testing.standardtest.IThrownExceptionMediator;
+import ch.nolix.baseapi.validation.action.IErrorMediator;
+import ch.nolix.baseapi.validation.action.IErrorWithOfTypeMethodMediator;
 
 /**
- * A {@link ExtendedThrownExceptionMediator} is not mutable.
+ * A {@link ErrorWithOfTypeMethodMediator} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class ExtendedThrownExceptionMediator extends AbstractThrownExceptionMediator
-implements IExtendedThrownExceptionMediator {
+public final class ErrorWithOfTypeMethodMediator extends AbstractErrorMediator
+implements IErrorWithOfTypeMethodMediator {
   /**
-   * Creates a new {@link ExtendedThrownExceptionMediator} for the given
+   * Creates a new {@link ErrorWithOfTypeMethodMediator} for the given
    * exception.
    * 
    * @param exception
    * @throws RuntimeException if the given exception is null
    */
-  private ExtendedThrownExceptionMediator(final Throwable exception) {
+  private ErrorWithOfTypeMethodMediator(final Throwable exception) {
     // Calls constructor of the base class.
     super(exception);
   }
 
   /**
    * @param exception
-   * @return a new {@link ExtendedThrownExceptionMediator} for the given exception
+   * @return a new {@link ErrorWithOfTypeMethodMediator} for the given exception
    * @throws RuntimeException if the given exception is null
    */
-  public static ExtendedThrownExceptionMediator forException(final Throwable exception) {
-    return new ExtendedThrownExceptionMediator(exception);
+  public static ErrorWithOfTypeMethodMediator forException(final Throwable exception) {
+    return new ErrorWithOfTypeMethodMediator(exception);
   }
 
   /**
    * {@inheritDoc}
    */
   @Override
-  public <E extends Exception> IThrownExceptionMediator ofType(final Class<E> type) {
+  public <E extends Exception> IErrorMediator ofType(final Class<E> type) {
     // Asserts that the given type is not null.
     if (type == null) {
       throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.TYPE);
@@ -50,7 +50,7 @@ implements IExtendedThrownExceptionMediator {
     // Handles the case that the current extended thrown exception mediator
     // does not have an exception.
     if (!hasException()) {
-      return ThrownExceptionMediator.withoutException();
+      return ErrorMediator.withoutException();
     }
 
     // Handles the case that the current extended thrown exception mediator has an
@@ -64,6 +64,6 @@ implements IExtendedThrownExceptionMediator {
         + " was thrown.");
     }
 
-    return ThrownExceptionMediator.forException(getException());
+    return ErrorMediator.forException(getException());
   }
 }

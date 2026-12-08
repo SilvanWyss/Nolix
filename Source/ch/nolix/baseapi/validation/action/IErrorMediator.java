@@ -1,21 +1,21 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.baseapi.testing.standardtest;
+package ch.nolix.baseapi.validation.action;
 
 /**
  * @author Silvan Wyss
  */
-public interface IThrownExceptionMediator {
+public interface IErrorMediator {
   /**
    * Generates an error if the exception of the current
-   * {@link IThrownExceptionMediator} does not have a message.
+   * {@link IErrorMediator} does not have a message.
    */
   void withMessage();
 
   /**
    * Generates an error if the exception of the current
-   * {@link IThrownExceptionMediator} does not have the given message.
+   * {@link IErrorMediator} does not have the given message.
    *
    * @param message
    * @throws RuntimeException if the given message is null
@@ -24,7 +24,7 @@ public interface IThrownExceptionMediator {
 
   /**
    * Generates an error if the exception of the current
-   * {@link IThrownExceptionMediator} does not have a message that matches the
+   * {@link IErrorMediator} does not have a message that matches the
    * given regex
    *
    * @param regex
@@ -34,7 +34,7 @@ public interface IThrownExceptionMediator {
 
   /**
    * Generates an error if the exception of the current
-   * {@link IThrownExceptionMediator} has a message.
+   * {@link IErrorMediator} has a message.
    */
   void withoutMessage();
 }

@@ -1,42 +1,42 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.base.testing.standardtest;
+package ch.nolix.base.validation.action;
 
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
-import ch.nolix.baseapi.testing.standardtest.IThrownExceptionMediator;
+import ch.nolix.baseapi.validation.action.IErrorMediator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class AbstractThrownExceptionMediator implements IThrownExceptionMediator {
-  private final Throwable optionalException;
+public abstract class AbstractErrorMediator implements IErrorMediator {
+  private final Throwable optionalError;
 
   /**
-   * Creates a new {@link AbstractThrownExceptionMediator} without exception.
+   * Creates a new {@link AbstractErrorMediator} without exception.
    */
-  protected AbstractThrownExceptionMediator() {
-    optionalException = null;
+  protected AbstractErrorMediator() {
+    optionalError = null;
   }
 
   /**
-   * Creates a new {@link AbstractThrownExceptionMediator} for the given
+   * Creates a new {@link AbstractErrorMediator} for the given
    * exception.
    * 
    * @param exception
    * @throws RuntimeException if the given exception is null
    */
-  protected AbstractThrownExceptionMediator(final Throwable exception) {
+  protected AbstractErrorMediator(final Throwable exception) {
     // Asserts that the given exception is not null.
     if (exception == null) {
       throw ArgumentIsNullException.forArgumentType(Exception.class);
     }
 
     // Sets the exception of the current thrown exception mediator.
-    this.optionalException = exception;
+    this.optionalError = exception;
   }
 
   // For a better performance, this implementation does not use all available comfort methods.
@@ -46,7 +46,7 @@ public abstract class AbstractThrownExceptionMediator implements IThrownExceptio
   @Override
   public final void withMessage() {
     // Handles the case that the current thrown exception mediator has an exception.
-    if (optionalException != null && optionalException.getMessage() == null) {
+    if (optionalError != null && optionalError.getMessage() == null) {
       throw //
       GeneralException.withErrorMessage(
         "An exception with a message was expected,"
@@ -66,10 +66,10 @@ public abstract class AbstractThrownExceptionMediator implements IThrownExceptio
     }
 
     // Handles the case that the current AbstractThrownExceptionMediator has an exception.
-    if (optionalException != null) {
+    if (optionalError != null) {
       // Asserts that the exception of the current AbstractThrownExceptionMediator has a
       // message.
-      if (optionalException.getMessage() == null) {
+      if (optionalError.getMessage() == null) {
         throw //
         GeneralException.withErrorMessage(
           "An exception with the message '"
@@ -79,13 +79,13 @@ public abstract class AbstractThrownExceptionMediator implements IThrownExceptio
 
       // Asserts that the exception of the current AbstractThrownExceptionMediator has the
       // given message.
-      if (!optionalException.getMessage().equals(message)) {
+      if (!optionalError.getMessage().equals(message)) {
         throw //
         GeneralException.withErrorMessage(
           "An exception with the message '"
           + message
           + "' was expected, but an exception with the message '"
-          + optionalException.getMessage()
+          + optionalError.getMessage()
           + "' was thrown.");
       }
     }
@@ -100,7 +100,7 @@ public abstract class AbstractThrownExceptionMediator implements IThrownExceptio
       throw ArgumentIsNullException.forArgumentName("regex");
     }
 
-    final var message = optionalException.getMessage();
+    final var message = optionalError.getMessage();
 
     if (message == null) {
       throw //
@@ -128,11 +128,11 @@ public abstract class AbstractThrownExceptionMediator implements IThrownExceptio
   @Override
   public final void withoutMessage() {
     // Handles the case that the current AbstractThrownExceptionMediator has an exception.
-    if (optionalException != null && optionalException.getMessage() != null) {
+    if (optionalError != null && optionalError.getMessage() != null) {
       throw //
       GeneralException.withErrorMessage(
         "An exception without message was expected, but an exception with the message '"
-        + optionalException.getMessage()
+        + optionalError.getMessage()
         + "' was received.");
     }
   }
@@ -147,23 +147,23 @@ public abstract class AbstractThrownExceptionMediator implements IThrownExceptio
 
   // For a better performance, this implementation does not use all available comfort methods.
   /**
-   * @return the exception of the current {@link AbstractThrownExceptionMediator}
+   * @return the exception of the current {@link AbstractErrorMediator}
    */
   protected final Throwable getException() {
     // Asserts that the current AbstractThrownExceptionMediator has an exception.
-    if (optionalException == null) {
+    if (optionalError == null) {
       throw //
       ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, LowerCaseVariableNameCatalog.EXCEPTION);
     }
 
-    return optionalException;
+    return optionalError;
   }
 
   /**
-   * @return true if the current {@link AbstractThrownExceptionMediator} has an
+   * @return true if the current {@link AbstractErrorMediator} has an
    *         exception, false otherwise
    */
   protected final boolean hasException() {
-    return optionalException != null;
+    return optionalError != null;
   }
 }

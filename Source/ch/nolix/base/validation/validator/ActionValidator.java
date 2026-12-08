@@ -3,8 +3,8 @@
  */
 package ch.nolix.base.validation.validator;
 
-import ch.nolix.base.testing.standardtest.ClosureMediator;
-import ch.nolix.baseapi.testing.standardtest.IClosureMediator;
+import ch.nolix.base.validation.action.ActionMediator;
+import ch.nolix.baseapi.validation.action.IActionMediator;
 
 /**
  * The {@link ActionValidator} provides methods to validate actions.
@@ -22,10 +22,10 @@ public final class ActionValidator {
 
   /**
    * @param action
-   * @return a new {@link IClosureMediator} for the given action
+   * @return a new {@link IActionMediator} for the given action
    * @throws RuntimeException if the given action is null
    */
-  public static IClosureMediator assertThatRunning(final Runnable action) {
-    return ClosureMediator.forClosure(action);
+  public static IActionMediator assertThatRunning(final Runnable action) {
+    return ActionMediator.forClosure(action);
   }
 }

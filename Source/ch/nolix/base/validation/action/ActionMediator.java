@@ -1,28 +1,28 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.base.testing.standardtest;
+package ch.nolix.base.validation.action;
 
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
-import ch.nolix.baseapi.testing.standardtest.IClosureMediator;
-import ch.nolix.baseapi.testing.standardtest.IExtendedThrownExceptionMediator;
+import ch.nolix.baseapi.validation.action.IActionMediator;
+import ch.nolix.baseapi.validation.action.IErrorWithOfTypeMethodMediator;
 
 /**
- * A {@link ClosureMediator} is not mutable.
+ * A {@link ActionMediator} is not mutable.
  * 
  * @author Silvan Wyss
  */
-public final class ClosureMediator implements IClosureMediator {
+public final class ActionMediator implements IActionMediator {
   private final Runnable closure;
 
   /**
-   * Creates a new {@link ClosureMediator} for the given closure.
+   * Creates a new {@link ActionMediator} for the given closure.
    * 
    * @param closure
    * @throws RuntimeException if the given closure is null
    */
-  private ClosureMediator(final Runnable closure) {
+  private ActionMediator(final Runnable closure) {
     // Asserts that the given closure is not null.
     if (closure == null) {
       throw ArgumentIsNullException.forArgumentName("closure");
@@ -34,11 +34,11 @@ public final class ClosureMediator implements IClosureMediator {
 
   /**
    * @param closure
-   * @return a new {@link ClosureMediator} for the given closure
+   * @return a new {@link ActionMediator} for the given closure
    * @throws RuntimeException if the given closure is null
    */
-  public static ClosureMediator forClosure(final Runnable closure) {
-    return new ClosureMediator(closure);
+  public static ActionMediator forClosure(final Runnable closure) {
+    return new ActionMediator(closure);
   }
 
   /**
@@ -74,12 +74,12 @@ public final class ClosureMediator implements IClosureMediator {
    * {@inheritDoc}
    */
   @Override
-  public IExtendedThrownExceptionMediator throwsException() {
+  public IErrorWithOfTypeMethodMediator throwsException() {
     try {
       closure.run();
       throw GeneralException.withErrorMessage("An exception was expected, but no exception was thrown.");
     } catch (final Throwable exception) { // NOSONAR: All errors must be caught.
-      return ExtendedThrownExceptionMediator.forException(exception);
+      return ErrorWithOfTypeMethodMediator.forException(exception);
     }
   }
 }
