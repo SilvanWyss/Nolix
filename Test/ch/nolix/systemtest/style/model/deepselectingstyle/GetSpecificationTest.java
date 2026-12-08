@@ -23,12 +23,12 @@ final class GetSpecificationTest {
       .withAttachingAttributes("BaseBorderThickness(1)", "BaseBackgroundColor(Anthrazit)");
 
     // execute
-    final var specification = testUnit.getSpecification();
+    final var result = testUnit.getSpecification();
 
     // verify
     final var expectedStringRepresentation = //
     "DeepSelectingStyle(SelectorId(selector_id),AttachingAttribute(BaseBorderThickness(1)),AttachingAttribute(BaseBackgroundColor(Anthrazit)))";
-    assertThat(specification).hasStringRepresentation(expectedStringRepresentation);
+    assertThat(result).hasStringRepresentation(expectedStringRepresentation);
   }
 
   @Test
@@ -40,11 +40,11 @@ final class GetSpecificationTest {
       .withAttachingAttributes("BaseTextSize(50)", "BaseTextColor(Black)");
 
     // execute
-    final var specification = testUnit.getSpecification();
+    final var result = testUnit.getSpecification();
 
     // verify
     final var expectedStringRepresentation = //
     "DeepSelectingStyle(SelectorRole(TITLE),AttachingAttribute(BaseTextSize(50)),AttachingAttribute(BaseTextColor(Black)))";
-    assertThat(specification).hasStringRepresentation(expectedStringRepresentation);
+    assertThat(result).hasStringRepresentation(expectedStringRepresentation);
   }
 }
