@@ -3,10 +3,10 @@
  */
 package ch.nolix.baseapitest.resourcecontrol.savecontrol;
 
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.resourcecontrol.resourcerequest.ChangeRequestable;
@@ -18,7 +18,7 @@ final class ChangeRequestableTest extends StandardTest {
   @Test
   void testCase_isChangeFree_whenHasChanges() {
     // setup
-    final var testUnit = Mockito.mock(ChangeRequestable.class);
+    final var testUnit = mock(ChangeRequestable.class);
     when(testUnit.isChangeFree()).thenCallRealMethod();
     when(testUnit.hasChanges()).thenReturn(true);
 
@@ -32,7 +32,7 @@ final class ChangeRequestableTest extends StandardTest {
   @Test
   void testCase_isChangeFree_whenIsChangeFree() {
     // setup
-    final var testUnit = Mockito.mock(ChangeRequestable.class);
+    final var testUnit = mock(ChangeRequestable.class);
     when(testUnit.isChangeFree()).thenCallRealMethod();
     when(testUnit.hasChanges()).thenReturn(false);
 
