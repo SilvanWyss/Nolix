@@ -20,6 +20,7 @@ import ch.nolix.base.validation.object.NamableOptionalMediator;
 import ch.nolix.base.validation.object.NamableStringMediator;
 import ch.nolix.base.validation.object.NamableTypeMediator;
 import ch.nolix.base.validation.primitive.NamableBitMediator;
+import ch.nolix.base.validation.primitive.NamableBooleanMediator;
 import ch.nolix.base.validation.primitive.NamableByteMediator;
 import ch.nolix.base.validation.primitive.NamableDoubleMediator;
 import ch.nolix.base.validation.primitive.NamableLongMediator;
@@ -55,6 +56,14 @@ public final class Validator { // NOSONAR: The GlobalValidator bundles all valid
    */
   public static NamableBigDecimalMediator assertThat(final BigDecimal argument) {
     return NamableBigDecimalMediator.forArgument(argument);
+  }
+
+  /**
+   * @param argument
+   * @return a new {@link NamableBooleanMediator} for the given argument
+   */
+  public static NamableBooleanMediator assertThat(final boolean argument) {
+    return NamableBooleanMediator.forArgument(argument);
   }
 
   /**
