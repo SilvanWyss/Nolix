@@ -10,7 +10,7 @@ import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 
-import ch.nolix.base.testing.archunit.ArchUnitRuleCatalog;
+import ch.nolix.base.validation.architecture.ArchUnitRuleCatalog;
 
 /**
  * @author Silvan Wyss
