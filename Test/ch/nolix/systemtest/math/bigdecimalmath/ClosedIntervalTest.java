@@ -3,20 +3,22 @@
  */
 package ch.nolix.systemtest.math.bigdecimalmath;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import java.math.BigDecimal;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.system.math.bigdecimalmath.ClosedInterval;
 
 /**
  * @author Silvan Wyss
  */
-final class ClosedIntervalTest extends StandardTest {
+final class ClosedIntervalTest {
   @ParameterizedTest
   @CsvSource({
   "0.0, 1.0, 0.0", //value = min
@@ -32,7 +34,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.containsValue(valueAsBigDecimal);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @ParameterizedTest
@@ -49,7 +51,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.containsValue(valueAsBigDecimal);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -61,7 +63,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.containsValue(null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -73,7 +75,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.equals(ClosedInterval.withMinAndMax(0.0, 1.0));
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -86,7 +88,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.equals(nullClosedInterval);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -98,7 +100,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.equals(ClosedInterval.withMinAndMax(-1.0, 0.0));
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -113,10 +115,10 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getHalfs();
 
     // verify
-    expect(result.getStoredElement1().getMin()).isEqualTo(BigDecimal.valueOf(-1.0).setScale(scale));
-    expect(result.getStoredElement1().getMax()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
-    expect(result.getStoredElement2().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
-    expect(result.getStoredElement2().getMax()).isEqualTo(BigDecimal.valueOf(1.0).setScale(scale));
+    assertThat(result.getStoredElement1().getMin()).isEqualTo(BigDecimal.valueOf(-1.0).setScale(scale));
+    assertThat(result.getStoredElement1().getMax()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result.getStoredElement2().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result.getStoredElement2().getMax()).isEqualTo(BigDecimal.valueOf(1.0).setScale(scale));
   }
 
   @Test
@@ -131,10 +133,10 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getHalfs();
 
     // verify
-    expect(result.getStoredElement1().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
-    expect(result.getStoredElement1().getMax()).isEqualTo(BigDecimal.valueOf(0.5).setScale(scale));
-    expect(result.getStoredElement2().getMin()).isEqualTo(BigDecimal.valueOf(0.5).setScale(scale));
-    expect(result.getStoredElement2().getMax()).isEqualTo(BigDecimal.valueOf(1.0).setScale(scale));
+    assertThat(result.getStoredElement1().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result.getStoredElement1().getMax()).isEqualTo(BigDecimal.valueOf(0.5).setScale(scale));
+    assertThat(result.getStoredElement2().getMin()).isEqualTo(BigDecimal.valueOf(0.5).setScale(scale));
+    assertThat(result.getStoredElement2().getMax()).isEqualTo(BigDecimal.valueOf(1.0).setScale(scale));
   }
 
   @Test
@@ -149,10 +151,10 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getHalfs();
 
     // verify
-    expect(result.getStoredElement1().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
-    expect(result.getStoredElement1().getMax()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
-    expect(result.getStoredElement2().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
-    expect(result.getStoredElement2().getMax()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result.getStoredElement1().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result.getStoredElement1().getMax()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result.getStoredElement2().getMin()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result.getStoredElement2().getMax()).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
   }
 
   @Test
@@ -167,7 +169,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getLength();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
   }
 
   @Test
@@ -182,7 +184,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getLength();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(1.0).setScale(scale));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(1.0).setScale(scale));
   }
 
   @Test
@@ -197,7 +199,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getLength();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(2.0).setScale(scale));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(2.0).setScale(scale));
   }
 
   @Test
@@ -212,7 +214,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getLength();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
   }
 
   @Test
@@ -227,7 +229,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getMidPoint();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
   }
 
   @Test
@@ -242,7 +244,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getMidPoint();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(0.5).setScale(scale));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(0.5).setScale(scale));
   }
 
   @Test
@@ -257,7 +259,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.getMidPoint();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(0.0).setScale(scale));
   }
 
   @ParameterizedTest
@@ -279,7 +281,7 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.intersectsWithClosedInterval(closedInterval);
 
     // verify
-    expect(result).is(expectedResult);
+    assertThat(result).is(expectedResult);
   }
 
   @Test
@@ -291,13 +293,13 @@ final class ClosedIntervalTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("[-1.00000, 1.00000]");
+    assertThat(result).isEqualTo("[-1.00000, 1.00000]");
   }
 
   @Test
   void testCase_withMinAndMax_whenGivenMaxIsNull() {
     // execute & verify
-    expectRunning(() -> ClosedInterval.withMinAndMax(BigDecimal.valueOf(1.0), null))
+    assertThatRunning(() -> ClosedInterval.withMinAndMax(BigDecimal.valueOf(1.0), null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given maximum is null.");
@@ -306,7 +308,7 @@ final class ClosedIntervalTest extends StandardTest {
   @Test
   void testCase_withMinAndMax_whenGivenMinIsNull() {
     // execute & verify
-    expectRunning(() -> ClosedInterval.withMinAndMax(null, BigDecimal.valueOf(1.0)))
+    assertThatRunning(() -> ClosedInterval.withMinAndMax(null, BigDecimal.valueOf(1.0)))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given minimum is null.");

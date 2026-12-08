@@ -3,6 +3,8 @@
  */
 package ch.nolix.systemtest.control.validationlabel;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.foundation.util.FunctionService;
@@ -40,7 +42,7 @@ final class ValidationLabelTest extends ControlTest<IValidationLabel> {
     actionButton.pressLeftMouseButton();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 
   @Test
@@ -51,12 +53,12 @@ final class ValidationLabelTest extends ControlTest<IValidationLabel> {
     new VerticalStack().addControls(testUnit, actionButton);
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
 
     // execute
     actionButton.pressLeftMouseButton();
 
     // verify
-    expect(testUnit.containsAny()).isTrue();
+    assertThat(testUnit.containsAny()).isTrue();
   }
 }

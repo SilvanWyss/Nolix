@@ -3,6 +3,8 @@
  */
 package ch.nolix.systemtest.control.itemmenu;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.system.control.itemmenu.ItemMenuItem;
@@ -24,7 +26,7 @@ public abstract class ItemMenuTest<M extends IItemMenu<M, S>, S extends IItemMen
     final M testUnit = createTestUnit();
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
 
     // execute
     testUnit
@@ -33,7 +35,7 @@ public abstract class ItemMenuTest<M extends IItemMenu<M, S>, S extends IItemMen
       .addItemWithIdAndText("my_id3", "my_text3");
 
     // verify
-    expect(testUnit.getStoredItems()).containsExactlyEqualing(
+    assertThat(testUnit.getStoredItems()).containsExactlyEqualing(
       ItemMenuItem.withIdAndText("my_id1", "my_text1"),
       ItemMenuItem.withIdAndText("my_id2", "my_text2"),
       ItemMenuItem.withIdAndText("my_id3", "my_text3"));
@@ -45,13 +47,13 @@ public abstract class ItemMenuTest<M extends IItemMenu<M, S>, S extends IItemMen
     final M testUnit = createTestUnit();
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
 
     // execute
     testUnit.addItems("my_text1", "my_text2", "my_text3", "my_text4");
 
     // verify
-    expect(testUnit.getStoredItems().getViewOf(IItemMenuItem::getText))
+    assertThat(testUnit.getStoredItems().getViewOf(IItemMenuItem::getText))
       .containsExactlyEqualing("my_text1", "my_text2", "my_text3", "my_text4");
   }
 
@@ -61,8 +63,8 @@ public abstract class ItemMenuTest<M extends IItemMenu<M, S>, S extends IItemMen
     final M testUnit = createTestUnit();
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
-    expect(testUnit.containsSelectedItem()).isFalse();
+    assertThat(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.containsSelectedItem()).isFalse();
   }
 
   @Test
@@ -76,12 +78,12 @@ public abstract class ItemMenuTest<M extends IItemMenu<M, S>, S extends IItemMen
         ItemMenuItem.withIdAndText("my_id3", "my_text3"));
 
     // setup verification
-    expect(item.isSelected()).isFalse();
+    assertThat(item.isSelected()).isFalse();
 
     // execute
     testUnit.selectItemById("my_id2");
 
     // verify
-    expect(item.isSelected());
+    assertThat(item.isSelected());
   }
 }

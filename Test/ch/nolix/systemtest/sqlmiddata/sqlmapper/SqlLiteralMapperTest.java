@@ -3,17 +3,18 @@
  */
 package ch.nolix.systemtest.sqlmiddata.sqlmapper;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.sql.sqltool.SqlLiteralMapper;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class SqlLiteralMapperTest extends StandardTest {
+final class SqlLiteralMapperTest {
   @ParameterizedTest
   @CsvSource({
   "'', '\'''\''",
@@ -29,7 +30,7 @@ final class SqlLiteralMapperTest extends StandardTest {
     final var result = testUnit.mapNullableValueStringToSqlLiteral(optionalValue);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -41,6 +42,6 @@ final class SqlLiteralMapperTest extends StandardTest {
     final var result = testUnit.mapNullableValueStringToSqlLiteral(null);
 
     // verify
-    expect(result).isEqualTo("NULL");
+    assertThat(result).isEqualTo("NULL");
   }
 }

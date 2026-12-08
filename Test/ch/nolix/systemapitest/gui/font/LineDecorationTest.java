@@ -3,13 +3,14 @@
  */
 package ch.nolix.systemapitest.gui.font;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.systemapi.gui.font.LineDecoration;
@@ -17,7 +18,7 @@ import ch.nolix.systemapi.gui.font.LineDecoration;
 /**
  * @author Silvan Wyss
  */
-final class LineDecorationTest extends StandardTest {
+final class LineDecorationTest {
   @MethodSource
   private static ExtendedIterable<Arguments> getSpecificationsAndTheirLineDecorations() {
     return //
@@ -34,6 +35,6 @@ final class LineDecorationTest extends StandardTest {
     final var result = LineDecoration.fromSpecification(specification);
 
     // verify
-    expect(result).is(expectedLineDecoration);
+    assertThat(result).is(expectedLineDecoration);
   }
 }

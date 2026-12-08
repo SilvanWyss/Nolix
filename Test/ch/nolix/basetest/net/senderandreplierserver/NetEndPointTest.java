@@ -3,17 +3,19 @@
  */
 package ch.nolix.basetest.net.senderandreplierserver;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.senderandreplierserver.NetEndPoint;
 import ch.nolix.base.net.senderandreplierserver.Server;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class NetEndPointTest extends StandardTest {
+final class NetEndPointTest {
   @Test
   void testCase_constructor() {
     // define test parameters
@@ -24,7 +26,7 @@ final class NetEndPointTest extends StandardTest {
       server.addDefaultSlot(new MockSlot());
 
       // execute & verify
-      expectRunning(
+      assertThatRunning(
         () -> {
           try (final var _ = NetEndPoint.toLocalMachineAndGivenPortAndDefaultSlot(port)) {
             FlowController.waitForMilliseconds(1);
@@ -49,8 +51,8 @@ final class NetEndPointTest extends StandardTest {
         final var result = testUnit.getReplyForMessage("message");
 
         // verify
-        expect(slot.getLatestReceivedMessage()).isEqualTo("message");
-        expect(result).isEqualTo(MockSlot.REPLY);
+        assertThat(slot.getLatestReceivedMessage()).isEqualTo("message");
+        assertThat(result).isEqualTo(MockSlot.REPLY);
       }
     }
   }

@@ -3,6 +3,8 @@
  */
 package ch.nolix.systemtest.math.bigdecimalmath;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
@@ -10,21 +12,20 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.math.bigdecimalmath.ComplexNumber;
 
 /**
  * @author Silvan Wyss
  */
-final class ComplexNumberTest extends StandardTest {
+final class ComplexNumberTest {
   @Test
   void testCase_constructor_1A() {
     // execute
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0);
 
     // verify
-    expect(result.getRealComponent().doubleValue()).isEqualTo(0.0);
-    expect(result.getImaginaryComponent().doubleValue()).isEqualTo(0.0);
+    assertThat(result.getRealComponent().doubleValue()).isEqualTo(0.0);
+    assertThat(result.getImaginaryComponent().doubleValue()).isEqualTo(0.0);
   }
 
   @Test
@@ -33,8 +34,8 @@ final class ComplexNumberTest extends StandardTest {
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0);
 
     // verify
-    expect(result.getRealComponent().doubleValue()).isEqualTo(1.0);
-    expect(result.getImaginaryComponent().doubleValue()).isEqualTo(0.0);
+    assertThat(result.getRealComponent().doubleValue()).isEqualTo(1.0);
+    assertThat(result.getImaginaryComponent().doubleValue()).isEqualTo(0.0);
   }
 
   @Test
@@ -43,8 +44,8 @@ final class ComplexNumberTest extends StandardTest {
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0);
 
     // verify
-    expect(result.getRealComponent().doubleValue()).isEqualTo(0.0);
-    expect(result.getImaginaryComponent().doubleValue()).isEqualTo(1.0);
+    assertThat(result.getRealComponent().doubleValue()).isEqualTo(0.0);
+    assertThat(result.getImaginaryComponent().doubleValue()).isEqualTo(1.0);
   }
 
   @Test
@@ -57,9 +58,9 @@ final class ComplexNumberTest extends StandardTest {
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(realComponent, imaginaryComponent);
 
     // verify
-    expect(result.getDecimalPlaceCount()).isEqualTo(10);
-    expect(result.getRealComponent()).hasStringRepresentation("3.1415900000");
-    expect(result.getImaginaryComponent()).hasStringRepresentation("2.7182818285");
+    assertThat(result.getDecimalPlaceCount()).isEqualTo(10);
+    assertThat(result.getRealComponent()).hasStringRepresentation("3.1415900000");
+    assertThat(result.getImaginaryComponent()).hasStringRepresentation("2.7182818285");
   }
 
   @Test
@@ -72,9 +73,9 @@ final class ComplexNumberTest extends StandardTest {
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(realComponent, imaginaryComponent);
 
     // verify
-    expect(result.getDecimalPlaceCount()).isEqualTo(10);
-    expect(result.getRealComponent()).hasStringRepresentation("3.1415926536");
-    expect(result.getImaginaryComponent()).hasStringRepresentation("2.7182800000");
+    assertThat(result.getDecimalPlaceCount()).isEqualTo(10);
+    assertThat(result.getRealComponent()).hasStringRepresentation("3.1415926536");
+    assertThat(result.getImaginaryComponent()).hasStringRepresentation("2.7182800000");
   }
 
   @Test
@@ -86,7 +87,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.getConjugate();
 
     // verify
-    expect(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
+    assertThat(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
   }
 
   @Test
@@ -98,7 +99,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.getConjugate();
 
     // verify
-    expect(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0));
+    assertThat(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0));
   }
 
   @Test
@@ -110,7 +111,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.getConjugate();
 
     // verify
-    expect(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0));
+    assertThat(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0));
   }
 
   @Test
@@ -122,7 +123,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.getConjugate();
 
     // verify
-    expect(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0));
+    assertThat(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0));
   }
 
   @ParameterizedTest
@@ -144,7 +145,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.getMagnitude();
 
     // verify
-    expect(result).isEqualTo(BigDecimal.valueOf(expectedMagnitude).setScale(20));
+    assertThat(result).isEqualTo(BigDecimal.valueOf(expectedMagnitude).setScale(20));
   }
 
   @Test
@@ -159,7 +160,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.getProduct(factor);
 
     // verify
-    expect(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
+    assertThat(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
   }
 
   @Test
@@ -174,7 +175,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.getProduct(factor);
 
     // verify
-    expect(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
+    assertThat(result).isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
   }
 
   @Test
@@ -183,23 +184,23 @@ final class ComplexNumberTest extends StandardTest {
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0);
 
     // execute & verify
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-2.0, -2.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-2.0, -1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-2.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -2.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -2.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
   }
 
@@ -209,23 +210,23 @@ final class ComplexNumberTest extends StandardTest {
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0);
 
     // execute & verify
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0));
   }
 
@@ -235,23 +236,23 @@ final class ComplexNumberTest extends StandardTest {
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0);
 
     // execute & verify
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 2.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 2.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, -1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(2.0, 0.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(2.0, 1.0));
-    expect(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0)))
+    assertThat(testUnit.getSum(ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0)))
       .isEqualTo(ComplexNumber.withRealComponentAndImaginaryComponent(2.0, 2.0));
   }
 
@@ -264,9 +265,9 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.withDecimalPlaceCount(50);
 
     // verify
-    expect(result.getDecimalPlaceCount()).isEqualTo(50);
-    expect(result.getRealComponent().scale()).isEqualTo(50);
-    expect(result.getImaginaryComponent().scale()).isEqualTo(50);
+    assertThat(result.getDecimalPlaceCount()).isEqualTo(50);
+    assertThat(result.getRealComponent().scale()).isEqualTo(50);
+    assertThat(result.getImaginaryComponent().scale()).isEqualTo(50);
   }
 
   @Test
@@ -278,7 +279,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureImaginary();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -290,7 +291,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureImaginary();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -302,7 +303,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureImaginary();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -314,7 +315,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureImaginary();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -326,7 +327,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureImaginary();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -338,7 +339,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureImaginary();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -350,7 +351,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureReal();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -362,7 +363,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureReal();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -374,7 +375,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureReal();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -386,7 +387,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureReal();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -398,7 +399,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureReal();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -410,7 +411,7 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.isPureReal();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -422,6 +423,6 @@ final class ComplexNumberTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("3.00000 + 2.00000i");
+    assertThat(result).isEqualTo("3.00000 + 2.00000i");
   }
 }

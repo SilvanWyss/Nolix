@@ -3,9 +3,10 @@
  */
 package ch.nolix.systemtest.webgui.basecontroltool;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.graphic.color.Color;
 import ch.nolix.systemapi.webgui.controltool.IControlCssBuilder;
 import ch.nolix.systemapi.webgui.main.Control;
@@ -18,8 +19,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
  * @param <C> the type of the {@link Control} of the {@link IControlCssBuilder}s
  *            of a {@link ControlCssBuilderTest}
  */
-public abstract class ControlCssBuilderTest<B extends IControlCssBuilder<C, ?>, C extends Control<C, ?>>
-extends StandardTest {
+public abstract class ControlCssBuilderTest<B extends IControlCssBuilder<C, ?>, C extends Control<C, ?>> {
   protected abstract C createControl();
 
   protected abstract B createTestUnit();
@@ -40,7 +40,7 @@ extends StandardTest {
     final var controlInternalId = control.getInternalId();
     final var hoverCssRule = result
       .getStoredSingle(r -> r.getSelector().trim().equals("#" + controlInternalId + ":hover"));
-    expect(hoverCssRule.getProperties()).containsExactlyOneWithStringRepresentation("background: #102030;");
+    assertThat(hoverCssRule.getProperties()).containsExactlyOneWithStringRepresentation("background: #102030;");
   }
 
   @Test
@@ -54,14 +54,14 @@ extends StandardTest {
     final var result = testUnit.createCssRulesForControl(control);
 
     // verify part 1
-    expect(result).hasElementCount(getExpectedCssRuleCountForNewControl());
+    assertThat(result).hasElementCount(getExpectedCssRuleCountForNewControl());
     final var cssRuleForAllStates = result.getStoredFirst(r -> r.getSelector().startsWith("#" + controlInternalId));
-    expect(cssRuleForAllStates.getProperties().containsMatching(p -> p.hasName("cursor"))).isTrue();
+    assertThat(cssRuleForAllStates.getProperties().containsMatching(p -> p.hasName("cursor"))).isTrue();
 
     // verify part 2
-    expect(result.containsMatching(r -> r.getSelector().startsWith("#" + controlInternalId + ":hover"))).isTrue();
+    assertThat(result.containsMatching(r -> r.getSelector().startsWith("#" + controlInternalId + ":hover"))).isTrue();
 
     // verify part 3
-    expect(result.containsMatching(r -> r.getSelector().startsWith("#" + controlInternalId + ":focus"))).isTrue();
+    assertThat(result.containsMatching(r -> r.getSelector().startsWith("#" + controlInternalId + ":focus"))).isTrue();
   }
 }

@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.errorcontrol.performanceanalysis;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.validation.performanceanalysis.TimeComplexityFunctionCatalog;
 
 /**
  * @author Silvan Wyss
  */
-final class TimeComplexityFunctionCatalogTest extends StandardTest {
+final class TimeComplexityFunctionCatalogTest {
   @ParameterizedTest
   @CsvSource({
   "-300, 1.0", //
@@ -40,7 +41,7 @@ final class TimeComplexityFunctionCatalogTest extends StandardTest {
     final var result = TimeComplexityFunctionCatalog.CONSTANT.applyAsDouble(input);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @ParameterizedTest
@@ -70,7 +71,7 @@ final class TimeComplexityFunctionCatalogTest extends StandardTest {
     final var result = TimeComplexityFunctionCatalog.LINEAR.applyAsDouble(input);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @ParameterizedTest
@@ -100,6 +101,6 @@ final class TimeComplexityFunctionCatalogTest extends StandardTest {
     final var result = TimeComplexityFunctionCatalog.QUADRATIC.applyAsDouble(input);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

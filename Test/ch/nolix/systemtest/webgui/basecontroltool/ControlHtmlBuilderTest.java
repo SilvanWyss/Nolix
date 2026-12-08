@@ -3,9 +3,10 @@
  */
 package ch.nolix.systemtest.webgui.basecontroltool;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.webgui.controltool.IControlHtmlBuilder;
 import ch.nolix.systemapi.webgui.main.Control;
 
@@ -16,8 +17,7 @@ import ch.nolix.systemapi.webgui.main.Control;
  * @param <C> the type of the {@link Control} of the
  *            {@link IControlHtmlBuilder}s of a {@link ControlHtmlBuilderTest}
  */
-public abstract class ControlHtmlBuilderTest<B extends IControlHtmlBuilder<C>, C extends Control<C, ?>>
-extends StandardTest {
+public abstract class ControlHtmlBuilderTest<B extends IControlHtmlBuilder<C>, C extends Control<C, ?>> {
   protected abstract C createControl();
 
   protected abstract B createTestUnit();
@@ -33,6 +33,6 @@ extends StandardTest {
     final var result = testUnit.createHtmlElementForControl(createControl());
 
     // verify
-    expect(result).hasStringRepresentation(getExpectedStringRepresentationOfCreatedHtmlElementForNewControl());
+    assertThat(result).hasStringRepresentation(getExpectedStringRepresentationOfCreatedHtmlElementForNewControl());
   }
 }

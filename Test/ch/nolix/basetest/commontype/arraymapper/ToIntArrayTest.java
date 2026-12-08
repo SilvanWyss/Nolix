@@ -3,19 +3,21 @@
  */
 package ch.nolix.basetest.commontype.arraymapper;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.arraymapper.ArrayMapper;
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.foundation.linkedlist.SimpleLinkedList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 
 /**
  * @author Silvan Wyss
  */
-final class ToIntArrayTest extends StandardTest {
+final class ToIntArrayTest {
   @Test
   void testCase_toIntArray_whenGivenIntMapperIsNull() {
     // setup
@@ -23,7 +25,7 @@ final class ToIntArrayTest extends StandardTest {
     final var testUnit = new ArrayMapper();
 
     // execute & verify
-    expectRunning(() -> testUnit.toIntArray(iterable, 0, null))
+    assertThatRunning(() -> testUnit.toIntArray(iterable, 0, null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessageThatMatches("The given int mapper is null.");
@@ -39,13 +41,13 @@ final class ToIntArrayTest extends StandardTest {
     final var result = testUnit.toIntArray(iterable, 6, String::length);
 
     // verify
-    expect(result.length).isEqualTo(6);
-    expect(result[0]).isEqualTo(1);
-    expect(result[1]).isEqualTo(2);
-    expect(result[2]).isEqualTo(3);
-    expect(result[3]).isEqualTo(0);
-    expect(result[4]).isEqualTo(0);
-    expect(result[5]).isEqualTo(0);
+    assertThat(result.length).isEqualTo(6);
+    assertThat(result[0]).isEqualTo(1);
+    assertThat(result[1]).isEqualTo(2);
+    assertThat(result[2]).isEqualTo(3);
+    assertThat(result[3]).isEqualTo(0);
+    assertThat(result[4]).isEqualTo(0);
+    assertThat(result[5]).isEqualTo(0);
   }
 
   @Test
@@ -58,7 +60,7 @@ final class ToIntArrayTest extends StandardTest {
     final var result = testUnit.toIntArray(iterable, 0, String::length);
 
     // verify
-    expect(result.length).isEqualTo(0);
+    assertThat(result.length).isEqualTo(0);
   }
 
   @Test
@@ -68,7 +70,7 @@ final class ToIntArrayTest extends StandardTest {
     final var testUnit = new ArrayMapper();
 
     // execute & verify
-    expectRunning(() -> testUnit.toIntArray(iterable, 10, String::length))
+    assertThatRunning(() -> testUnit.toIntArray(iterable, 10, String::length))
       .throwsException()
       .ofType(UnequalArgumentException.class);
   }

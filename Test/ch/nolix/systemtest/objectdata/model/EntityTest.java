@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
 
 /**
  * @author Silvan Wyss
  */
-final class EntityTest extends StandardTest {
+final class EntityTest {
   private static final class Thing extends AbstractEntity {
     // This class is a sub class without additional methods.
   }
@@ -23,23 +24,23 @@ final class EntityTest extends StandardTest {
     final var result = new Thing();
 
     // verify part 1: parents
-    expect(result.belongsToDatabase()).isFalse();
-    expect(result.belongsToTable()).isFalse();
+    assertThat(result.belongsToDatabase()).isFalse();
+    assertThat(result.belongsToTable()).isFalse();
 
     // verify part 2: attributes
-    expect(result.getId()).hasLength(10);
-    expect(result.getStoredFields()).isEmpty();
-    expect(result.hasSaveStamp()).isFalse();
+    assertThat(result.getId()).hasLength(10);
+    assertThat(result.getStoredFields()).isEmpty();
+    assertThat(result.hasSaveStamp()).isFalse();
 
     // verify part 3: state
-    expect(result.getState()).is(DatabaseObjectState.NEW);
-    expect(result.isNew()).isTrue();
-    expect(result.isLoaded()).isFalse();
-    expect(result.isEdited()).isFalse();
-    expect(result.isDeleted()).isFalse();
-    expect(result.isOpen()).isTrue();
-    expect(result.isConnectedWithRealDatabase()).isFalse();
-    expect(result.isReferencedInPersistedData()).isFalse();
+    assertThat(result.getState()).is(DatabaseObjectState.NEW);
+    assertThat(result.isNew()).isTrue();
+    assertThat(result.isLoaded()).isFalse();
+    assertThat(result.isEdited()).isFalse();
+    assertThat(result.isDeleted()).isFalse();
+    assertThat(result.isOpen()).isTrue();
+    assertThat(result.isConnectedWithRealDatabase()).isFalse();
+    assertThat(result.isReferencedInPersistedData()).isFalse();
   }
 
   @Test
@@ -51,7 +52,7 @@ final class EntityTest extends StandardTest {
     final var result = testUnit.getShortDescription();
 
     // verify
-    expect(result).isEqualTo("Thing (id: " + testUnit.getId() + ")");
+    assertThat(result).isEqualTo("Thing (id: " + testUnit.getId() + ")");
   }
 
   @Test
@@ -64,6 +65,6 @@ final class EntityTest extends StandardTest {
 
     // verify
     final var shortDescription = testUnit.getShortDescription();
-    expect(result).isEqualTo(shortDescription);
+    assertThat(result).isEqualTo(shortDescription);
   }
 }

@@ -3,18 +3,20 @@
  */
 package ch.nolix.basetest.web.url;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.web.url.UrlTool;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 
 /**
  * @author Silvan Wyss
  */
-final class UrlToolTest extends StandardTest {
+final class UrlToolTest {
   @ParameterizedTest
   @CsvSource({
   "http://nolix.ch, nolix.ch",
@@ -32,7 +34,7 @@ final class UrlToolTest extends StandardTest {
     final var result = testUnit.getDisplayTextForUrl(url);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -41,7 +43,7 @@ final class UrlToolTest extends StandardTest {
     final var testUnit = new UrlTool();
 
     // execute & verify
-    expectRunning(() -> testUnit.getDisplayTextForUrl(null))
+    assertThatRunning(() -> testUnit.getDisplayTextForUrl(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given url is null.");

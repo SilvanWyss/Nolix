@@ -3,21 +3,23 @@
  */
 package ch.nolix.basetest.programcontrol.flowcontrol;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import ch.nolix.base.programcontrol.flowcontrol.ForCountMediator;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 
 /**
  * @author Silvan Wyss
  */
-final class ForCountMediatorTest extends StandardTest {
+final class ForCountMediatorTest {
   @Test
   void testCase_forMaxRunCount_whenGivenMaxRunCountIsNegative() {
     // execute & verify
-    expectRunning(() -> ForCountMediator.forMaxRunCount(-1))
+    assertThatRunning(() -> ForCountMediator.forMaxRunCount(-1))
       .throwsException()
       .ofType(NegativeArgumentException.class)
       .withMessage("The given max run count '-1' is negative.");
@@ -73,7 +75,7 @@ final class ForCountMediatorTest extends StandardTest {
     result.waitUntilIsFinished();
 
     // verify
-    expect(result.isFinishedSuccessfully()).isTrue();
+    assertThat(result.isFinishedSuccessfully()).isTrue();
     Mockito.verify(mockRunnable, Mockito.never()).run();
   }
 
@@ -88,7 +90,7 @@ final class ForCountMediatorTest extends StandardTest {
     result.waitUntilIsFinished();
 
     // verify
-    expect(result.isFinishedSuccessfully()).isTrue();
+    assertThat(result.isFinishedSuccessfully()).isTrue();
     Mockito.verify(mockRunnable).run();
   }
 
@@ -103,7 +105,7 @@ final class ForCountMediatorTest extends StandardTest {
     result.waitUntilIsFinished();
 
     // verify
-    expect(result.isFinishedSuccessfully()).isTrue();
+    assertThat(result.isFinishedSuccessfully()).isTrue();
     Mockito.verify(mockRunnable, Mockito.times(5)).run();
   }
 }

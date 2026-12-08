@@ -3,18 +3,19 @@
  */
 package ch.nolix.systemtest.math.fractal;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import java.math.BigDecimal;
 
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.math.fractal.FractalBuilder;
 import ch.nolix.system.math.fractal.FractalTool;
 
 /**
  * @author Silvan Wyss
  */
-final class FractalToolTest extends StandardTest {
+final class FractalToolTest {
   @Test
   void testCase_getMaxX() {
     // setup
@@ -27,7 +28,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(2.5).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -42,7 +43,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(2.5).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -57,7 +58,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(-1.5).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -72,7 +73,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(-1.5).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -88,7 +89,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(250).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -104,7 +105,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(250).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -119,7 +120,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(1.0).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -134,7 +135,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(4.0).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -150,7 +151,7 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(0.005).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -166,6 +167,6 @@ final class FractalToolTest extends StandardTest {
 
     // verify
     final var expectedResult = BigDecimal.valueOf(0.005).setScale(12);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.graphic.color;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.graphic.color.ColorGradient;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 import ch.nolix.systemapi.graphic.graphicproperty.Direction;
@@ -14,7 +15,7 @@ import ch.nolix.systemapi.graphic.graphicproperty.Direction;
 /**
  * @author Silvan Wyss
  */
-final class ColorGradientTest extends StandardTest {
+final class ColorGradientTest {
   @Test
   void testCase_fromSpecification_1A() {
     // setup
@@ -24,9 +25,9 @@ final class ColorGradientTest extends StandardTest {
     final var result = ColorGradient.fromSpecification(specification);
 
     // verify
-    expect(result.getDirection()).is(Direction.VERTICAL);
-    expect(result.getColor1()).isEqualTo(X11ColorCatalog.BLACK);
-    expect(result.getColor2()).isEqualTo(X11ColorCatalog.WHITE);
+    assertThat(result.getDirection()).is(Direction.VERTICAL);
+    assertThat(result.getColor1()).isEqualTo(X11ColorCatalog.BLACK);
+    assertThat(result.getColor2()).isEqualTo(X11ColorCatalog.WHITE);
   }
 
   @Test
@@ -38,9 +39,9 @@ final class ColorGradientTest extends StandardTest {
     final var result = ColorGradient.fromSpecification(specification);
 
     // verify
-    expect(result.getDirection()).is(Direction.HORIZONTAL);
-    expect(result.getColor1()).isEqualTo(X11ColorCatalog.BLACK);
-    expect(result.getColor2()).isEqualTo(X11ColorCatalog.WHITE);
+    assertThat(result.getDirection()).is(Direction.HORIZONTAL);
+    assertThat(result.getColor1()).isEqualTo(X11ColorCatalog.BLACK);
+    assertThat(result.getColor2()).isEqualTo(X11ColorCatalog.WHITE);
   }
 
   @Test
@@ -53,7 +54,7 @@ final class ColorGradientTest extends StandardTest {
     final var result = testUnit.getSpecification();
 
     // verify
-    expect(result).hasStringRepresentation("ColorGradient(HORIZONTAL,0x000000,0xFFFFFF)");
+    assertThat(result).hasStringRepresentation("ColorGradient(HORIZONTAL,0x000000,0xFFFFFF)");
   }
 
   @Test
@@ -62,9 +63,9 @@ final class ColorGradientTest extends StandardTest {
     final var result = ColorGradient.withColors(X11ColorCatalog.BLACK, X11ColorCatalog.WHITE);
 
     // verify
-    expect(result.getDirection()).is(Direction.VERTICAL);
-    expect(result.getColor1()).is(X11ColorCatalog.BLACK);
-    expect(result.getColor2()).is(X11ColorCatalog.WHITE);
+    assertThat(result.getDirection()).is(Direction.VERTICAL);
+    assertThat(result.getColor1()).is(X11ColorCatalog.BLACK);
+    assertThat(result.getColor2()).is(X11ColorCatalog.WHITE);
   }
 
   @Test
@@ -74,8 +75,8 @@ final class ColorGradientTest extends StandardTest {
       X11ColorCatalog.WHITE);
 
     // verify
-    expect(result.getDirection()).is(Direction.HORIZONTAL);
-    expect(result.getColor1()).is(X11ColorCatalog.BLACK);
-    expect(result.getColor2()).is(X11ColorCatalog.WHITE);
+    assertThat(result.getDirection()).is(Direction.HORIZONTAL);
+    assertThat(result.getColor1()).is(X11ColorCatalog.BLACK);
+    assertThat(result.getColor2()).is(X11ColorCatalog.WHITE);
   }
 }

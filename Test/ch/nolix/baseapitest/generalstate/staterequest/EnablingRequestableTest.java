@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.generalstate.staterequest;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.generalstate.staterequest.EnablingRequestable;
 
 /**
  * @author Silvan Wyss
  */
-final class EnablingRequestableTest extends StandardTest {
+final class EnablingRequestableTest {
   @Test
   void testCase_isDisabled_whenIsEnabled() {
     // setup
@@ -24,7 +25,7 @@ final class EnablingRequestableTest extends StandardTest {
     final var result = testUnit.isDisabled();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -38,6 +39,6 @@ final class EnablingRequestableTest extends StandardTest {
     final var result = testUnit.isDisabled();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

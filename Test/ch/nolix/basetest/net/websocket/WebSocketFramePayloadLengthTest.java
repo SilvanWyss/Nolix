@@ -3,17 +3,18 @@
  */
 package ch.nolix.basetest.net.websocket;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.websocket.UnsignedByte;
 import ch.nolix.base.net.websocket.WebSocketFramePayloadLength;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.net.websocket.WebSocketFramePayloadLengthType;
 
 /**
  * @author Silvan Wyss
  */
-final class WebSocketFramePayloadLengthTest extends StandardTest {
+final class WebSocketFramePayloadLengthTest {
   @Test
   void testCase_getType_whenPayloadLengthIs0() {
     // setup
@@ -23,7 +24,7 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.getType();
 
     // verify
-    expect(result).is(WebSocketFramePayloadLengthType.BITS_7);
+    assertThat(result).is(WebSocketFramePayloadLengthType.BITS_7);
   }
 
   @Test
@@ -35,7 +36,7 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.getType();
 
     // verify
-    expect(result).is(WebSocketFramePayloadLengthType.BITS_7);
+    assertThat(result).is(WebSocketFramePayloadLengthType.BITS_7);
   }
 
   @Test
@@ -47,7 +48,7 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.getType();
 
     // verify
-    expect(result).is(WebSocketFramePayloadLengthType.BITS_16);
+    assertThat(result).is(WebSocketFramePayloadLengthType.BITS_16);
   }
 
   @Test
@@ -59,7 +60,7 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.getType();
 
     // verify
-    expect(result).is(WebSocketFramePayloadLengthType.BITS_16);
+    assertThat(result).is(WebSocketFramePayloadLengthType.BITS_16);
   }
 
   @Test
@@ -71,7 +72,7 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.getType();
 
     // verify
-    expect(result).is(WebSocketFramePayloadLengthType.BITS_64);
+    assertThat(result).is(WebSocketFramePayloadLengthType.BITS_64);
   }
 
   @Test
@@ -83,7 +84,7 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.getType();
 
     // verify
-    expect(result).is(WebSocketFramePayloadLengthType.BITS_64);
+    assertThat(result).is(WebSocketFramePayloadLengthType.BITS_64);
   }
 
   @Test
@@ -95,8 +96,8 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.toBytes();
 
     // verify
-    expect(result.length).isEqualTo(1);
-    expect(UnsignedByte.fromByte(result[0])).hasStringRepresentation("01111101");
+    assertThat(result.length).isEqualTo(1);
+    assertThat(UnsignedByte.fromByte(result[0])).hasStringRepresentation("01111101");
   }
 
   @Test
@@ -108,9 +109,9 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.toBytes();
 
     // verify
-    expect(result.length).isEqualTo(2);
-    expect(UnsignedByte.fromByte(result[0])).hasStringRepresentation("00000000");
-    expect(UnsignedByte.fromByte(result[1])).hasStringRepresentation("01111110");
+    assertThat(result.length).isEqualTo(2);
+    assertThat(UnsignedByte.fromByte(result[0])).hasStringRepresentation("00000000");
+    assertThat(UnsignedByte.fromByte(result[1])).hasStringRepresentation("01111110");
   }
 
   @Test
@@ -122,9 +123,9 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.toBytes();
 
     // verify
-    expect(result.length).isEqualTo(2);
-    expect(UnsignedByte.fromByte(result[0])).hasStringRepresentation("11111111");
-    expect(UnsignedByte.fromByte(result[1])).hasStringRepresentation("11111111");
+    assertThat(result.length).isEqualTo(2);
+    assertThat(UnsignedByte.fromByte(result[0])).hasStringRepresentation("11111111");
+    assertThat(UnsignedByte.fromByte(result[1])).hasStringRepresentation("11111111");
   }
 
   @Test
@@ -136,15 +137,15 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.toBytes();
 
     // verify
-    expect(result.length).isEqualTo(8);
-    expect(UnsignedByte.fromByte(result[0])).hasStringRepresentation("00000000");
-    expect(UnsignedByte.fromByte(result[1])).hasStringRepresentation("00000000");
-    expect(UnsignedByte.fromByte(result[2])).hasStringRepresentation("00000000");
-    expect(UnsignedByte.fromByte(result[3])).hasStringRepresentation("00000000");
-    expect(UnsignedByte.fromByte(result[4])).hasStringRepresentation("00000000");
-    expect(UnsignedByte.fromByte(result[5])).hasStringRepresentation("00000001");
-    expect(UnsignedByte.fromByte(result[6])).hasStringRepresentation("00000000");
-    expect(UnsignedByte.fromByte(result[7])).hasStringRepresentation("00000000");
+    assertThat(result.length).isEqualTo(8);
+    assertThat(UnsignedByte.fromByte(result[0])).hasStringRepresentation("00000000");
+    assertThat(UnsignedByte.fromByte(result[1])).hasStringRepresentation("00000000");
+    assertThat(UnsignedByte.fromByte(result[2])).hasStringRepresentation("00000000");
+    assertThat(UnsignedByte.fromByte(result[3])).hasStringRepresentation("00000000");
+    assertThat(UnsignedByte.fromByte(result[4])).hasStringRepresentation("00000000");
+    assertThat(UnsignedByte.fromByte(result[5])).hasStringRepresentation("00000001");
+    assertThat(UnsignedByte.fromByte(result[6])).hasStringRepresentation("00000000");
+    assertThat(UnsignedByte.fromByte(result[7])).hasStringRepresentation("00000000");
   }
 
   @Test
@@ -156,14 +157,14 @@ final class WebSocketFramePayloadLengthTest extends StandardTest {
     final var result = testUnit.toBytes();
 
     // verify
-    expect(result.length).isEqualTo(8);
-    expect(UnsignedByte.fromByte(result[0])).hasStringRepresentation("01111111");
-    expect(UnsignedByte.fromByte(result[1])).hasStringRepresentation("11111111");
-    expect(UnsignedByte.fromByte(result[2])).hasStringRepresentation("11111111");
-    expect(UnsignedByte.fromByte(result[3])).hasStringRepresentation("11111111");
-    expect(UnsignedByte.fromByte(result[4])).hasStringRepresentation("11111111");
-    expect(UnsignedByte.fromByte(result[5])).hasStringRepresentation("11111111");
-    expect(UnsignedByte.fromByte(result[6])).hasStringRepresentation("11111111");
-    expect(UnsignedByte.fromByte(result[7])).hasStringRepresentation("11111111");
+    assertThat(result.length).isEqualTo(8);
+    assertThat(UnsignedByte.fromByte(result[0])).hasStringRepresentation("01111111");
+    assertThat(UnsignedByte.fromByte(result[1])).hasStringRepresentation("11111111");
+    assertThat(UnsignedByte.fromByte(result[2])).hasStringRepresentation("11111111");
+    assertThat(UnsignedByte.fromByte(result[3])).hasStringRepresentation("11111111");
+    assertThat(UnsignedByte.fromByte(result[4])).hasStringRepresentation("11111111");
+    assertThat(UnsignedByte.fromByte(result[5])).hasStringRepresentation("11111111");
+    assertThat(UnsignedByte.fromByte(result[6])).hasStringRepresentation("11111111");
+    assertThat(UnsignedByte.fromByte(result[7])).hasStringRepresentation("11111111");
   }
 }

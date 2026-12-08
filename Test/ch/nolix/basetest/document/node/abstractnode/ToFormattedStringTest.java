@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.document.node.abstractnode;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.ImmutableNode;
 import ch.nolix.base.environment.filesystem.FileSystemAccessor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ToFormattedStringTest extends StandardTest {
+final class ToFormattedStringTest {
   @Test
   void testCase_toFormattedString() {
     // setup
@@ -23,6 +24,6 @@ final class ToFormattedStringTest extends StandardTest {
 
     // verify
     final var expectedResult = FileSystemAccessor.readFile("./././././TestResource/sample_node/garfield.node");
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

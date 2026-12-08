@@ -3,9 +3,10 @@
  */
 package ch.nolix.templatetest.webgui.dialog;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.webgui.main.WebGui;
 import ch.nolix.systemapi.control.button.ButtonRole;
 import ch.nolix.systemapi.control.button.IButton;
@@ -16,7 +17,7 @@ import ch.nolix.template.webgui.dialog.ShowValueDialogBuilder;
 /**
  * @author Silvan Wyss
  */
-final class ShowValueDialogBuilderTest extends StandardTest {
+final class ShowValueDialogBuilderTest {
   @Test
   void testCase_build() {
     // setup
@@ -26,7 +27,7 @@ final class ShowValueDialogBuilderTest extends StandardTest {
     final var result = testUnit.build();
 
     // verify
-    expect(result.getRole()).is(LayerRole.DIALOG_LAYER);
+    assertThat(result.getRole()).is(LayerRole.DIALOG_LAYER);
   }
 
   @Test
@@ -44,7 +45,7 @@ final class ShowValueDialogBuilderTest extends StandardTest {
     confirmButton.pressLeftMouseButton();
 
     // verify
-    expect(result.belongsToGui()).isFalse();
+    assertThat(result.belongsToGui()).isFalse();
   }
 
   private boolean isConfirmButton(final Control<?, ?> control) {

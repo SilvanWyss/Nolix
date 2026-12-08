@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -14,7 +15,7 @@ import ch.nolix.system.objectdata.model.EntityTypeSet;
 /**
  * @author Silvan Wyss
  */
-final class TableOnDatabaseTest extends StandardTest {
+final class TableOnDatabaseTest {
   private static final class Thing extends AbstractEntity {
     Thing() {
       initialize();
@@ -38,7 +39,7 @@ final class TableOnDatabaseTest extends StandardTest {
     final var result = testUnit.containsEntityWithId(thing.getId());
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -56,6 +57,6 @@ final class TableOnDatabaseTest extends StandardTest {
     final var result = testUnit.containsEntityWithId(thing.getId());
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.element.property;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.foundation.util.FunctionService;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.system.element.valueproperty.ValueProperty;
@@ -14,7 +16,7 @@ import ch.nolix.system.element.valueproperty.ValueProperty;
 /**
  * @author Silvan Wyss
  */
-final class ValueTest extends StandardTest {
+final class ValueTest {
   @Test
   void testCase_forInt() {
     // execute
@@ -22,8 +24,8 @@ final class ValueTest extends StandardTest {
     ValueProperty.forIntWithNameAndDefaultValueAndSetter("amount", 0, FunctionService::takeObjectAndDoNothing);
 
     // verify
-    expect(result.getName()).isEqualTo("amount");
-    expect(result.containsAny()).isTrue();
+    assertThat(result.getName()).isEqualTo("amount");
+    assertThat(result.containsAny()).isTrue();
   }
 
   @Test
@@ -36,16 +38,16 @@ final class ValueTest extends StandardTest {
       FunctionService::takeObjectAndDoNothing);
 
     // setup verification
-    expect(testUnit.containsAny()).isTrue();
+    assertThat(testUnit.containsAny()).isTrue();
 
     // execute & verify
-    expectRunning(() -> testUnit.setValue(null))
+    assertThatRunning(() -> testUnit.setValue(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given value is null.");
 
     // verify
-    expect(testUnit.containsAny()).isTrue();
+    assertThat(testUnit.containsAny()).isTrue();
   }
 
   @Test
@@ -61,7 +63,7 @@ final class ValueTest extends StandardTest {
     testUnit.setValue("Garfield");
 
     // verify
-    expect(testUnit.containsAny()).isTrue();
-    expect(testUnit.getStoredValue()).isEqualTo("Garfield");
+    assertThat(testUnit.containsAny()).isTrue();
+    assertThat(testUnit.getStoredValue()).isEqualTo("Garfield");
   }
 }

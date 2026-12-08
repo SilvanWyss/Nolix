@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.sqlmidschema.statementcreator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.sqlschema.statementcreator.StatementCreator;
 import ch.nolix.systemapi.sqlschema.model.ColumnDto;
 import ch.nolix.systemapi.sqlschema.model.DataTypeDto;
@@ -15,7 +16,7 @@ import ch.nolix.systemapi.sqlschema.model.TableDto;
 /**
  * @author Silvan Wyss
  */
-final class SchemaStatementCreatorTest extends StandardTest {
+final class SchemaStatementCreatorTest {
   @Test
   void testCase_createStatementToAddColumn() {
     // setup
@@ -27,7 +28,7 @@ final class SchemaStatementCreatorTest extends StandardTest {
     final var result = testUnit.createStatementToAddColumn("Pet", columnDto);
 
     // verify
-    expect(result).isEqualTo("ALTER TABLE Pet ADD Name nvarchar(100);");
+    assertThat(result).isEqualTo("ALTER TABLE Pet ADD Name nvarchar(100);");
   }
 
   @Test
@@ -44,6 +45,6 @@ final class SchemaStatementCreatorTest extends StandardTest {
     final var result = testUnit.createStatementToAddTable(tableDto);
 
     // verify
-    expect(result).isEqualTo("CREATE TABLE Pet (Name nvarchar(100), WeightInKilogram float);");
+    assertThat(result).isEqualTo("CREATE TABLE Pet (Name nvarchar(100), WeightInKilogram float);");
   }
 }

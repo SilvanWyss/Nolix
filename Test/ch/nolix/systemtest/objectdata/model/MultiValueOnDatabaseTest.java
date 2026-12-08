@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -15,7 +16,7 @@ import ch.nolix.system.objectdata.model.MultiValueField;
 /**
  * @author Silvan Wyss
  */
-final class MultiValueOnDatabaseTest extends StandardTest {
+final class MultiValueOnDatabaseTest {
   private static final class Round extends AbstractEntity {
     final MultiValueField<Integer> amounts = MultiValueField.withValueType(Integer.class);
 
@@ -43,8 +44,8 @@ final class MultiValueOnDatabaseTest extends StandardTest {
 
     // verify
     final var loadedValues = loadedRound.amounts.getAllStoredValues();
-    expect(loadedValues.getCount()).isEqualTo(4);
-    expect(loadedValues.containsAll(10, 20, 30, 40)).isTrue();
+    assertThat(loadedValues.getCount()).isEqualTo(4);
+    assertThat(loadedValues.containsAll(10, 20, 30, 40)).isTrue();
   }
 
   @Test
@@ -61,7 +62,7 @@ final class MultiValueOnDatabaseTest extends StandardTest {
     final var loadedRound = nodeDataAdapter.getStoredTableByEntityType(Round.class).getStoredEntityById(round.getId());
 
     // verify
-    expect(loadedRound.amounts.isEmpty()).isTrue();
+    assertThat(loadedRound.amounts.isEmpty()).isTrue();
   }
 
   @Test
@@ -86,7 +87,7 @@ final class MultiValueOnDatabaseTest extends StandardTest {
 
     // verify
     final var loadedValues = loadedRound.amounts.getAllStoredValues();
-    expect(loadedValues.getCount()).isEqualTo(3);
-    expect(loadedValues.containsAll(10, 20, 30)).isTrue();
+    assertThat(loadedValues.getCount()).isEqualTo(3);
+    assertThat(loadedValues.containsAll(10, 20, 30)).isTrue();
   }
 }

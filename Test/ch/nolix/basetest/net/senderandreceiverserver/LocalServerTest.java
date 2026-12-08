@@ -3,24 +3,25 @@
  */
 package ch.nolix.basetest.net.senderandreceiverserver;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.senderandreceiverserver.LocalServer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.net.netproperty.SecurityMode;
 
 /**
  * @author Silvan Wyss
  */
-final class LocalServerTest extends StandardTest {
+final class LocalServerTest {
   @Test
   void testCase_constructor() {
     try (final var server = new LocalServer()) {
       // verify
-      expect(server.getSecurityMode()).is(SecurityMode.NONE);
-      expect(server.isOpen());
-      expect(server.isEmpty());
-      expect(server.containsDefaultSlot()).isFalse();
+      assertThat(server.getSecurityMode()).is(SecurityMode.NONE);
+      assertThat(server.isOpen());
+      assertThat(server.isEmpty());
+      assertThat(server.containsDefaultSlot()).isFalse();
     }
   }
 }

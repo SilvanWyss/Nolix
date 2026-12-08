@@ -3,15 +3,16 @@
  */
 package ch.nolix.basetest.net.websocket;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.websocket.WebSocketHandShakeResponse;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class WebSocketHandShakeResponseTest extends StandardTest {
+final class WebSocketHandShakeResponseTest {
   @Test
   void testCase_getSecWebSocketAccept() {
     // define test parameters
@@ -25,7 +26,7 @@ final class WebSocketHandShakeResponseTest extends StandardTest {
     final var secWebSocketAccept = webSocketHandShakeResponse.getSecWebSocketAccept();
 
     // verify
-    expect(secWebSocketAccept).isEqualTo(expectedSecWebSocketAccept);
+    assertThat(secWebSocketAccept).isEqualTo(expectedSecWebSocketAccept);
   }
 
   @Test
@@ -41,6 +42,6 @@ final class WebSocketHandShakeResponseTest extends StandardTest {
     final var secWebSocketAccept = webSocketHandShakeResponse.getSecWebSocketAccept();
 
     // verify
-    expect(secWebSocketAccept).isEqualTo(expectedSecWebSocketAccept);
+    assertThat(secWebSocketAccept).isEqualTo(expectedSecWebSocketAccept);
   }
 }

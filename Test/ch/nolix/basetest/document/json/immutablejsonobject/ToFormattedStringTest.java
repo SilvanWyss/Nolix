@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.document.json.immutablejsonobject;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.json.ImmutableJsonArray;
@@ -11,12 +13,11 @@ import ch.nolix.base.document.json.ImmutableJsonNumber;
 import ch.nolix.base.document.json.ImmutableJsonObject;
 import ch.nolix.base.document.json.ImmutableJsonString;
 import ch.nolix.base.environment.filesystem.FileSystemAccessor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ToFormattedStringTest extends StandardTest {
+final class ToFormattedStringTest {
   @Test
   void testCase_toFormattedString_1() {
     // setup
@@ -31,7 +32,7 @@ final class ToFormattedStringTest extends StandardTest {
 
     // verify
     final var expectedResult = FileSystemAccessor.readFile("./././././TestResource/sample_json/garfield.json");
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -71,6 +72,6 @@ final class ToFormattedStringTest extends StandardTest {
 
     // verify
     final var expectedResult = FileSystemAccessor.readFile("./././././TestResource/sample_json/order.json");
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

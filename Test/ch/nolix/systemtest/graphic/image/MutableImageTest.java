@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.graphic.image;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 import ch.nolix.system.graphic.image.MutableImage;
 
 /**
  * @author Silvan Wyss
  */
-final class MutableImageTest extends StandardTest {
+final class MutableImageTest {
   @Test
   void testCase_constructor() {
     // define test parameters
@@ -24,13 +25,13 @@ final class MutableImageTest extends StandardTest {
     final var testUnit = MutableImage.withWidthAndHeightAndColor(width, height, color);
 
     // verify part 1
-    expect(testUnit.getWidth()).isEqualTo(width);
-    expect(testUnit.getHeight()).isEqualTo(height);
+    assertThat(testUnit.getWidth()).isEqualTo(width);
+    assertThat(testUnit.getHeight()).isEqualTo(height);
 
     // verify part 2
     for (var i = 1; i <= width; i++) {
       for (var j = 1; j <= height; j++) {
-        expect(testUnit.getPixel(i, j)).isEqualTo(color);
+        assertThat(testUnit.getPixel(i, j)).isEqualTo(color);
       }
     }
   }
@@ -45,7 +46,7 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.getBottomLeftPixel();
 
     // verify
-    expect(result).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result).isEqualTo(X11ColorCatalog.RED);
   }
 
   @Test
@@ -58,7 +59,7 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.getBottomRightPixel();
 
     // verify
-    expect(result).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result).isEqualTo(X11ColorCatalog.RED);
   }
 
   @Test
@@ -80,12 +81,12 @@ final class MutableImageTest extends StandardTest {
       .setPixel(2, 2, X11ColorCatalog.BLACK);
 
     // verify
-    expect(result.getWidth()).isEqualTo(2);
-    expect(result.getHeight()).isEqualTo(2);
-    expect(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getWidth()).isEqualTo(2);
+    assertThat(result.getHeight()).isEqualTo(2);
+    assertThat(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE);
   }
 
   @Test
@@ -115,12 +116,12 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.getSection(2, 2, 2, 2);
 
     // verify
-    expect(result.getWidth()).isEqualTo(2);
-    expect(result.getHeight()).isEqualTo(2);
-    expect(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.CYAN);
-    expect(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.TURQUOISE);
-    expect(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.BROWN);
-    expect(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.GREY);
+    assertThat(result.getWidth()).isEqualTo(2);
+    assertThat(result.getHeight()).isEqualTo(2);
+    assertThat(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.CYAN);
+    assertThat(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.TURQUOISE);
+    assertThat(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.BROWN);
+    assertThat(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.GREY);
   }
 
   @Test
@@ -133,7 +134,7 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.getTopLeftPixel();
 
     // verify
-    expect(result).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result).isEqualTo(X11ColorCatalog.RED);
   }
 
   @Test
@@ -146,7 +147,7 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.getTopRightPixel();
 
     // verify
-    expect(result).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result).isEqualTo(X11ColorCatalog.RED);
   }
 
   @Test
@@ -165,13 +166,13 @@ final class MutableImageTest extends StandardTest {
     testUnit.reset();
 
     // verify part 1
-    expect(testUnit.getWidth()).isEqualTo(width);
-    expect(testUnit.getHeight()).isEqualTo(height);
+    assertThat(testUnit.getWidth()).isEqualTo(width);
+    assertThat(testUnit.getHeight()).isEqualTo(height);
 
     // verify part 2
     for (var i = 1; i <= width; i++) {
       for (var j = 1; j <= height; j++) {
-        expect(testUnit.getPixel(i, j)).isEqualTo(X11ColorCatalog.WHITE);
+        assertThat(testUnit.getPixel(i, j)).isEqualTo(X11ColorCatalog.WHITE);
       }
     }
   }
@@ -190,12 +191,12 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.toLeftRotatedImage();
 
     // verify
-    expect(result.getWidth()).isEqualTo(2);
-    expect(result.getHeight()).isEqualTo(2);
-    expect(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getWidth()).isEqualTo(2);
+    assertThat(result.getHeight()).isEqualTo(2);
+    assertThat(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.RED);
   }
 
   @Test
@@ -212,24 +213,24 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.toRepeatedImage(4, 4);
 
     // verify
-    expect(result.getWidth()).isEqualTo(4);
-    expect(result.getHeight()).isEqualTo(4);
-    expect(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(1, 3)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(1, 4)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(2, 3)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(2, 4)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(3, 1)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(3, 2)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(3, 3)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(3, 4)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(4, 1)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(4, 2)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(4, 3)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(4, 4)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getWidth()).isEqualTo(4);
+    assertThat(result.getHeight()).isEqualTo(4);
+    assertThat(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(1, 3)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(1, 4)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(2, 3)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(2, 4)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(3, 1)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(3, 2)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(3, 3)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(3, 4)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(4, 1)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(4, 2)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(4, 3)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(4, 4)).isEqualTo(X11ColorCatalog.BLUE);
   }
 
   @Test
@@ -246,12 +247,12 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.toRightRotatedImage();
 
     // verify
-    expect(result.getWidth()).isEqualTo(2);
-    expect(result.getHeight()).isEqualTo(2);
-    expect(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getWidth()).isEqualTo(2);
+    assertThat(result.getHeight()).isEqualTo(2);
+    assertThat(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.GREEN);
   }
 
   @Test
@@ -268,24 +269,24 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.toScaledImage(2.0);
 
     // verify
-    expect(result.getWidth()).isEqualTo(4);
-    expect(result.getHeight()).isEqualTo(4);
-    expect(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(1, 3)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(1, 4)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(result.getPixel(2, 3)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(2, 4)).isEqualTo(X11ColorCatalog.RED);
-    expect(result.getPixel(3, 1)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(3, 2)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(3, 3)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(3, 4)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(4, 1)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(4, 2)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(result.getPixel(4, 3)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(result.getPixel(4, 4)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getWidth()).isEqualTo(4);
+    assertThat(result.getHeight()).isEqualTo(4);
+    assertThat(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(1, 3)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(1, 4)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(result.getPixel(2, 3)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(2, 4)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(result.getPixel(3, 1)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(3, 2)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(3, 3)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(3, 4)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(4, 1)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(4, 2)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(result.getPixel(4, 3)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(result.getPixel(4, 4)).isEqualTo(X11ColorCatalog.BLUE);
   }
 
   @Test
@@ -305,21 +306,21 @@ final class MutableImageTest extends StandardTest {
     final var result = testUnit.withAlphaValue(0.25);
 
     // verify part 1: Verifies testUnit.
-    expect(testUnit.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
-    expect(testUnit.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED);
-    expect(testUnit.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN);
-    expect(testUnit.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE);
-    expect(testUnit.getPixel(3, 1)).isEqualTo(X11ColorCatalog.ORANGE);
-    expect(testUnit.getPixel(3, 2)).isEqualTo(X11ColorCatalog.VIOLET);
+    assertThat(testUnit.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW);
+    assertThat(testUnit.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED);
+    assertThat(testUnit.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN);
+    assertThat(testUnit.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(testUnit.getPixel(3, 1)).isEqualTo(X11ColorCatalog.ORANGE);
+    assertThat(testUnit.getPixel(3, 2)).isEqualTo(X11ColorCatalog.VIOLET);
 
     // verify part 2: Verifies result.
-    expect(result.getWidth()).isEqualTo(3);
-    expect(result.getHeight()).isEqualTo(2);
-    expect(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW.withAlphaValue(63));
-    expect(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED.withAlphaValue(63));
-    expect(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN.withAlphaValue(63));
-    expect(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE.withAlphaValue(63));
-    expect(result.getPixel(3, 1)).isEqualTo(X11ColorCatalog.ORANGE.withAlphaValue(63));
-    expect(result.getPixel(3, 2)).isEqualTo(X11ColorCatalog.VIOLET.withAlphaValue(63));
+    assertThat(result.getWidth()).isEqualTo(3);
+    assertThat(result.getHeight()).isEqualTo(2);
+    assertThat(result.getPixel(1, 1)).isEqualTo(X11ColorCatalog.YELLOW.withAlphaValue(63));
+    assertThat(result.getPixel(1, 2)).isEqualTo(X11ColorCatalog.RED.withAlphaValue(63));
+    assertThat(result.getPixel(2, 1)).isEqualTo(X11ColorCatalog.GREEN.withAlphaValue(63));
+    assertThat(result.getPixel(2, 2)).isEqualTo(X11ColorCatalog.BLUE.withAlphaValue(63));
+    assertThat(result.getPixel(3, 1)).isEqualTo(X11ColorCatalog.ORANGE.withAlphaValue(63));
+    assertThat(result.getPixel(3, 2)).isEqualTo(X11ColorCatalog.VIOLET.withAlphaValue(63));
   }
 }

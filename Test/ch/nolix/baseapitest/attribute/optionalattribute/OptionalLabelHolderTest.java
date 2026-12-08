@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.attribute.optionalattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.optionalattribute.OptionalLabelHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class OptionalLabelHolderTest extends StandardTest {
+final class OptionalLabelHolderTest {
   @Test
   void testCase_getLabelInSingleQuotes() {
     // setup
@@ -25,6 +26,6 @@ final class OptionalLabelHolderTest extends StandardTest {
     final var result = testUnit.getLabelInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'label'");
+    assertThat(result).isEqualTo("'label'");
   }
 }

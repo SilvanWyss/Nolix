@@ -3,25 +3,27 @@
  */
 package ch.nolix.basetest.environment.nolixlicense;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.environment.nolixlicense.NolixPremium2027;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class NolixPremium2027Test extends StandardTest {
+final class NolixPremium2027Test {
   @Test
   void testCase_activateWithKey_whenGivenKeyIsWrong() {
     // setup
     final var testUnit = new NolixPremium2027();
 
     // verify setup
-    expect(testUnit.isActivated()).isFalse();
+    assertThat(testUnit.isActivated()).isFalse();
 
     // execute & verify
-    expectRunning(() -> testUnit.activateWithKey("123456")).throwsException();
-    expect(testUnit.isActivated()).isFalse();
+    assertThatRunning(() -> testUnit.activateWithKey("123456")).throwsException();
+    assertThat(testUnit.isActivated()).isFalse();
   }
 }

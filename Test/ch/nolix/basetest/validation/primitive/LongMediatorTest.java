@@ -3,12 +3,13 @@
  */
 package ch.nolix.basetest.validation.primitive;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.commontype.stringtool.StringTool;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.primitive.LongMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsOutOfRangeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.BiggerArgumentException;
@@ -21,7 +22,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentExc
 /**
  * @author Silvan Wyss
  */
-final class LongMediatorTest extends StandardTest {
+final class LongMediatorTest {
   @ParameterizedTest
   @ValueSource(ints = {
   0, // The argument is the min.
@@ -33,7 +34,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", argument);
 
     // execute & verify
-    expectRunning(() -> testUnit.isBetween(0, 100)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isBetween(0, 100)).doesNotThrowException();
   }
 
   @Test
@@ -42,7 +43,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 120);
 
     // execute & verify
-    expectRunning(() -> testUnit.isBetween(0, 100))
+    assertThatRunning(() -> testUnit.isBetween(0, 100))
       .throwsException()
       .ofType(ArgumentIsOutOfRangeException.class)
       .withMessage("The given value '120' is not in [0, 100].");
@@ -54,7 +55,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", -20);
 
     // execute & verify
-    expectRunning(() -> testUnit.isBetween(0, 100))
+    assertThatRunning(() -> testUnit.isBetween(0, 100))
       .throwsException()
       .ofType(ArgumentIsOutOfRangeException.class)
       .withMessage("The given value '-20' is not in [0, 100].");
@@ -66,7 +67,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 100);
 
     // verify & execution
-    expectRunning(() -> testUnit.isBiggerThan(100))
+    assertThatRunning(() -> testUnit.isBiggerThan(100))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given value '100' is not bigger than 100.");
@@ -78,7 +79,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 120);
 
     // verify & execution
-    expectRunning(() -> testUnit.isBiggerThan(100)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isBiggerThan(100)).doesNotThrowException();
   }
 
   @Test
@@ -87,7 +88,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 20);
 
     // verify & execution
-    expectRunning(() -> testUnit.isBiggerThan(100))
+    assertThatRunning(() -> testUnit.isBiggerThan(100))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given value '20' is not bigger than 100.");
@@ -99,7 +100,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 100);
 
     // verify & execution
-    expectRunning(() -> testUnit.isBiggerThanOrEquals(100)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isBiggerThanOrEquals(100)).doesNotThrowException();
   }
 
   @Test
@@ -108,7 +109,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 120);
 
     // verify & execution
-    expectRunning(() -> testUnit.isBiggerThanOrEquals(100)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isBiggerThanOrEquals(100)).doesNotThrowException();
   }
 
   @Test
@@ -117,7 +118,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 20);
 
     // verify & execution
-    expectRunning(() -> testUnit.isBiggerThanOrEquals(100))
+    assertThatRunning(() -> testUnit.isBiggerThanOrEquals(100))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given value '20' is not bigger than or equal to 100.");
@@ -129,7 +130,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 10);
 
     // execute & verify
-    expectRunning(() -> testUnit.isEqualTo(9))
+    assertThatRunning(() -> testUnit.isEqualTo(9))
       .throwsException()
       .ofType(UnequalArgumentException.class);
   }
@@ -140,7 +141,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 10);
 
     // execute & verify
-    expectRunning(() -> testUnit.isEqualTo(10)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isEqualTo(10)).doesNotThrowException();
   }
 
   @Test
@@ -149,7 +150,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 10);
 
     // execute
-    expectRunning(() -> testUnit.isEqualToAnyOf(15, 20, 25, 30))
+    assertThatRunning(() -> testUnit.isEqualToAnyOf(15, 20, 25, 30))
       .throwsException()
       .ofType(InvalidArgumentException.class);
   }
@@ -160,7 +161,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 10);
 
     // execute
-    expectRunning(() -> testUnit.isEqualToAnyOf(5, 10, 15, 20)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isEqualToAnyOf(5, 10, 15, 20)).doesNotThrowException();
   }
 
   @ParameterizedTest
@@ -170,7 +171,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", argument);
 
     // execute & verify
-    expectRunning(testUnit::isNegative).doesNotThrowException();
+    assertThatRunning(testUnit::isNegative).doesNotThrowException();
   }
 
   @ParameterizedTest
@@ -180,7 +181,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", argument);
 
     // execute & verify
-    expectRunning(testUnit::isNegative)
+    assertThatRunning(testUnit::isNegative)
       .throwsException()
       .ofType(NonNegativeArgumentException.class)
       .withMessage("The given value " + StringTool.getInSingleQuotes(argument) + " is not negative.");
@@ -192,7 +193,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 0);
 
     // execute & verify
-    expectRunning(testUnit::isNotNegative).doesNotThrowException();
+    assertThatRunning(testUnit::isNotNegative).doesNotThrowException();
   }
 
   @Test
@@ -201,7 +202,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 1);
 
     // execute & verify
-    expectRunning(testUnit::isNotNegative).doesNotThrowException();
+    assertThatRunning(testUnit::isNotNegative).doesNotThrowException();
   }
 
   @Test
@@ -210,7 +211,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", -1);
 
     // execute & verify
-    expectRunning(testUnit::isNotNegative)
+    assertThatRunning(testUnit::isNotNegative)
       .throwsException()
       .ofType(NegativeArgumentException.class)
       .withMessage("The given value '-1' is negative.");
@@ -222,7 +223,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 0);
 
     // execute & verify
-    expectRunning(testUnit::isPositive)
+    assertThatRunning(testUnit::isPositive)
       .throwsException()
       .ofType(NonPositiveArgumentException.class)
       .withMessage("The given value '0' is not positive.");
@@ -234,7 +235,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 1);
 
     // execute & verify
-    expectRunning(testUnit::isPositive).doesNotThrowException();
+    assertThatRunning(testUnit::isPositive).doesNotThrowException();
   }
 
   @Test
@@ -243,7 +244,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", -1);
 
     // execute & verify
-    expectRunning(testUnit::isPositive)
+    assertThatRunning(testUnit::isPositive)
       .throwsException()
       .ofType(NonPositiveArgumentException.class)
       .withMessage("The given value '-1' is not positive.");
@@ -255,7 +256,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 100);
 
     // verify & execution
-    expectRunning(() -> testUnit.isSmallerThan(100))
+    assertThatRunning(() -> testUnit.isSmallerThan(100))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given value '100' is not smaller than 100.");
@@ -267,7 +268,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 120);
 
     // verify & execution
-    expectRunning(() -> testUnit.isSmallerThan(100))
+    assertThatRunning(() -> testUnit.isSmallerThan(100))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given value '120' is not smaller than 100.");
@@ -279,7 +280,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 20);
 
     // verify & execution
-    expectRunning(() -> testUnit.isSmallerThan(100)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isSmallerThan(100)).doesNotThrowException();
   }
 
   @Test
@@ -288,7 +289,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 100);
 
     // verify & execution
-    expectRunning(() -> testUnit.isSmallerThanOrEquals(100)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isSmallerThanOrEquals(100)).doesNotThrowException();
   }
 
   @Test
@@ -297,7 +298,7 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 120);
 
     // verify & execution
-    expectRunning(() -> testUnit.isSmallerThanOrEquals(100))
+    assertThatRunning(() -> testUnit.isSmallerThanOrEquals(100))
       .throwsException()
       .ofType(BiggerArgumentException.class)
       .withMessage("The given value '120' is bigger than 100.");
@@ -309,6 +310,6 @@ final class LongMediatorTest extends StandardTest {
     final var testUnit = LongMediator.forArgumentNameAndArgument("value", 20);
 
     // verify & execution
-    expectRunning(() -> testUnit.isSmallerThanOrEquals(100)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isSmallerThanOrEquals(100)).doesNotThrowException();
   }
 }

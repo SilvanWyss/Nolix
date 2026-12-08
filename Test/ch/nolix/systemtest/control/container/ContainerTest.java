@@ -3,6 +3,8 @@
  */
 package ch.nolix.systemtest.control.container;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.systemapi.control.container.Container;
@@ -19,6 +21,6 @@ public abstract class ContainerTest<C extends Container<C, ?>> extends ControlTe
     final var testUnit = createTestUnit();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 }

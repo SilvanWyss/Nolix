@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -15,7 +16,7 @@ import ch.nolix.system.objectdata.model.ValueField;
 /**
  * @author Silvan Wyss
  */
-final class TableTest extends StandardTest {
+final class TableTest {
   private static final class Person extends AbstractEntity {
     private final ValueField<String> firstName = ValueField.withValueType(String.class);
 
@@ -54,11 +55,11 @@ final class TableTest extends StandardTest {
     final var result = testUnit.getStoredEntities();
 
     // verify
-    expect(result.getCount()).isEqualTo(1);
+    assertThat(result.getCount()).isEqualTo(1);
     final var loadedPerson = result.getStoredAtOneBasedIndex(1);
-    expect(loadedPerson.getId()).isEqualTo(person.getId());
-    expect(loadedPerson.getFirstName()).isEqualTo("Donald");
-    expect(loadedPerson.getLastName()).isEqualTo("Duck");
+    assertThat(loadedPerson.getId()).isEqualTo(person.getId());
+    assertThat(loadedPerson.getFirstName()).isEqualTo("Donald");
+    assertThat(loadedPerson.getLastName()).isEqualTo("Duck");
   }
 
   @Test
@@ -73,7 +74,7 @@ final class TableTest extends StandardTest {
     final var result = testUnit.getStoredEntities();
 
     // verify
-    expect(nodeDataAdapter.hasChanges()).isFalse();
-    expect(result).isEmpty();
+    assertThat(nodeDataAdapter.hasChanges()).isFalse();
+    assertThat(result).isEmpty();
   }
 }

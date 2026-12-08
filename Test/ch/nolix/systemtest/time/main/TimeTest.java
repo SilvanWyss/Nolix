@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.time.main;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.time.main.Time;
 import ch.nolix.systemapi.time.main.Weekday;
 
 /**
  * @author Silvan Wyss
  */
-final class TimeTest extends StandardTest {
+final class TimeTest {
   @Test
   void testCase_getWeekday_whenIs2020_01_01() {
     // setup
@@ -22,7 +23,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.getWeekday();
 
     // verify
-    expect(result).isEqualTo(Weekday.WEDNESDAY);
+    assertThat(result).isEqualTo(Weekday.WEDNESDAY);
   }
 
   @Test
@@ -34,7 +35,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.getWeekday();
 
     // verify
-    expect(result).isEqualTo(Weekday.THURSDAY);
+    assertThat(result).isEqualTo(Weekday.THURSDAY);
   }
 
   @Test
@@ -46,7 +47,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.getWeekday();
 
     // verify
-    expect(result).isEqualTo(Weekday.FRIDAY);
+    assertThat(result).isEqualTo(Weekday.FRIDAY);
   }
 
   @Test
@@ -75,7 +76,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.isAfter(time);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -104,7 +105,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.isAfter(time);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -133,7 +134,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.isAfter(time);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -162,7 +163,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.isBefore(time);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -191,7 +192,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.isBefore(time);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -220,7 +221,7 @@ final class TimeTest extends StandardTest {
     final var result = testUnit.isBefore(time);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -232,9 +233,9 @@ final class TimeTest extends StandardTest {
           final var result = Time.withYearAndMonthOfYearAndDayOfMonth(y, m, d);
 
           // verify
-          expect(result.getYear()).isEqualTo(y);
-          expect(result.getMonthOfYearAsInt()).isEqualTo(m);
-          expect(result.getDayOfMonth()).isEqualTo(d);
+          assertThat(result.getYear()).isEqualTo(y);
+          assertThat(result.getMonthOfYearAsInt()).isEqualTo(m);
+          assertThat(result.getDayOfMonth()).isEqualTo(d);
         }
       }
     }
@@ -249,13 +250,13 @@ final class TimeTest extends StandardTest {
         final var result = Time.withYearAndMonthOfYearAndDayOfMonthAndHourOfDayAndMinOfHour(2000, 1, 1, h, m);
 
         // verify
-        expect(result.getYear()).isEqualTo(2000);
-        expect(result.getMonthOfYearAsInt()).isEqualTo(1);
-        expect(result.getDayOfMonth()).isEqualTo(1);
-        expect(result.getHourOfDay()).isEqualTo(h);
-        expect(result.getMinuteOfHour()).isEqualTo(m);
-        expect(result.getSecondOfMinute()).isEqualTo(0);
-        expect(result.getMillisecondOfSecond()).isEqualTo(0);
+        assertThat(result.getYear()).isEqualTo(2000);
+        assertThat(result.getMonthOfYearAsInt()).isEqualTo(1);
+        assertThat(result.getDayOfMonth()).isEqualTo(1);
+        assertThat(result.getHourOfDay()).isEqualTo(h);
+        assertThat(result.getMinuteOfHour()).isEqualTo(m);
+        assertThat(result.getSecondOfMinute()).isEqualTo(0);
+        assertThat(result.getMillisecondOfSecond()).isEqualTo(0);
       }
     }
   }

@@ -3,13 +3,14 @@
  */
 package ch.nolix.basetest.validation.object;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.object.NamableTypeMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
@@ -18,14 +19,14 @@ import ch.nolix.baseapi.programcontrol.processproperty.WriteMode;
 /**
  * @author Silvan Wyss
  */
-final class NamableTypeMediatorTest extends StandardTest {
+final class NamableTypeMediatorTest {
   @Test
   void testCase_isAbstract_whenGivenArgumentIsAbstract() {
     // setup
     final var testUnit = NamableTypeMediator.forArgument(List.class);
 
     // execute & verify
-    expectRunning(testUnit::isAbstract).doesNotThrowException();
+    assertThatRunning(testUnit::isAbstract).doesNotThrowException();
   }
 
   @Test
@@ -34,7 +35,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(String.class);
 
     // execute & verify
-    expectRunning(testUnit::isAbstract)
+    assertThatRunning(testUnit::isAbstract)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'class java.lang.String' is not abstract.");
@@ -46,7 +47,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(null);
 
     // execute & verify
-    expectRunning(testUnit::isAbstract)
+    assertThatRunning(testUnit::isAbstract)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given type is null.");
@@ -58,7 +59,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(ArrayList.class);
 
     // execute & verify
-    expectRunning(testUnit::isClass).doesNotThrowException();
+    assertThatRunning(testUnit::isClass).doesNotThrowException();
   }
 
   @Test
@@ -67,7 +68,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(WriteMode.class);
 
     // execute & verify
-    expectRunning(testUnit::isClass)
+    assertThatRunning(testUnit::isClass)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage(
@@ -80,7 +81,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(Iterable.class);
 
     // execute & verify
-    expectRunning(testUnit::isClass)
+    assertThatRunning(testUnit::isClass)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'interface java.lang.Iterable' is not a class.");
@@ -92,7 +93,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(null);
 
     // execute & verify
-    expectRunning(testUnit::isClass)
+    assertThatRunning(testUnit::isClass)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given type is null.");
@@ -104,7 +105,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(ArrayList.class);
 
     // execute & verify
-    expectRunning(testUnit::isConcrete).doesNotThrowException();
+    assertThatRunning(testUnit::isConcrete).doesNotThrowException();
   }
 
   @Test
@@ -113,7 +114,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(AbstractList.class);
 
     // execute & verify
-    expectRunning(testUnit::isConcrete)
+    assertThatRunning(testUnit::isConcrete)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'class java.util.AbstractList' is not concrete.");
@@ -125,7 +126,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(null);
 
     // execute & verify
-    expectRunning(testUnit::isConcrete)
+    assertThatRunning(testUnit::isConcrete)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given type is null.");
@@ -137,7 +138,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(ArrayList.class);
 
     // execute & verify
-    expectRunning(testUnit::isEnum)
+    assertThatRunning(testUnit::isEnum)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'class java.util.ArrayList' is not an enum.");
@@ -149,7 +150,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(WriteMode.class);
 
     // execute & verify
-    expectRunning(testUnit::isEnum).doesNotThrowException();
+    assertThatRunning(testUnit::isEnum).doesNotThrowException();
   }
 
   @Test
@@ -158,7 +159,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(Iterable.class);
 
     // execute & verify
-    expectRunning(testUnit::isEnum)
+    assertThatRunning(testUnit::isEnum)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'interface java.lang.Iterable' is not an enum.");
@@ -170,7 +171,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(null);
 
     // execute & verify
-    expectRunning(testUnit::isEnum)
+    assertThatRunning(testUnit::isEnum)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given type is null.");
@@ -182,7 +183,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(String.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.isImplementing(Iterable.class))
+    assertThatRunning(() -> testUnit.isImplementing(Iterable.class))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'class java.lang.String' does not implement java.lang.Iterable.");
@@ -194,7 +195,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(ArrayList.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.isImplementing(Iterable.class)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isImplementing(Iterable.class)).doesNotThrowException();
   }
 
   @Test
@@ -203,7 +204,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(null);
 
     // execute & verify
-    expectRunning(() -> testUnit.isImplementing(Iterable.class))
+    assertThatRunning(() -> testUnit.isImplementing(Iterable.class))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given type is null.");
@@ -215,7 +216,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(ArrayList.class);
 
     // execute & verify
-    expectRunning(testUnit::isInterface)
+    assertThatRunning(testUnit::isInterface)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'class java.util.ArrayList' is not an interface.");
@@ -227,7 +228,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(WriteMode.class);
 
     // execute & verify
-    expectRunning(testUnit::isInterface)
+    assertThatRunning(testUnit::isInterface)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage(
@@ -240,7 +241,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(Iterable.class);
 
     // execute & verify
-    expectRunning(testUnit::isInterface).doesNotThrowException();
+    assertThatRunning(testUnit::isInterface).doesNotThrowException();
   }
 
   @Test
@@ -249,7 +250,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(null);
 
     // execute & verify
-    expectRunning(testUnit::isInterface)
+    assertThatRunning(testUnit::isInterface)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given type is null.");
@@ -261,7 +262,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(List.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.isSubTypeOf(Iterable.class)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isSubTypeOf(Iterable.class)).doesNotThrowException();
   }
 
   @Test
@@ -270,7 +271,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(List.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.isSubTypeOf(ArrayList.class))
+    assertThatRunning(() -> testUnit.isSubTypeOf(ArrayList.class))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'interface java.util.List' is not a sub type of java.util.ArrayList.");
@@ -282,7 +283,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(List.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.isSuperTypeOf(ArrayList.class)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isSuperTypeOf(ArrayList.class)).doesNotThrowException();
   }
 
   @Test
@@ -291,7 +292,7 @@ final class NamableTypeMediatorTest extends StandardTest {
     final var testUnit = NamableTypeMediator.forArgument(List.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.isSuperTypeOf(Iterable.class))
+    assertThatRunning(() -> testUnit.isSuperTypeOf(Iterable.class))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given type 'interface java.util.List' is not a super type of java.lang.Iterable.");

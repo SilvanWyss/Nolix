@@ -3,19 +3,21 @@
  */
 package ch.nolix.baseapitest.net.websocket;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.net.websocket.WebSocketFrameOpcodeMeaning;
 
 /**
  * @author Silvan Wyss
  */
-final class WebSocketFrameOpcodeMeaningTest extends StandardTest {
+final class WebSocketFrameOpcodeMeaningTest {
   @MethodSource
   private static ExtendedIterable<Arguments> getWebSocketFrameOpcodeMeaningsAndTheirNumbers() {
     return //
@@ -59,14 +61,14 @@ final class WebSocketFrameOpcodeMeaningTest extends StandardTest {
     final var result = WebSocketFrameOpcodeMeaning.fromNumber(number);
 
     // verify
-    expect(result).isEqualTo(expectedWebSocketFrameOpcodeMeaning);
+    assertThat(result).isEqualTo(expectedWebSocketFrameOpcodeMeaning);
   }
 
   @ParameterizedTest
   @MethodSource("getWebSocketFrameOpcodeMeaningsThatDoNotHaveANumber")
   void testCase_toNumber_whenDoesNotHaveASingleNumber(final WebSocketFrameOpcodeMeaning testUnit) {
     // execute & verify
-    expectRunning(testUnit::toNumber).throwsException();
+    assertThatRunning(testUnit::toNumber).throwsException();
   }
 
   @ParameterizedTest
@@ -76,6 +78,6 @@ final class WebSocketFrameOpcodeMeaningTest extends StandardTest {
     final var result = testUnit.toNumber();
 
     // verify
-    expect(result).isEqualTo(expectedNumber);
+    assertThat(result).isEqualTo(expectedNumber);
   }
 }

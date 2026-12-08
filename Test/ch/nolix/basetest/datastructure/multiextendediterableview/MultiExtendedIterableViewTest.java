@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.datastructure.multiextendediterableview;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
@@ -44,6 +46,6 @@ final class MultiExtendedIterableViewTest extends ExtendedIterableTest {
     final var result = MultiExtendedIterableView.forArrays(array1, array2, array3);
 
     // verify
-    expect(result).containsExactlyInSameOrder("x", "xx", "y", "yy", "z", "zz");
+    assertThat(result).containsExactlyInSameOrder("x", "xx", "y", "yy", "z", "zz");
   }
 }

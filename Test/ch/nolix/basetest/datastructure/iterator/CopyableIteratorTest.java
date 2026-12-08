@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.datastructure.iterator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.copyableiterator.CopyableIterator;
 
 /**
  * @author Silvan Wyss
  */
-public abstract class CopyableIteratorTest extends StandardTest {
+public abstract class CopyableIteratorTest {
   protected abstract <E> CopyableIterator<E> createIteratorForEmptyContainerForType(Class<E> type);
 
   @SuppressWarnings("unchecked")
@@ -35,11 +36,11 @@ public abstract class CopyableIteratorTest extends StandardTest {
     final var result = testUnit.getCopy();
 
     // verify
-    expect(testUnit.next()).is(rhino);
-    expect(testUnit.next()).is(zebra);
-    expect(testUnit.hasNext()).isFalse();
-    expect(result.next()).is(rhino);
-    expect(result.next()).is(zebra);
-    expect(result.hasNext()).isFalse();
+    assertThat(testUnit.next()).is(rhino);
+    assertThat(testUnit.next()).is(zebra);
+    assertThat(testUnit.hasNext()).isFalse();
+    assertThat(result.next()).is(rhino);
+    assertThat(result.next()).is(zebra);
+    assertThat(result.hasNext()).isFalse();
   }
 }

@@ -3,6 +3,9 @@
  */
 package ch.nolix.basetest.net.executoranddataproviderserver;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.chainednode.ImmutableChainedNode;
@@ -10,12 +13,11 @@ import ch.nolix.base.document.node.ImmutableNode;
 import ch.nolix.base.net.executoranddataproviderserver.NetEndPoint;
 import ch.nolix.base.net.executoranddataproviderserver.Server;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class NetEndPointTest extends StandardTest {
+final class NetEndPointTest {
   @Test
   void testCase_constructor() {
     // define test parameters
@@ -26,7 +28,7 @@ final class NetEndPointTest extends StandardTest {
       server.addDefaultSlot(new TestSlot());
 
       // execute & verify
-      expectRunning(
+      assertThatRunning(
         () -> {
           try (final var _ = NetEndPoint.toLocalMachineAndGivenPortAndDefaultSlot(port)) {
             FlowController.waitForMilliseconds(1);
@@ -51,9 +53,9 @@ final class NetEndPointTest extends StandardTest {
         final var result = testUnit.getDataForRequest(ImmutableChainedNode.fromString("test_request"));
 
         // verify
-        expect(slot.getLatestCreatedReceivingDataProviderController().getLatestReceivedRequest())
+        assertThat(slot.getLatestCreatedReceivingDataProviderController().getLatestReceivedRequest())
           .hasStringRepresentation("test_request");
-        expect(result).isEqualTo(ImmutableNode.withHeader("test_data"));
+        assertThat(result).isEqualTo(ImmutableNode.withHeader("test_data"));
       }
     }
   }
@@ -73,7 +75,7 @@ final class NetEndPointTest extends StandardTest {
         testUnit.runCommand(ImmutableChainedNode.fromString("test_command"));
 
         // verify
-        expect(slot.getLatestCreatedReceivingDataProviderController().getLatestReceivedCommand())
+        assertThat(slot.getLatestCreatedReceivingDataProviderController().getLatestReceivedCommand())
           .hasStringRepresentation("test_command");
       }
     }

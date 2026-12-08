@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.attribute.mandatoryattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.mandatoryattribute.LabelHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class LabelHolderTest extends StandardTest {
+final class LabelHolderTest {
   @Test
   void testCase_getLabelInSingleQuotes() {
     // setup
@@ -24,6 +25,6 @@ final class LabelHolderTest extends StandardTest {
     final var result = testUnit.getLabelInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'label'");
+    assertThat(result).isEqualTo("'label'");
   }
 }

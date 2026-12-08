@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.net.target;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.target.ServerTarget;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.net.netproperty.SecurityMode;
 
 /**
  * @author Silvan Wyss
  */
-final class ServerTargetTest extends StandardTest {
+final class ServerTargetTest {
   @Test
   void testCase_forHostAndPortAndSecurityModeForConnections() {
     // define test parameters
@@ -24,8 +25,8 @@ final class ServerTargetTest extends StandardTest {
     final var result = ServerTarget.forHostAndPortAndSecurityModeForConnections(domain, port, securityMode);
 
     // verify
-    expect(result.getHost()).isEqualTo(domain);
-    expect(result.getPort()).isEqualTo(port);
-    expect(result.getSecurityMode()).isEqualTo(securityMode);
+    assertThat(result.getHost()).isEqualTo(domain);
+    assertThat(result.getPort()).isEqualTo(port);
+    assertThat(result.getSecurityMode()).isEqualTo(securityMode);
   }
 }

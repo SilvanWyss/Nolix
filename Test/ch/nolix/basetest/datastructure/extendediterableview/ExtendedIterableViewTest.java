@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.datastructure.extendediterableview;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.extendediterableview.ExtendedIterableView;
@@ -41,18 +43,18 @@ final class ExtendedIterableViewTest extends ExtendedIterableTest {
     final var testUnit = ExtendedIterableView.forArrays(array1, array2, array3);
 
     // execute
-    expect(testUnit.containsEqual("apple")).isTrue();
-    expect(testUnit.containsEqual("banana")).isTrue();
-    expect(testUnit.containsEqual("cerish")).isTrue();
-    expect(testUnit.containsEqual("antelope")).isTrue();
-    expect(testUnit.containsEqual("baboon")).isTrue();
-    expect(testUnit.containsEqual("lion")).isTrue();
-    expect(testUnit.containsEqual("flower")).isTrue();
-    expect(testUnit.containsEqual("tree")).isTrue();
-    expect(testUnit.containsEqual("palm")).isTrue();
-    expect(testUnit.containsEqual("jupiter")).isFalse();
-    expect(testUnit.containsEqual("saturn")).isFalse();
-    expect(testUnit.containsEqual("uranus")).isFalse();
+    assertThat(testUnit.containsEqual("apple")).isTrue();
+    assertThat(testUnit.containsEqual("banana")).isTrue();
+    assertThat(testUnit.containsEqual("cerish")).isTrue();
+    assertThat(testUnit.containsEqual("antelope")).isTrue();
+    assertThat(testUnit.containsEqual("baboon")).isTrue();
+    assertThat(testUnit.containsEqual("lion")).isTrue();
+    assertThat(testUnit.containsEqual("flower")).isTrue();
+    assertThat(testUnit.containsEqual("tree")).isTrue();
+    assertThat(testUnit.containsEqual("palm")).isTrue();
+    assertThat(testUnit.containsEqual("jupiter")).isFalse();
+    assertThat(testUnit.containsEqual("saturn")).isFalse();
+    assertThat(testUnit.containsEqual("uranus")).isFalse();
   }
 
   @Test
@@ -66,15 +68,15 @@ final class ExtendedIterableViewTest extends ExtendedIterableTest {
     final var testUnit = ExtendedIterableView.forArrays(array1, array2, array3);
 
     // verify
-    expect(testUnit.getStoredAtOneBasedIndex(1)).isEqualTo("apple");
-    expect(testUnit.getStoredAtOneBasedIndex(2)).isEqualTo("banana");
-    expect(testUnit.getStoredAtOneBasedIndex(3)).isEqualTo("cerish");
-    expect(testUnit.getStoredAtOneBasedIndex(4)).isEqualTo("antelope");
-    expect(testUnit.getStoredAtOneBasedIndex(5)).isEqualTo("baboon");
-    expect(testUnit.getStoredAtOneBasedIndex(6)).isEqualTo("elephant");
-    expect(testUnit.getStoredAtOneBasedIndex(7)).isEqualTo("flower");
-    expect(testUnit.getStoredAtOneBasedIndex(8)).isEqualTo("tree");
-    expect(testUnit.getStoredAtOneBasedIndex(9)).isEqualTo("palm");
+    assertThat(testUnit.getStoredAtOneBasedIndex(1)).isEqualTo("apple");
+    assertThat(testUnit.getStoredAtOneBasedIndex(2)).isEqualTo("banana");
+    assertThat(testUnit.getStoredAtOneBasedIndex(3)).isEqualTo("cerish");
+    assertThat(testUnit.getStoredAtOneBasedIndex(4)).isEqualTo("antelope");
+    assertThat(testUnit.getStoredAtOneBasedIndex(5)).isEqualTo("baboon");
+    assertThat(testUnit.getStoredAtOneBasedIndex(6)).isEqualTo("elephant");
+    assertThat(testUnit.getStoredAtOneBasedIndex(7)).isEqualTo("flower");
+    assertThat(testUnit.getStoredAtOneBasedIndex(8)).isEqualTo("tree");
+    assertThat(testUnit.getStoredAtOneBasedIndex(9)).isEqualTo("palm");
   }
 
   @Test
@@ -88,8 +90,8 @@ final class ExtendedIterableViewTest extends ExtendedIterableTest {
     final var testUnit = ExtendedIterableView.forArrays(array1, array2, array3);
 
     // verify
-    expect(testUnit.getStoredSelected(s -> s.length() == 1).toString()).isEqualTo("A,B,C");
-    expect(testUnit.getStoredSelected(s -> s.length() == 2).toString()).isEqualTo("AA,BB,CC");
-    expect(testUnit.getStoredSelected(s -> s.length() == 3).toString()).isEqualTo("AAA,BBB,CCC");
+    assertThat(testUnit.getStoredSelected(s -> s.length() == 1).toString()).isEqualTo("A,B,C");
+    assertThat(testUnit.getStoredSelected(s -> s.length() == 2).toString()).isEqualTo("AA,BB,CC");
+    assertThat(testUnit.getStoredSelected(s -> s.length() == 3).toString()).isEqualTo("AAA,BBB,CCC");
   }
 }

@@ -3,25 +3,27 @@
  */
 package ch.nolix.basetest.argumentcaptor.andargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndHostCaptor;
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.net.netcatalog.IpV4Catalog;
 
 /**
  * @author Silvan Wyss
  */
-final class AndHostCaptorTest extends StandardTest {
+final class AndHostCaptorTest {
   @Test
   void testCase_andHost_whenDoesNotHaveSuccessor() {
     // setup
     final var testUnit = new AndHostCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.andHost("nolix.ch"))
+    assertThatRunning(() -> testUnit.andHost("nolix.ch"))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -39,8 +41,8 @@ final class AndHostCaptorTest extends StandardTest {
     final var result = testUnit.andHost(host);
 
     // verify
-    expect(testUnit.getHost()).isEqualTo(host);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getHost()).isEqualTo(host);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -53,8 +55,8 @@ final class AndHostCaptorTest extends StandardTest {
     final var result = testUnit.andLocalHost();
 
     // verify
-    expect(testUnit.getHost()).isEqualTo(IpV4Catalog.LOOP_BACK_ADDRESS);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getHost()).isEqualTo(IpV4Catalog.LOOP_BACK_ADDRESS);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -63,6 +65,6 @@ final class AndHostCaptorTest extends StandardTest {
     final var testUnit = new AndHostCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

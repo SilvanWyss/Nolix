@@ -3,15 +3,16 @@
  */
 package ch.nolix.baseapitest.programcontrol.process;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.generalstate.staterequest.FinishRequestable;
 
 /**
  * @author Silvan Wyss
  */
-final class FinishRequestableTest extends StandardTest {
+final class FinishRequestableTest {
   @Test
   void testCase_isRunning_whenIsFinished() {
     // setup
@@ -21,7 +22,7 @@ final class FinishRequestableTest extends StandardTest {
     final var result = testUnit.isRunning();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -33,6 +34,6 @@ final class FinishRequestableTest extends StandardTest {
     final var result = testUnit.isRunning();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

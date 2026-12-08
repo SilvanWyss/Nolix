@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.math.fractal;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.math.bigdecimalmath.ClosedInterval;
 import ch.nolix.system.math.fractal.FractalBuilder;
 
 /**
  * @author Silvan Wyss
  */
-final class FractalBuilderTest extends StandardTest {
+final class FractalBuilderTest {
   @Test
   void testCase_build() {
     // setup
@@ -29,13 +30,13 @@ final class FractalBuilderTest extends StandardTest {
     final var result = testUnit.build();
 
     // verify
-    expect(result.getWidthInPixel()).isEqualTo(1_200);
-    expect(result.getHeightInPixel()).isEqualTo(800);
-    expect(result.getRealComponentInterval())
+    assertThat(result.getWidthInPixel()).isEqualTo(1_200);
+    assertThat(result.getHeightInPixel()).isEqualTo(800);
+    assertThat(result.getRealComponentInterval())
       .isEqualTo(ClosedInterval.withMinAndMaxAndDecimalPlaceCount(-1.0, 1.0, 30));
-    expect(result.getImaginaryComponentInterval())
+    assertThat(result.getImaginaryComponentInterval())
       .isEqualTo(ClosedInterval.withMinAndMaxAndDecimalPlaceCount(0.5, 2.5, 30));
-    expect(result.getMaxIterationCount()).isEqualTo(150);
-    expect(result.getDecimalPlaces()).isEqualTo(30);
+    assertThat(result.getMaxIterationCount()).isEqualTo(150);
+    assertThat(result.getDecimalPlaces()).isEqualTo(30);
   }
 }

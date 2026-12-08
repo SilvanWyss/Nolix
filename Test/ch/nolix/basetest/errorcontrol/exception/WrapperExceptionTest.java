@@ -3,15 +3,16 @@
  */
 package ch.nolix.basetest.errorcontrol.exception;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.errorcontrol.generalexception.WrapperException;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class WrapperExceptionTest extends StandardTest {
+final class WrapperExceptionTest {
   @Test
   void testCase_forError() {
     // setup
@@ -21,7 +22,7 @@ final class WrapperExceptionTest extends StandardTest {
     final var result = WrapperException.forError(exception);
 
     // verify
-    expect(result.getCause()).is(exception);
+    assertThat(result.getCause()).is(exception);
   }
 
   @Test
@@ -34,7 +35,7 @@ final class WrapperExceptionTest extends StandardTest {
     final var result = WrapperException.forErrorMessageAndError(errorMessage, exception);
 
     // verify
-    expect(result.getMessage()).is(errorMessage);
-    expect(result.getCause()).is(exception);
+    assertThat(result.getMessage()).is(errorMessage);
+    assertThat(result.getCause()).is(exception);
   }
 }

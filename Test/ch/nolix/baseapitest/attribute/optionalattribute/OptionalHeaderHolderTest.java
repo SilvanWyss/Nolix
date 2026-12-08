@@ -3,17 +3,18 @@
  */
 package ch.nolix.baseapitest.attribute.optionalattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.optionalattribute.OptionalHeaderHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class OptionalHeaderHolderTest extends StandardTest {
+final class OptionalHeaderHolderTest {
   @Test
   void testCase_getHeaderOrEmptyString_whenDoesNotHaveAHeader() {
     // setup
@@ -25,7 +26,7 @@ final class OptionalHeaderHolderTest extends StandardTest {
     final var result = testUnit.getHeaderOrEmptyString();
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -40,7 +41,7 @@ final class OptionalHeaderHolderTest extends StandardTest {
     final var result = testUnit.getHeaderOrEmptyString();
 
     // verify
-    expect(result).isEqualTo("header");
+    assertThat(result).isEqualTo("header");
   }
 
   @Test
@@ -54,7 +55,7 @@ final class OptionalHeaderHolderTest extends StandardTest {
     final var result = testUnit.getOptionalHeader();
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -69,7 +70,7 @@ final class OptionalHeaderHolderTest extends StandardTest {
     final var result = testUnit.getOptionalHeader();
 
     // verify
-    expect(result).containsEqualObject("header");
+    assertThat(result).containsEqualObject("header");
   }
 
   @Test
@@ -83,7 +84,7 @@ final class OptionalHeaderHolderTest extends StandardTest {
     final var result = testUnit.hasHeader("header");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -98,7 +99,7 @@ final class OptionalHeaderHolderTest extends StandardTest {
     final var result = testUnit.hasHeader("Header");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -113,6 +114,6 @@ final class OptionalHeaderHolderTest extends StandardTest {
     final var result = testUnit.hasHeader("header");
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

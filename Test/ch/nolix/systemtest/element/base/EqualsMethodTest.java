@@ -3,12 +3,13 @@
  */
 package ch.nolix.systemtest.element.base;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
 import ch.nolix.base.foundation.util.VoidObject;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.system.element.base.AbstractElement;
@@ -16,7 +17,7 @@ import ch.nolix.system.element.base.AbstractElement;
 /**
  * @author Silvan Wyss
  */
-final class EqualsMethodTest extends StandardTest {
+final class EqualsMethodTest {
   @Test
   void testCase_equals_whenGivenObjectIsAVoidObject() {
     // setup
@@ -32,7 +33,7 @@ final class EqualsMethodTest extends StandardTest {
     final var result = testUnit.equals(object);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -49,7 +50,7 @@ final class EqualsMethodTest extends StandardTest {
     final var result = testUnit.equals(null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -66,6 +67,6 @@ final class EqualsMethodTest extends StandardTest {
     final var result = testUnit.equals(testUnit);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

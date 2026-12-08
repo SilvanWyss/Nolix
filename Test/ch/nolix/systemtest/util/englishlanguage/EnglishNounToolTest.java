@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.util.englishlanguage;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.util.englishlanguage.EnglishNounTool;
 
 /**
  * @author Silvan Wyss
  */
-final class EnglishNounToolTest extends StandardTest {
+final class EnglishNounToolTest {
   @ParameterizedTest
   @CsvSource({
   "bear",
@@ -57,7 +58,7 @@ final class EnglishNounToolTest extends StandardTest {
     final var result = EnglishNounTool.getArticleOfNoun(noun);
 
     // verify
-    expect(result).isEqualTo("a");
+    assertThat(result).isEqualTo("a");
   }
 
   @ParameterizedTest
@@ -78,7 +79,7 @@ final class EnglishNounToolTest extends StandardTest {
     final var result = EnglishNounTool.getArticleOfNoun(noun);
 
     // verify
-    expect(result).isEqualTo("an");
+    assertThat(result).isEqualTo("an");
   }
 
   @ParameterizedTest
@@ -103,6 +104,6 @@ final class EnglishNounToolTest extends StandardTest {
     final var result = EnglishNounTool.getPluralOfNoun(noun);
 
     // verify
-    expect(result).isEqualTo(expectedPlural);
+    assertThat(result).isEqualTo(expectedPlural);
   }
 }

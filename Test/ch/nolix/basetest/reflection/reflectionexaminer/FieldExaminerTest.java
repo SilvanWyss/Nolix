@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.reflection.reflectionexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.arraylist.ArrayList;
@@ -10,7 +12,6 @@ import ch.nolix.base.datastructure.extendediterable.AbstractExtendedIterable;
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.datastructure.matrix.MutableMatrix;
 import ch.nolix.base.reflection.reflectionexaminer.FieldExaminer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.IArrayList;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
@@ -19,7 +20,7 @@ import ch.nolix.baseapi.datastructure.matrix.IMatrix;
 /**
  * @author Silvan Wyss
  */
-final class FieldExaminerTest extends StandardTest {
+final class FieldExaminerTest {
   private static final class Lecture {
     @SuppressWarnings("unused")
     public LinkedList<String> students;
@@ -35,7 +36,7 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, LinkedList.class);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -48,7 +49,7 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, AbstractExtendedIterable.class);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -61,7 +62,7 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, ILinkedList.class);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -74,7 +75,7 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, ExtendedIterable.class);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -87,7 +88,7 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, MutableMatrix.class);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -100,7 +101,7 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, ArrayList.class);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -113,7 +114,7 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, IMatrix.class);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -126,6 +127,6 @@ final class FieldExaminerTest extends StandardTest {
     final var result = testUnit.canStoreValueOfTypeOrSuperType(studentsField, IArrayList.class);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

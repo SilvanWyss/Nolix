@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.sqlmidschema.statementcreator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.sqlmidschema.statementcreator.DatabaseInitializationStatementCreator;
 import ch.nolix.system.time.main.Time;
 
 /**
  * @author Silvan Wyss
  */
-final class DatabaseInitializerSqlStatementCreatorTest extends StandardTest {
+final class DatabaseInitializerSqlStatementCreatorTest {
   @Test
   void testCase_createSqlStatementToCreateSchemaTimestampEntry() {
     // setup
@@ -27,6 +28,6 @@ final class DatabaseInitializerSqlStatementCreatorTest extends StandardTest {
     "INSERT INTO DatabaseProperty (Key_, Value_) VALUES ('SchemaTimestamp', '2025-01-01-00-00-00-000-000');";
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

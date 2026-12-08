@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.math.main;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.foundation.math.NumberComparator;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class NumberComparatorTest extends StandardTest {
+final class NumberComparatorTest {
   @ParameterizedTest
   @CsvSource({
   "-1.0, -1.1, false",
@@ -72,7 +73,7 @@ final class NumberComparatorTest extends StandardTest {
     final var result = NumberComparator.areEqual(value1, value2);
 
     // verify
-    expect(result).is(expectedResult);
+    assertThat(result).is(expectedResult);
   }
 
   @ParameterizedTest
@@ -100,7 +101,7 @@ final class NumberComparatorTest extends StandardTest {
     final var result = NumberComparator.isOne(value);
 
     // verify
-    expect(result).is(expectedResult);
+    assertThat(result).is(expectedResult);
   }
 
   @ParameterizedTest
@@ -128,6 +129,6 @@ final class NumberComparatorTest extends StandardTest {
     final var result = NumberComparator.isZero(value);
 
     // verify
-    expect(result).is(expectedResult);
+    assertThat(result).is(expectedResult);
   }
 }

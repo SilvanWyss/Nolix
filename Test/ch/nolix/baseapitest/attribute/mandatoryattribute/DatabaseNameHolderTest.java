@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.attribute.mandatoryattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.mandatoryattribute.DatabaseNameHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class DatabaseNameHolderTest extends StandardTest {
+final class DatabaseNameHolderTest {
   @Test
   void testCase_getNameInSingleQuotes() {
     // setup
@@ -24,6 +25,6 @@ final class DatabaseNameHolderTest extends StandardTest {
     final var result = testUnit.getDatabaseNameInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'database'");
+    assertThat(result).isEqualTo("'database'");
   }
 }

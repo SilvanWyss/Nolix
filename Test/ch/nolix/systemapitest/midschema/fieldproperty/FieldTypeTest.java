@@ -3,19 +3,20 @@
  */
 package ch.nolix.systemapitest.midschema.fieldproperty;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.database.databaseproperty.Cardinality;
 import ch.nolix.systemapi.midschema.fieldproperty.FieldType;
 
 /**
  * @author Silvan Wyss
  */
-final class FieldTypeTest extends StandardTest {
+final class FieldTypeTest {
   @MethodSource
   private static ImmutableList<Arguments> getFieldTypesAndTheirCardinality() {
     return //
@@ -38,6 +39,6 @@ final class FieldTypeTest extends StandardTest {
     final var result = testUnit.getCardinality();
 
     // verify
-    expect(result).is(expectedCardinality);
+    assertThat(result).is(expectedCardinality);
   }
 }

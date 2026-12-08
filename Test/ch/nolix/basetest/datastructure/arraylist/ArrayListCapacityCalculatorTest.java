@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.datastructure.arraylist;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.datastructure.arraylist.ArrayListCapacityCalculator;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ArrayListCapacityCalculatorTest extends StandardTest {
+final class ArrayListCapacityCalculatorTest {
   @ParameterizedTest
   @CsvSource({
   "0, 1, 1", //
@@ -45,6 +46,6 @@ final class ArrayListCapacityCalculatorTest extends StandardTest {
       requiredCapacity);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

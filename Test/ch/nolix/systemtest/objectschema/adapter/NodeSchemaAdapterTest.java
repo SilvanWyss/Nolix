@@ -3,17 +3,18 @@
  */
 package ch.nolix.systemtest.objectschema.adapter;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectschema.adapter.NodeSchemaAdapter;
 import ch.nolix.system.objectschema.model.Table;
 
 /**
  * @author Silvan Wyss
  */
-final class NodeSchemaAdapterTest extends StandardTest {
+final class NodeSchemaAdapterTest {
   @Test
   void testCase_addTable_whenSavesChangesAndResets() {
     // setup
@@ -24,16 +25,16 @@ final class NodeSchemaAdapterTest extends StandardTest {
     testUnit.addTable(Table.withName("MyTable")).saveChanges();
 
     // verify part 1
-    expect(testUnit.isChangeFree()).isTrue();
-    expect(testUnit.getStoredTables().getCount()).isEqualTo(1);
-    expect(testUnit.getStoredTables().containsOneMatching(t -> t.hasName("MyTable")));
+    assertThat(testUnit.isChangeFree()).isTrue();
+    assertThat(testUnit.getStoredTables().getCount()).isEqualTo(1);
+    assertThat(testUnit.getStoredTables().containsOneMatching(t -> t.hasName("MyTable")));
 
     // verify part 2
     final var tableNodes = database.getStoredChildNodesWithHeader("Table");
-    expect(tableNodes.containsOne()).isTrue();
+    assertThat(tableNodes.containsOne()).isTrue();
     final var tableNode = tableNodes.getStoredFirstNonNull();
     final var nameNode = tableNode.getStoredFirstChildNodeWithHeader("Name");
-    expect(nameNode.getSingleChildNodeHeader()).isEqualTo("MyTable");
+    assertThat(nameNode.getSingleChildNodeHeader()).isEqualTo("MyTable");
   }
 
   @Test
@@ -42,19 +43,19 @@ final class NodeSchemaAdapterTest extends StandardTest {
     final var database = MutableNode.createEmpty();
 
     // setup verification
-    expect(database.isBlank()).isTrue();
+    assertThat(database.isBlank()).isTrue();
 
     // execute
     final var testUnit = NodeSchemaAdapter.forNodeDatabase("MyDatabase", database);
 
     // verify part 1
-    expect(testUnit.isChangeFree());
+    assertThat(testUnit.isChangeFree());
 
     // verify part 2
-    expect(database.getHeader()).isEqualTo("Database");
-    expect(database.getChildNodeCount()).isEqualTo(2);
-    expect(database.getStoredChildNodeAtOneBasedIndex(1).getHeader()).isEqualTo("DatabaseProperties");
-    expect(database.getStoredChildNodeAtOneBasedIndex(2).getHeader()).isEqualTo("EntityIndexes");
+    assertThat(database.getHeader()).isEqualTo("Database");
+    assertThat(database.getChildNodeCount()).isEqualTo(2);
+    assertThat(database.getStoredChildNodeAtOneBasedIndex(1).getHeader()).isEqualTo("DatabaseProperties");
+    assertThat(database.getStoredChildNodeAtOneBasedIndex(2).getHeader()).isEqualTo("EntityIndexes");
   }
 
   @Test
@@ -66,7 +67,7 @@ final class NodeSchemaAdapterTest extends StandardTest {
     final var result = testUnit.getSaveCount();
 
     // verify
-    expect(result).isEqualTo(0);
+    assertThat(result).isEqualTo(0);
   }
 
   @Test
@@ -80,7 +81,7 @@ final class NodeSchemaAdapterTest extends StandardTest {
     final var result = testUnit.getSaveCount();
 
     // verify
-    expect(result).isEqualTo(1);
+    assertThat(result).isEqualTo(1);
   }
 
   @Test
@@ -96,6 +97,6 @@ final class NodeSchemaAdapterTest extends StandardTest {
     final var result = testUnit.getSaveCount();
 
     // verify
-    expect(result).isEqualTo(2);
+    assertThat(result).isEqualTo(2);
   }
 }

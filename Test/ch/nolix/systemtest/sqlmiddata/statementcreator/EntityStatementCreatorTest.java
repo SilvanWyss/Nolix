@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.sqlmiddata.statementcreator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.sqlmiddata.statementcreator.EntityStatementCreator;
 import ch.nolix.systemapi.middata.model.EntityCreationDto;
 import ch.nolix.systemapi.middata.model.EntityDeletionDto;
@@ -16,7 +17,7 @@ import ch.nolix.systemapi.middata.model.ValueStringFieldDto;
 /**
  * @author Silvan Wyss
  */
-final class EntityStatementCreatorTest extends StandardTest {
+final class EntityStatementCreatorTest {
   @Test
   void testCase_createStatementToDeleteEntity() {
     // setup
@@ -29,7 +30,7 @@ final class EntityStatementCreatorTest extends StandardTest {
     // verify
     final var expectedResult = "DELETE FROM MyTable WHERE Id = 'my_id' AND SaveStamp = '100';"
     + "IF @@RowCount = 0 BEGIN THROW error(100000, 'The data was changed in the meanwhile.', 0) END;";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -42,7 +43,7 @@ final class EntityStatementCreatorTest extends StandardTest {
 
     // verify
     final var expectedResult = "DELETE FROM EntityIndex WHERE EntityId = 'test_id';";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -59,7 +60,7 @@ final class EntityStatementCreatorTest extends StandardTest {
     + "IF @@RowCount = 0 BEGIN "
     + "THROW error(100000, 'The database does not contain a MyTable with the id my_id.', 0)"
     + " END;";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -79,7 +80,7 @@ final class EntityStatementCreatorTest extends StandardTest {
     // verify
     final var expectedResult = "INSERT INTO MyTable (Id, SaveStamp, MyColumn1, MyColumn2, MyColumn3) "
     + "VALUES ('my_id', '1', 'my_value1', 'my_value2', 'my_value3');";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -102,6 +103,6 @@ final class EntityStatementCreatorTest extends StandardTest {
     + "SET SaveStamp = '101', MyColumn1 = 'my_value1', MyColumn2 = 'my_value2', MyColumn3 = 'my_value3' "
     + "WHERE Id = 'my_id' AND SaveStamp = '100';"
     + "IF @@RowCount = 0 BEGIN THROW error(100000, 'The data was changed in the meanwhile.', 0) END;";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

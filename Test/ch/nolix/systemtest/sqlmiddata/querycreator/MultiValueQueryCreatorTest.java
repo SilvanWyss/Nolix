@@ -3,15 +3,16 @@
  */
 package ch.nolix.systemtest.sqlmiddata.querycreator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.sqlmiddata.querycreator.MultiValueQueryCreator;
 
 /**
  * @author Silvan Wyss
  */
-final class MultiValueQueryCreatorTest extends StandardTest {
+final class MultiValueQueryCreatorTest {
   @Test
   void testCase_createQueryToLoadMultiValueEntries() {
     // setup
@@ -28,6 +29,6 @@ final class MultiValueQueryCreatorTest extends StandardTest {
     + "AND MultiValueColumnId = 'my_column_id';";
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

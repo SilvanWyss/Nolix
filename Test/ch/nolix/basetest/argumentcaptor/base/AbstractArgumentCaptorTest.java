@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.argumentcaptor.base;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import java.util.function.Supplier;
 
 //JUnit import
@@ -10,7 +12,6 @@ import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.base.AbstractArgumentCaptor;
 import ch.nolix.base.foundation.util.VoidObject;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentHasAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
@@ -19,11 +20,11 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 /**
  * @author Silvan Wyss
  */
-final class AbstractArgumentCaptorTest extends StandardTest {
+final class AbstractArgumentCaptorTest {
   @Test
   void testCase_constructor_whenGivenNextArgumentCaptorIsNotValid() {
     // execute & verify
-    expectRunning(() -> //
+    assertThatRunning(() -> //
     new AbstractArgumentCaptor<String, VoidObject>(new VoidObject()) {
       // This class is a sub class without additional methods.
     }) //
@@ -34,7 +35,7 @@ final class AbstractArgumentCaptorTest extends StandardTest {
   @Test
   void testCase_constructor_whenGivenNextArgumentCaptorIsNull() {
     // execute & verify
-    expectRunning(() -> //
+    assertThatRunning(() -> //
     new AbstractArgumentCaptor<String, VoidObject>(null) {
       // This class is a sub class without additional methods.
     }) //
@@ -45,7 +46,7 @@ final class AbstractArgumentCaptorTest extends StandardTest {
   @Test
   void testCase_defaultConstructor() {
     // execute & verify
-    expectRunning(() -> //
+    assertThatRunning(() -> //
     new AbstractArgumentCaptor<String, VoidObject>() {
       // This class is a sub class without additional methods.
     }) //
@@ -61,7 +62,7 @@ final class AbstractArgumentCaptorTest extends StandardTest {
     };
 
     // execute & verify
-    expectRunning(testUnit::suArCa)
+    assertThatRunning(testUnit::suArCa)
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -76,7 +77,7 @@ final class AbstractArgumentCaptorTest extends StandardTest {
     };
 
     // execute & verify
-    expectRunning(() -> testUnit.publicSetBuilder(null))
+    assertThatRunning(() -> testUnit.publicSetBuilder(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given builder is null.");
@@ -93,7 +94,7 @@ final class AbstractArgumentCaptorTest extends StandardTest {
     testUnit.publicSetBuilder(VoidObject::new);
 
     // execute & verify
-    expectRunning(() -> testUnit.publicSetBuilder(VoidObject::new))
+    assertThatRunning(() -> testUnit.publicSetBuilder(VoidObject::new))
       .throwsException()
       .ofType(ArgumentHasAttributeException.class);
   }

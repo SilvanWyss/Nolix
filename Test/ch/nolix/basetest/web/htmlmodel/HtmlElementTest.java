@@ -3,10 +3,11 @@
  */
 package ch.nolix.basetest.web.htmlmodel;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.web.htmlmodel.HtmlAttribute;
 import ch.nolix.base.web.htmlmodel.HtmlElement;
 import ch.nolix.baseapi.web.htmlcatalog.HtmlElementTypeCatalog;
@@ -14,7 +15,7 @@ import ch.nolix.baseapi.web.htmlcatalog.HtmlElementTypeCatalog;
 /**
  * @author Silvan Wyss
  */
-final class HtmlElementTest extends StandardTest {
+final class HtmlElementTest {
   @Test
   void testCase_withAdditionalAttributes_whenContainsAttributesAndHasNonEmptyInnerText() {
     // setup
@@ -28,7 +29,7 @@ final class HtmlElementTest extends StandardTest {
       "my inner text");
 
     // setup verification
-    expect(testUnit)
+    assertThat(testUnit)
       .isEqualTo(
         HtmlElement.withTypeAndAttributesAndInnerText(
           HtmlElementTypeCatalog.DIV,
@@ -39,7 +40,7 @@ final class HtmlElementTest extends StandardTest {
     final var result = testUnit.withAdditionalAttributes(attribute3, attribute4);
 
     // verify
-    expect(result).isEqualTo(
+    assertThat(result).isEqualTo(
       HtmlElement.withTypeAndAttributesAndInnerText(
         HtmlElementTypeCatalog.DIV,
         ImmutableList.withElements(attribute1, attribute2, attribute3, attribute4),

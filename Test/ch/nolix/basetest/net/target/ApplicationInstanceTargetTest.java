@@ -3,17 +3,18 @@
  */
 package ch.nolix.basetest.net.target;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.target.ApplicationTarget;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.net.netcatalog.PortCatalog;
 import ch.nolix.baseapi.net.netproperty.SecurityMode;
 
 /**
  * @author Silvan Wyss
  */
-final class ApplicationInstanceTargetTest extends StandardTest {
+final class ApplicationInstanceTargetTest {
   @Test
   void testCase_forHostAndPortAndApplicationInstanceNameAndApplicationUrlInstanceNameAndSecurityModeForConnections() {
     // execute
@@ -26,11 +27,11 @@ final class ApplicationInstanceTargetTest extends StandardTest {
         SecurityMode.SSL);
 
     // verify
-    expect(result.getHost()).isEqualTo("nolix.tech");
-    expect(result.getPort()).isEqualTo(PortCatalog.HTTPS);
-    expect(result.getApplicationName()).isEqualTo("Demo Application");
-    expect(result.getUrlApplicationName()).isEqualTo("demo_application");
-    expect(result.getSecurityMode()).isEqualTo(SecurityMode.SSL);
+    assertThat(result.getHost()).isEqualTo("nolix.tech");
+    assertThat(result.getPort()).isEqualTo(PortCatalog.HTTPS);
+    assertThat(result.getApplicationName()).isEqualTo("Demo Application");
+    assertThat(result.getUrlApplicationName()).isEqualTo("demo_application");
+    assertThat(result.getSecurityMode()).isEqualTo(SecurityMode.SSL);
   }
 
   @Test
@@ -48,7 +49,7 @@ final class ApplicationInstanceTargetTest extends StandardTest {
     final var result = testUnit.toUrl();
 
     // verify
-    expect(result).isEqualTo("http://nolix.tech:50000?app=demo_application");
+    assertThat(result).isEqualTo("http://nolix.tech:50000?app=demo_application");
   }
 
   @Test
@@ -66,7 +67,7 @@ final class ApplicationInstanceTargetTest extends StandardTest {
     final var result = testUnit.toUrl();
 
     // verify
-    expect(result).isEqualTo("https://nolix.tech:50000?app=demo_application");
+    assertThat(result).isEqualTo("https://nolix.tech:50000?app=demo_application");
   }
 
   @Test
@@ -84,7 +85,7 @@ final class ApplicationInstanceTargetTest extends StandardTest {
     final var result = testUnit.toUrl();
 
     // verify
-    expect(result).isEqualTo("http://nolix.tech?app=demo_application");
+    assertThat(result).isEqualTo("http://nolix.tech?app=demo_application");
   }
 
   @Test
@@ -102,6 +103,6 @@ final class ApplicationInstanceTargetTest extends StandardTest {
     final var result = testUnit.toUrl();
 
     // verify
-    expect(result).isEqualTo("https://nolix.tech?app=demo_application");
+    assertThat(result).isEqualTo("https://nolix.tech?app=demo_application");
   }
 }

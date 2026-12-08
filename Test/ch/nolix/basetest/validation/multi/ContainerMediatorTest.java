@@ -3,12 +3,13 @@
  */
 package ch.nolix.basetest.validation.multi;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import java.util.function.Predicate;
 
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.object.NamableIterableMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
@@ -16,7 +17,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 /**
  * @author Silvan Wyss
  */
-final class ContainerMediatorTest extends StandardTest {
+final class ContainerMediatorTest {
   @Test
   void testCase_contains_whenGivenArgumentContainsAWantedElement() {
     // setup
@@ -24,7 +25,7 @@ final class ContainerMediatorTest extends StandardTest {
     final var testUnit = NamableIterableMediator.forArgument(list);
 
     // execute & verify
-    expectRunning(() -> testUnit.contains(e -> e.startsWith("c"))).doesNotThrowException();
+    assertThatRunning(() -> testUnit.contains(e -> e.startsWith("c"))).doesNotThrowException();
   }
 
   @Test
@@ -34,7 +35,7 @@ final class ContainerMediatorTest extends StandardTest {
     final var testUnit = NamableIterableMediator.forArgument(list);
 
     // execute & verify
-    expectRunning(() -> testUnit.contains(e -> e.startsWith("e")))
+    assertThatRunning(() -> testUnit.contains(e -> e.startsWith("e")))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage(
@@ -50,7 +51,7 @@ final class ContainerMediatorTest extends StandardTest {
     final var testUnit = NamableIterableMediator.forArgument(list);
 
     // execute & verify
-    expectRunning(() -> testUnit.contains(condition))
+    assertThatRunning(() -> testUnit.contains(condition))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given condition is null.");

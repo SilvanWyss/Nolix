@@ -14,8 +14,8 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonNegativeArgumen
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
-import ch.nolix.baseapi.validation.primitive.IDoubleMediator;
 import ch.nolix.baseapi.validation.primitive.IDoubleDeviationMediator;
+import ch.nolix.baseapi.validation.primitive.IDoubleMediator;
 
 /**
  * @author Silvan Wyss

@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.webgui.main;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.webgui.main.Layer;
 import ch.nolix.system.webgui.main.LayerHtmlBuilder;
 
 /**
  * @author Silvan Wyss
  */
-final class LayerHtmlBuilderTest extends StandardTest {
+final class LayerHtmlBuilderTest {
   @Test
   void testCase_createIdHtmlAttributeForLayer() {
     // setup
@@ -22,7 +23,7 @@ final class LayerHtmlBuilderTest extends StandardTest {
     final var result = LayerHtmlBuilder.createIdHtmlAttributeForLayer(layer);
 
     // verify
-    expect(result.hasName("id")).isTrue();
-    expect(result.getValue().startsWith("i")).isTrue();
+    assertThat(result.hasName("id")).isTrue();
+    assertThat(result.getValue().startsWith("i")).isTrue();
   }
 }

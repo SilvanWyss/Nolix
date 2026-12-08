@@ -3,21 +3,22 @@
  */
 package ch.nolix.baseapitest.environment.filesystem;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.reflection.reflectiontool.ReflectionTool;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.environment.filesystem.FileExtensionCatalog;
 
 /**
  * @author Silvan Wyss
  */
-final class FileExtensionCatalogTest extends StandardTest {
+final class FileExtensionCatalogTest {
   @Test
   void testCase_constants() {
     // verify
     for (final var c : ReflectionTool.getStoredPublicStaticFieldValuesOfClass(FileExtensionCatalog.class)) {
-      expect(c).isOfType(String.class);
+      assertThat(c).isOfType(String.class);
     }
   }
 }

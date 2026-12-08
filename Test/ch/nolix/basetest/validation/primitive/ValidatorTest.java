@@ -3,10 +3,11 @@
  */
 package ch.nolix.basetest.validation.primitive;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.foundation.util.FunctionService;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.object.AbstractMethodMediator;
 import ch.nolix.base.validation.object.AbstractStringMediator;
 import ch.nolix.base.validation.object.NamableIterableMediator;
@@ -18,7 +19,7 @@ import ch.nolix.base.validation.validator.Validator;
 /**
  * @author Silvan Wyss
  */
-final class ValidatorTest extends StandardTest {
+final class ValidatorTest {
   @Test
   void testCase_assertThat_whenGivenArgumentIsAByte() {
     // setup
@@ -28,7 +29,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(NamableByteMediator.class);
+    assertThat(result).isOfType(NamableByteMediator.class);
   }
 
   @Test
@@ -40,7 +41,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(NamableIterableMediator.class);
+    assertThat(result).isOfType(NamableIterableMediator.class);
   }
 
   @Test
@@ -52,7 +53,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(NamableDoubleMediator.class);
+    assertThat(result).isOfType(NamableDoubleMediator.class);
   }
 
   @Test
@@ -64,7 +65,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(NamableIterableMediator.class);
+    assertThat(result).isOfType(NamableIterableMediator.class);
   }
 
   @Test
@@ -76,7 +77,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(AbstractLongMediator.class);
+    assertThat(result).isOfType(AbstractLongMediator.class);
   }
 
   @Test
@@ -88,7 +89,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(NamableIterableMediator.class);
+    assertThat(result).isOfType(NamableIterableMediator.class);
   }
 
   @Test
@@ -100,7 +101,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(AbstractMethodMediator.class);
+    assertThat(result).isOfType(AbstractMethodMediator.class);
   }
 
   @Test
@@ -112,7 +113,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(AbstractLongMediator.class);
+    assertThat(result).isOfType(AbstractLongMediator.class);
   }
 
   @Test
@@ -124,7 +125,7 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(NamableIterableMediator.class);
+    assertThat(result).isOfType(NamableIterableMediator.class);
   }
 
   @Test
@@ -136,6 +137,6 @@ final class ValidatorTest extends StandardTest {
     final var result = Validator.assertThat(argument);
 
     // verify
-    expect(result).isOfType(AbstractStringMediator.class);
+    assertThat(result).isOfType(AbstractStringMediator.class);
   }
 }

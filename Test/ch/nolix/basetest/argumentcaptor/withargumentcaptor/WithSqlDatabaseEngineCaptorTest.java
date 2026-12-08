@@ -3,25 +3,27 @@
  */
 package ch.nolix.basetest.argumentcaptor.withargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.withargumentcaptor.WithSqlDatabaseEngineCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.sql.sqlproperty.SqlDatabaseEngine;
 
 /**
  * @author Silvan Wyss
  */
-final class WithSqlDatabaseEngineCaptorTest extends StandardTest {
+final class WithSqlDatabaseEngineCaptorTest {
   @Test
   void testCase_getSqlDatabaseEngine_whenDoesNotHaveSqlDatabaseEngine() {
     // setup
     final var testUnit = new WithSqlDatabaseEngineCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getSqlDatabaseEngine).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getSqlDatabaseEngine).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 
   @Test
@@ -30,7 +32,7 @@ final class WithSqlDatabaseEngineCaptorTest extends StandardTest {
     final var testUnit = new WithSqlDatabaseEngineCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.withSqlDatabaseEngine(SqlDatabaseEngine.MS_SQL))
+    assertThatRunning(() -> testUnit.withSqlDatabaseEngine(SqlDatabaseEngine.MS_SQL))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -48,7 +50,7 @@ final class WithSqlDatabaseEngineCaptorTest extends StandardTest {
     final var result = testUnit.withSqlDatabaseEngine(sqlDatabaseEngine);
 
     // verify
-    expect(testUnit.getSqlDatabaseEngine()).isEqualTo(sqlDatabaseEngine);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getSqlDatabaseEngine()).isEqualTo(sqlDatabaseEngine);
+    assertThat(result).is(andNameCaptor);
   }
 }

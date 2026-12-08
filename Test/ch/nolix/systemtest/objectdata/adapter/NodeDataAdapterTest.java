@@ -3,12 +3,14 @@
  */
 package ch.nolix.systemtest.objectdata.adapter;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.MutableNode;
 import ch.nolix.base.errorcontrol.generalexception.ChangedResourceException;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -20,7 +22,7 @@ import ch.nolix.systemapi.midschema.fieldproperty.FieldType;
 /**
  * @author Silvan Wyss
  */
-final class NodeDataAdapterTest extends StandardTest {
+final class NodeDataAdapterTest {
   private static final class Pet extends AbstractEntity {
     Pet() {
       initialize();
@@ -40,13 +42,13 @@ final class NodeDataAdapterTest extends StandardTest {
       testUnit.close();
 
       // setup verification
-      expect(testUnit.isClosed()).isTrue();
+      assertThat(testUnit.isClosed()).isTrue();
 
       // execute
       testUnit.close();
 
       // verify
-      expect(testUnit.isClosed()).isTrue();
+      assertThat(testUnit.isClosed()).isTrue();
     }
   }
 
@@ -61,13 +63,13 @@ final class NodeDataAdapterTest extends StandardTest {
       .withName("MyDatabase")
       .andSchema(EntityTypeSet.EMPTY_SCHEMA)) {
       // setup verification
-      expect(testUnit.isOpen()).isTrue();
+      assertThat(testUnit.isOpen()).isTrue();
 
       // execute
       testUnit.close();
 
       // verify
-      expect(testUnit.isClosed()).isTrue();
+      assertThat(testUnit.isClosed()).isTrue();
     }
   }
 
@@ -81,8 +83,8 @@ final class NodeDataAdapterTest extends StandardTest {
     NodeDataAdapter.forNodeDatabase(nodeDatabase).withName("MyDatabase").andSchema(EntityTypeSet.EMPTY_SCHEMA);
 
     // verify
-    expect(result.getSaveCount()).isEqualTo(0);
-    expect(result.isChangeFree()).isTrue();
+    assertThat(result.getSaveCount()).isEqualTo(0);
+    assertThat(result.isChangeFree()).isTrue();
   }
 
   @Test
@@ -91,7 +93,7 @@ final class NodeDataAdapterTest extends StandardTest {
     final var nodeDatabase = MutableNode.fromString("x(y,z)");
 
     // execute & verify
-    expectRunning(
+    assertThatRunning(
       () -> NodeDataAdapter.forNodeDatabase(nodeDatabase).withName("MyDatabase").andSchema(EntityTypeSet.EMPTY_SCHEMA) //
     )
       .throwsException()
@@ -107,14 +109,14 @@ final class NodeDataAdapterTest extends StandardTest {
     testUnit.insertEntity(new Pet());
 
     // setup verification
-    expect(testUnit.hasChanges()).isTrue();
+    assertThat(testUnit.hasChanges()).isTrue();
 
     // execute
     final var result = testUnit.createEmptyCopy();
 
     // verify
-    expect(testUnit.hasChanges()).isTrue();
-    expect(result.isChangeFree()).isTrue();
+    assertThat(testUnit.hasChanges()).isTrue();
+    assertThat(result.isChangeFree()).isTrue();
   }
 
   @Test
@@ -128,8 +130,8 @@ final class NodeDataAdapterTest extends StandardTest {
     testUnit.saveChanges();
 
     // verify
-    expect(testUnit.getSaveCount()).isEqualTo(1);
-    expect(testUnit.isChangeFree()).isTrue();
+    assertThat(testUnit.getSaveCount()).isEqualTo(1);
+    assertThat(testUnit.isChangeFree()).isTrue();
   }
 
   @Test
@@ -144,8 +146,8 @@ final class NodeDataAdapterTest extends StandardTest {
     testUnit.saveChanges();
 
     // verify
-    expect(testUnit.getSaveCount()).isEqualTo(1);
-    expect(testUnit.isChangeFree()).isTrue();
+    assertThat(testUnit.getSaveCount()).isEqualTo(1);
+    assertThat(testUnit.isChangeFree()).isTrue();
   }
 
   @Test
@@ -177,7 +179,7 @@ final class NodeDataAdapterTest extends StandardTest {
     schemaAdapter.saveChanges();
 
     // execute & verify: Try to save the the changes to the database.
-    expectRunning(testUnit::saveChanges)
+    assertThatRunning(testUnit::saveChanges)
       .throwsException()
       .ofType(ChangedResourceException.class)
       .withMessage("The schema was changed in the meanwhile.");

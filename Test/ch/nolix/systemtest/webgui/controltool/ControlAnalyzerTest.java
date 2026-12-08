@@ -3,9 +3,10 @@
  */
 package ch.nolix.systemtest.webgui.controltool;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.control.button.Button;
 import ch.nolix.system.control.floatcontainer.FloatContainer;
 import ch.nolix.system.control.imagecontrol.ImageControl;
@@ -18,7 +19,7 @@ import ch.nolix.system.webgui.controltool.ControlAnalyzer;
 /**
  * @author Silvan Wyss
  */
-final class ControlAnalyzerTest extends StandardTest {
+final class ControlAnalyzerTest {
   @Test
   void testCase_firstControlContainsSecondControl_whenGivenFirstControlContainsTheGivenSecondControlDirectly() {
     // setup
@@ -30,7 +31,7 @@ final class ControlAnalyzerTest extends StandardTest {
     final var result = testUnit.firstControlContainsSecondControl(verticalStack, label);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -53,7 +54,7 @@ final class ControlAnalyzerTest extends StandardTest {
     final var result = testUnit.firstControlContainsSecondControl(verticalStack, label);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -65,7 +66,7 @@ final class ControlAnalyzerTest extends StandardTest {
     final var result = testUnit.firstControlContainsSecondControl(null, new Label());
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -77,6 +78,6 @@ final class ControlAnalyzerTest extends StandardTest {
     final var result = testUnit.firstControlContainsSecondControl(new Label(), null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

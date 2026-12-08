@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemapitest.database.databaseattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.database.databaseattribute.CardinalityHolder;
 import ch.nolix.systemapi.database.databaseproperty.BaseCardinality;
 import ch.nolix.systemapi.database.databaseproperty.Cardinality;
@@ -14,7 +15,7 @@ import ch.nolix.systemapi.database.databaseproperty.Cardinality;
 /**
  * @author Silvan Wyss
  */
-final class CardinalityHolderTest extends StandardTest {
+final class CardinalityHolderTest {
   @Test
   void testCase_getBaseCardinality_whenCardinalityIsToMany() {
     // setup
@@ -26,7 +27,7 @@ final class CardinalityHolderTest extends StandardTest {
     final var result = testUnit.getBaseCardinality();
 
     // verify
-    expect(result).is(BaseCardinality.MULTI);
+    assertThat(result).is(BaseCardinality.MULTI);
   }
 
   @Test
@@ -40,7 +41,7 @@ final class CardinalityHolderTest extends StandardTest {
     final var result = testUnit.getBaseCardinality();
 
     // verify
-    expect(result).is(BaseCardinality.SINGLE);
+    assertThat(result).is(BaseCardinality.SINGLE);
   }
 
   @Test
@@ -54,6 +55,6 @@ final class CardinalityHolderTest extends StandardTest {
     final var result = testUnit.getBaseCardinality();
 
     // verify
-    expect(result).is(BaseCardinality.SINGLE);
+    assertThat(result).is(BaseCardinality.SINGLE);
   }
 }

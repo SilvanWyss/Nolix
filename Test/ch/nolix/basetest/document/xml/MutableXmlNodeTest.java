@@ -3,15 +3,16 @@
  */
 package ch.nolix.basetest.document.xml;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.xml.MutableXmlNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class MutableXmlNodeTest extends StandardTest {
+final class MutableXmlNodeTest {
   @Test
   void testCase_toString() {
     // setup
@@ -21,7 +22,7 @@ final class MutableXmlNodeTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("<Node></Node>");
+    assertThat(result).isEqualTo("<Node></Node>");
   }
 
   @Test
@@ -34,7 +35,7 @@ final class MutableXmlNodeTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("<Node key='value'></Node>");
+    assertThat(result).isEqualTo("<Node key='value'></Node>");
   }
 
   @Test
@@ -47,7 +48,7 @@ final class MutableXmlNodeTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("<Node><ChildNode></ChildNode></Node>");
+    assertThat(result).isEqualTo("<Node><ChildNode></ChildNode></Node>");
   }
 
   @Test
@@ -62,7 +63,7 @@ final class MutableXmlNodeTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("<Node key1='value1' key2='value2'></Node>");
+    assertThat(result).isEqualTo("<Node key1='value1' key2='value2'></Node>");
   }
 
   @Test
@@ -77,6 +78,6 @@ final class MutableXmlNodeTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("<Node><ChildNode1></ChildNode1><ChildNode2></ChildNode2></Node>");
+    assertThat(result).isEqualTo("<Node><ChildNode1></ChildNode1><ChildNode2></ChildNode2></Node>");
   }
 }

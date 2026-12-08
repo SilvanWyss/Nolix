@@ -3,25 +3,27 @@
  */
 package ch.nolix.basetest.argumentcaptor.withargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.withargumentcaptor.WithSchemaCaptor;
 import ch.nolix.base.foundation.util.VoidObject;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class WithSchemaCaptorTest extends StandardTest {
+final class WithSchemaCaptorTest {
   @Test
   void testCase_getStoredSchema_whenDoesNotHaveSchema() {
     // setup
     final var testUnit = new WithSchemaCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getStoredSchema).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getStoredSchema).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 
   @Test
@@ -30,7 +32,7 @@ final class WithSchemaCaptorTest extends StandardTest {
     final var testUnit = new WithSchemaCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.withSchema(new VoidObject()))
+    assertThatRunning(() -> testUnit.withSchema(new VoidObject()))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -48,7 +50,7 @@ final class WithSchemaCaptorTest extends StandardTest {
     final var result = testUnit.withSchema(schema);
 
     // verify
-    expect(testUnit.getStoredSchema()).is(schema);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getStoredSchema()).is(schema);
+    assertThat(result).is(andNameCaptor);
   }
 }

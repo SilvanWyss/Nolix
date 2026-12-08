@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.document.node;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -46,7 +48,7 @@ final class NodeTest extends BaseNodeTest<ImmutableNode> {
     final var result = testUnit.withNewHeader("b");
 
     // verify
-    expect(result).hasStringRepresentation("b(x,y)");
+    assertThat(result).hasStringRepresentation("b(x,y)");
   }
 
   @Test
@@ -58,7 +60,7 @@ final class NodeTest extends BaseNodeTest<ImmutableNode> {
     final var result = testUnit.withNewHeader("a");
 
     // verify
-    expect(result).hasStringRepresentation("a(x,y)");
+    assertThat(result).hasStringRepresentation("a(x,y)");
   }
 
   @Test
@@ -70,7 +72,7 @@ final class NodeTest extends BaseNodeTest<ImmutableNode> {
     final var result = testUnit.withNewHeader("b");
 
     // verify
-    expect(result).hasStringRepresentation("b");
+    assertThat(result).hasStringRepresentation("b");
   }
 
   @ParameterizedTest
@@ -87,6 +89,6 @@ final class NodeTest extends BaseNodeTest<ImmutableNode> {
     final var result = testUnit.toXml();
 
     // verify
-    expect(result).hasStringRepresentation(expectedXmlStringRepresentation);
+    assertThat(result).hasStringRepresentation(expectedXmlStringRepresentation);
   }
 }

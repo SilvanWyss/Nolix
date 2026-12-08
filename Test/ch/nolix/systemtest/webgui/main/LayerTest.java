@@ -3,9 +3,11 @@
  */
 package ch.nolix.systemtest.webgui.main;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.control.label.Label;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 import ch.nolix.system.webgui.main.Layer;
@@ -16,7 +18,7 @@ import ch.nolix.systemapi.webgui.main.LayerRole;
 /**
  * @author Silvan Wyss
  */
-final class LayerTest extends StandardTest {
+final class LayerTest {
   @Test
   void testCase_clear_whenContainsAny() {
     // setup
@@ -24,13 +26,13 @@ final class LayerTest extends StandardTest {
     testUnit.setRootControl(new Label());
 
     // setup verification
-    expect(testUnit.containsAny()).isTrue();
+    assertThat(testUnit.containsAny()).isTrue();
 
     // execute
     testUnit.clear();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 
   @Test
@@ -39,13 +41,13 @@ final class LayerTest extends StandardTest {
     final var testUnit = new Layer();
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
 
     // execute
     testUnit.clear();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 
   @Test
@@ -56,15 +58,15 @@ final class LayerTest extends StandardTest {
     webGui.pushLayer(testUnit);
 
     // setup verification
-    expect(webGui.getStoredLayers()).contains(testUnit);
-    expect(testUnit.belongsToGui()).isTrue();
+    assertThat(webGui.getStoredLayers()).contains(testUnit);
+    assertThat(testUnit.belongsToGui()).isTrue();
 
     // execute
     testUnit.removeSelfFromGui();
 
     // verify
-    expect(webGui.getStoredLayers().contains(testUnit)).isFalse();
-    expect(testUnit.belongsToGui()).isFalse();
+    assertThat(webGui.getStoredLayers().contains(testUnit)).isFalse();
+    assertThat(testUnit.belongsToGui()).isFalse();
   }
 
   @Test
@@ -73,10 +75,10 @@ final class LayerTest extends StandardTest {
     final var testUnit = new Layer();
 
     // setup verification
-    expect(testUnit.belongsToGui()).isFalse();
+    assertThat(testUnit.belongsToGui()).isFalse();
 
     // execute
-    expectRunning(testUnit::removeSelfFromGui).doesNotThrowException();
+    assertThatRunning(testUnit::removeSelfFromGui).doesNotThrowException();
   }
 
   @Test
@@ -94,11 +96,11 @@ final class LayerTest extends StandardTest {
     testUnit.reset();
 
     // verify
-    expect(testUnit.hasId()).isFalse();
-    expect(testUnit.hasRole()).isFalse();
-    expect(testUnit.getOpacity()).isEqualTo(1.0);
-    expect(testUnit.hasBackground()).isFalse();
-    expect(testUnit.getContentAlignment()).is(ContentAlignment.TOP);
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.hasId()).isFalse();
+    assertThat(testUnit.hasRole()).isFalse();
+    assertThat(testUnit.getOpacity()).isEqualTo(1.0);
+    assertThat(testUnit.hasBackground()).isFalse();
+    assertThat(testUnit.getContentAlignment()).is(ContentAlignment.TOP);
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 }

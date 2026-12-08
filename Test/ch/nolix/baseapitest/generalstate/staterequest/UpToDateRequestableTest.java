@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.generalstate.staterequest;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.generalstate.staterequest.UpToDateRequestable;
 
 /**
  * @author Silvan Wyss
  */
-final class UpToDateRequestableTest extends StandardTest {
+final class UpToDateRequestableTest {
   @Test
   void testCase_isOutOfDate_whenIsNotUpToDate() {
     // setup
@@ -24,7 +25,7 @@ final class UpToDateRequestableTest extends StandardTest {
     final var result = testUnit.isOutOfDate();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -38,6 +39,6 @@ final class UpToDateRequestableTest extends StandardTest {
     final var result = testUnit.isOutOfDate();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

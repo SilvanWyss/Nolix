@@ -3,20 +3,21 @@
  */
 package ch.nolix.basetest.net.clientserver;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
 import static org.mockito.Mockito.mock;
 
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.clientserver.AbstractApplication;
 import ch.nolix.base.net.clientserver.LocalServer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.net.netproperty.SecurityMode;
 
 /**
  * @author Silvan Wyss
  */
-final class LocalServerTest extends StandardTest {
+final class LocalServerTest {
   @Test
   @SuppressWarnings("unchecked")
   void testCase_addApplication() {
@@ -27,8 +28,8 @@ final class LocalServerTest extends StandardTest {
       testUnit.addApplication(applicationMock);
 
       // verify
-      expect(testUnit.containsDefaultApplication()).isFalse();
-      expect(testUnit.getStoredApplications()).containsExactly(applicationMock);
+      assertThat(testUnit.containsDefaultApplication()).isFalse();
+      assertThat(testUnit.getStoredApplications()).containsExactly(applicationMock);
     }
   }
 
@@ -42,8 +43,8 @@ final class LocalServerTest extends StandardTest {
       testUnit.addDefaultApplication(applicationMock);
 
       // verify
-      expect(testUnit.containsDefaultApplication()).isTrue();
-      expect(testUnit.getStoredApplications()).containsExactly(applicationMock);
+      assertThat(testUnit.containsDefaultApplication()).isTrue();
+      assertThat(testUnit.getStoredApplications()).containsExactly(applicationMock);
     }
   }
 
@@ -51,7 +52,7 @@ final class LocalServerTest extends StandardTest {
   void testCase_asTarget() {
     try (final var testUnit = new LocalServer()) {
       // verify & execution
-      expectRunning(testUnit::toTarget).throwsException().ofType(ArgumentDoesNotSupportMethodException.class);
+      assertThatRunning(testUnit::toTarget).throwsException().ofType(ArgumentDoesNotSupportMethodException.class);
     }
   }
 
@@ -59,10 +60,10 @@ final class LocalServerTest extends StandardTest {
   void testCase_constructor() {
     try (final var testUnit = new LocalServer()) {
       // verify
-      expect(testUnit.getSecurityMode()).is(SecurityMode.NONE);
-      expect(testUnit.isEmpty()).isTrue();
-      expect(testUnit.containsDefaultApplication()).isFalse();
-      expect(testUnit.hasClientConnected()).isFalse();
+      assertThat(testUnit.getSecurityMode()).is(SecurityMode.NONE);
+      assertThat(testUnit.isEmpty()).isTrue();
+      assertThat(testUnit.containsDefaultApplication()).isFalse();
+      assertThat(testUnit.hasClientConnected()).isFalse();
     }
   }
 }

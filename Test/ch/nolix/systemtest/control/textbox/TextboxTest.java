@@ -3,6 +3,8 @@
  */
 package ch.nolix.systemtest.control.textbox;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.system.control.textbox.Textbox;
@@ -31,6 +33,6 @@ final class TextboxTest extends ControlTest<ITextbox> {
     testUnit.emptyText();
 
     // verify
-    expect(testUnit.getText()).isEmpty();
+    assertThat(testUnit.getText()).isEmpty();
   }
 }

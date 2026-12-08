@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.net.websocket;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.net.websocket.WebSocketHandShakeRequest;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class WebSocketHandShakeRequestTest extends StandardTest {
+final class WebSocketHandShakeRequestTest {
   @Test
   void testCase() {
     // setup
@@ -23,6 +24,6 @@ final class WebSocketHandShakeRequestTest extends StandardTest {
     final var result = testUnit.getSecWebSocketKey();
 
     // verify
-    expect(result).isEqualTo("dGhlIHNhbXBsZSBub25jZQ==");
+    assertThat(result).isEqualTo("dGhlIHNhbXBsZSBub25jZQ==");
   }
 }

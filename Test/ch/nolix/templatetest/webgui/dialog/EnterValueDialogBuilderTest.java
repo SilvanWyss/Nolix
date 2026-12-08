@@ -3,13 +3,14 @@
  */
 package ch.nolix.templatetest.webgui.dialog;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import java.util.function.Consumer;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
 import ch.nolix.system.webgui.main.WebGui;
 import ch.nolix.systemapi.control.button.ButtonRole;
@@ -22,7 +23,7 @@ import ch.nolix.template.webgui.dialog.EnterValueDialogBuilder;
 /**
  * @author Silvan Wyss
  */
-final class EnterValueDialogBuilderTest extends StandardTest {
+final class EnterValueDialogBuilderTest {
   @Test
   void testCase_build() {
     // setup
@@ -32,10 +33,10 @@ final class EnterValueDialogBuilderTest extends StandardTest {
     final var result = testUnit.build();
 
     // verify
-    expect(result.getRole()).is(LayerRole.DIALOG_LAYER);
+    assertThat(result.getRole()).is(LayerRole.DIALOG_LAYER);
     final var controls = result.getStoredControls();
-    expect(controls).contains(this::isConfirmButton);
-    expect(controls).contains(this::isCancelButton);
+    assertThat(controls).contains(this::isConfirmButton);
+    assertThat(controls).contains(this::isCancelButton);
   }
 
   @Test
@@ -63,7 +64,7 @@ final class EnterValueDialogBuilderTest extends StandardTest {
     cancelButton.pressLeftMouseButton();
 
     // verify
-    expect(result.belongsToGui()).isFalse();
+    assertThat(result.belongsToGui()).isFalse();
     Mockito.verify(valueTakerMock, Mockito.never()).accept(ArgumentMatchers.any());
   }
 
@@ -92,7 +93,7 @@ final class EnterValueDialogBuilderTest extends StandardTest {
     confirmButton.pressLeftMouseButton();
 
     // verify
-    expect(result.belongsToGui()).isFalse();
+    assertThat(result.belongsToGui()).isFalse();
     Mockito.verify(valueTakerMock).accept(value);
   }
 

@@ -3,11 +3,13 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
 import ch.nolix.base.errorcontrol.generalexception.ChangedResourceException;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -17,7 +19,7 @@ import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
 /**
  * @author Silvan Wyss
  */
-final class EntityOnDatabaseTest extends StandardTest {
+final class EntityOnDatabaseTest {
   private static final class Pet extends AbstractEntity {
     final ValueField<Integer> ageInYears = ValueField.withValueType(Integer.class);
 
@@ -42,7 +44,7 @@ final class EntityOnDatabaseTest extends StandardTest {
     nodeDataAdapter.saveChanges();
 
     // execute & verify
-    expectRunning(garfield::delete).throwsException();
+    assertThatRunning(garfield::delete).throwsException();
   }
 
   @Test
@@ -64,14 +66,14 @@ final class EntityOnDatabaseTest extends StandardTest {
     loadedGarfield.delete();
 
     // verify part 1
-    expect(loadedGarfield.isDeleted()).isTrue();
+    assertThat(loadedGarfield.isDeleted()).isTrue();
 
     // execute part 2
     nodeDataAdapter.saveChanges();
 
     // verify part 2
-    expect(loadedGarfield.isClosed());
-    expect(
+    assertThat(loadedGarfield.isClosed());
+    assertThat(
       nodeDataAdapter
         .getStoredTableByEntityType(Pet.class)
         .getStoredEntities()
@@ -89,13 +91,13 @@ final class EntityOnDatabaseTest extends StandardTest {
     testUnit.setInsertAction_(() -> testUnit.ageInYears.setValue(1));
 
     // setup verification
-    expect(testUnit.ageInYears.getStoredValue()).isEqualTo(0);
+    assertThat(testUnit.ageInYears.getStoredValue()).isEqualTo(0);
 
     // execute
     nodeDataAdapter.insertEntity(testUnit);
 
     // verify
-    expect(testUnit.ageInYears.getStoredValue()).isEqualTo(1);
+    assertThat(testUnit.ageInYears.getStoredValue()).isEqualTo(1);
   }
 
   @Test
@@ -114,8 +116,8 @@ final class EntityOnDatabaseTest extends StandardTest {
     nodeDataAdapter.getStoredTableByEntityType(Pet.class).getStoredEntityById(garfield.getId());
 
     // verify
-    expect(loadedGarfield.getState()).is(DatabaseObjectState.UNEDITED);
-    expect(loadedGarfield.getSaveStamp()).isNotEmpty();
+    assertThat(loadedGarfield.getState()).is(DatabaseObjectState.UNEDITED);
+    assertThat(loadedGarfield.getSaveStamp()).isNotEmpty();
   }
 
   @Test
@@ -132,7 +134,7 @@ final class EntityOnDatabaseTest extends StandardTest {
     nodeDataAdapter.saveChanges();
 
     // verify
-    expect(garfield.isClosed()).isTrue();
+    assertThat(garfield.isClosed()).isTrue();
   }
 
   @Test
@@ -158,7 +160,7 @@ final class EntityOnDatabaseTest extends StandardTest {
     nodeDataAdapterC.saveChanges();
 
     // execute: try to save change
-    expectRunning(nodeDataAdapterB::saveChanges)
+    assertThatRunning(nodeDataAdapterB::saveChanges)
       .throwsException()
       .ofType(ChangedResourceException.class)
       .withMessage("The data was changed in the meanwhile.");
@@ -187,7 +189,7 @@ final class EntityOnDatabaseTest extends StandardTest {
     nodeDataAdapterC.saveChanges();
 
     // execute & verify: try to save changes
-    expectRunning(nodeDataAdapterB::saveChanges)
+    assertThatRunning(nodeDataAdapterB::saveChanges)
       .throwsException()
       .ofType(ChangedResourceException.class)
       .withMessage("The data was changed in the meanwhile.");

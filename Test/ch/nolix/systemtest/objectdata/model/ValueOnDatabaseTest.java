@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -16,7 +18,7 @@ import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
 /**
  * @author Silvan Wyss
  */
-final class ValueOnDatabaseTest extends StandardTest {
+final class ValueOnDatabaseTest {
   private static final class Pet extends AbstractEntity {
     final ValueField<String> name = ValueField.withValueType(String.class);
 
@@ -37,13 +39,13 @@ final class ValueOnDatabaseTest extends StandardTest {
     nodeDataAdapter.saveChanges();
 
     // setup verification
-    expect(garfield.getState()).is(DatabaseObjectState.CLOSED);
+    assertThat(garfield.getState()).is(DatabaseObjectState.CLOSED);
 
     // execute
     final var result = garfield.name.getState();
 
     // verify
-    expect(result).is(DatabaseObjectState.CLOSED);
+    assertThat(result).is(DatabaseObjectState.CLOSED);
   }
 
   @Test
@@ -62,13 +64,13 @@ final class ValueOnDatabaseTest extends StandardTest {
       .getStoredEntityById(garfield.getId());
 
     // setup verification
-    expect(loadedGarfield.getState()).is(DatabaseObjectState.UNEDITED);
+    assertThat(loadedGarfield.getState()).is(DatabaseObjectState.UNEDITED);
 
     // execute
     final var result = loadedGarfield.name.getState();
 
     // verify
-    expect(result).is(DatabaseObjectState.UNEDITED);
+    assertThat(result).is(DatabaseObjectState.UNEDITED);
   }
 
   @Test
@@ -78,13 +80,13 @@ final class ValueOnDatabaseTest extends StandardTest {
     garfield.name.setValue("Garfield");
 
     // setup verification
-    expect(garfield.getState()).is(DatabaseObjectState.NEW);
+    assertThat(garfield.getState()).is(DatabaseObjectState.NEW);
 
     // execute
     final var result = garfield.name.getState();
 
     // verify
-    expect(result).is(DatabaseObjectState.NEW);
+    assertThat(result).is(DatabaseObjectState.NEW);
   }
 
   @Test
@@ -93,13 +95,13 @@ final class ValueOnDatabaseTest extends StandardTest {
     final var garfield = new Pet();
 
     // setup verification
-    expect(garfield.getState()).is(DatabaseObjectState.NEW);
+    assertThat(garfield.getState()).is(DatabaseObjectState.NEW);
 
     // execute
     final var result = garfield.name.getState();
 
     // verify
-    expect(result).is(DatabaseObjectState.NEW);
+    assertThat(result).is(DatabaseObjectState.NEW);
   }
 
   @Test
@@ -116,7 +118,7 @@ final class ValueOnDatabaseTest extends StandardTest {
     final var result = garfield.name.getStoredValue();
 
     // verify
-    expect(result).isEqualTo("Garfield");
+    assertThat(result).isEqualTo("Garfield");
   }
 
   @Test
@@ -138,7 +140,7 @@ final class ValueOnDatabaseTest extends StandardTest {
     final var result = loadedGarfield.name.getStoredValue();
 
     // verify
-    expect(result).isEqualTo("Garfield");
+    assertThat(result).isEqualTo("Garfield");
   }
 
   @Test
@@ -151,6 +153,6 @@ final class ValueOnDatabaseTest extends StandardTest {
     nodeDataAdapter.insertEntity(garfield);
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).throwsException();
+    assertThatRunning(nodeDataAdapter::saveChanges).throwsException();
   }
 }

@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -15,7 +16,7 @@ import ch.nolix.system.objectdata.model.OptionalValueField;
 /**
  * @author Silvan Wyss
  */
-final class OptionalValueOnDatabaseTest extends StandardTest {
+final class OptionalValueOnDatabaseTest {
   private static final class Pet extends AbstractEntity {
     private final OptionalValueField<String> name = OptionalValueField.withValueType(String.class);
 
@@ -50,7 +51,7 @@ final class OptionalValueOnDatabaseTest extends StandardTest {
     final var result = garfield.getName();
 
     // verify
-    expect(result).isEqualTo("Garfield");
+    assertThat(result).isEqualTo("Garfield");
   }
 
   @Test
@@ -72,7 +73,7 @@ final class OptionalValueOnDatabaseTest extends StandardTest {
     final var result = loadedGarfield.getName();
 
     // verify
-    expect(result).isEqualTo("Garfield");
+    assertThat(result).isEqualTo("Garfield");
   }
 
   @Test
@@ -90,6 +91,6 @@ final class OptionalValueOnDatabaseTest extends StandardTest {
     // verify
     final var loadedGarfield = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
       .getStoredEntityById(garfield.getId());
-    expect(loadedGarfield.hasName()).isFalse();
+    assertThat(loadedGarfield.hasName()).isFalse();
   }
 }

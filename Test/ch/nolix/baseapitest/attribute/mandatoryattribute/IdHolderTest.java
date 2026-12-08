@@ -3,17 +3,18 @@
  */
 package ch.nolix.baseapitest.attribute.mandatoryattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.mandatoryattribute.IdHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class IdHolderTest extends StandardTest {
+final class IdHolderTest {
   @Test
   void testCase_getIdInSingleQuotes() {
     // setup
@@ -25,7 +26,7 @@ final class IdHolderTest extends StandardTest {
     final var result = testUnit.getIdInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'id'");
+    assertThat(result).isEqualTo("'id'");
   }
 
   @Test
@@ -39,7 +40,7 @@ final class IdHolderTest extends StandardTest {
     final var result = testUnit.hasId("Id");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -53,6 +54,6 @@ final class IdHolderTest extends StandardTest {
     final var result = testUnit.hasId("id");
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

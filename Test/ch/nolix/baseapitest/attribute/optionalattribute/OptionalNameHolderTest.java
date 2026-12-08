@@ -3,17 +3,18 @@
  */
 package ch.nolix.baseapitest.attribute.optionalattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.optionalattribute.OptionalNameHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class OptionalNameHolderTest extends StandardTest {
+final class OptionalNameHolderTest {
   @Test
   void testCase_getNameInSingleQuotes() {
     // setup
@@ -26,7 +27,7 @@ final class OptionalNameHolderTest extends StandardTest {
     final var result = testUnit.getNameInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'name'");
+    assertThat(result).isEqualTo("'name'");
   }
 
   @Test
@@ -40,7 +41,7 @@ final class OptionalNameHolderTest extends StandardTest {
     final var result = testUnit.hasName("name");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -55,7 +56,7 @@ final class OptionalNameHolderTest extends StandardTest {
     final var result = testUnit.hasName("Name");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -70,6 +71,6 @@ final class OptionalNameHolderTest extends StandardTest {
     final var result = testUnit.hasName("name");
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

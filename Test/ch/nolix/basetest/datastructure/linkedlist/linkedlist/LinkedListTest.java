@@ -3,6 +3,9 @@
  */
 package ch.nolix.basetest.datastructure.linkedlist.linkedlist;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
@@ -50,7 +53,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.addAtBegin(array);
 
     // verify
-    expect(testUnit).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
+    assertThat(testUnit).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
   }
 
   @Test
@@ -60,7 +63,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final LinkedList<String> testUnit = LinkedList.createEmpty();
 
     // execute & verify
-    expectRunning(() -> testUnit.addAtBegin(array)).throwsException();
+    assertThatRunning(() -> testUnit.addAtBegin(array)).throwsException();
   }
 
   @Test
@@ -79,7 +82,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.addAtBegin(list);
 
     // verify
-    expect(testUnit).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
+    assertThat(testUnit).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
   }
 
   @Test
@@ -89,7 +92,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final Iterable<String> element = null;
 
     // execute & verify
-    expectRunning(() -> testUnit.addAtBegin(element))
+    assertThatRunning(() -> testUnit.addAtBegin(element))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given elements is null.");
@@ -107,7 +110,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.addAtBegin(list);
 
     // verify
-    expect(testUnit).containsExactlyInSameOrder(rhino, zebra);
+    assertThat(testUnit).containsExactlyInSameOrder(rhino, zebra);
   }
 
   @Test
@@ -122,7 +125,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.addAtBegin(list);
 
     // verify
-    expect(testUnit).containsExactlyInSameOrder(elephant, lion);
+    assertThat(testUnit).containsExactlyInSameOrder(elephant, lion);
   }
 
   @Test
@@ -138,7 +141,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.addAtBegin(elephant);
 
     // verify
-    expect(testUnit).containsExactlyInSameOrder(elephant, lion, rhino, zebra);
+    assertThat(testUnit).containsExactlyInSameOrder(elephant, lion, rhino, zebra);
   }
 
   @Test
@@ -156,7 +159,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.addAtBegin(antelope, baboon, elephant);
 
     // verify
-    expect(testUnit).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
+    assertThat(testUnit).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
   }
 
   @Test
@@ -166,7 +169,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var testUnit = LinkedList.createEmpty();
 
     // execute & verify
-    expectRunning(() -> testUnit.addAtBegin(element))
+    assertThatRunning(() -> testUnit.addAtBegin(element))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given element is null.");
@@ -182,7 +185,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.addAtBegin(elephant);
 
     // verify
-    expect(testUnit).containsExactlyInSameOrder(elephant);
+    assertThat(testUnit).containsExactlyInSameOrder(elephant);
   }
 
   @Test
@@ -192,7 +195,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final String element = null;
 
     // execute & verify
-    expectRunning(() -> testUnit.addAtEnd(element))
+    assertThatRunning(() -> testUnit.addAtEnd(element))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given element is null.");
@@ -207,7 +210,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.clear();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 
   @Test
@@ -219,7 +222,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.clear();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 
   @Test
@@ -232,7 +235,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var result = LinkedList.fromArray(array);
 
     // verify
-    expect(result).containsExactlyInSameOrder(elephant);
+    assertThat(result).containsExactlyInSameOrder(elephant);
   }
 
   @Test
@@ -241,7 +244,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var array = new String[] { "lephant", "lion", null, "zebra" };
 
     // execute & verify
-    expectRunning(() -> LinkedList.fromArray(array))
+    assertThatRunning(() -> LinkedList.fromArray(array))
       .throwsException()
       .ofType(ArgumentIsNullException.class);
   }
@@ -261,7 +264,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var result = LinkedList.fromArray(array);
 
     // verify
-    expect(result).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
+    assertThat(result).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino, zebra);
   }
 
   @Test
@@ -273,13 +276,13 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var result = LinkedList.fromArray(array);
 
     // verify
-    expect(result.isEmpty()).isTrue();
+    assertThat(result.isEmpty()).isTrue();
   }
 
   @Test
   void testCase_fromArray_whenGivenArrayIsNull() {
     // execute & verify
-    expectRunning(() -> LinkedList.fromArray(null))
+    assertThatRunning(() -> LinkedList.fromArray(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given array is null.");
@@ -298,7 +301,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.removeFirstOccurrenceOf(element3);
 
     // verify
-    expect(testUnit).containsExactly(element1, element2, element4);
+    assertThat(testUnit).containsExactly(element1, element2, element4);
   }
 
   @Test
@@ -315,7 +318,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.removeFirstOccurrenceOf(element5);
 
     // verify
-    expect(testUnit).containsExactly(element1, element2, element3, element4);
+    assertThat(testUnit).containsExactly(element1, element2, element3, element4);
   }
 
   @Test
@@ -331,7 +334,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     testUnit.removeStrictlyFirstOccurrenceOf(element3);
 
     // verify
-    expect(testUnit).containsExactly(element1, element2, element4);
+    assertThat(testUnit).containsExactly(element1, element2, element4);
   }
 
   @Test
@@ -345,7 +348,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var testUnit = LinkedList.withElement(element1, element2, element3, element4);
 
     // execute & verify
-    expectRunning(() -> testUnit.removeStrictlyFirstOccurrenceOf(element5))
+    assertThatRunning(() -> testUnit.removeStrictlyFirstOccurrenceOf(element5))
       .throwsException()
       .ofType(ArgumentDoesNotContainElementException.class);
   }
@@ -359,7 +362,7 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("elephant,jaguar,lion,python,shark,zebra");
+    assertThat(result).isEqualTo("elephant,jaguar,lion,python,shark,zebra");
   }
 
   @Test
@@ -371,6 +374,6 @@ final class LinkedListTest extends ExtendedIterableTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("");
+    assertThat(result).isEqualTo("");
   }
 }

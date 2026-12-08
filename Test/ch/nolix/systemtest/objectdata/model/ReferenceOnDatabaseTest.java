@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -15,7 +17,7 @@ import ch.nolix.system.objectdata.model.Reference;
 /**
  * @author Silvan Wyss
  */
-final class ReferenceOnDatabaseTest extends StandardTest {
+final class ReferenceOnDatabaseTest {
   private static final class Pet extends AbstractEntity {
     // This class is a sub class without additional methods.
   }
@@ -48,7 +50,7 @@ final class ReferenceOnDatabaseTest extends StandardTest {
     final var result = loadedJohn.pet.getStoredReferencedEntity();
 
     // verify
-    expect(result.getId()).isEqualTo(garfield.getId());
+    assertThat(result.getId()).isEqualTo(garfield.getId());
   }
 
   @Test
@@ -67,7 +69,7 @@ final class ReferenceOnDatabaseTest extends StandardTest {
     final var result = john.pet.getStoredReferencedEntity();
 
     // verify
-    expect(result).is(garfield);
+    assertThat(result).is(garfield);
   }
 
   @Test
@@ -98,7 +100,7 @@ final class ReferenceOnDatabaseTest extends StandardTest {
     nodeDataAdapterC.saveChanges();
 
     // execute & verify: try to save changes
-    expectRunning(nodeDataAdapterB::saveChanges).throwsException();
+    assertThatRunning(nodeDataAdapterB::saveChanges).throwsException();
   }
 
   @Test
@@ -111,7 +113,7 @@ final class ReferenceOnDatabaseTest extends StandardTest {
     nodeDataAdapter.insertEntity(john);
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).throwsException();
+    assertThatRunning(nodeDataAdapter::saveChanges).throwsException();
   }
 
   @Test
@@ -128,7 +130,7 @@ final class ReferenceOnDatabaseTest extends StandardTest {
     john.pet.setEntity(garfield);
 
     // verify
-    expect(garfield.belongsToTable()).isTrue();
+    assertThat(garfield.belongsToTable()).isTrue();
   }
 
   @Test
@@ -149,6 +151,6 @@ final class ReferenceOnDatabaseTest extends StandardTest {
     final var loadedJohn = nodeDataAdapter.getStoredTableByEntityType(Person.class).getStoredEntityById(john.getId());
     final var loadedGarfield = //
     nodeDataAdapter.getStoredTableByEntityType(Pet.class).getStoredEntityById(garfield.getId());
-    expect(loadedJohn.pet.getStoredReferencedEntity()).is(loadedGarfield);
+    assertThat(loadedJohn.pet.getStoredReferencedEntity()).is(loadedGarfield);
   }
 }

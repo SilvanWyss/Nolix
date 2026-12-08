@@ -3,9 +3,10 @@
  */
 package ch.nolix.templatetest.webgui.dialog;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.control.label.ILabel;
 import ch.nolix.systemapi.control.label.LabelRole;
 import ch.nolix.systemapi.webgui.main.Control;
@@ -15,7 +16,7 @@ import ch.nolix.template.webgui.dialog.WaitDialogBuilder;
 /**
  * @author Silvan Wyss
  */
-final class WaitDialogBuilderTest extends StandardTest {
+final class WaitDialogBuilderTest {
   @Test
   void testCase_build() {
     // setup
@@ -25,9 +26,9 @@ final class WaitDialogBuilderTest extends StandardTest {
     final var result = testUnit.build();
 
     // verify
-    expect(result.getRole()).is(LayerRole.DIALOG_LAYER);
+    assertThat(result.getRole()).is(LayerRole.DIALOG_LAYER);
     final var controls = result.getStoredControls();
-    expect(controls).contains(this::isMainLabel);
+    assertThat(controls).contains(this::isMainLabel);
   }
 
   private boolean isMainLabel(final Control<?, ?> control) {

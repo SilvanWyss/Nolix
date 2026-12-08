@@ -3,19 +3,21 @@
  */
 package ch.nolix.basetest.math.algebra.vectortest;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.math.algebra.Vector;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 
 /**
  * @author Silvan Wyss
  */
-final class VectorTest extends StandardTest {
+final class VectorTest {
   @Test
   void testCase_equals_whenDoesNotEqual() {
     // setup
@@ -26,7 +28,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.equals(vector);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -39,7 +41,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.equals(vector);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -52,7 +54,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.equals(vector);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -65,7 +67,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.equals(vector);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -77,7 +79,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getEuclidNorm();
 
     // verify
-    expect(result).isEqualTo(10.0);
+    assertThat(result).isEqualTo(10.0);
   }
 
   @ParameterizedTest
@@ -99,7 +101,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getManhattanNorm();
 
     // verify
-    expect(result).isEqualTo(expectedManhattanNorm);
+    assertThat(result).isEqualTo(expectedManhattanNorm);
   }
 
   @Test
@@ -111,7 +113,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getProduct(2.5);
 
     // verify
-    expect(result).hasStringRepresentation("(5.0,12.5,25.0,-7.5,-20.0,0.0)");
+    assertThat(result).hasStringRepresentation("(5.0,12.5,25.0,-7.5,-20.0,0.0)");
   }
 
   @Test
@@ -123,7 +125,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getProduct(2.5);
 
     // verify
-    expect(result).hasStringRepresentation("()");
+    assertThat(result).hasStringRepresentation("()");
   }
 
   @Test
@@ -135,7 +137,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getSize();
 
     // verify
-    expect(result).isEqualTo(6);
+    assertThat(result).isEqualTo(6);
   }
 
   @Test
@@ -147,7 +149,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getSize();
 
     // verify
-    expect(result).isEqualTo(0);
+    assertThat(result).isEqualTo(0);
   }
 
   @Test
@@ -160,7 +162,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getSum(addend);
 
     // verify
-    expect(result).hasStringRepresentation("(2.0,5.0,10.0,-3.0,-8.0,0.0)");
+    assertThat(result).hasStringRepresentation("(2.0,5.0,10.0,-3.0,-8.0,0.0)");
   }
 
   @Test
@@ -173,7 +175,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getSum(addend);
 
     // verify
-    expect(result).hasStringRepresentation("(3.0,6.0,11.0,-2.0,-7.0,1.0)");
+    assertThat(result).hasStringRepresentation("(3.0,6.0,11.0,-2.0,-7.0,1.0)");
   }
 
   @Test
@@ -183,7 +185,7 @@ final class VectorTest extends StandardTest {
     final var addend = Vector.withValues(2.0, 5.0, 10.0, -3.0, -8.0);
 
     // execute & verify
-    expectRunning(() -> testUnit.getSum(addend))
+    assertThatRunning(() -> testUnit.getSum(addend))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage(
@@ -201,7 +203,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.getSum(addend);
 
     // verify
-    expect(result).hasStringRepresentation("()");
+    assertThat(result).hasStringRepresentation("()");
   }
 
   @Test
@@ -213,13 +215,13 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.toArray();
 
     // verify
-    expect(result.length).isEqualTo(6);
-    expect(result[0]).isEqualTo(2.0);
-    expect(result[1]).isEqualTo(5.0);
-    expect(result[2]).isEqualTo(10.0);
-    expect(result[3]).isEqualTo(-3.0);
-    expect(result[4]).isEqualTo(-8.0);
-    expect(result[5]).isEqualTo(0.0);
+    assertThat(result.length).isEqualTo(6);
+    assertThat(result[0]).isEqualTo(2.0);
+    assertThat(result[1]).isEqualTo(5.0);
+    assertThat(result[2]).isEqualTo(10.0);
+    assertThat(result[3]).isEqualTo(-3.0);
+    assertThat(result[4]).isEqualTo(-8.0);
+    assertThat(result[5]).isEqualTo(0.0);
   }
 
   @Test
@@ -231,7 +233,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.toArray();
 
     // verify
-    expect(result.length).isEqualTo(0);
+    assertThat(result.length).isEqualTo(0);
   }
 
   @Test
@@ -243,7 +245,7 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("(2.0,5.0,10.0,-3.0,-8.0,0.0)");
+    assertThat(result).isEqualTo("(2.0,5.0,10.0,-3.0,-8.0,0.0)");
   }
 
   @Test
@@ -255,6 +257,6 @@ final class VectorTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("()");
+    assertThat(result).isEqualTo("()");
   }
 }

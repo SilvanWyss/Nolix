@@ -3,16 +3,18 @@
  */
 package ch.nolix.basetest.commontype.iterablesearcher.iterablesearcher;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.iterablesearcher.IterableSearcher;
 import ch.nolix.base.foundation.linkedlist.SimpleLinkedList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class GetCountTest extends StandardTest {
+final class GetCountTest {
   @Test
   void testCase_getCount_whenGivenIterableContains1Element() {
     // setup
@@ -23,7 +25,7 @@ final class GetCountTest extends StandardTest {
     final var result = testUnit.getCount(iterable);
 
     // verify
-    expect(result).isEqualTo(1);
+    assertThat(result).isEqualTo(1);
   }
 
   @Test
@@ -36,7 +38,7 @@ final class GetCountTest extends StandardTest {
     final var result = testUnit.getCount(iterable);
 
     // verify
-    expect(result).isEqualTo(2);
+    assertThat(result).isEqualTo(2);
   }
 
   @Test
@@ -49,7 +51,7 @@ final class GetCountTest extends StandardTest {
     final var result = testUnit.getCount(iterable);
 
     // verify
-    expect(result).isEqualTo(0);
+    assertThat(result).isEqualTo(0);
   }
 
   @Test
@@ -59,6 +61,6 @@ final class GetCountTest extends StandardTest {
     final var testUnit = new IterableSearcher();
 
     // execute & verify
-    expectRunning(() -> testUnit.getCount(iterable)).throwsException();
+    assertThatRunning(() -> testUnit.getCount(iterable)).throwsException();
   }
 }

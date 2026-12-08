@@ -3,6 +3,9 @@
  */
 package ch.nolix.basetest.datastructure.arraylist;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.arraylist.ArrayList;
@@ -41,7 +44,7 @@ final class ArrayListTest extends ExtendedIterableTest {
     testUnit.addAtEnd(elements);
 
     // verify
-    expect(testUnit).containsAll(elements);
+    assertThat(testUnit).containsAll(elements);
   }
 
   @Test
@@ -54,7 +57,7 @@ final class ArrayListTest extends ExtendedIterableTest {
     testUnit.addAtEnd(elements);
 
     // verify
-    expect(testUnit).containsAll(elements);
+    assertThat(testUnit).containsAll(elements);
   }
 
   @Test
@@ -66,7 +69,7 @@ final class ArrayListTest extends ExtendedIterableTest {
     testUnit.clear();
 
     // verify
-    expect(testUnit).isEmpty();
+    assertThat(testUnit).isEmpty();
   }
 
   @Test
@@ -78,7 +81,7 @@ final class ArrayListTest extends ExtendedIterableTest {
     testUnit.clear();
 
     // verify
-    expect(testUnit).isEmpty();
+    assertThat(testUnit).isEmpty();
   }
 
   @Test
@@ -90,7 +93,7 @@ final class ArrayListTest extends ExtendedIterableTest {
     final var result = testUnit.getCopy();
 
     // verify
-    expect(result).containsExactlyInSameOrder(testUnit);
+    assertThat(result).containsExactlyInSameOrder(testUnit);
   }
 
   @Test
@@ -102,7 +105,7 @@ final class ArrayListTest extends ExtendedIterableTest {
     final var result = ArrayList.withElements(elements);
 
     // verify
-    expect(result).containsExactlyInSameOrder(elements);
+    assertThat(result).containsExactlyInSameOrder(elements);
   }
 
   @Test
@@ -111,13 +114,13 @@ final class ArrayListTest extends ExtendedIterableTest {
     final var result = ArrayList.withInitialCapacity(10);
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
   void testCase_withInitialCapacity_whenGivenInitialCapacityIsNegative() {
     // execute & verify
-    expectRunning(() -> ArrayList.withInitialCapacity(-1))
+    assertThatRunning(() -> ArrayList.withInitialCapacity(-1))
       .throwsException()
       .ofType(NegativeArgumentException.class)
       .withMessage("The given initial capacity '-1' is negative.");

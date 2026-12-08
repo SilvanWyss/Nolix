@@ -3,18 +3,19 @@
  */
 package ch.nolix.baseapitest.generalcatalog.variablenamecatalog;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.stringexaminer.StringExaminer;
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.reflection.reflectiontool.ReflectionTool;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;
 
 /**
  * @author Silvan Wyss
  */
-final class PluralLowerCaseVariableCatalogTest extends StandardTest {
+final class PluralLowerCaseVariableCatalogTest {
   private static final StringExaminer STRING_EXAMINER = new StringExaminer();
 
   @Test
@@ -26,11 +27,11 @@ final class PluralLowerCaseVariableCatalogTest extends StandardTest {
     // verify
     for (final var c : ReflectionTool
       .getStoredPublicStaticFieldValuesOfClass(PluralLowerCaseVariableNameCatalog.class)) {
-      expect(c).isOfType(String.class);
+      assertThat(c).isOfType(String.class);
 
       final var stringValue = c.toString();
       if (!exceptions.containsEqual(stringValue)) {
-        expect(stringValue).fulfills(STRING_EXAMINER::isLowerCase);
+        assertThat(stringValue).fulfills(STRING_EXAMINER::isLowerCase);
       }
     }
   }

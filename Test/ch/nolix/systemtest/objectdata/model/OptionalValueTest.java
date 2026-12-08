@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.model.OptionalValueField;
 import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
 
 /**
  * @author Silvan Wyss
  */
-final class OptionalValueTest extends StandardTest {
+final class OptionalValueTest {
   @Test
   void testCase_clear() {
     // setup
@@ -22,7 +23,7 @@ final class OptionalValueTest extends StandardTest {
     testUnit.clear();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 
   @Test
@@ -31,12 +32,12 @@ final class OptionalValueTest extends StandardTest {
     final var result = OptionalValueField.withValueType(String.class);
 
     // verify
-    expect(result.getState()).isEqualTo(DatabaseObjectState.NEW);
-    expect(result.isOpen()).isTrue();
-    expect(result.isDeleted()).isFalse();
-    expect(result.isConnectedWithRealDatabase()).isFalse();
-    expect(result.isOptional()).isTrue();
-    expect(result.isEmpty()).isTrue();
+    assertThat(result.getState()).isEqualTo(DatabaseObjectState.NEW);
+    assertThat(result.isOpen()).isTrue();
+    assertThat(result.isDeleted()).isFalse();
+    assertThat(result.isConnectedWithRealDatabase()).isFalse();
+    assertThat(result.isOptional()).isTrue();
+    assertThat(result.isEmpty()).isTrue();
   }
 
   @Test
@@ -48,7 +49,7 @@ final class OptionalValueTest extends StandardTest {
     testUnit.setValue("LoremIpsum");
 
     // verify
-    expect(testUnit.containsAny()).isTrue();
-    expect(testUnit.getStoredValue()).isEqualTo("LoremIpsum");
+    assertThat(testUnit.containsAny()).isTrue();
+    assertThat(testUnit.getStoredValue()).isEqualTo("LoremIpsum");
   }
 }

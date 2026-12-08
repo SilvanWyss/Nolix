@@ -3,13 +3,14 @@
  */
 package ch.nolix.basetest.commontype.iteratorvalidator;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import java.util.Iterator;
 
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.iteratorvalidator.IteratorValidator;
 import ch.nolix.base.foundation.util.VoidObject;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotSupportMethodException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
@@ -17,7 +18,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullExce
 /**
  * @author Silvan Wyss
  */
-final class IteratorValidatorTest extends StandardTest {
+final class IteratorValidatorTest {
   @Test
   void testCase_whenGivenIteratorDoesNotHaveNext() {
     // setup
@@ -36,7 +37,7 @@ final class IteratorValidatorTest extends StandardTest {
     final var testUnit = new IteratorValidator();
 
     // execute & verify
-    expectRunning(() -> testUnit.assertHasNext(iterator))
+    assertThatRunning(() -> testUnit.assertHasNext(iterator))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -59,7 +60,7 @@ final class IteratorValidatorTest extends StandardTest {
     final var testUnit = new IteratorValidator();
 
     // execute & verify
-    expectRunning(() -> testUnit.assertHasNext(iterator)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.assertHasNext(iterator)).doesNotThrowException();
   }
 
   @Test
@@ -68,7 +69,7 @@ final class IteratorValidatorTest extends StandardTest {
     final var testUnit = new IteratorValidator();
 
     // execute & verify
-    expectRunning(() -> testUnit.assertHasNext(null))
+    assertThatRunning(() -> testUnit.assertHasNext(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given Iterator is null.");

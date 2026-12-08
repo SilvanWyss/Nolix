@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.objectdata.valuemapper;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.valuemapper.ValueMapper;
 import ch.nolix.systemapi.database.databaseproperty.DataType;
 
 /**
  * @author Silvan Wyss
  */
-final class ValueMapperTest extends StandardTest {
+final class ValueMapperTest {
   @Test
   void testCase_mapStringToValue_whenGivenStringRepresentsABoolean() {
     // setup
@@ -23,7 +24,7 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final Boolean expectedResult = Boolean.TRUE;
-    expect(result).is(expectedResult);
+    assertThat(result).is(expectedResult);
   }
 
   @Test
@@ -36,7 +37,7 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final byte expectedResult = 25;
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -49,7 +50,7 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final double expectedResult = 3.141592653589;
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -62,7 +63,7 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final float expectedResult = 3.141592F;
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -75,7 +76,7 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final long expectedResult = 25_000_000_000L;
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -88,7 +89,7 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final int expectedResult = 25_000_000;
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -101,7 +102,7 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final short expectedResult = 25_000;
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -114,6 +115,6 @@ final class ValueMapperTest extends StandardTest {
 
     // verify
     final String expectedResult = "Lorem ipsum";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

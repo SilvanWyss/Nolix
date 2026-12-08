@@ -3,9 +3,10 @@
  */
 package ch.nolix.systemtest.objectdata.fieldexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.fieldexaminer.ValueFieldExaminer;
 import ch.nolix.system.objectdata.model.AbstractEntity;
@@ -15,7 +16,7 @@ import ch.nolix.system.objectdata.model.ValueField;
 /**
  * @author Silvan Wyss
  */
-final class ValueFieldExaminerTest extends StandardTest {
+final class ValueFieldExaminerTest {
   private static final class Pet extends AbstractEntity {
     private final ValueField<String> name = ValueField.withValueType(String.class);
 
@@ -35,7 +36,7 @@ final class ValueFieldExaminerTest extends StandardTest {
     final var result = testUnit.canSetValue(pet.name, valueToSet);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -54,13 +55,13 @@ final class ValueFieldExaminerTest extends StandardTest {
     final var testUnit = new ValueFieldExaminer();
 
     // setup verification
-    expect(pet.name.isClosed()).isTrue();
+    assertThat(pet.name.isClosed()).isTrue();
 
     // execute
     final var result = testUnit.canSetValue(pet.name, valueToSet);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -74,6 +75,6 @@ final class ValueFieldExaminerTest extends StandardTest {
     final var result = testUnit.canSetValue(pet.name, valueToSet);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

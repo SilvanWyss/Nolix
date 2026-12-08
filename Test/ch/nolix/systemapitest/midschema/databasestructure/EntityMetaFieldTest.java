@@ -3,18 +3,19 @@
  */
 package ch.nolix.systemapitest.midschema.databasestructure;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.midschema.databasestructure.EntityMetaField;
 
 /**
  * @author Silvan Wyss
  */
-final class EntityMetaFieldTest extends StandardTest {
+final class EntityMetaFieldTest {
   @MethodSource
   private static ImmutableList<Arguments> getFieldTypesAndTheirCardinality() {
     return //
@@ -32,6 +33,6 @@ final class EntityMetaFieldTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

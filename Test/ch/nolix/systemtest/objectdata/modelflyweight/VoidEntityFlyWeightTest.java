@@ -3,21 +3,22 @@
  */
 package ch.nolix.systemtest.objectdata.modelflyweight;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.modelflyweight.VoidEntityFlyWeight;
 
 /**
  * @author Silvan Wyss
  */
-final class VoidEntityFlyWeightTest extends StandardTest {
+final class VoidEntityFlyWeightTest {
   @Test
   void testCase_creation() {
     // execute
     final var testUnit = new VoidEntityFlyWeight();
 
     // verify
-    expect(testUnit.isVoid()).isTrue();
+    assertThat(testUnit.isVoid()).isTrue();
   }
 }

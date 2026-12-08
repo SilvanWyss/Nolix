@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.webgui.base;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
 import ch.nolix.system.webgui.base.AbsoluteOrRelativeInt;
@@ -14,7 +16,7 @@ import ch.nolix.system.webgui.base.AbsoluteOrRelativeInt;
 /**
  * @author Silvan Wyss
  */
-final class AbsoluteOrRelativeIntTest extends StandardTest {
+final class AbsoluteOrRelativeIntTest {
   @Test
   void testCase_fromSpecification_whenGivenSpecificationSpecifiesAPercentage() {
     // setup
@@ -24,8 +26,8 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = AbsoluteOrRelativeInt.fromSpecification(specification);
 
     // verify
-    expect(result.isRelative()).isTrue();
-    expect(result.getPercentage()).isEqualTo(0.2);
+    assertThat(result.isRelative()).isTrue();
+    assertThat(result.getPercentage()).isEqualTo(0.2);
   }
 
   @Test
@@ -37,8 +39,8 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = AbsoluteOrRelativeInt.fromSpecification(specification);
 
     // verify
-    expect(result.isAbsolute()).isTrue();
-    expect(result.getAbsoluteValue()).isEqualTo(500);
+    assertThat(result.isAbsolute()).isTrue();
+    assertThat(result.getAbsoluteValue()).isEqualTo(500);
   }
 
   @Test
@@ -47,7 +49,7 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var testUnit = AbsoluteOrRelativeInt.withPercentage(0.2);
 
     // execute & verify
-    expectRunning(testUnit::getAbsoluteValue)
+    assertThatRunning(testUnit::getAbsoluteValue)
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class)
       .withMessage("The given AbsoluteOrRelativeInt 'AbsoluteOrRelativeInt(20%)' does not have a absolute value.");
@@ -59,7 +61,7 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var testUnit = AbsoluteOrRelativeInt.withIntValue(500);
 
     // execute & verify
-    expectRunning(testUnit::getPercentage)
+    assertThatRunning(testUnit::getPercentage)
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class)
       .withMessage("The given AbsoluteOrRelativeInt 'AbsoluteOrRelativeInt(500)' does not have a percentage.");
@@ -74,7 +76,7 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = testUnit.getValueRelativeToHundredPercentValue(200);
 
     // verify
-    expect(result).isEqualTo(500);
+    assertThat(result).isEqualTo(500);
   }
 
   @Test
@@ -86,7 +88,7 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = testUnit.getValueRelativeToHundredPercentValue(0);
 
     // verify
-    expect(result).isEqualTo(500);
+    assertThat(result).isEqualTo(500);
   }
 
   @Test
@@ -98,7 +100,7 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = testUnit.getValueRelativeToHundredPercentValue(200);
 
     // verify
-    expect(result).isEqualTo(40);
+    assertThat(result).isEqualTo(40);
   }
 
   @Test
@@ -110,7 +112,7 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = testUnit.getValueRelativeToHundredPercentValue(0);
 
     // verify
-    expect(result).isEqualTo(0);
+    assertThat(result).isEqualTo(0);
   }
 
   @Test
@@ -119,8 +121,8 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = AbsoluteOrRelativeInt.withIntValue(500);
 
     // verify
-    expect(result.isAbsolute()).isTrue();
-    expect(result.getAbsoluteValue()).isEqualTo(500);
+    assertThat(result.isAbsolute()).isTrue();
+    assertThat(result.getAbsoluteValue()).isEqualTo(500);
   }
 
   @Test
@@ -129,14 +131,14 @@ final class AbsoluteOrRelativeIntTest extends StandardTest {
     final var result = AbsoluteOrRelativeInt.withPercentage(0.2);
 
     // verify
-    expect(result.isRelative()).isTrue();
-    expect(result.getPercentage()).isEqualTo(0.2);
+    assertThat(result.isRelative()).isTrue();
+    assertThat(result.getPercentage()).isEqualTo(0.2);
   }
 
   @Test
   void testCase_withPercentage_whenGivenPercentageIsNegative() {
     // execute & verify
-    expectRunning(() -> AbsoluteOrRelativeInt.withPercentage(-0.2))
+    assertThatRunning(() -> AbsoluteOrRelativeInt.withPercentage(-0.2))
       .throwsException()
       .ofType(NegativeArgumentException.class)
       .withMessage("The given percentage '-0.2' is negative.");

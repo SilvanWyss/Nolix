@@ -3,16 +3,17 @@
  */
 package ch.nolix.systemtest.math.fractal;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.math.fractal.FractalBuilder;
 import ch.nolix.system.math.fractal.ImageGenerator;
 
 /**
  * @author Silvan Wyss
  */
-final class ImageGeneratorTest extends StandardTest {
+final class ImageGeneratorTest {
   @Test
   void testCase_getStoredImage() {
     // setup
@@ -25,7 +26,7 @@ final class ImageGeneratorTest extends StandardTest {
     final var result = testUnit.getStoredImage();
 
     // verify
-    expect(result.getWidth()).isEqualTo(10);
-    expect(result.getHeight()).isEqualTo(5);
+    assertThat(result.getWidth()).isEqualTo(10);
+    assertThat(result.getHeight()).isEqualTo(5);
   }
 }

@@ -8,12 +8,11 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.environment.filesystem.FolderAccessor;
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class SourceFilesTest extends StandardTest {
+final class SourceFilesTest {
   @ParameterizedTest
   @ValueSource(strings = { "Source", "Test", "ArchitectureTest" })
   void testCase_sourceFilesHaveHeader( //NOSONAR: An assertion is done by a custom validation.

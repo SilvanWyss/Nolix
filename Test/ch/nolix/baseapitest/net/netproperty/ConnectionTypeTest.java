@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.net.netproperty;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.net.netproperty.BaseConnectionType;
 import ch.nolix.baseapi.net.netproperty.ConnectionType;
 
 /**
  * @author Silvan Wyss
  */
-final class ConnectionTypeTest extends StandardTest {
+final class ConnectionTypeTest {
   @Test
   void testCase_getBaseType_whenIsLocal() {
     // setup
@@ -22,7 +23,7 @@ final class ConnectionTypeTest extends StandardTest {
     final var result = testUnit.getBaseType();
 
     // verify
-    expect(result).is(BaseConnectionType.LOCAL);
+    assertThat(result).is(BaseConnectionType.LOCAL);
   }
 
   @Test
@@ -34,7 +35,7 @@ final class ConnectionTypeTest extends StandardTest {
     final var result = testUnit.getBaseType();
 
     // verify
-    expect(result).is(BaseConnectionType.NET);
+    assertThat(result).is(BaseConnectionType.NET);
   }
 
   @Test
@@ -46,6 +47,6 @@ final class ConnectionTypeTest extends StandardTest {
     final var result = testUnit.getBaseType();
 
     // verify
-    expect(result).is(BaseConnectionType.NET);
+    assertThat(result).is(BaseConnectionType.NET);
   }
 }

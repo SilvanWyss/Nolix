@@ -3,26 +3,28 @@
  */
 package ch.nolix.basetest.argumentcaptor.withargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.withargumentcaptor.WithNodeDatabaseCaptor;
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.document.node.IMutableNode;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class WithNodeDatabaseCaptorTest extends StandardTest {
+final class WithNodeDatabaseCaptorTest {
   @Test
   void testCase_getStoredNodeDatabase_whenDoesNotHaveNodeDatabase() {
     // setup
     final var testUnit = new WithNodeDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getStoredNodeDatabase)
+    assertThatRunning(testUnit::getStoredNodeDatabase)
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -34,7 +36,7 @@ final class WithNodeDatabaseCaptorTest extends StandardTest {
     final var testUnit = new WithNodeDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.withNodeDatabase(database))
+    assertThatRunning(() -> testUnit.withNodeDatabase(database))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -50,8 +52,8 @@ final class WithNodeDatabaseCaptorTest extends StandardTest {
     final var result = testUnit.withNodeDatabase(database);
 
     // verify
-    expect(testUnit.getStoredNodeDatabase()).isEqualTo(database);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getStoredNodeDatabase()).isEqualTo(database);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -60,7 +62,7 @@ final class WithNodeDatabaseCaptorTest extends StandardTest {
     final var testUnit = new WithNodeDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::withTemporaryInMemoryNodeDatabase)
+    assertThatRunning(testUnit::withTemporaryInMemoryNodeDatabase)
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -75,7 +77,7 @@ final class WithNodeDatabaseCaptorTest extends StandardTest {
     final var result = testUnit.withTemporaryInMemoryNodeDatabase();
 
     // verify
-    expect(testUnit.getStoredNodeDatabase()).isOfType(IMutableNode.class);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getStoredNodeDatabase()).isOfType(IMutableNode.class);
+    assertThat(result).is(andNameCaptor);
   }
 }

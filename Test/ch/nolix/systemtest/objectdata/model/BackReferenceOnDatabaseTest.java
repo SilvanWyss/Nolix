@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.BackReference;
@@ -16,7 +18,7 @@ import ch.nolix.system.objectdata.model.Reference;
 /**
  * @author Silvan Wyss
  */
-final class BackReferenceOnDatabaseTest extends StandardTest {
+final class BackReferenceOnDatabaseTest {
   private static final class Person extends AbstractEntity {
     final Reference<Pet> pet = Reference.forEntityTypes(Pet.class);
 
@@ -50,7 +52,7 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     final var result = garfield.owner.getStoredBackReferencedBaseReferences();
 
     // verify
-    expect(result).containsExactly(john.pet);
+    assertThat(result).containsExactly(john.pet);
   }
 
   @Test
@@ -66,7 +68,7 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     final var result = garfield.owner.getStoredBackReferencedBaseReferences();
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -88,7 +90,7 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     final var result = loadedGarfield.owner.getStoredBackReferencedEntity();
 
     // verify
-    expect(result.getId()).isEqualTo(john.getId());
+    assertThat(result.getId()).isEqualTo(john.getId());
   }
 
   @Test
@@ -101,7 +103,7 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     nodeDataAdapter.insertEntity(garfield);
 
     // execute & verify
-    expectRunning(garfield.owner::getStoredBackReferencedEntity).throwsException();
+    assertThatRunning(garfield.owner::getStoredBackReferencedEntity).throwsException();
   }
 
   @Test
@@ -120,7 +122,7 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     final var result = garfield.owner.getStoredBackReferencedEntity();
 
     // verify
-    expect(result).is(john);
+    assertThat(result).is(john);
   }
 
   @Test
@@ -141,7 +143,7 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     loadedJohn.delete();
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).throwsException();
+    assertThatRunning(nodeDataAdapter::saveChanges).throwsException();
   }
 
   @Test
@@ -166,10 +168,10 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     // setup verification
     final var loadedGarfield = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
       .getStoredEntityById(garfield.getId());
-    expect(loadedGarfield.owner.isEmpty()).isTrue();
+    assertThat(loadedGarfield.owner.isEmpty()).isTrue();
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).throwsException();
+    assertThatRunning(nodeDataAdapter::saveChanges).throwsException();
   }
 
   @Test
@@ -182,6 +184,6 @@ final class BackReferenceOnDatabaseTest extends StandardTest {
     nodeDataAdapter.insertEntity(garfield);
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).throwsException();
+    assertThatRunning(nodeDataAdapter::saveChanges).throwsException();
   }
 }

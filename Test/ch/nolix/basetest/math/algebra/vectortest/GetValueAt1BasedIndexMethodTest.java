@@ -3,17 +3,19 @@
  */
 package ch.nolix.basetest.math.algebra.vectortest;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.math.algebra.Vector;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsOutOfRangeException;
 
 /**
  * @author Silvan Wyss
  */
-final class GetValueAtOneBasedIndexMethodTest extends StandardTest {
+final class GetValueAtOneBasedIndexMethodTest {
   @ParameterizedTest
   @CsvSource({
   "1, 2.0",
@@ -33,7 +35,7 @@ final class GetValueAtOneBasedIndexMethodTest extends StandardTest {
     final var result = testUnit.getValueAtOneBasedIndex(oneBasedIndex);
 
     // verify
-    expect(result).isEqualTo(expectedValue);
+    assertThat(result).isEqualTo(expectedValue);
   }
 
   @ParameterizedTest
@@ -44,7 +46,7 @@ final class GetValueAtOneBasedIndexMethodTest extends StandardTest {
     final var testUnit = Vector.withValues(2.0, 5.0, 10.0, -3.0, -8.0, 0.0);
 
     // execute & verify
-    expectRunning(() -> testUnit.getValueAtOneBasedIndex(oneBasedIndex))
+    assertThatRunning(() -> testUnit.getValueAtOneBasedIndex(oneBasedIndex))
       .throwsException()
       .ofType(ArgumentIsOutOfRangeException.class)
       .withMessage("The given 1-based index '" + oneBasedIndex + "' is not in [1, 6].");

@@ -3,15 +3,16 @@
  */
 package ch.nolix.systemtest.sqlmiddata.statementcreator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.sqlmiddata.statementcreator.MultiValueStatementCreator;
 
 /**
  * @author Silvan Wyss
  */
-final class MultiValueStatementCreatorTest extends StandardTest {
+final class MultiValueStatementCreatorTest {
   @Test
   void testCase_createStatementToDeleteMultiValueEntries() {
     // setup
@@ -28,7 +29,7 @@ final class MultiValueStatementCreatorTest extends StandardTest {
     final var result = testUnit.createStatementToDeleteMultiValueEntries(entityId, multiValueColumnId);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -48,7 +49,7 @@ final class MultiValueStatementCreatorTest extends StandardTest {
     final var result = testUnit.createStatementToDeleteMultiValueEntry(entityId, multiValueColumnId, entry);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -69,6 +70,6 @@ final class MultiValueStatementCreatorTest extends StandardTest {
     final var result = testUnit.createStatementToInsertMultiValueEntry(entityId, multiValueColumnId, entry);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

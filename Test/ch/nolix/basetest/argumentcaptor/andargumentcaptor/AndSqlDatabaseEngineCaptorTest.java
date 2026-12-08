@@ -3,25 +3,27 @@
  */
 package ch.nolix.basetest.argumentcaptor.andargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndSqlDatabaseEngineCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.sql.sqlproperty.SqlDatabaseEngine;
 
 /**
  * @author Silvan Wyss
  */
-final class AndSqlDatabaseEngineCaptorTest extends StandardTest {
+final class AndSqlDatabaseEngineCaptorTest {
   @Test
   void testCase_andSqlDatabaseEngine_whenDoesNotHaveSuccessor() {
     // setup
     final var testUnit = new AndSqlDatabaseEngineCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.andSqlDatabaseEngine(SqlDatabaseEngine.MS_SQL))
+    assertThatRunning(() -> testUnit.andSqlDatabaseEngine(SqlDatabaseEngine.MS_SQL))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -39,8 +41,8 @@ final class AndSqlDatabaseEngineCaptorTest extends StandardTest {
     final var result = testUnit.andSqlDatabaseEngine(sqlDatabaseEngine);
 
     // verify
-    expect(testUnit.getSqlDatabaseEngine()).is(sqlDatabaseEngine);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getSqlDatabaseEngine()).is(sqlDatabaseEngine);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -49,6 +51,6 @@ final class AndSqlDatabaseEngineCaptorTest extends StandardTest {
     final var testUnit = new AndSqlDatabaseEngineCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getSqlDatabaseEngine).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getSqlDatabaseEngine).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

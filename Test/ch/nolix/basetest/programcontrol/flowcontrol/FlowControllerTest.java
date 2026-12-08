@@ -3,17 +3,18 @@
  */
 package ch.nolix.basetest.programcontrol.flowcontrol;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.base.foundation.util.FunctionService;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class FlowControllerTest extends StandardTest {
+final class FlowControllerTest {
   @Test
   void testCase_runInBackground_whenFailingProcessIsGiven() {
     // execute
@@ -23,8 +24,8 @@ final class FlowControllerTest extends StandardTest {
     result.waitUntilIsFinished();
 
     // verify
-    expect(result.isFinishedWithError()).isTrue();
-    expect(result.getError()).isOfType(GeneralException.class);
+    assertThat(result.isFinishedWithError()).isTrue();
+    assertThat(result.getError()).isOfType(GeneralException.class);
   }
 
   @Test
@@ -34,8 +35,8 @@ final class FlowControllerTest extends StandardTest {
     result.waitUntilIsFinished();
 
     // verify
-    expect(result.isFinishedSuccessfully()).isTrue();
-    expect(result.getResult()).isEqualTo(7);
+    assertThat(result.isFinishedSuccessfully()).isTrue();
+    assertThat(result.getResult()).isEqualTo(7);
   }
 
   @Test
@@ -45,6 +46,6 @@ final class FlowControllerTest extends StandardTest {
     result.waitUntilIsFinished();
 
     // verify
-    expect(result.isFinishedSuccessfully()).isTrue();
+    assertThat(result.isFinishedSuccessfully()).isTrue();
   }
 }

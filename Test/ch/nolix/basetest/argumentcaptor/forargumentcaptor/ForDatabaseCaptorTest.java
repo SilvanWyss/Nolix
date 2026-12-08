@@ -3,24 +3,26 @@
  */
 package ch.nolix.basetest.argumentcaptor.forargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.forargumentcaptor.ForDatabaseCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class ForDatabaseCaptorTest extends StandardTest {
+final class ForDatabaseCaptorTest {
   @Test
   void testCase_forDatabase_whenDoesNotHaveSuccessor() {
     // setup
     final var testUnit = new ForDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.forDatabase("test_database"))
+    assertThatRunning(() -> testUnit.forDatabase("test_database"))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -38,8 +40,8 @@ final class ForDatabaseCaptorTest extends StandardTest {
     final var result = testUnit.forDatabase(database);
 
     // verify
-    expect(testUnit.getDatabase()).isEqualTo(database);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getDatabase()).isEqualTo(database);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -48,6 +50,6 @@ final class ForDatabaseCaptorTest extends StandardTest {
     final var testUnit = new ForDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getDatabase).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getDatabase).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

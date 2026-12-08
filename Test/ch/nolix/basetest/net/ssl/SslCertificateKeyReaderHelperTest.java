@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.net.ssl;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.net.ssl.SslCertificateKeyReaderHelper;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class SslCertificateKeyReaderHelperTest extends StandardTest {
+final class SslCertificateKeyReaderHelperTest {
   @ParameterizedTest
   @ValueSource(strings = {
   "",
@@ -31,6 +32,6 @@ final class SslCertificateKeyReaderHelperTest extends StandardTest {
     final var result = SslCertificateKeyReaderHelper.isKeyLine(line);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

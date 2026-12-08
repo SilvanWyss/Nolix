@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.webgui.main;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.control.floatcontainer.FloatContainer;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 import ch.nolix.system.webgui.main.WebGui;
@@ -18,7 +19,7 @@ import ch.nolix.systemapi.webgui.webguiproperty.ControlState;
  * @author Silvan Wyss
  * @param <C> the type of the {@link Control}s of a {@link ControlTest}
  */
-public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest {
+public abstract class ControlTest<C extends Control<C, ?>> {
   protected abstract C createTestUnit();
 
   @Test
@@ -32,7 +33,7 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     final var result = testUnit.belongsToGui();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -48,7 +49,7 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     final var result = testUnit.belongsToGui();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -60,7 +61,7 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     final var result = testUnit.belongsToGui();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -73,7 +74,7 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
 
     // verify
     final var actualBaseTextColor = testUnit.getStoredStyle().getTextColorWhenHasState(ControlState.BASE);
-    expect(actualBaseTextColor).isEqualTo(X11ColorCatalog.DARK_CYAN);
+    assertThat(actualBaseTextColor).isEqualTo(X11ColorCatalog.DARK_CYAN);
   }
 
   @Test
@@ -86,7 +87,7 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     final var result = testUnit.getAttributes();
 
     // verify
-    expect(result).containsEqualing(ImmutableNode.fromString("Presence(COLLAPSED)"));
+    assertThat(result).containsEqualing(ImmutableNode.fromString("Presence(COLLAPSED)"));
   }
 
   @Test
@@ -98,8 +99,8 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     final var result = testUnit.getInternalId();
 
     // verify
-    expect(result).startsWith("i");
-    expect(result).hasLength(11);
+    assertThat(result).startsWith("i");
+    assertThat(result).hasLength(11);
   }
 
   @Test
@@ -113,7 +114,7 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
       final var result = testUnit.getInternalId();
 
       // verify
-      expect(result).isEqualTo(internalId);
+      assertThat(result).isEqualTo(internalId);
     }
   }
 
@@ -126,7 +127,7 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     final var result = testUnit.getStoredChildControls();
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -144,11 +145,11 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     testUnit.reset();
 
     // verify
-    expect(testUnit.isVisible()).isTrue();
-    expect(testUnit.hasMinWidth()).isFalse();
-    expect(testUnit.hasMinHeight()).isFalse();
-    expect(testUnit.hasMaxWidth()).isFalse();
-    expect(testUnit.hasMaxHeight()).isFalse();
+    assertThat(testUnit.isVisible()).isTrue();
+    assertThat(testUnit.hasMinWidth()).isFalse();
+    assertThat(testUnit.hasMinHeight()).isFalse();
+    assertThat(testUnit.hasMaxWidth()).isFalse();
+    assertThat(testUnit.hasMaxHeight()).isFalse();
   }
 
   @Test
@@ -157,13 +158,13 @@ public abstract class ControlTest<C extends Control<C, ?>> extends StandardTest 
     final var testUnit = createTestUnit();
 
     // setup verification
-    expect(testUnit.getCursorIcon()).isNot(CursorIcon.MOVE);
+    assertThat(testUnit.getCursorIcon()).isNot(CursorIcon.MOVE);
 
     // execute
     final var result = testUnit.setCursorIcon(CursorIcon.MOVE);
 
     // verify
-    expect(result).is(testUnit);
-    expect(testUnit.getCursorIcon()).is(CursorIcon.MOVE);
+    assertThat(result).is(testUnit);
+    assertThat(testUnit.getCursorIcon()).is(CursorIcon.MOVE);
   }
 }

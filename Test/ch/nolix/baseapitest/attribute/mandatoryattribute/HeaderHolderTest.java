@@ -3,17 +3,18 @@
  */
 package ch.nolix.baseapitest.attribute.mandatoryattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.mandatoryattribute.HeaderHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class HeaderHolderTest extends StandardTest {
+final class HeaderHolderTest {
   @Test
   void testCase_getHeaderInSingleQuotes() {
     // setup
@@ -25,7 +26,7 @@ final class HeaderHolderTest extends StandardTest {
     final var result = testUnit.getHeaderInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'header'");
+    assertThat(result).isEqualTo("'header'");
   }
 
   @Test
@@ -39,7 +40,7 @@ final class HeaderHolderTest extends StandardTest {
     final var result = testUnit.hasHeader("Header");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -53,7 +54,7 @@ final class HeaderHolderTest extends StandardTest {
     final var result = testUnit.hasHeader("header");
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -71,7 +72,7 @@ final class HeaderHolderTest extends StandardTest {
     final var result = testUnit.hasSameHeaderAs(headerHolderMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -89,6 +90,6 @@ final class HeaderHolderTest extends StandardTest {
     final var result = testUnit.hasSameHeaderAs(headerHolderMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

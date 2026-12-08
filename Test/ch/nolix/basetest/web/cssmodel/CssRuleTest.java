@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.web.cssmodel;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.web.cssmodel.CssProperty;
 import ch.nolix.base.web.cssmodel.CssRule;
 
 /**
  * @author Silvan Wyss
  */
-final class CssRuleTest extends StandardTest {
+final class CssRuleTest {
   @Test
   void testCase_withPrefixedSelector() {
     // setup
@@ -24,11 +25,11 @@ final class CssRuleTest extends StandardTest {
     final var result = testUnit.withPrefixedSelector("#my_id ");
 
     // Verifies the selector of the result.
-    expect(result.getSelector()).isEqualTo("#my_id div");
+    assertThat(result.getSelector()).isEqualTo("#my_id div");
 
     // Verifies the properties of the result.
     final var properties = result.getProperties();
-    expect(properties).contains(property1);
-    expect(properties).contains(property2);
+    assertThat(properties).contains(property1);
+    assertThat(properties).contains(property2);
   }
 }

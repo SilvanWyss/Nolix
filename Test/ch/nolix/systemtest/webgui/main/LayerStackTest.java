@@ -3,9 +3,10 @@
  */
 package ch.nolix.systemtest.webgui.main;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.control.label.Label;
 import ch.nolix.system.control.verticalstack.VerticalStack;
 import ch.nolix.system.webgui.main.LayerStack;
@@ -14,7 +15,7 @@ import ch.nolix.system.webgui.main.WebGui;
 /**
  * @author Silvan Wyss
  */
-final class LayerStackTest extends StandardTest {
+final class LayerStackTest {
   @Test
   void testCase_getOptionalStoredControlByInternalId_whenContainsSuchAControl() {
     // setup
@@ -26,7 +27,7 @@ final class LayerStackTest extends StandardTest {
     final var result = testUnit.getOptionalStoredControlByInternalId(control.getInternalId());
 
     // verify
-    expect(result.get()).is(control); // NOSONAR: The current test case expects a non-empty result.
+    assertThat(result.get()).is(control); // NOSONAR: The current test case expects a non-empty result.
   }
 
   @Test
@@ -36,13 +37,13 @@ final class LayerStackTest extends StandardTest {
     final var testUnit = LayerStack.forWebGui(new WebGui());
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
 
     // execute
     final var result = testUnit.getOptionalStoredControlByInternalId(control.getInternalId());
 
     // verify
-    expect(result.isEmpty()).isTrue();
+    assertThat(result.isEmpty()).isTrue();
   }
 
   @Test
@@ -56,7 +57,7 @@ final class LayerStackTest extends StandardTest {
     final var result = testUnit.getStoredControls();
 
     // verify
-    expect(result).containsExactlyInSameOrder(label);
+    assertThat(result).containsExactlyInSameOrder(label);
   }
 
   @Test
@@ -74,7 +75,7 @@ final class LayerStackTest extends StandardTest {
     final var result = testUnit.getStoredControls();
 
     // verify
-    expect(result).containsExactlyInSameOrder(verticalStack, label1, label2, label3);
+    assertThat(result).containsExactlyInSameOrder(verticalStack, label1, label2, label3);
   }
 
   @Test
@@ -83,12 +84,12 @@ final class LayerStackTest extends StandardTest {
     final var testUnit = LayerStack.forWebGui(new WebGui());
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
 
     // execute
     final var result = testUnit.getStoredControls();
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 }

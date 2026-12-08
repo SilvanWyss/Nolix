@@ -3,9 +3,10 @@
  */
 package ch.nolix.systemtest.webapplication.counterpartupdater;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.control.button.Button;
 import ch.nolix.system.control.textbox.Textbox;
 import ch.nolix.system.webapplication.counterpartupdater.UpdateCommandCreator;
@@ -14,7 +15,7 @@ import ch.nolix.system.webgui.main.WebGui;
 /**
  * @author Silvan Wyss
  */
-final class UpdateCommandCreatorTest extends StandardTest {
+final class UpdateCommandCreatorTest {
   @Test
   void testCase_createSetCssCommandFromWebGui() {
     // setup
@@ -25,7 +26,7 @@ final class UpdateCommandCreatorTest extends StandardTest {
     final var result = testUnit.createSetCssCommandForWebGui(webGui);
 
     // verify
-    expect(result.toString()).matches("GUI.SetCSS(.*)");
+    assertThat(result.toString()).matches("GUI.SetCSS(.*)");
   }
 
   @Test
@@ -37,7 +38,7 @@ final class UpdateCommandCreatorTest extends StandardTest {
     final var result = testUnit.createSetTitleCommandForTitle("my_title");
 
     // verify
-    expect(result).hasStringRepresentation("GUI.SetTitle(my_title)");
+    assertThat(result).hasStringRepresentation("GUI.SetTitle(my_title)");
   }
 
   @Test
@@ -50,7 +51,7 @@ final class UpdateCommandCreatorTest extends StandardTest {
     final var result = testUnit.createSetTitleCommandForWebGui(webGui);
 
     // verify
-    expect(result).hasStringRepresentation("GUI.SetTitle(my_title)");
+    assertThat(result).hasStringRepresentation("GUI.SetTitle(my_title)");
   }
 
   @Test
@@ -64,7 +65,7 @@ final class UpdateCommandCreatorTest extends StandardTest {
     final var result = testUnit.createSetUserInputFunctionsCommandForWebGui(webGui);
 
     // verify
-    expect(result).hasStringRepresentation("GUI.SetUserInputFunctions");
+    assertThat(result).hasStringRepresentation("GUI.SetUserInputFunctions");
   }
 
   @Test
@@ -78,7 +79,7 @@ final class UpdateCommandCreatorTest extends StandardTest {
     final var result = testUnit.createSetUserInputFunctionsCommandForWebGui(webGui);
 
     // verify
-    expect(result).hasStringRepresentation(
+    assertThat(result).hasStringRepresentation(
       "GUI.SetUserInputFunctions((" + textbox.getInternalId() + ",return x$Dvalue;))");
   }
 
@@ -92,6 +93,6 @@ final class UpdateCommandCreatorTest extends StandardTest {
     final var result = testUnit.createSetUserInputFunctionsCommandForWebGui(webGui);
 
     // verify
-    expect(result).hasStringRepresentation("GUI.SetUserInputFunctions");
+    assertThat(result).hasStringRepresentation("GUI.SetUserInputFunctions");
   }
 }

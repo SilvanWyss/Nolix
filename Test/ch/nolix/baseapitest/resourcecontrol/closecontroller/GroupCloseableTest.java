@@ -3,18 +3,19 @@
  */
 package ch.nolix.baseapitest.resourcecontrol.closecontroller;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.resourcecontrol.closecontroller.GroupCloseable;
 import ch.nolix.baseapi.resourcecontrol.closecontroller.ICloseController;
 
 /**
  * @author Silvan Wyss
  */
-final class GroupCloseableTest extends StandardTest {
+final class GroupCloseableTest {
   @Test
   void testCase_close() {
     // setup
@@ -61,7 +62,7 @@ final class GroupCloseableTest extends StandardTest {
     final var result = testUnit.isClosed();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -77,6 +78,6 @@ final class GroupCloseableTest extends StandardTest {
     final var result = testUnit.isClosed();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

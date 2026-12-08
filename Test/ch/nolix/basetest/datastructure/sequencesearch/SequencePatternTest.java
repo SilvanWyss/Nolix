@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.datastructure.sequencesearch;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.datastructure.sequencesearch.SequencePattern;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class SequencePatternTest extends StandardTest {
+final class SequencePatternTest {
   @Test
   void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_1A() {
     // setup
@@ -27,11 +28,11 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).hasElementCount(4);
-    expect(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
+    assertThat(result).hasElementCount(4);
+    assertThat(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
   }
 
   @Test
@@ -48,11 +49,11 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).hasElementCount(4);
-    expect(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
+    assertThat(result).hasElementCount(4);
+    assertThat(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
   }
 
   @Test
@@ -70,11 +71,11 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).hasElementCount(4);
-    expect(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
+    assertThat(result).hasElementCount(4);
+    assertThat(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
   }
 
   @Test
@@ -92,11 +93,11 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).hasElementCount(4);
-    expect(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
-    expect(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
+    assertThat(result).hasElementCount(4);
+    assertThat(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("A", "B");
+    assertThat(result.getStoredAtOneBasedIndex(4)).containsExactlyEqualing("A", "B");
   }
 
   @Test
@@ -113,7 +114,7 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -130,7 +131,7 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -148,7 +149,7 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -166,6 +167,6 @@ final class SequencePatternTest extends StandardTest {
     final var result = testUnit.getMatchingSequencesFrom(letters);
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 }

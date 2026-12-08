@@ -3,11 +3,12 @@
  */
 package ch.nolix.systemtest.nodemidschema.adapter;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.nodemidschema.adapter.NodeSchemaAdapter;
 import ch.nolix.systemapi.database.databaseproperty.DataType;
 import ch.nolix.systemapi.midschema.fieldproperty.FieldType;
@@ -18,7 +19,7 @@ import ch.nolix.systemapi.midschema.structure.TableIdentification;
 /**
  * @author Silvan Wyss
  */
-final class NodeSchemaAdapterTest extends StandardTest {
+final class NodeSchemaAdapterTest {
   @Test
   void testCase_addColumn() {
     // define test parameters
@@ -51,8 +52,8 @@ final class NodeSchemaAdapterTest extends StandardTest {
     testUnit.saveChanges();
 
     // verify
-    expect(testUnit.isChangeFree()).isTrue();
-    expect(testUnit.loadTable(tableName).columns()).contains(c -> c.name().equals(columnName));
+    assertThat(testUnit.isChangeFree()).isTrue();
+    assertThat(testUnit.loadTable(tableName).columns()).contains(c -> c.name().equals(columnName));
   }
 
   @Test
@@ -70,15 +71,15 @@ final class NodeSchemaAdapterTest extends StandardTest {
     final var testUnit = NodeSchemaAdapter.forNodeDatabase(nodeDatabase);
 
     // setup verification
-    expect(testUnit.isChangeFree()).isTrue();
+    assertThat(testUnit.isChangeFree()).isTrue();
 
     // execute
     testUnit.addTable(tableDto);
     testUnit.saveChanges();
 
     // verify
-    expect(testUnit.isChangeFree());
-    expect(testUnit.loadTables()).contains(t -> t.name().equals(tableName));
+    assertThat(testUnit.isChangeFree());
+    assertThat(testUnit.loadTables()).contains(t -> t.name().equals(tableName));
   }
 
   @Test
@@ -115,8 +116,8 @@ final class NodeSchemaAdapterTest extends StandardTest {
     testUnit.saveChanges();
 
     // verify
-    expect(testUnit.isChangeFree()).isTrue();
-    expect(testUnit.loadTable(tableName).columns()).isEmpty();
+    assertThat(testUnit.isChangeFree()).isTrue();
+    assertThat(testUnit.loadTable(tableName).columns()).isEmpty();
   }
 
   @Test
@@ -140,7 +141,7 @@ final class NodeSchemaAdapterTest extends StandardTest {
     testUnit.saveChanges();
 
     // verify
-    expect(testUnit.isChangeFree()).isTrue();
-    expect(testUnit.loadTables()).isEmpty();
+    assertThat(testUnit.isChangeFree()).isTrue();
+    assertThat(testUnit.loadTables()).isEmpty();
   }
 }

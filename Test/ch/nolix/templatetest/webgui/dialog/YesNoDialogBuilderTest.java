@@ -3,10 +3,11 @@
  */
 package ch.nolix.templatetest.webgui.dialog;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.webgui.main.WebGui;
 import ch.nolix.systemapi.control.button.ButtonRole;
 import ch.nolix.systemapi.control.button.IButton;
@@ -17,7 +18,7 @@ import ch.nolix.template.webgui.dialog.YesNoDialogBuilder;
 /**
  * @author Silvan Wyss
  */
-final class YesNoDialogBuilderTest extends StandardTest {
+final class YesNoDialogBuilderTest {
   @Test
   void testCase_build() {
     // setup
@@ -27,10 +28,10 @@ final class YesNoDialogBuilderTest extends StandardTest {
     final var result = testUnit.build();
 
     // verify 
-    expect(result.getRole()).is(LayerRole.DIALOG_LAYER);
+    assertThat(result.getRole()).is(LayerRole.DIALOG_LAYER);
     final var controls = result.getStoredControls();
-    expect(controls).contains(this::isConfirmButton);
-    expect(controls).contains(this::isCancelButton);
+    assertThat(controls).contains(this::isConfirmButton);
+    assertThat(controls).contains(this::isCancelButton);
   }
 
   @Test
@@ -50,7 +51,7 @@ final class YesNoDialogBuilderTest extends StandardTest {
     cancelButton.pressLeftMouseButton();
 
     // verify
-    expect(result.belongsToGui()).isFalse();
+    assertThat(result.belongsToGui()).isFalse();
     Mockito.verify(confirmActionMock, Mockito.never()).run();
   }
 
@@ -72,7 +73,7 @@ final class YesNoDialogBuilderTest extends StandardTest {
 
     // verify
     Mockito.verify(confirmActionMock).run();
-    expect(result.belongsToGui()).isFalse();
+    assertThat(result.belongsToGui()).isFalse();
   }
 
   @Test

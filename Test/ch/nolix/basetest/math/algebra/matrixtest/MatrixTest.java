@@ -3,18 +3,20 @@
  */
 package ch.nolix.basetest.math.algebra.matrixtest;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.math.algebra.Matrix;
 import ch.nolix.base.math.algebra.Vector;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnrepresentingArgumentException;
 
 /**
  * @author Silvan Wyss
  */
-final class MatrixTest extends StandardTest {
+final class MatrixTest {
   @Test
   void testCase_add() {
     // setup
@@ -27,7 +29,7 @@ final class MatrixTest extends StandardTest {
     // verify
     final var expectedResult = Matrix.withRowCountAndColumnCount(2, 3).setValues(6.0, 6.0, 6.0, 8.0, 8.0,
       8.0);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -44,7 +46,7 @@ final class MatrixTest extends StandardTest {
     testUnit.appendAtBottom(30.0, 31.0, 32.0);
 
     // verify
-    expect(testUnit).isEqualTo(expectedResult);
+    assertThat(testUnit).isEqualTo(expectedResult);
   }
 
   @Test
@@ -54,7 +56,7 @@ final class MatrixTest extends StandardTest {
       22.0);
 
     // execute
-    expectRunning(() -> testUnit.appendAtBottom(30.0, 31.0, 32.0, 33.0))
+    assertThatRunning(() -> testUnit.appendAtBottom(30.0, 31.0, 32.0, 33.0))
       .throwsException()
       .ofType(UnequalArgumentException.class);
   }
@@ -71,7 +73,7 @@ final class MatrixTest extends StandardTest {
     // verify
     final var expectedResult = Matrix.withRowCountAndColumnCount(2, 4).setValues(1.0, 1.0, 5.0, 5.0, 2.0,
       2.0, 6.0, 6.0);
-    expect(testUnit).isEqualTo(expectedResult);
+    assertThat(testUnit).isEqualTo(expectedResult);
   }
 
   @Test
@@ -80,14 +82,14 @@ final class MatrixTest extends StandardTest {
     final var result = Matrix.createIdentityMatrixWithLength(10);
 
     // verify
-    expect(result.getRowCount()).isEqualTo(10);
-    expect(result.getColumnCount()).isEqualTo(10);
+    assertThat(result.getRowCount()).isEqualTo(10);
+    assertThat(result.getColumnCount()).isEqualTo(10);
     for (var i = 1; i <= 10; i++) {
       for (var j = 1; j <= 10; j++) {
         if (i != j) {
-          expect(result.getValue(i, j)).isEqualTo(0.0);
+          assertThat(result.getValue(i, j)).isEqualTo(0.0);
         } else {
-          expect(result.getValue(i, j)).isEqualTo(1.0);
+          assertThat(result.getValue(i, j)).isEqualTo(1.0);
         }
       }
     }
@@ -99,9 +101,9 @@ final class MatrixTest extends StandardTest {
     final var result = Matrix.createIdentityMatrixWithLength(1);
 
     // verify
-    expect(result.getRowCount()).isEqualTo(1);
-    expect(result.getColumnCount()).isEqualTo(1);
-    expect(result.getValue(1, 1)).isEqualTo(1.0);
+    assertThat(result.getRowCount()).isEqualTo(1);
+    assertThat(result.getColumnCount()).isEqualTo(1);
+    assertThat(result.getValue(1, 1)).isEqualTo(1.0);
   }
 
   @Test
@@ -114,7 +116,7 @@ final class MatrixTest extends StandardTest {
 
     // verify
     final var expectedResult = Matrix.withRowCountAndColumnCount(2, 2).setValues(1.0, 0.0, 0.0, 1.0);
-    expect(testUnit.getProduct(result)).isEqualTo(expectedResult);
+    assertThat(testUnit.getProduct(result)).isEqualTo(expectedResult);
   }
 
   @Test
@@ -129,7 +131,7 @@ final class MatrixTest extends StandardTest {
     // verify
     final var expectedResult = Matrix.withRowCountAndColumnCount(3, 3).setValues(1.0, 0.0, 0.0, 0.0, 1.0,
       0.0, 0.0, 0.0, 1.0);
-    expect(testUnit.getProduct(result)).isEqualTo(expectedResult);
+    assertThat(testUnit.getProduct(result)).isEqualTo(expectedResult);
   }
 
   @Test
@@ -146,7 +148,7 @@ final class MatrixTest extends StandardTest {
     final var expectedResult = Matrix.withRowCountAndColumnCount(4, 4).setValues(1.0, 0.0, 0.0, 0.0, 0.0,
       1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0,
       0.0, 0.0, 0.0, 1.0);
-    expect(testUnit.getProduct(result)).isEqualTo(expectedResult);
+    assertThat(testUnit.getProduct(result)).isEqualTo(expectedResult);
   }
 
   @Test
@@ -160,7 +162,7 @@ final class MatrixTest extends StandardTest {
 
     // verify
     final var expectedProduct = Matrix.withRowCountAndColumnCount(2, 2).setValues(6, 6, 12, 12);
-    expect(result).isEqualTo(expectedProduct);
+    assertThat(result).isEqualTo(expectedProduct);
   }
 
   @Test
@@ -177,7 +179,7 @@ final class MatrixTest extends StandardTest {
       final var result = testUnit.getRank();
 
       // verify
-      expect(result).isEqualTo(k);
+      assertThat(result).isEqualTo(k);
     }
   }
 
@@ -190,9 +192,9 @@ final class MatrixTest extends StandardTest {
     final var result = testUnit.getSolutionAsExtendedMatrix();
 
     // verify
-    expect(result.length).isEqualTo(2);
-    expect(result[0]).isEqualTo(2.5);
-    expect(result[1]).isEqualTo(5.0);
+    assertThat(result.length).isEqualTo(2);
+    assertThat(result[0]).isEqualTo(2.5);
+    assertThat(result[1]).isEqualTo(5.0);
   }
 
   @Test
@@ -206,10 +208,10 @@ final class MatrixTest extends StandardTest {
     final var result = testUnit.getSolutionAsExtendedMatrix();
 
     // verify
-    expect(result.length).isEqualTo(3);
-    expect(result[0]).isEqualTo(1.0);
-    expect(result[1]).isEqualTo(1.0);
-    expect(result[2]).isEqualTo(1.0);
+    assertThat(result.length).isEqualTo(3);
+    assertThat(result[0]).isEqualTo(1.0);
+    assertThat(result[1]).isEqualTo(1.0);
+    assertThat(result[2]).isEqualTo(1.0);
   }
 
   @Test
@@ -226,7 +228,7 @@ final class MatrixTest extends StandardTest {
       final var result = testUnit.getTrace();
 
       // verify
-      expect(result).isEqualTo(k);
+      assertThat(result).isEqualTo(k);
     }
   }
 
@@ -243,7 +245,7 @@ final class MatrixTest extends StandardTest {
     final var expectedResult = Matrix.withRowCountAndColumnCount(3, 4).setValues(20.0, 10.0, 20.0, 10.0,
       10.0, 20.0, 10.0, 20.0, 1.0, 1.0, 1.0,
       1.0);
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -256,7 +258,7 @@ final class MatrixTest extends StandardTest {
     final var result = testUnit.toPolynom();
 
     // verify
-    expect(result).hasStringRepresentation("x->x^3+2.0x^2+3.0x+4.0");
+    assertThat(result).hasStringRepresentation("x->x^3+2.0x^2+3.0x+4.0");
   }
 
   @Test
@@ -269,7 +271,7 @@ final class MatrixTest extends StandardTest {
     final var result = testUnit.toPolynom();
 
     // verify
-    expect(result).hasStringRepresentation("x->x^3+2.0x^2+3.0x+4.0");
+    assertThat(result).hasStringRepresentation("x->x^3+2.0x^2+3.0x+4.0");
   }
 
   @Test
@@ -279,7 +281,7 @@ final class MatrixTest extends StandardTest {
     testUnit.setValues(1.0, 2.0, 3.0, 4.0, 11.0, 12.0, 13.0, 14.0);
 
     // execute & verify
-    expectRunning(testUnit::toPolynom)
+    assertThatRunning(testUnit::toPolynom)
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given Matrix '[1.0,2.0;3.0,4.0;11.0,12.0;13.0,14.0]' does not represent a Polynom.");
@@ -292,7 +294,7 @@ final class MatrixTest extends StandardTest {
     testUnit.setValues(1.0, 2.0, 3.0, 4.0, 11.0, 12.0, 13.0, 14.0);
 
     // execute & verify
-    expectRunning(testUnit::toPolynom)
+    assertThatRunning(testUnit::toPolynom)
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given Matrix '[1.0,2.0,3.0,4.0;11.0,12.0,13.0,14.0]' does not represent a Polynom.");
@@ -307,7 +309,7 @@ final class MatrixTest extends StandardTest {
     final var result = testUnit.toVector();
 
     // verify
-    expect(result).isEqualTo(Vector.withValues(1.0, 2.0, 3.0, 4.0));
+    assertThat(result).isEqualTo(Vector.withValues(1.0, 2.0, 3.0, 4.0));
   }
 
   @Test
@@ -319,7 +321,7 @@ final class MatrixTest extends StandardTest {
     final var result = testUnit.toVector();
 
     // verify
-    expect(result).isEqualTo(Vector.withValues(1.0, 2.0, 3.0, 4.0));
+    assertThat(result).isEqualTo(Vector.withValues(1.0, 2.0, 3.0, 4.0));
   }
 
   @Test
@@ -328,7 +330,7 @@ final class MatrixTest extends StandardTest {
     final var testUnit = Matrix.withRowCountAndColumnCount(2, 2).setValues(1.0, 2.0, 3.0, 4.0);
 
     // execute & verify
-    expectRunning(testUnit::toVector)
+    assertThatRunning(testUnit::toVector)
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given Matrix '[1.0,2.0;3.0,4.0]' does not represent a Vector.");

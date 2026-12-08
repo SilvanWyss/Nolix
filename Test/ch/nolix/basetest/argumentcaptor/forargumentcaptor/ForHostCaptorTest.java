@@ -3,24 +3,26 @@
  */
 package ch.nolix.basetest.argumentcaptor.forargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.forargumentcaptor.ForHostCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class ForHostCaptorTest extends StandardTest {
+final class ForHostCaptorTest {
   @Test
   void testCase_forHost_whenDoesNotHaveSuccessor() {
     // setup
     final var testUnit = new ForHostCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.forHost("nolix.ch"))
+    assertThatRunning(() -> testUnit.forHost("nolix.ch"))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -38,8 +40,8 @@ final class ForHostCaptorTest extends StandardTest {
     final var result = testUnit.forHost(domain);
 
     // verify
-    expect(testUnit.getHost()).isEqualTo(domain);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getHost()).isEqualTo(domain);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -52,8 +54,8 @@ final class ForHostCaptorTest extends StandardTest {
     final var result = testUnit.forLocalHost();
 
     // verify
-    expect(testUnit.getHost()).isEqualTo("127.0.0.1");
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getHost()).isEqualTo("127.0.0.1");
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -62,6 +64,6 @@ final class ForHostCaptorTest extends StandardTest {
     final var testUnit = new ForHostCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

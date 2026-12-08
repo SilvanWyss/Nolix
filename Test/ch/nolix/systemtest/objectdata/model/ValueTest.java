@@ -3,28 +3,29 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.model.ValueField;
 import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
 
 /**
  * @author Silvan Wyss
  */
-final class ValueTest extends StandardTest {
+final class ValueTest {
   @Test
   void testCase_constructor() {
     // execute
     final var result = ValueField.withValueType(String.class);
 
     // verify
-    expect(result.getState()).isEqualTo(DatabaseObjectState.NEW);
-    expect(result.isOpen()).isTrue();
-    expect(result.isDeleted()).isFalse();
-    expect(result.isConnectedWithRealDatabase()).isFalse();
-    expect(result.isMandatory());
-    expect(result.isEmpty()).isTrue();
+    assertThat(result.getState()).isEqualTo(DatabaseObjectState.NEW);
+    assertThat(result.isOpen()).isTrue();
+    assertThat(result.isDeleted()).isFalse();
+    assertThat(result.isConnectedWithRealDatabase()).isFalse();
+    assertThat(result.isMandatory());
+    assertThat(result.isEmpty()).isTrue();
   }
 
   @Test
@@ -36,7 +37,7 @@ final class ValueTest extends StandardTest {
     testUnit.setValue("LoremIpsum");
 
     // verify
-    expect(testUnit.containsAny()).isTrue();
-    expect(testUnit.getStoredValue()).isEqualTo("LoremIpsum");
+    assertThat(testUnit.containsAny()).isTrue();
+    assertThat(testUnit.getStoredValue()).isEqualTo("LoremIpsum");
   }
 }

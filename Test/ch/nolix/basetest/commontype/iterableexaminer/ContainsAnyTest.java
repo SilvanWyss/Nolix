@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.commontype.iterableexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.iterableexaminer.IterableExaminer;
 import ch.nolix.base.foundation.linkedlist.SimpleLinkedList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ContainsAnyTest extends StandardTest {
+final class ContainsAnyTest {
   @Test
   void testCase_containsAny_whenGivenIterableContains1Element() {
     // setup
@@ -23,7 +24,7 @@ final class ContainsAnyTest extends StandardTest {
     final var result = testUnit.containsAny(iterable);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -36,7 +37,7 @@ final class ContainsAnyTest extends StandardTest {
     final var result = testUnit.containsAny(iterable);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -49,7 +50,7 @@ final class ContainsAnyTest extends StandardTest {
     final var result = testUnit.containsAny(iterable);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -62,6 +63,6 @@ final class ContainsAnyTest extends StandardTest {
     final var result = testUnit.containsAny(iterable);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

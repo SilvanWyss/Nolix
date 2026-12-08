@@ -3,19 +3,20 @@
  */
 package ch.nolix.systemtest.graphic.color;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.graphic.color.Color;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 
 /**
  * @author Silvan Wyss
  */
-final class ColorTest extends StandardTest {
+final class ColorTest {
   @Test
   void testCase_equals_whenGivenColorIsEqual() {
     // setup
@@ -26,7 +27,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.equals(color);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -39,7 +40,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.equals(color);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -48,7 +49,7 @@ final class ColorTest extends StandardTest {
     final var result = Color.fromString("0x000000");
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo("0x000000");
+    assertThat(result.toHexadecimalString()).isEqualTo("0x000000");
   }
 
   @Test
@@ -57,7 +58,7 @@ final class ColorTest extends StandardTest {
     final var result = Color.fromString("0xFFFFFF");
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo("0xFFFFFF");
+    assertThat(result.toHexadecimalString()).isEqualTo("0xFFFFFF");
   }
 
   @Test
@@ -69,7 +70,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getAlphaValue();
 
     // verify
-    expect(result).isEqualTo(0xA0);
+    assertThat(result).isEqualTo(0xA0);
   }
 
   @Test
@@ -81,7 +82,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getBlueValue();
 
     // verify
-    expect(result).isEqualTo(0x30);
+    assertThat(result).isEqualTo(0x30);
   }
 
   @Test
@@ -93,7 +94,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getColorNameOrHexadecimalString();
 
     // verify
-    expect(result).isEqualTo("AliceBlue");
+    assertThat(result).isEqualTo("AliceBlue");
   }
 
   @Test
@@ -105,7 +106,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getColorNameOrHexadecimalString();
 
     // verify
-    expect(result).isEqualTo("YellowGreen");
+    assertThat(result).isEqualTo("YellowGreen");
   }
 
   @Test
@@ -117,7 +118,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getGreenValue();
 
     // verify
-    expect(result).isEqualTo(0x20);
+    assertThat(result).isEqualTo(0x20);
   }
 
   @Test
@@ -129,7 +130,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getInvertedColor();
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo("0xFFFFFF");
+    assertThat(result.toHexadecimalString()).isEqualTo("0xFFFFFF");
   }
 
   @Test
@@ -141,7 +142,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getInvertedColor();
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo("0x000000");
+    assertThat(result.toHexadecimalString()).isEqualTo("0x000000");
   }
 
   @Test
@@ -153,7 +154,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getRedValue();
 
     // verify
-    expect(result).isEqualTo(0x10);
+    assertThat(result).isEqualTo(0x10);
   }
 
   @Test
@@ -165,7 +166,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.getSpecification();
 
     // verify
-    expect(result).hasStringRepresentation("Color(0x102030)");
+    assertThat(result).hasStringRepresentation("Color(0x102030)");
   }
 
   @ParameterizedTest
@@ -199,7 +200,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.toHexadecimalStringWithAlphaValue();
 
     // verify
-    expect(result).isEqualTo(string);
+    assertThat(result).isEqualTo(string);
   }
 
   @Test
@@ -211,7 +212,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.withAlphaValue(0);
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo("0x10203000");
+    assertThat(result.toHexadecimalString()).isEqualTo("0x10203000");
   }
 
   @Test
@@ -223,7 +224,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.withAlphaValue(160);
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo("0x102030A0");
+    assertThat(result.toHexadecimalString()).isEqualTo("0x102030A0");
   }
 
   @ParameterizedTest
@@ -245,7 +246,7 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.withFloatingPointAlphaValue(floatingPointAlphaValue);
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo(expectedHexadecimalString);
+    assertThat(result.toHexadecimalString()).isEqualTo(expectedHexadecimalString);
   }
 
   @ParameterizedTest
@@ -267,6 +268,6 @@ final class ColorTest extends StandardTest {
     final var result = testUnit.withFullAlphaValue();
 
     // verify
-    expect(result.toHexadecimalString()).isEqualTo(expectedResult);
+    assertThat(result.toHexadecimalString()).isEqualTo(expectedResult);
   }
 }

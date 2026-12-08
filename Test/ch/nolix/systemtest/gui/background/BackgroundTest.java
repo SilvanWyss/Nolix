@@ -3,12 +3,13 @@
  */
 package ch.nolix.systemtest.gui.background;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 import ch.nolix.system.gui.background.Background;
 import ch.nolix.systemapi.gui.background.BackgroundType;
@@ -16,7 +17,7 @@ import ch.nolix.systemapi.gui.background.BackgroundType;
 /**
  * @author Silvan Wyss
  */
-final class BackgroundTest extends StandardTest {
+final class BackgroundTest {
   @ParameterizedTest
   @ValueSource(strings = {
   "Background(Color(0x010203))",
@@ -31,7 +32,7 @@ final class BackgroundTest extends StandardTest {
     final var result = Background.fromSpecification(backgroundSpecification);
 
     // verify
-    expect(result.getSpecification()).isEqualTo(backgroundSpecification);
+    assertThat(result.getSpecification()).isEqualTo(backgroundSpecification);
   }
 
   @Test
@@ -40,7 +41,7 @@ final class BackgroundTest extends StandardTest {
     final var result = Background.withColor(X11ColorCatalog.BLUE);
 
     // verify
-    expect(result.getType()).is(BackgroundType.COLOR);
-    expect(result.getColor()).is(X11ColorCatalog.BLUE);
+    assertThat(result.getType()).is(BackgroundType.COLOR);
+    assertThat(result.getColor()).is(X11ColorCatalog.BLUE);
   }
 }

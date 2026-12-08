@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.BackReference;
@@ -16,7 +17,7 @@ import ch.nolix.system.objectdata.model.MultiReference;
 /**
  * @author Silvan Wyss
  */
-final class MultiReferenceWithBackReferencesTest extends StandardTest {
+final class MultiReferenceWithBackReferencesTest {
   private static final class Person extends AbstractEntity {
     final MultiReference<Pet> pets = MultiReference.forEntityTypes(Pet.class);
 
@@ -61,11 +62,11 @@ final class MultiReferenceWithBackReferencesTest extends StandardTest {
       .getStoredEntityById(garfield.getId());
     final var loadedSimba = nodeDataAdapter.getStoredTableByEntityType(Pet.class).getStoredEntityById(simba.getId());
     final var loadedOdie = nodeDataAdapter.getStoredTableByEntityType(Pet.class).getStoredEntityById(odie.getId());
-    expect(loadedJohn.pets.getAllStoredReferencedEntities())
+    assertThat(loadedJohn.pets.getAllStoredReferencedEntities())
       .containsExactlyInSameOrder(loadedGarfield, loadedSimba, loadedOdie);
-    expect(loadedGarfield.owner.getStoredBackReferencedEntity()).is(loadedJohn);
-    expect(loadedSimba.owner.getStoredBackReferencedEntity()).is(loadedJohn);
-    expect(loadedOdie.owner.getStoredBackReferencedEntity()).is(loadedJohn);
+    assertThat(loadedGarfield.owner.getStoredBackReferencedEntity()).is(loadedJohn);
+    assertThat(loadedSimba.owner.getStoredBackReferencedEntity()).is(loadedJohn);
+    assertThat(loadedOdie.owner.getStoredBackReferencedEntity()).is(loadedJohn);
   }
 
   @Test
@@ -97,13 +98,13 @@ final class MultiReferenceWithBackReferencesTest extends StandardTest {
     nodeDataAdapter.saveChanges();
 
     // verify part 1
-    expect(loadedJohn1.pets.referencesEntity(loadedOdie1)).isFalse();
+    assertThat(loadedJohn1.pets.referencesEntity(loadedOdie1)).isFalse();
 
     // verify part 2
     final var loadedJohn2 = nodeDataAdapter.getStoredTableByEntityType(Person.class).getStoredEntityById(john.getId());
     final var loadedGarfield2 = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
       .getStoredEntityById(garfield.getId());
     final var loadedSimba2 = nodeDataAdapter.getStoredTableByEntityType(Pet.class).getStoredEntityById(simba.getId());
-    expect(loadedJohn2.pets.getAllStoredReferencedEntities()).containsExactlyInSameOrder(loadedGarfield2, loadedSimba2);
+    assertThat(loadedJohn2.pets.getAllStoredReferencedEntities()).containsExactlyInSameOrder(loadedGarfield2, loadedSimba2);
   }
 }

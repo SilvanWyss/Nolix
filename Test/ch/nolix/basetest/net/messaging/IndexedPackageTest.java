@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.net.messaging;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.foundation.util.VoidObject;
 import ch.nolix.base.net.messaging.IndexedPackage;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class IndexedPackageTest extends StandardTest {
+final class IndexedPackageTest {
   @Test
   void testCase_hasIndex_whenDoesNotHaveTheGivenIndex() {
     // setup
@@ -22,7 +23,7 @@ final class IndexedPackageTest extends StandardTest {
     final var result = testUnit.hasIndex(106);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -34,6 +35,6 @@ final class IndexedPackageTest extends StandardTest {
     final var result = testUnit.hasIndex(105);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

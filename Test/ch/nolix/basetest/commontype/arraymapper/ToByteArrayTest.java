@@ -3,19 +3,21 @@
  */
 package ch.nolix.basetest.commontype.arraymapper;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.arraymapper.ArrayMapper;
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.foundation.linkedlist.SimpleLinkedList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnequalArgumentException;
 
 /**
  * @author Silvan Wyss
  */
-final class ToByteArrayTest extends StandardTest {
+final class ToByteArrayTest {
   @Test
   void testCase_toByteArray_whenGivenByteMapperIsNull() {
     // setup
@@ -23,7 +25,7 @@ final class ToByteArrayTest extends StandardTest {
     final var testUnit = new ArrayMapper();
 
     // execute & verify
-    expectRunning(() -> testUnit.toByteArray(iterable, 0, null))
+    assertThatRunning(() -> testUnit.toByteArray(iterable, 0, null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessageThatMatches("The given byte mapper is null.");
@@ -39,13 +41,13 @@ final class ToByteArrayTest extends StandardTest {
     final var result = testUnit.toByteArray(iterable, 6, e -> (byte) e.length());
 
     // verify
-    expect(result.length).isEqualTo(6);
-    expect(result[0]).isEqualTo((byte) 1);
-    expect(result[1]).isEqualTo((byte) 2);
-    expect(result[2]).isEqualTo((byte) 3);
-    expect(result[3]).isEqualTo(0);
-    expect(result[4]).isEqualTo(0);
-    expect(result[5]).isEqualTo(0);
+    assertThat(result.length).isEqualTo(6);
+    assertThat(result[0]).isEqualTo((byte) 1);
+    assertThat(result[1]).isEqualTo((byte) 2);
+    assertThat(result[2]).isEqualTo((byte) 3);
+    assertThat(result[3]).isEqualTo(0);
+    assertThat(result[4]).isEqualTo(0);
+    assertThat(result[5]).isEqualTo(0);
   }
 
   @Test
@@ -58,7 +60,7 @@ final class ToByteArrayTest extends StandardTest {
     final var result = testUnit.toByteArray(iterable, 0, e -> (byte) e.length());
 
     // verify
-    expect(result.length).isEqualTo(0);
+    assertThat(result.length).isEqualTo(0);
   }
 
   @Test
@@ -68,7 +70,7 @@ final class ToByteArrayTest extends StandardTest {
     final var testUnit = new ArrayMapper();
 
     // execute & verify
-    expectRunning(() -> testUnit.toByteArray(iterable, 10, e -> (byte) e.length()))
+    assertThatRunning(() -> testUnit.toByteArray(iterable, 10, e -> (byte) e.length()))
       .throwsException()
       .ofType(UnequalArgumentException.class);
   }

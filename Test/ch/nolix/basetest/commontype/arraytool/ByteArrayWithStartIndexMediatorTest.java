@@ -3,20 +3,21 @@
  */
 package ch.nolix.basetest.commontype.arraytool;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.arraytool.ByteArrayWithStartIndexMediator;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsOutOfRangeException;
 
 /**
  * @author Silvan Wyss
  */
-final class ByteArrayWithStartIndexMediatorTest extends StandardTest {
+final class ByteArrayWithStartIndexMediatorTest {
   @Test
   void testCase_forByteArrayAndStartIndex_whenGivenByteArrayIsNull() {
-    expectRunning(() -> ByteArrayWithStartIndexMediator.forByteArrayAndStartIndex(null, 0))
+    assertThatRunning(() -> ByteArrayWithStartIndexMediator.forByteArrayAndStartIndex(null, 0))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given byte array is null.");
@@ -24,7 +25,7 @@ final class ByteArrayWithStartIndexMediatorTest extends StandardTest {
 
   @Test
   void testCase_forByteArrayAndStartIndex_whenGivenStartIndexIsNegative() {
-    expectRunning(() -> ByteArrayWithStartIndexMediator.forByteArrayAndStartIndex(new byte[10], -1))
+    assertThatRunning(() -> ByteArrayWithStartIndexMediator.forByteArrayAndStartIndex(new byte[10], -1))
       .throwsException()
       .ofType(ArgumentIsOutOfRangeException.class)
       .withMessage("The given start index '-1' is not in [0, 9].");
@@ -32,7 +33,7 @@ final class ByteArrayWithStartIndexMediatorTest extends StandardTest {
 
   @Test
   void testCase_forByteArrayAndStartIndex_whenGivenStartIndexIsOutOfRange() {
-    expectRunning(() -> ByteArrayWithStartIndexMediator.forByteArrayAndStartIndex(new byte[10], 10))
+    assertThatRunning(() -> ByteArrayWithStartIndexMediator.forByteArrayAndStartIndex(new byte[10], 10))
       .throwsException()
       .ofType(ArgumentIsOutOfRangeException.class)
       .withMessage("The given start index '10' is not in [0, 9].");

@@ -9,14 +9,13 @@ import org.mockito.Mockito;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.systemapi.element.mutableelement.MutableElement;
 
 /**
  * @author Silvan Wyss
  */
-final class MutableElementTest extends StandardTest {
+final class MutableElementTest {
   @Test
   void testCase_addOrChangeAttributes() {
     // setup

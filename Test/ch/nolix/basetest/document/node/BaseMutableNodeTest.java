@@ -3,6 +3,9 @@
  */
 package ch.nolix.basetest.document.node;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -23,13 +26,13 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     final N testUnit = createBlankNode();
 
     // execute
-    expectRunning(() -> testUnit.addPostfixToHeader(" "))
+    assertThatRunning(() -> testUnit.addPostfixToHeader(" "))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessageThatMatches("The given postfix is blank.");
 
     // verify
-    expect(testUnit.hasHeader()).isFalse();
+    assertThat(testUnit.hasHeader()).isFalse();
   }
 
   @Test
@@ -41,7 +44,7 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     testUnit.addPostfixToHeader("1");
 
     // verify
-    expect(testUnit.getHeader()).isEqualTo("1");
+    assertThat(testUnit.getHeader()).isEqualTo("1");
   }
 
   @Test
@@ -50,13 +53,13 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     final N testUnit = createNodeWithHeader("Color");
 
     // execute
-    expectRunning(() -> testUnit.addPostfixToHeader(" "))
+    assertThatRunning(() -> testUnit.addPostfixToHeader(" "))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessageThatMatches("The given postfix is blank.");
 
     // verify
-    expect(testUnit.getHeader()).isEqualTo("Color");
+    assertThat(testUnit.getHeader()).isEqualTo("Color");
   }
 
   @Test
@@ -68,7 +71,7 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     testUnit.addPostfixToHeader("1");
 
     // verify
-    expect(testUnit.getHeader()).isEqualTo("Color1");
+    assertThat(testUnit.getHeader()).isEqualTo("Color1");
   }
 
   @Test
@@ -77,13 +80,13 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     final N testUnit = createBlankNode();
 
     // execute
-    expectRunning(() -> testUnit.addPrefixToHeader(" "))
+    assertThatRunning(() -> testUnit.addPrefixToHeader(" "))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessageThatMatches("The given prefix is blank.");
 
     // verify
-    expect(testUnit.hasHeader()).isFalse();
+    assertThat(testUnit.hasHeader()).isFalse();
   }
 
   @Test
@@ -95,7 +98,7 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     testUnit.addPrefixToHeader("Background");
 
     // verify
-    expect(testUnit.getHeader()).isEqualTo("Background");
+    assertThat(testUnit.getHeader()).isEqualTo("Background");
   }
 
   @Test
@@ -104,13 +107,13 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     final N testUnit = createNodeWithHeader("Color");
 
     // execute
-    expectRunning(() -> testUnit.addPrefixToHeader(" "))
+    assertThatRunning(() -> testUnit.addPrefixToHeader(" "))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessageThatMatches("The given prefix is blank.");
 
     // verify
-    expect(testUnit.getHeader()).isEqualTo("Color");
+    assertThat(testUnit.getHeader()).isEqualTo("Color");
   }
 
   @Test
@@ -122,7 +125,7 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     testUnit.addPrefixToHeader("Background");
 
     // verify
-    expect(testUnit.getHeader()).isEqualTo("BackgroundColor");
+    assertThat(testUnit.getHeader()).isEqualTo("BackgroundColor");
   }
 
   @Test
@@ -132,13 +135,13 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     testUnit.setHeader("Lorem");
 
     // setup verification
-    expect(testUnit.hasHeader()).isTrue();
+    assertThat(testUnit.hasHeader()).isTrue();
 
     // execute
     testUnit.removeHeader();
 
     // verify
-    expect(testUnit.hasHeader()).isFalse();
+    assertThat(testUnit.hasHeader()).isFalse();
   }
 
   @ParameterizedTest
@@ -163,7 +166,7 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     testUnit.resetFromString(string);
 
     // verify
-    expect(testUnit).hasStringRepresentation(string);
+    assertThat(testUnit).hasStringRepresentation(string);
   }
 
   @Test
@@ -172,7 +175,7 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     final N testUnit = createBlankNode();
 
     // execute & verify
-    expectRunning(() -> testUnit.resetFromString("a(b).c"))
+    assertThatRunning(() -> testUnit.resetFromString("a(b).c"))
       .throwsException()
       .ofType(UnrepresentingArgumentException.class);
   }
@@ -184,12 +187,12 @@ abstract class BaseMutableNodeTest<N extends AbstractMutableNode<N>> extends Bas
     testUnit.setHeader("Lorem");
 
     // setup verification
-    expect(testUnit.hasHeader());
+    assertThat(testUnit.hasHeader());
 
     // execute
     testUnit.setHeader("Ipsum");
 
     // verify
-    expect(testUnit.getHeader()).isEqualTo("Ipsum");
+    assertThat(testUnit.getHeader()).isEqualTo("Ipsum");
   }
 }

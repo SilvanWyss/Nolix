@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.datastructure.arrayextendediterableview;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.arrayextendediterableview.ArrayExtendedIterableView;
@@ -34,7 +36,7 @@ final class ArrayExtendedIterableViewTest extends ExtendedIterableTest {
   @Test
   void testCase_forArray_whenGivenArrayIsNull() {
     // execute & verify
-    expectRunning(() -> ArrayExtendedIterableView
+    assertThatRunning(() -> ArrayExtendedIterableView
       .forArray(null)).throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given array is null.");

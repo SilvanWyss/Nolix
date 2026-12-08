@@ -3,13 +3,14 @@
  */
 package ch.nolix.systemapitest.gui.background;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.systemapi.gui.background.BackgroundType;
@@ -17,7 +18,7 @@ import ch.nolix.systemapi.gui.background.BackgroundType;
 /**
  * @author Silvan Wyss
  */
-final class BackgroundTypeTest extends StandardTest {
+final class BackgroundTypeTest {
   @MethodSource
   private static ExtendedIterable<Arguments> getSpecificationsAndTheirBackgroundTypes() {
     return //
@@ -35,6 +36,6 @@ final class BackgroundTypeTest extends StandardTest {
     final var result = BackgroundType.fromSpecification(specification);
 
     // verify
-    expect(result).is(expectedBackgroundType);
+    assertThat(result).is(expectedBackgroundType);
   }
 }

@@ -3,16 +3,18 @@
  */
 package ch.nolix.basetest.commontype.arraytool;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.arraytool.ArraySorter;
 import ch.nolix.base.foundation.util.FunctionService;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ArraySorterTest extends StandardTest {
+final class ArraySorterTest {
   @Test
   final void testCase_sortArray_1A() {
     // setup
@@ -22,12 +24,12 @@ final class ArraySorterTest extends StandardTest {
     ArraySorter.sortArray(array, String::length);
 
     // verify
-    expect(array[0]).isEqualTo("x");
-    expect(array[1]).isEqualTo("xx");
-    expect(array[2]).isEqualTo("xxx");
-    expect(array[3]).isEqualTo("xxxx");
-    expect(array[4]).isEqualTo("xxxxx");
-    expect(array[5]).isEqualTo("xxxxxx");
+    assertThat(array[0]).isEqualTo("x");
+    assertThat(array[1]).isEqualTo("xx");
+    assertThat(array[2]).isEqualTo("xxx");
+    assertThat(array[3]).isEqualTo("xxxx");
+    assertThat(array[4]).isEqualTo("xxxxx");
+    assertThat(array[5]).isEqualTo("xxxxxx");
   }
 
   @Test
@@ -39,12 +41,12 @@ final class ArraySorterTest extends StandardTest {
     ArraySorter.sortArray(array, String::length);
 
     // verify
-    expect(array[0]).isEqualTo("x");
-    expect(array[1]).isEqualTo("xx");
-    expect(array[2]).isEqualTo("xxx");
-    expect(array[3]).isEqualTo("xxxx");
-    expect(array[4]).isEqualTo("xxxxx");
-    expect(array[5]).isEqualTo("xxxxxx");
+    assertThat(array[0]).isEqualTo("x");
+    assertThat(array[1]).isEqualTo("xx");
+    assertThat(array[2]).isEqualTo("xxx");
+    assertThat(array[3]).isEqualTo("xxxx");
+    assertThat(array[4]).isEqualTo("xxxxx");
+    assertThat(array[5]).isEqualTo("xxxxxx");
   }
 
   @Test
@@ -67,16 +69,16 @@ final class ArraySorterTest extends StandardTest {
     ArraySorter.sortArray(array, FunctionService::getSelf);
 
     // verify
-    expect(array[0]).isEqualTo("crocodile");
-    expect(array[1]).isEqualTo("elephant");
-    expect(array[2]).isEqualTo("flamingo");
-    expect(array[3]).isEqualTo("jaguar");
-    expect(array[4]).isEqualTo("lion");
-    expect(array[5]).isEqualTo("python");
-    expect(array[6]).isEqualTo("rhino");
-    expect(array[7]).isEqualTo("shark");
-    expect(array[8]).isEqualTo("tiger");
-    expect(array[9]).isEqualTo("zebra");
+    assertThat(array[0]).isEqualTo("crocodile");
+    assertThat(array[1]).isEqualTo("elephant");
+    assertThat(array[2]).isEqualTo("flamingo");
+    assertThat(array[3]).isEqualTo("jaguar");
+    assertThat(array[4]).isEqualTo("lion");
+    assertThat(array[5]).isEqualTo("python");
+    assertThat(array[6]).isEqualTo("rhino");
+    assertThat(array[7]).isEqualTo("shark");
+    assertThat(array[8]).isEqualTo("tiger");
+    assertThat(array[9]).isEqualTo("zebra");
   }
 
   @Test
@@ -85,6 +87,6 @@ final class ArraySorterTest extends StandardTest {
     final var array = new String[] {};
 
     // execute & verify
-    expectRunning(() -> ArraySorter.sortArray(array, String::length)).doesNotThrowException();
+    assertThatRunning(() -> ArraySorter.sortArray(array, String::length)).doesNotThrowException();
   }
 }

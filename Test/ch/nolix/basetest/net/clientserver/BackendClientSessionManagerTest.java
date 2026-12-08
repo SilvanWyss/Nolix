@@ -3,17 +3,19 @@
  */
 package ch.nolix.basetest.net.clientserver;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.clientserver.BackendClientSessionManager;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 
 /**
  * @author Silvan Wyss
  */
-final class BackendClientSessionManagerTest extends StandardTest {
+final class BackendClientSessionManagerTest {
   @Test
   void testCase_forClient() {
     // setup
@@ -23,16 +25,16 @@ final class BackendClientSessionManagerTest extends StandardTest {
     final var testUnit = BackendClientSessionManager.forClient(mockBackendClient);
 
     // verify
-    expect(testUnit.getSessionStackSize()).isEqualTo(0);
-    expect(testUnit.containsPreviousSession()).isFalse();
-    expect(testUnit.containsCurrentSession()).isFalse();
-    expect(testUnit.containsNextSession()).isFalse();
+    assertThat(testUnit.getSessionStackSize()).isEqualTo(0);
+    assertThat(testUnit.containsPreviousSession()).isFalse();
+    assertThat(testUnit.containsCurrentSession()).isFalse();
+    assertThat(testUnit.containsNextSession()).isFalse();
   }
 
   @Test
   void testCase_forClient_whenGivenClientIsNull() {
     // execute & verify
-    expectRunning(() -> BackendClientSessionManager.forClient(null))
+    assertThatRunning(() -> BackendClientSessionManager.forClient(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given parent client is null.");
@@ -50,10 +52,10 @@ final class BackendClientSessionManagerTest extends StandardTest {
     testUnit.popCurrentSession();
 
     // verify
-    expect(testUnit.getSessionStackSize()).isEqualTo(0);
-    expect(testUnit.containsPreviousSession()).isFalse();
-    expect(testUnit.containsCurrentSession()).isFalse();
-    expect(testUnit.containsNextSession()).isFalse();
+    assertThat(testUnit.getSessionStackSize()).isEqualTo(0);
+    assertThat(testUnit.containsPreviousSession()).isFalse();
+    assertThat(testUnit.containsCurrentSession()).isFalse();
+    assertThat(testUnit.containsNextSession()).isFalse();
   }
 
   @Test
@@ -63,7 +65,7 @@ final class BackendClientSessionManagerTest extends StandardTest {
     final var testUnit = BackendClientSessionManager.forClient(mockBackendClient);
 
     // execute & verify
-    expectRunning(testUnit::popCurrentSession).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::popCurrentSession).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 
   @Test
@@ -79,11 +81,11 @@ final class BackendClientSessionManagerTest extends StandardTest {
     testUnit.pushSession(mockBackendClientSession2);
 
     // verify
-    expect(testUnit.getSessionStackSize()).isEqualTo(2);
-    expect(testUnit.containsPreviousSession()).isTrue();
-    expect(testUnit.containsCurrentSession()).isTrue();
-    expect(testUnit.containsNextSession()).isFalse();
-    expect(testUnit.getStoredCurrentSession()).is(mockBackendClientSession2);
+    assertThat(testUnit.getSessionStackSize()).isEqualTo(2);
+    assertThat(testUnit.containsPreviousSession()).isTrue();
+    assertThat(testUnit.containsCurrentSession()).isTrue();
+    assertThat(testUnit.containsNextSession()).isFalse();
+    assertThat(testUnit.getStoredCurrentSession()).is(mockBackendClientSession2);
   }
 
   @Test
@@ -97,10 +99,10 @@ final class BackendClientSessionManagerTest extends StandardTest {
     testUnit.pushSession(mockBackendClientSession);
 
     // verify
-    expect(testUnit.getSessionStackSize()).isEqualTo(1);
-    expect(testUnit.containsPreviousSession()).isFalse();
-    expect(testUnit.containsCurrentSession()).isTrue();
-    expect(testUnit.containsNextSession()).isFalse();
-    expect(testUnit.getStoredCurrentSession()).is(mockBackendClientSession);
+    assertThat(testUnit.getSessionStackSize()).isEqualTo(1);
+    assertThat(testUnit.containsPreviousSession()).isFalse();
+    assertThat(testUnit.containsCurrentSession()).isTrue();
+    assertThat(testUnit.containsNextSession()).isFalse();
+    assertThat(testUnit.getStoredCurrentSession()).is(mockBackendClientSession);
   }
 }

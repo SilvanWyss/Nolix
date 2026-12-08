@@ -3,17 +3,19 @@
  */
 package ch.nolix.basetest.argumentcaptor.andargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndPortCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class AndPortCaptorTest extends StandardTest {
+final class AndPortCaptorTest {
   @Test
   void testCase_andHttpPort_whenHasSuccessor() {
     // setup
@@ -24,8 +26,8 @@ final class AndPortCaptorTest extends StandardTest {
     final var result = testUnit.andHttpPort();
 
     // verify
-    expect(testUnit.getPort()).isEqualTo(80);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getPort()).isEqualTo(80);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -38,8 +40,8 @@ final class AndPortCaptorTest extends StandardTest {
     final var result = testUnit.andHttpsPort();
 
     // verify
-    expect(testUnit.getPort()).isEqualTo(443);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getPort()).isEqualTo(443);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -52,8 +54,8 @@ final class AndPortCaptorTest extends StandardTest {
     final var result = testUnit.andMsSqlPort();
 
     // verify
-    expect(testUnit.getPort()).isEqualTo(1433);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getPort()).isEqualTo(1433);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -62,7 +64,7 @@ final class AndPortCaptorTest extends StandardTest {
     final var testUnit = new AndPortCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.andPort(8000))
+    assertThatRunning(() -> testUnit.andPort(8000))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -80,8 +82,8 @@ final class AndPortCaptorTest extends StandardTest {
     final var result = testUnit.andPort(port);
 
     // verify
-    expect(testUnit.getPort()).isEqualTo(port);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getPort()).isEqualTo(port);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -90,6 +92,6 @@ final class AndPortCaptorTest extends StandardTest {
     final var testUnit = new AndPortCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getPort).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getPort).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

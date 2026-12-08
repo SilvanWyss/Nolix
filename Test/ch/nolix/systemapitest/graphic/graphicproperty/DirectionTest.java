@@ -3,13 +3,14 @@
  */
 package ch.nolix.systemapitest.graphic.graphicproperty;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.document.node.Node;
 import ch.nolix.systemapi.graphic.graphicproperty.Direction;
@@ -17,7 +18,7 @@ import ch.nolix.systemapi.graphic.graphicproperty.Direction;
 /**
  * @author Silvan Wyss
  */
-final class DirectionTest extends StandardTest {
+final class DirectionTest {
   @MethodSource
   private static ExtendedIterable<Arguments> getSpecificationsAndTheirDirections() {
     return //
@@ -35,6 +36,6 @@ final class DirectionTest extends StandardTest {
     final var result = Direction.fromSpecification(specification);
 
     // verify
-    expect(result).is(expectedDirection);
+    assertThat(result).is(expectedDirection);
   }
 }

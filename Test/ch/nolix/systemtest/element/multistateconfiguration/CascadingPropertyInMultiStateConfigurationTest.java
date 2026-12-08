@@ -3,9 +3,10 @@
  */
 package ch.nolix.systemtest.element.multistateconfiguration;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.element.multistateconfiguration.AbstractMultiStateConfiguration;
 import ch.nolix.system.element.multistateconfiguration.CascadingProperty;
 import ch.nolix.system.graphic.color.Color;
@@ -14,7 +15,7 @@ import ch.nolix.system.graphic.color.X11ColorCatalog;
 /**
  * @author Silvan Wyss
  */
-final class CascadingPropertyInMultiStateConfigurationTest extends StandardTest {
+final class CascadingPropertyInMultiStateConfigurationTest {
   private enum CustomState {
     A,
     B,
@@ -51,7 +52,7 @@ final class CascadingPropertyInMultiStateConfigurationTest extends StandardTest 
     final var result = multiStateConfiguration.testUnit.getValueWhenHasState(CustomState.C);
 
     // verify
-    expect(result).is(X11ColorCatalog.RED);
+    assertThat(result).is(X11ColorCatalog.RED);
   }
 
   @Test
@@ -64,7 +65,7 @@ final class CascadingPropertyInMultiStateConfigurationTest extends StandardTest 
     final var result = multiStateConfiguration.testUnit.getValueWhenHasState(CustomState.C);
 
     // verify
-    expect(result).is(X11ColorCatalog.WHITE);
+    assertThat(result).is(X11ColorCatalog.WHITE);
   }
 
   @Test
@@ -78,7 +79,7 @@ final class CascadingPropertyInMultiStateConfigurationTest extends StandardTest 
     final var result = multiStateConfiguration.testUnit.getValueWhenHasState(CustomState.C);
 
     // verify
-    expect(result).is(X11ColorCatalog.RED);
+    assertThat(result).is(X11ColorCatalog.RED);
   }
 
   @Test
@@ -94,6 +95,6 @@ final class CascadingPropertyInMultiStateConfigurationTest extends StandardTest 
     final var result = multiStateConfiguration.testUnit.getValueWhenHasState(CustomState.C);
 
     // verify
-    expect(result).is(X11ColorCatalog.RED);
+    assertThat(result).is(X11ColorCatalog.RED);
   }
 }

@@ -3,6 +3,9 @@
  */
 package ch.nolix.systemtest.control.imagecontrol;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotContainElementException;
@@ -35,7 +38,7 @@ final class ImageControlTest extends ControlTest<IImageControl> {
     final var result = testUnit.getStoredImage();
 
     // verify
-    expect(result).is(mutableImage);
+    assertThat(result).is(mutableImage);
   }
 
   @Test
@@ -44,9 +47,9 @@ final class ImageControlTest extends ControlTest<IImageControl> {
     final var testUnit = new ImageControl();
 
     // setup verification
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
 
     // execute & verify
-    expectRunning(testUnit::getStoredImage).throwsException().ofType(ArgumentDoesNotContainElementException.class);
+    assertThatRunning(testUnit::getStoredImage).throwsException().ofType(ArgumentDoesNotContainElementException.class);
   }
 }

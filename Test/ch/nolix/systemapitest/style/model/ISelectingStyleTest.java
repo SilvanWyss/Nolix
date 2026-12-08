@@ -3,18 +3,19 @@
  */
 package ch.nolix.systemapitest.style.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.style.model.ISelectingStyle;
 import ch.nolix.systemapi.style.stylable.StylableElement;
 
 /**
  * @author Silvan Wyss
  */
-final class ISelectingStyleTest extends StandardTest {
+final class ISelectingStyleTest {
   @Test
   void testCase_skipsChildElements_whenDoesNotSelectChildElements() {
     // setup
@@ -26,7 +27,7 @@ final class ISelectingStyleTest extends StandardTest {
     final var result = testUnit.skipsChildElements();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -40,7 +41,7 @@ final class ISelectingStyleTest extends StandardTest {
     final var result = testUnit.skipsChildElements();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -55,7 +56,7 @@ final class ISelectingStyleTest extends StandardTest {
     final var result = testUnit.skipsElement(element);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -70,6 +71,6 @@ final class ISelectingStyleTest extends StandardTest {
     final var result = testUnit.skipsElement(element);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

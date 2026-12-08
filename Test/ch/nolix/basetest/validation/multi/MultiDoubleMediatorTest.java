@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.validation.multi;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.multi.MultiDoubleMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonPositiveArgumentException;
 
 /**
  * @author Silvan Wyss
  */
-final class MultiDoubleMediatorTest extends StandardTest {
+final class MultiDoubleMediatorTest {
   @Test
   void testCase_arePositive_whenGivenArgumentsAreAllPositive() {
     // setup
@@ -20,7 +21,7 @@ final class MultiDoubleMediatorTest extends StandardTest {
     final var testUnit = MultiDoubleMediator.forArguments(arguments);
 
     // execute
-    expectRunning(testUnit::arePositive).doesNotThrowException();
+    assertThatRunning(testUnit::arePositive).doesNotThrowException();
   }
 
   @Test
@@ -30,7 +31,7 @@ final class MultiDoubleMediatorTest extends StandardTest {
     final var testUnit = MultiDoubleMediator.forArguments(arguments);
 
     // execute
-    expectRunning(testUnit::arePositive)
+    assertThatRunning(testUnit::arePositive)
       .throwsException()
       .ofType(NonPositiveArgumentException.class)
       .withMessage("The given 6th argument '0.0' is not positive.");
@@ -43,7 +44,7 @@ final class MultiDoubleMediatorTest extends StandardTest {
     final var testUnit = MultiDoubleMediator.forArguments(arguments);
 
     // execute
-    expectRunning(testUnit::arePositive)
+    assertThatRunning(testUnit::arePositive)
       .throwsException()
       .ofType(NonPositiveArgumentException.class)
       .withMessage("The given 6th argument '-1.0' is not positive.");

@@ -3,10 +3,11 @@
  */
 package ch.nolix.basetest.validation.primitive;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.primitive.DoubleMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NegativeArgumentException;
@@ -16,7 +17,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.SmallerArgumentExc
 /**
  * @author Silvan Wyss
  */
-final class DoubleMediatorTest extends StandardTest {
+final class DoubleMediatorTest {
   @ParameterizedTest
   @ValueSource(doubles = { -1000.0, -1.5, -1.0, -0.5, -0.001, 0.0, 0.001, 0.5, 1.0, 1.5, 1000.0 })
   void testCase_isBiggerThan_whenGivenArgumentIsBiggerThanTheChosenInfimum(final double argument) {
@@ -24,7 +25,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(() -> testUnit.isBiggerThan(-1001.0)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isBiggerThan(-1001.0)).doesNotThrowException();
   }
 
   @ParameterizedTest
@@ -34,7 +35,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(() -> testUnit.isBiggerThan(1000.0))
+    assertThatRunning(() -> testUnit.isBiggerThan(1000.0))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given argument '" + argument + "' is not bigger than 1000.0.");
@@ -47,7 +48,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(() -> testUnit.isBiggerThan(-10_000)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isBiggerThan(-10_000)).doesNotThrowException();
   }
 
   @ParameterizedTest
@@ -57,7 +58,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(testUnit::isNotNegative).doesNotThrowException();
+    assertThatRunning(testUnit::isNotNegative).doesNotThrowException();
   }
 
   @ParameterizedTest
@@ -67,7 +68,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(testUnit::isNotNegative)
+    assertThatRunning(testUnit::isNotNegative)
       .throwsException()
       .ofType(NegativeArgumentException.class)
       .withMessage("The given argument '" + argument + "' is negative.");
@@ -80,7 +81,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(() -> testUnit.isNotSmallerThan(-1000.0)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isNotSmallerThan(-1000.0)).doesNotThrowException();
   }
 
   @ParameterizedTest
@@ -90,7 +91,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(() -> testUnit.isNotSmallerThan(1001.0))
+    assertThatRunning(() -> testUnit.isNotSmallerThan(1001.0))
       .throwsException()
       .ofType(SmallerArgumentException.class)
       .withMessageThatMatches("The given argument '" + argument + "' is smaller than 1001.0.");
@@ -103,7 +104,7 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(testUnit::isPositive)
+    assertThatRunning(testUnit::isPositive)
       .throwsException()
       .ofType(NonPositiveArgumentException.class)
       .withMessage("The given argument '" + argument + "' is not positive.");
@@ -116,6 +117,6 @@ final class DoubleMediatorTest extends StandardTest {
     final var testUnit = DoubleMediator.forArgumentAndArgumentName(argument, "argument");
 
     // execute & verify
-    expectRunning(testUnit::isPositive).doesNotThrowException();
+    assertThatRunning(testUnit::isPositive).doesNotThrowException();
   }
 }

@@ -3,6 +3,8 @@
  */
 package ch.nolix.systemtest.control.grid;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.system.control.grid.Grid;
@@ -33,7 +35,7 @@ final class GridTest extends ContainerTest<IGrid> {
     testUnit.clear();
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
   }
 
   @Test
@@ -46,8 +48,8 @@ final class GridTest extends ContainerTest<IGrid> {
     testUnit.insertControlAtRowAndColumn(2, 3, control);
 
     // verify
-    expect(testUnit.getRowCount()).isEqualTo(2);
-    expect(testUnit.getColumnCount()).isEqualTo(3);
-    expect(testUnit.getStoredChildControls()).containsExactly(control);
+    assertThat(testUnit.getRowCount()).isEqualTo(2);
+    assertThat(testUnit.getColumnCount()).isEqualTo(3);
+    assertThat(testUnit.getStoredChildControls()).containsExactly(control);
   }
 }

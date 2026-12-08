@@ -3,6 +3,9 @@
  */
 package ch.nolix.basetest.datastructure.extendediterable;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import java.math.BigDecimal;
 
 import org.junit.jupiter.api.Test;
@@ -12,7 +15,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 import ch.nolix.base.datastructure.arraylist.ArrayList;
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.foundation.util.FunctionService;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotContainElementException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EmptyArgumentException;
@@ -21,7 +23,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
 /**
  * @author Silvan Wyss
  */
-public abstract class ExtendedIterableTest extends StandardTest {
+public abstract class ExtendedIterableTest {
   @SuppressWarnings("unchecked")
   protected abstract <E> ExtendedIterable<E> createContainerWithElements(E... elements);
 
@@ -40,7 +42,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.contains(lion);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -56,7 +58,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.contains(lion);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -73,7 +75,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAll(list);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -90,7 +92,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAll(list);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -107,7 +109,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAll(list);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -123,7 +125,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAll(antelope, baboon, elephant);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -139,7 +141,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAll(baboon, elephant, lion);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -155,7 +157,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAll(antelope, baboon, elephant, lion);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -171,7 +173,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAny(element1, element2, element3, element4);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -187,7 +189,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAny(element3, element4);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -201,7 +203,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsAny(element1, element2);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -215,7 +217,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsExactlyInSameOrder(container);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -229,7 +231,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsExactlyInSameOrder(container);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -242,7 +244,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsExactlyInSameOrder(container);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -258,7 +260,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOnce(lion);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -274,7 +276,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOnce(lion);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -290,7 +292,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOnce(lion);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -302,7 +304,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOne();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -314,7 +316,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOne();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -326,7 +328,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOne();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -338,7 +340,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOneMatching(e -> e.equals("x"));
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -350,7 +352,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.containsOneMatching(e -> e.equals("x"));
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -363,9 +365,9 @@ public abstract class ExtendedIterableTest extends StandardTest {
     testUnit.forEach(list::addAtEnd);
 
     // verify
-    expect(list.getCount()).isEqualTo(6);
+    assertThat(list.getCount()).isEqualTo(6);
     for (var i = 1; i <= 6; i++) {
-      expect(testUnit.getStoredAtOneBasedIndex(i)).isEqualTo(list.getStoredAtOneBasedIndex(i));
+      assertThat(testUnit.getStoredAtOneBasedIndex(i)).isEqualTo(list.getStoredAtOneBasedIndex(i));
     }
   }
 
@@ -378,10 +380,10 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getViewFromOneBasedStartIndex(4);
 
     // verify
-    expect(result.getCount()).isEqualTo(3);
-    expect(result.getStoredAtOneBasedIndex(1)).isEqualTo("xxxx");
-    expect(result.getStoredAtOneBasedIndex(2)).isEqualTo("xxxxx");
-    expect(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxxxxx");
+    assertThat(result.getCount()).isEqualTo(3);
+    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("xxxx");
+    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("xxxxx");
+    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxxxxx");
   }
 
   @Test
@@ -393,7 +395,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getAverage(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(17.5);
+    assertThat(result).isEqualTo(17.5);
   }
 
   @Test
@@ -402,7 +404,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(Double.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.getAverage(FunctionService::getSelf))
+    assertThatRunning(() -> testUnit.getAverage(FunctionService::getSelf))
       .throwsException()
       .ofType(EmptyArgumentException.class)
       .withMessage("The given " + testUnit.getClass().getSimpleName() + " is empty.");
@@ -417,7 +419,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getAverageOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(17.5);
+    assertThat(result).isEqualTo(17.5);
   }
 
   @Test
@@ -429,7 +431,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getAverageOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(0.0);
+    assertThat(result).isEqualTo(0.0);
   }
 
   @ParameterizedTest
@@ -452,7 +454,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getCount(e -> e.length() >= minLength);
 
     // verify
-    expect(result).isEqualTo(expectedCount);
+    assertThat(result).isEqualTo(expectedCount);
   }
 
   @Test
@@ -461,7 +463,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createContainerWithElements("x", "x", "x", "x", "x", "x");
 
     // execute & verify
-    expect(testUnit.getCount()).isEqualTo(6);
+    assertThat(testUnit.getCount()).isEqualTo(6);
   }
 
   @Test
@@ -470,7 +472,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute & verify
-    expect(testUnit.getCount()).isEqualTo(0);
+    assertThat(testUnit.getCount()).isEqualTo(0);
   }
 
   @Test
@@ -482,7 +484,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMax(e -> 1.0 / e.length());
 
     // verify
-    expect(result).isEqualTo(1.0);
+    assertThat(result).isEqualTo(1.0);
   }
 
   @Test
@@ -494,7 +496,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMax(String::length);
 
     // verify
-    expect(result).isEqualTo(6);
+    assertThat(result).isEqualTo(6);
   }
 
   @Test
@@ -503,7 +505,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute
-    expectRunning(() -> testUnit.getMax(String::length))
+    assertThatRunning(() -> testUnit.getMax(String::length))
       .throwsException()
       .ofType(InvalidArgumentException.class);
   }
@@ -521,7 +523,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMaxOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(11.5);
+    assertThat(result).isEqualTo(11.5);
   }
 
   @Test
@@ -533,7 +535,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMaxOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(0.0);
+    assertThat(result).isEqualTo(0.0);
   }
 
   @Test
@@ -545,7 +547,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMedian(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(4.0);
+    assertThat(result).isEqualTo(4.0);
   }
 
   @Test
@@ -554,7 +556,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(Integer.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.getMedian(FunctionService::getSelf))
+    assertThatRunning(() -> testUnit.getMedian(FunctionService::getSelf))
       .throwsException()
       .ofType(EmptyArgumentException.class);
   }
@@ -568,7 +570,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMedianOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(4.0);
+    assertThat(result).isEqualTo(4.0);
   }
 
   @Test
@@ -580,7 +582,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMedianOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(0.0);
+    assertThat(result).isEqualTo(0.0);
   }
 
   @Test
@@ -592,7 +594,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMin(e -> 1.0 / e.length());
 
     // verify
-    expect(result).isEqualTo(0.2);
+    assertThat(result).isEqualTo(0.2);
   }
 
   @Test
@@ -604,7 +606,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMin(String::length);
 
     // verify
-    expect(result).isEqualTo(1);
+    assertThat(result).isEqualTo(1);
   }
 
   @Test
@@ -613,7 +615,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute
-    expectRunning(() -> testUnit.getMin(String::length)).throwsException().ofType(InvalidArgumentException.class);
+    assertThatRunning(() -> testUnit.getMin(String::length)).throwsException().ofType(InvalidArgumentException.class);
   }
 
   @Test
@@ -629,7 +631,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMinOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(9.5);
+    assertThat(result).isEqualTo(9.5);
   }
 
   @Test
@@ -641,7 +643,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getMinOrZero(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(0.0);
+    assertThat(result).isEqualTo(0.0);
   }
 
   @Test
@@ -653,7 +655,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getOneBasedIndexOfFirst(e -> e.startsWith("y"));
 
     // verify
-    expect(result).isEqualTo(3);
+    assertThat(result).isEqualTo(3);
   }
 
   @Test
@@ -662,7 +664,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute & verify
-    expectRunning(() -> testUnit.getOneBasedIndexOfFirst(e -> e.startsWith("x")))
+    assertThatRunning(() -> testUnit.getOneBasedIndexOfFirst(e -> e.startsWith("x")))
       .throwsException()
       .ofType(ArgumentDoesNotContainElementException.class);
   }
@@ -680,7 +682,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getOptionalStoredFirst();
 
     // verify
-    expect(result.orElseThrow()).is(elephant);
+    assertThat(result.orElseThrow()).is(elephant);
   }
 
   @Test
@@ -692,7 +694,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getOptionalStoredFirst();
 
     // verify
-    expect(result.isEmpty()).isTrue();
+    assertThat(result.isEmpty()).isTrue();
   }
 
   @Test
@@ -704,7 +706,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredByMax(e -> 1.0 / e.length());
 
     // verify
-    expect(result).isEqualTo("x");
+    assertThat(result).isEqualTo("x");
   }
 
   @Test
@@ -716,7 +718,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredByMax(String::length);
 
     // verify
-    expect(result).isEqualTo("xxxxxx");
+    assertThat(result).isEqualTo("xxxxxx");
   }
 
   @Test
@@ -725,7 +727,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute
-    expectRunning(() -> testUnit.getStoredByMax(String::length))
+    assertThatRunning(() -> testUnit.getStoredByMax(String::length))
       .throwsException()
       .ofType(InvalidArgumentException.class);
   }
@@ -739,7 +741,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredByMin(e -> 1.0 / e.length());
 
     // verify
-    expect(result).isEqualTo("xxxxxx");
+    assertThat(result).isEqualTo("xxxxxx");
   }
 
   @Test
@@ -751,7 +753,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredByMin(String::length);
 
     // verify
-    expect(result).isEqualTo("x");
+    assertThat(result).isEqualTo("x");
   }
 
   @Test
@@ -760,7 +762,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute
-    expectRunning(() -> testUnit.getStoredByMin(String::length))
+    assertThatRunning(() -> testUnit.getStoredByMin(String::length))
       .throwsException()
       .ofType(InvalidArgumentException.class);
   }
@@ -774,7 +776,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredFirstNonNull();
 
     // verify
-    expect(result).isEqualTo("x");
+    assertThat(result).isEqualTo("x");
   }
 
   @Test
@@ -783,7 +785,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute & verify
-    expectRunning(testUnit::getStoredFirstNonNull)
+    assertThatRunning(testUnit::getStoredFirstNonNull)
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given " + testUnit.getClass().getSimpleName() + " does not contain a non-null element.");
@@ -798,8 +800,8 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredInGroups(String::length);
 
     // verify
-    expect(result.getCount()).isEqualTo(1);
-    expect(result.getStoredSingle()).containsExactlyEqualing("x", "y", "x", "y", "x", "y");
+    assertThat(result.getCount()).isEqualTo(1);
+    assertThat(result.getStoredSingle()).containsExactlyEqualing("x", "y", "x", "y", "x", "y");
   }
 
   @Test
@@ -811,10 +813,10 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredInGroups(String::length);
 
     // verify
-    expect(result.getCount()).isEqualTo(3);
-    expect(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("x", "y");
-    expect(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("xx", "yy");
-    expect(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("xxx", "yyy");
+    assertThat(result.getCount()).isEqualTo(3);
+    assertThat(result.getStoredAtOneBasedIndex(1)).containsExactlyEqualing("x", "y");
+    assertThat(result.getStoredAtOneBasedIndex(2)).containsExactlyEqualing("xx", "yy");
+    assertThat(result.getStoredAtOneBasedIndex(3)).containsExactlyEqualing("xxx", "yyy");
   }
 
   @Test
@@ -826,7 +828,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredInGroups(String::length);
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -842,7 +844,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredLast();
 
     // verify
-    expect(result).is(zebra);
+    assertThat(result).is(zebra);
   }
 
   @Test
@@ -851,7 +853,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute & verify
-    expectRunning(testUnit::getStoredLast).throwsException();
+    assertThatRunning(testUnit::getStoredLast).throwsException();
   }
 
   @Test
@@ -863,7 +865,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredSingle(e -> e.length() == 3);
 
     // verify
-    expect(result).isEqualTo("xxx");
+    assertThat(result).isEqualTo("xxx");
   }
 
   @Test
@@ -872,7 +874,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createContainerWithElements("x", "y", "xx", "yy", "xxx", "yyy");
 
     // execute & verify
-    expectRunning(() -> testUnit.getStoredSingle(e -> e.length() == 3))
+    assertThatRunning(() -> testUnit.getStoredSingle(e -> e.length() == 3))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage(
@@ -887,7 +889,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
     // execute & verify
-    expectRunning(() -> testUnit.getStoredSingle(e -> e.length() == 7))
+    assertThatRunning(() -> testUnit.getStoredSingle(e -> e.length() == 7))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage(
@@ -905,10 +907,10 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredSelected(e -> e.length() < 4);
 
     // verify
-    expect(result.getCount()).isEqualTo(3);
-    expect(result.getStoredAtOneBasedIndex(1)).isEqualTo("x");
-    expect(result.getStoredAtOneBasedIndex(2)).isEqualTo("xx");
-    expect(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxx");
+    assertThat(result.getCount()).isEqualTo(3);
+    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("x");
+    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("xx");
+    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxx");
   }
 
   @Test
@@ -920,7 +922,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getStoredSelected(e -> e.length() > 6);
 
     // verify
-    expect(result.isEmpty()).isTrue();
+    assertThat(result.isEmpty()).isTrue();
   }
 
   @Test
@@ -932,7 +934,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getSum(String::length);
 
     // verify
-    expect(result.intValue()).isEqualTo(21);
+    assertThat(result.intValue()).isEqualTo(21);
   }
 
   @Test
@@ -944,7 +946,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getSum(String::length);
 
     // verify
-    expect(result.intValue()).isEqualTo(0);
+    assertThat(result.intValue()).isEqualTo(0);
   }
 
   @Test
@@ -956,7 +958,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getVariance(FunctionService::getSelf);
 
     // verify
-    expect(result).isEqualTo(0.2);
+    assertThat(result).isEqualTo(0.2);
   }
 
   @Test
@@ -974,7 +976,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getViewWithoutFirst();
 
     // verify
-    expect(result).containsExactlyInSameOrder(baboon, elephant, lion, rhino, zebra);
+    assertThat(result).containsExactlyInSameOrder(baboon, elephant, lion, rhino, zebra);
   }
 
   @Test
@@ -983,7 +985,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute & verify
-    expectRunning(testUnit::getViewWithoutFirst).throwsException();
+    assertThatRunning(testUnit::getViewWithoutFirst).throwsException();
   }
 
   @Test
@@ -1001,7 +1003,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getViewWithoutLast();
 
     // verify
-    expect(result).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino);
+    assertThat(result).containsExactlyInSameOrder(antelope, baboon, elephant, lion, rhino);
   }
 
   @Test
@@ -1010,7 +1012,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var testUnit = createEmptyContainerForType(String.class);
 
     // execute & verify
-    expectRunning(testUnit::getViewWithoutLast).throwsException();
+    assertThatRunning(testUnit::getViewWithoutLast).throwsException();
   }
 
   @Test
@@ -1022,13 +1024,13 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toArray();
 
     // verify
-    expect(result.length).isEqualTo(6);
-    expect(result[0]).isEqualTo("x");
-    expect(result[1]).isEqualTo("xx");
-    expect(result[2]).isEqualTo("xxx");
-    expect(result[3]).isEqualTo("xxxx");
-    expect(result[4]).isEqualTo("xxxxx");
-    expect(result[5]).isEqualTo("xxxxxx");
+    assertThat(result.length).isEqualTo(6);
+    assertThat(result[0]).isEqualTo("x");
+    assertThat(result[1]).isEqualTo("xx");
+    assertThat(result[2]).isEqualTo("xxx");
+    assertThat(result[3]).isEqualTo("xxxx");
+    assertThat(result[4]).isEqualTo("xxxxx");
+    assertThat(result[5]).isEqualTo("xxxxxx");
   }
 
   @Test
@@ -1040,7 +1042,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toConcatenatedString();
 
     // verify
-    expect(result).isEqualTo("xyyzzzpppp");
+    assertThat(result).isEqualTo("xyyzzzpppp");
   }
 
   @Test
@@ -1052,7 +1054,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toConcatenatedString();
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -1064,13 +1066,13 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toDoubleArray(String::length);
 
     // verify
-    expect(result.length).isEqualTo(6);
-    expect(result[0]).isEqualTo(1.0);
-    expect(result[1]).isEqualTo(1.0);
-    expect(result[2]).isEqualTo(2.0);
-    expect(result[3]).isEqualTo(2.0);
-    expect(result[4]).isEqualTo(3.0);
-    expect(result[5]).isEqualTo(3.0);
+    assertThat(result.length).isEqualTo(6);
+    assertThat(result[0]).isEqualTo(1.0);
+    assertThat(result[1]).isEqualTo(1.0);
+    assertThat(result[2]).isEqualTo(2.0);
+    assertThat(result[3]).isEqualTo(2.0);
+    assertThat(result[4]).isEqualTo(3.0);
+    assertThat(result[5]).isEqualTo(3.0);
   }
 
   @Test
@@ -1082,7 +1084,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toDoubleArray(String::length);
 
     // verify
-    expect(result.length).isEqualTo(0);
+    assertThat(result.length).isEqualTo(0);
   }
 
   @Test
@@ -1094,13 +1096,13 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toIntArray(String::length);
 
     // verify
-    expect(result.length).isEqualTo(6);
-    expect(result[0]).isEqualTo(1);
-    expect(result[1]).isEqualTo(2);
-    expect(result[2]).isEqualTo(3);
-    expect(result[3]).isEqualTo(4);
-    expect(result[4]).isEqualTo(5);
-    expect(result[5]).isEqualTo(6);
+    assertThat(result.length).isEqualTo(6);
+    assertThat(result[0]).isEqualTo(1);
+    assertThat(result[1]).isEqualTo(2);
+    assertThat(result[2]).isEqualTo(3);
+    assertThat(result[3]).isEqualTo(4);
+    assertThat(result[4]).isEqualTo(5);
+    assertThat(result[5]).isEqualTo(6);
   }
 
   @Test
@@ -1112,13 +1114,13 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toOrdered(String::length);
 
     // verify
-    expect(result.getCount()).isEqualTo(6);
-    expect(result.getStoredAtOneBasedIndex(1)).isEqualTo("x");
-    expect(result.getStoredAtOneBasedIndex(2)).isEqualTo("xx");
-    expect(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxx");
-    expect(result.getStoredAtOneBasedIndex(4)).isEqualTo("xxxx");
-    expect(result.getStoredAtOneBasedIndex(5)).isEqualTo("xxxxx");
-    expect(result.getStoredAtOneBasedIndex(6)).isEqualTo("xxxxxx");
+    assertThat(result.getCount()).isEqualTo(6);
+    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("x");
+    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("xx");
+    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxx");
+    assertThat(result.getStoredAtOneBasedIndex(4)).isEqualTo("xxxx");
+    assertThat(result.getStoredAtOneBasedIndex(5)).isEqualTo("xxxxx");
+    assertThat(result.getStoredAtOneBasedIndex(6)).isEqualTo("xxxxxx");
   }
 
   @Test
@@ -1130,11 +1132,11 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toStringArray();
 
     // verify
-    expect(result.length).isEqualTo(4);
-    expect(result[0]).isEqualTo("10");
-    expect(result[1]).isEqualTo("20");
-    expect(result[2]).isEqualTo("30");
-    expect(result[3]).isEqualTo("40");
+    assertThat(result.length).isEqualTo(4);
+    assertThat(result[0]).isEqualTo("10");
+    assertThat(result[1]).isEqualTo("20");
+    assertThat(result[2]).isEqualTo("30");
+    assertThat(result[3]).isEqualTo("40");
   }
 
   @Test
@@ -1146,7 +1148,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toStringArray();
 
     // verify
-    expect(result.length).isEqualTo(0);
+    assertThat(result.length).isEqualTo(0);
   }
 
   @Test
@@ -1158,13 +1160,13 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toStrings();
 
     // verify
-    expect(result.getCount()).isEqualTo(6);
-    expect(result.getStoredAtOneBasedIndex(1)).isEqualTo("10");
-    expect(result.getStoredAtOneBasedIndex(2)).isEqualTo("20");
-    expect(result.getStoredAtOneBasedIndex(3)).isEqualTo("30");
-    expect(result.getStoredAtOneBasedIndex(4)).isEqualTo("40");
-    expect(result.getStoredAtOneBasedIndex(5)).isEqualTo("50");
-    expect(result.getStoredAtOneBasedIndex(6)).isEqualTo("60");
+    assertThat(result.getCount()).isEqualTo(6);
+    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("10");
+    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("20");
+    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("30");
+    assertThat(result.getStoredAtOneBasedIndex(4)).isEqualTo("40");
+    assertThat(result.getStoredAtOneBasedIndex(5)).isEqualTo("50");
+    assertThat(result.getStoredAtOneBasedIndex(6)).isEqualTo("60");
   }
 
   @Test
@@ -1176,7 +1178,7 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.toStrings();
 
     // verifys
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -1188,12 +1190,12 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getViewToOneBasedEndIndex(5);
 
     // verify
-    expect(result.getCount()).isEqualTo(5);
-    expect(result.getStoredAtOneBasedIndex(1)).isEqualTo("x");
-    expect(result.getStoredAtOneBasedIndex(2)).isEqualTo("xx");
-    expect(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxx");
-    expect(result.getStoredAtOneBasedIndex(4)).isEqualTo("xxxx");
-    expect(result.getStoredAtOneBasedIndex(5)).isEqualTo("xxxxx");
+    assertThat(result.getCount()).isEqualTo(5);
+    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("x");
+    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("xx");
+    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxx");
+    assertThat(result.getStoredAtOneBasedIndex(4)).isEqualTo("xxxx");
+    assertThat(result.getStoredAtOneBasedIndex(5)).isEqualTo("xxxxx");
   }
 
   @Test
@@ -1202,12 +1204,12 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
     // verify
-    expect(result).contains(s -> s.equals("x"));
-    expect(result).contains(s -> s.equals("xx"));
-    expect(result).contains(s -> s.equals("xxx"));
-    expect(result).contains(s -> s.equals("xxxx"));
-    expect(result).contains(s -> s.equals("xxxxx"));
-    expect(result).contains(s -> s.equals("xxxxxx"));
+    assertThat(result).contains(s -> s.equals("x"));
+    assertThat(result).contains(s -> s.equals("xx"));
+    assertThat(result).contains(s -> s.equals("xxx"));
+    assertThat(result).contains(s -> s.equals("xxxx"));
+    assertThat(result).contains(s -> s.equals("xxxxx"));
+    assertThat(result).contains(s -> s.equals("xxxxxx"));
   }
 
   @Test
@@ -1219,11 +1221,11 @@ public abstract class ExtendedIterableTest extends StandardTest {
     final var result = testUnit.getViewWithoutFirst();
 
     // verify
-    expect(result.getCount()).isEqualTo(5);
-    expect(result.getStoredAtOneBasedIndex(1)).isEqualTo("xx");
-    expect(result.getStoredAtOneBasedIndex(2)).isEqualTo("xxx");
-    expect(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxxx");
-    expect(result.getStoredAtOneBasedIndex(4)).isEqualTo("xxxxx");
-    expect(result.getStoredAtOneBasedIndex(5)).isEqualTo("xxxxxx");
+    assertThat(result.getCount()).isEqualTo(5);
+    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("xx");
+    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("xxx");
+    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxxx");
+    assertThat(result.getStoredAtOneBasedIndex(4)).isEqualTo("xxxxx");
+    assertThat(result.getStoredAtOneBasedIndex(5)).isEqualTo("xxxxxx");
   }
 }

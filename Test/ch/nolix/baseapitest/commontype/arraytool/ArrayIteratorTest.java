@@ -3,18 +3,20 @@
  */
 package ch.nolix.baseapitest.commontype.arraytool;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import java.util.NoSuchElementException;
 
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.arraytool.ArrayIterator;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ArrayIteratorTest extends StandardTest {
+final class ArrayIteratorTest {
   @Test
   void testCase_next_whenDoesNotHaveMoreElements() {
     // setup
@@ -23,9 +25,9 @@ final class ArrayIteratorTest extends StandardTest {
     FlowController.forCount(10).run(testUnit::next);
 
     // verify setup
-    expect(testUnit.hasNext()).isFalse();
+    assertThat(testUnit.hasNext()).isFalse();
 
     // execute & verify
-    expectRunning(testUnit::next).throwsException().ofType(NoSuchElementException.class);
+    assertThatRunning(testUnit::next).throwsException().ofType(NoSuchElementException.class);
   }
 }

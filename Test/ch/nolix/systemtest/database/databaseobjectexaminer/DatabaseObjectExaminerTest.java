@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.database.databaseobjectexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.database.databaseobjectexaminer.DatabaseObjectExaminer;
 import ch.nolix.systemapi.database.databaseobject.DatabaseObject;
 import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
@@ -14,7 +15,7 @@ import ch.nolix.systemapi.database.databaseobject.DatabaseObjectState;
 /**
  * @author Silvan Wyss
  */
-final class DatabaseObjectExaminerTest extends StandardTest {
+final class DatabaseObjectExaminerTest {
   @Test
   void testCase_isNewOrDeleted_whenGivenDatabaseObjectIsClosed() {
     // setup databaseObjectMock
@@ -28,7 +29,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrDeleted(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -44,7 +45,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrDeleted(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -60,7 +61,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrDeleted(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -76,7 +77,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrDeleted(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -92,7 +93,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrDeleted(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -104,7 +105,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrDeleted(null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -120,7 +121,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -136,7 +137,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -152,7 +153,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -168,7 +169,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -184,7 +185,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -196,7 +197,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrEdited(null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -212,7 +213,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoaded(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -228,7 +229,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoaded(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -244,7 +245,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoaded(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -260,7 +261,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoaded(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -276,7 +277,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoaded(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -288,7 +289,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoaded(null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -304,7 +305,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoadedOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -320,7 +321,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoadedOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -336,7 +337,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoadedOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -352,7 +353,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoadedOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -368,7 +369,7 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoadedOrEdited(databaseObjectMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -380,6 +381,6 @@ final class DatabaseObjectExaminerTest extends StandardTest {
     final var result = testUnit.isNewOrLoadedOrEdited(null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

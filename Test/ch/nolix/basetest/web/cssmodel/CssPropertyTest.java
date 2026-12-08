@@ -3,16 +3,18 @@
  */
 package ch.nolix.basetest.web.cssmodel;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.web.cssmodel.CssProperty;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 
 /**
  * @author Silvan Wyss
  */
-final class CssPropertyTest extends StandardTest {
+final class CssPropertyTest {
   @Test
   void testCase_toString() {
     // setup
@@ -22,7 +24,7 @@ final class CssPropertyTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("width: 200px;");
+    assertThat(result).isEqualTo("width: 200px;");
   }
 
   @Test
@@ -31,14 +33,14 @@ final class CssPropertyTest extends StandardTest {
     final var result = CssProperty.withNameAndValue("width", "200px");
 
     // verify
-    expect(result.getName()).isEqualTo("width");
-    expect(result.getValue()).isEqualTo("200px");
+    assertThat(result.getName()).isEqualTo("width");
+    assertThat(result.getValue()).isEqualTo("200px");
   }
 
   @Test
   void testCase_withNameAndValue_whenGivenNameIsNull() {
     // execute & verify
-    expectRunning(() -> CssProperty.withNameAndValue(null, "200px"))
+    assertThatRunning(() -> CssProperty.withNameAndValue(null, "200px"))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given name is null.");
@@ -50,7 +52,7 @@ final class CssPropertyTest extends StandardTest {
     final String value = null;
 
     // execute & verify
-    expectRunning(() -> CssProperty.withNameAndValue("width", value))
+    assertThatRunning(() -> CssProperty.withNameAndValue("width", value))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given value is null.");

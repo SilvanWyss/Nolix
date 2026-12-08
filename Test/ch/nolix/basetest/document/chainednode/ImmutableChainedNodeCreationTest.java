@@ -3,19 +3,21 @@
  */
 package ch.nolix.basetest.document.chainednode;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.document.chainednode.ImmutableChainedNode;
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 
 /**
  * @author Silvan Wyss
  */
-final class ImmutableChainedNodeCreationTest extends StandardTest {
+final class ImmutableChainedNodeCreationTest {
   @Test
   void testCase_fromNode_whenNodeHasHeaderOnly() {
     // setup
@@ -25,7 +27,7 @@ final class ImmutableChainedNodeCreationTest extends StandardTest {
     final var result = ImmutableChainedNode.fromNode(node);
 
     // verify
-    expect(result).hasStringRepresentation("a");
+    assertThat(result).hasStringRepresentation("a");
   }
 
   @Test
@@ -34,13 +36,13 @@ final class ImmutableChainedNodeCreationTest extends StandardTest {
     final var node = ImmutableNode.EMPTY_NODE;
 
     // setup verification
-    expect(node.isBlank()).isTrue();
+    assertThat(node.isBlank()).isTrue();
 
     // execute
     final var result = ImmutableChainedNode.fromNode(node);
 
     // verify
-    expect(result).hasStringRepresentation("");
+    assertThat(result).hasStringRepresentation("");
   }
 
   @ParameterizedTest
@@ -65,7 +67,7 @@ final class ImmutableChainedNodeCreationTest extends StandardTest {
     final var result = ImmutableChainedNode.fromString(string);
 
     // verify
-    expect(result).hasStringRepresentation(string);
+    assertThat(result).hasStringRepresentation(string);
   }
 
   @Test
@@ -74,13 +76,13 @@ final class ImmutableChainedNodeCreationTest extends StandardTest {
     final var result = ImmutableChainedNode.withHeader("a");
 
     // verify
-    expect(result).hasStringRepresentation("a");
+    assertThat(result).hasStringRepresentation("a");
   }
 
   @Test
   void testCase_withHeader_whenNullHeaderIsGiven() {
     // execute & verify
-    expectRunning(() -> ImmutableChainedNode.withHeader(null))
+    assertThatRunning(() -> ImmutableChainedNode.withHeader(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given header is null.");

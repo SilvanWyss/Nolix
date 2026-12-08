@@ -3,11 +3,12 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.model.AbstractField;
 import ch.nolix.system.objectdata.model.Column;
 import ch.nolix.system.objectdata.model.FieldMapper;
@@ -18,7 +19,7 @@ import ch.nolix.systemapi.midschema.fieldproperty.FieldType;
 /**
  * @author Silvan Wyss
  */
-final class FieldMapperTest extends StandardTest {
+final class FieldMapperTest {
   @Test
   void testCase_mapColumnToField_whenGivenColumnIsForMultiValueFields() {
     // setup step 1: create tableMock.
@@ -42,8 +43,8 @@ final class FieldMapperTest extends StandardTest {
     verifyParentsOfCreatedField(result, column);
 
     // verify part 2: Verifies attributes.
-    expect(result.getName()).isEqualTo("name");
-    expect(result.getType()).is(FieldType.MULTI_VALUE_FIELD);
+    assertThat(result.getName()).isEqualTo("name");
+    assertThat(result.getType()).is(FieldType.MULTI_VALUE_FIELD);
 
     verifyStateOfCreatedField(result);
   }
@@ -71,8 +72,8 @@ final class FieldMapperTest extends StandardTest {
     verifyParentsOfCreatedField(result, column);
 
     // verify part 2: Verifies attributes.
-    expect(result.getName()).isEqualTo("name");
-    expect(result.getType()).is(FieldType.OPTIONAL_VALUE_FIELD);
+    assertThat(result.getName()).isEqualTo("name");
+    assertThat(result.getType()).is(FieldType.OPTIONAL_VALUE_FIELD);
 
     verifyStateOfCreatedField(result);
   }
@@ -101,22 +102,22 @@ final class FieldMapperTest extends StandardTest {
     verifyParentsOfCreatedField(result, column);
 
     // verify part 2: Verifies attributes.
-    expect(result.getName()).isEqualTo("name");
-    expect(result.getType()).is(FieldType.VALUE_FIELD);
+    assertThat(result.getName()).isEqualTo("name");
+    assertThat(result.getType()).is(FieldType.VALUE_FIELD);
 
     // verify part 3: Verifies states.
     verifyStateOfCreatedField(result);
   }
 
   private void verifyParentsOfCreatedField(final AbstractField field, final Column column) {
-    expect(field.belongsToDatabase()).isFalse();
-    expect(field.belongsToTable()).isFalse();
-    expect(field.belongsToEntity()).isFalse();
-    expect(field.getStoredParentColumn()).is(column);
+    assertThat(field.belongsToDatabase()).isFalse();
+    assertThat(field.belongsToTable()).isFalse();
+    assertThat(field.belongsToEntity()).isFalse();
+    assertThat(field.getStoredParentColumn()).is(column);
   }
 
   private void verifyStateOfCreatedField(final AbstractField field) {
-    expect(field.getState()).is(DatabaseObjectState.NEW);
-    expect(field.isEmpty());
+    assertThat(field.getState()).is(DatabaseObjectState.NEW);
+    assertThat(field.isEmpty());
   }
 }

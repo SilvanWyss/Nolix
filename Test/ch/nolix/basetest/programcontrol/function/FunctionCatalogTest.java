@@ -3,22 +3,23 @@
  */
 package ch.nolix.basetest.programcontrol.function;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.foundation.util.FunctionService;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class FunctionCatalogTest extends StandardTest {
+final class FunctionCatalogTest {
   @Test
   void testCase_getFalse() {
     // execute
     final var result = FunctionService.getFalse();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -27,7 +28,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getNull();
 
     // verify
-    expect(result).isNull();
+    assertThat(result).isNull();
   }
 
   @Test
@@ -36,7 +37,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getOne();
 
     // verify
-    expect(result).isEqualTo(1);
+    assertThat(result).isEqualTo(1);
   }
 
   @Test
@@ -45,7 +46,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getStringRepresentationOf(2500);
 
     // verify
-    expect(result).isEqualTo("2500");
+    assertThat(result).isEqualTo("2500");
   }
 
   @Test
@@ -54,7 +55,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getStringRepresentationOf("Lorem ipsum");
 
     // verify
-    expect(result).isEqualTo("Lorem ipsum");
+    assertThat(result).isEqualTo("Lorem ipsum");
   }
 
   @Test
@@ -63,7 +64,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getStringRepresentationOf(null);
 
     // verify
-    expect(result).isEqualTo("null");
+    assertThat(result).isEqualTo("null");
   }
 
   @Test
@@ -72,7 +73,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getTrue();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -81,7 +82,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getTypeOf(2500);
 
     // verify
-    expect(result).is(Integer.class);
+    assertThat(result).is(Integer.class);
   }
 
   @Test
@@ -90,7 +91,7 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getTypeOf("");
 
     // verify
-    expect(result).is(String.class);
+    assertThat(result).is(String.class);
   }
 
   @Test
@@ -99,6 +100,6 @@ final class FunctionCatalogTest extends StandardTest {
     final var result = FunctionService.getZero();
 
     // verify
-    expect(result).isEqualTo(0);
+    assertThat(result).isEqualTo(0);
   }
 }

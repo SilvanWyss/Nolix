@@ -3,6 +3,8 @@
  */
 package ch.nolix.systemtest.control.verticalstack;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.baseapi.web.htmlcatalog.HtmlElementTypeCatalog;
@@ -52,11 +54,11 @@ final class VerticalStackHtmlBuilderTest extends ControlHtmlBuilderTest<Vertical
     final var result = testUnit.createHtmlElementForControl(control);
 
     // verify
-    expect(result.getInnerText().isEmpty()).isTrue();
+    assertThat(result.getInnerText().isEmpty()).isTrue();
     final var childElements = result.getChildElements();
-    expect(childElements).hasElementCount(3);
-    expect(childElements.getStoredAtOneBasedIndex(1).getType()).isEqualTo(HtmlElementTypeCatalog.DIV);
-    expect(childElements.getStoredAtOneBasedIndex(2).getType()).isEqualTo(HtmlElementTypeCatalog.DIV);
-    expect(childElements.getStoredAtOneBasedIndex(3).getType()).isEqualTo(HtmlElementTypeCatalog.DIV);
+    assertThat(childElements).hasElementCount(3);
+    assertThat(childElements.getStoredAtOneBasedIndex(1).getType()).isEqualTo(HtmlElementTypeCatalog.DIV);
+    assertThat(childElements.getStoredAtOneBasedIndex(2).getType()).isEqualTo(HtmlElementTypeCatalog.DIV);
+    assertThat(childElements.getStoredAtOneBasedIndex(3).getType()).isEqualTo(HtmlElementTypeCatalog.DIV);
   }
 }

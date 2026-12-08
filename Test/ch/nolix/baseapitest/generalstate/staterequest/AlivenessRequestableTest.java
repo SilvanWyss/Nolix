@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.generalstate.staterequest;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.generalstate.staterequest.AlivenessRequestable;
 
 /**
  * @author Silvan Wyss
  */
-final class AlivenessRequestableTest extends StandardTest {
+final class AlivenessRequestableTest {
   @Test
   void testCase_isOutdated_whenIsAlive() {
     // setup
@@ -24,7 +25,7 @@ final class AlivenessRequestableTest extends StandardTest {
     final var result = testUnit.isOutdated();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -38,6 +39,6 @@ final class AlivenessRequestableTest extends StandardTest {
     final var result = testUnit.isOutdated();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

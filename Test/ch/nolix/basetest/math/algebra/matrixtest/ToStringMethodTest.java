@@ -3,17 +3,18 @@
  */
 package ch.nolix.basetest.math.algebra.matrixtest;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.math.algebra.Matrix;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ToStringMethodTest extends StandardTest {
+final class ToStringMethodTest {
   @ParameterizedTest
   @CsvSource({
   "1, '[1.0]'",
@@ -29,7 +30,7 @@ final class ToStringMethodTest extends StandardTest {
     final var result = testUnit.toString();
 
     // execute
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -41,7 +42,7 @@ final class ToStringMethodTest extends StandardTest {
     final var result = testUnit.toString();
 
     // execute
-    expect(result).isEqualTo("[0.0]");
+    assertThat(result).isEqualTo("[0.0]");
   }
 
   @Test
@@ -53,7 +54,7 @@ final class ToStringMethodTest extends StandardTest {
     final var result = testUnit.toString();
 
     // execute
-    expect(result).isEqualTo("[0.0,0.0;0.0,0.0]");
+    assertThat(result).isEqualTo("[0.0,0.0;0.0,0.0]");
   }
 
   @Test
@@ -65,7 +66,7 @@ final class ToStringMethodTest extends StandardTest {
     final var result = testUnit.toString();
 
     // execute
-    expect(result).isEqualTo("[0.0,0.0,0.0;0.0,0.0,0.0;0.0,0.0,0.0]");
+    assertThat(result).isEqualTo("[0.0,0.0,0.0;0.0,0.0,0.0;0.0,0.0,0.0]");
   }
 
   @Test
@@ -77,6 +78,6 @@ final class ToStringMethodTest extends StandardTest {
     final var result = testUnit.toString();
 
     // execute
-    expect(result).isEqualTo("[0.0,0.0,0.0,0.0;0.0,0.0,0.0,0.0;0.0,0.0,0.0,0.0;0.0,0.0,0.0,0.0]");
+    assertThat(result).isEqualTo("[0.0,0.0,0.0,0.0;0.0,0.0,0.0,0.0;0.0,0.0,0.0,0.0;0.0,0.0,0.0,0.0]");
   }
 }

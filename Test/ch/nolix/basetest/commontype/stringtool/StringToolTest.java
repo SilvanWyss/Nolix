@@ -3,19 +3,21 @@
  */
 package ch.nolix.basetest.commontype.stringtool;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.commontype.stringtool.StringTool;
 import ch.nolix.base.commontype.stringtool.StringToolUnit;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnrepresentingArgumentException;
 
 /**
  * @author Silvan Wyss
  */
-final class StringToolTest extends StandardTest {
+final class StringToolTest {
   @ParameterizedTest
   @CsvSource({
   "'', 0, ''", //
@@ -44,7 +46,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.getWithoutLastCharacters(string, lastCharacterCount);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @ParameterizedTest
@@ -69,7 +71,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.createTabs(tabCount);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -78,7 +80,7 @@ final class StringToolTest extends StandardTest {
     final var testUnit = new StringToolUnit();
 
     // execute & verify
-    expectRunning(() -> testUnit.createTabs(-1)).throwsException().ofType(RuntimeException.class);
+    assertThatRunning(() -> testUnit.createTabs(-1)).throwsException().ofType(RuntimeException.class);
   }
 
   @ParameterizedTest
@@ -94,7 +96,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.getInBraces(string);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -106,7 +108,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.getInBraces(null);
 
     // verify
-    expect(result).isEqualTo("{null}");
+    assertThat(result).isEqualTo("{null}");
   }
 
   @Test
@@ -118,7 +120,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.getInSingleQuotes(null);
 
     // verify
-    expect(result).isEqualTo("'null'");
+    assertThat(result).isEqualTo("'null'");
   }
 
   @ParameterizedTest
@@ -132,7 +134,7 @@ final class StringToolTest extends StandardTest {
     final var result = StringTool.isPascalCase(string);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @ParameterizedTest
@@ -146,7 +148,7 @@ final class StringToolTest extends StandardTest {
     final var result = StringTool.isPascalCase(string);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @ParameterizedTest
@@ -165,7 +167,7 @@ final class StringToolTest extends StandardTest {
     final var testUnit = new StringToolUnit();
 
     // execute & verify
-    expectRunning(() -> testUnit.toBoolean(string))
+    assertThatRunning(() -> testUnit.toBoolean(string))
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given String '" + string + "' does not represent a boolean.");
@@ -187,7 +189,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.toBoolean(string);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @ParameterizedTest
@@ -206,7 +208,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.toBoolean(string);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @ParameterizedTest
@@ -244,7 +246,7 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.toCapitalSnakeCase(string);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @ParameterizedTest
@@ -261,7 +263,7 @@ final class StringToolTest extends StandardTest {
     final var testUnit = new StringToolUnit();
 
     // execute & verify
-    expectRunning(() -> testUnit.toDouble(string))
+    assertThatRunning(() -> testUnit.toDouble(string))
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given String '" + string + "' does not represent a double.");
@@ -302,6 +304,6 @@ final class StringToolTest extends StandardTest {
     final var result = testUnit.toPascalCase(string);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

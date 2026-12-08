@@ -3,17 +3,18 @@
  */
 package ch.nolix.baseapitest.attribute.mandatoryattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.mandatoryattribute.NameHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class NameHolderTest extends StandardTest {
+final class NameHolderTest {
   @Test
   void testCase_getNameInSingleQuotes() {
     // setup
@@ -25,7 +26,7 @@ final class NameHolderTest extends StandardTest {
     final var result = testUnit.getNameInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'name'");
+    assertThat(result).isEqualTo("'name'");
   }
 
   @Test
@@ -39,7 +40,7 @@ final class NameHolderTest extends StandardTest {
     final var result = testUnit.hasName("Name");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -53,7 +54,7 @@ final class NameHolderTest extends StandardTest {
     final var result = testUnit.hasName("name");
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -71,7 +72,7 @@ final class NameHolderTest extends StandardTest {
     final var result = testUnit.hasSameNameAs(nameHolderMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -89,6 +90,6 @@ final class NameHolderTest extends StandardTest {
     final var result = testUnit.hasSameNameAs(nameHolderMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

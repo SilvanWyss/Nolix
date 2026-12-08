@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.commontype.characterexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.commontype.characterexaminer.CharacterExaminer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class IsHexadecimalDigitTest extends StandardTest {
+final class IsHexadecimalDigitTest {
   @ParameterizedTest
   @ValueSource(chars = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F' })
   void testCase_isHexadecimalDigit_whenGivenCharacterIsAHexadecimalDigit(final char character) {
@@ -23,7 +24,7 @@ final class IsHexadecimalDigitTest extends StandardTest {
     final var result = testUnit.isHexadecimalDigit(character);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @ParameterizedTest
@@ -36,6 +37,6 @@ final class IsHexadecimalDigitTest extends StandardTest {
     final var result = testUnit.isHexadecimalDigit(character);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

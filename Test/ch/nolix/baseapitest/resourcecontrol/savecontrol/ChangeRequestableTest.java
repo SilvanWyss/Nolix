@@ -3,18 +3,18 @@
  */
 package ch.nolix.baseapitest.resourcecontrol.savecontrol;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.resourcecontrol.resourcerequest.ChangeRequestable;
 
 /**
  * @author Silvan Wyss
  */
-final class ChangeRequestableTest extends StandardTest {
+final class ChangeRequestableTest {
   @Test
   void testCase_isChangeFree_whenHasChanges() {
     // setup
@@ -26,7 +26,7 @@ final class ChangeRequestableTest extends StandardTest {
     final var result = testUnit.isChangeFree();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -40,6 +40,6 @@ final class ChangeRequestableTest extends StandardTest {
     final var result = testUnit.isChangeFree();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

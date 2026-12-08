@@ -3,19 +3,20 @@
  */
 package ch.nolix.basetest.net.senderandreceiverserver;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import ch.nolix.base.net.senderandreceiverserver.Server;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.net.netproperty.SecurityMode;
 import ch.nolix.baseapi.net.senderandreceiverserver.Slot;
 
 /**
  * @author Silvan Wyss
  */
-final class ServerTest extends StandardTest {
+final class ServerTest {
   @Test
   void testCase_addDefaultSlot() {
     // define test parameters
@@ -29,8 +30,8 @@ final class ServerTest extends StandardTest {
       testUnit.addDefaultSlot(mockSlot);
 
       // verify
-      expect(testUnit.containsAny()).isTrue();
-      expect(testUnit.containsDefaultSlot());
+      assertThat(testUnit.containsAny()).isTrue();
+      assertThat(testUnit.containsDefaultSlot());
     }
   }
 
@@ -44,13 +45,13 @@ final class ServerTest extends StandardTest {
       FlowController.forCount(5).run(() -> testUnit.addDefaultSlot(Mockito.mock(Slot.class)));
 
       // setup verification
-      expect(testUnit.containsAny()).isTrue();
+      assertThat(testUnit.containsAny()).isTrue();
 
       // execute
       testUnit.clear();
 
       // verify
-      expect(testUnit.isEmpty()).isTrue();
+      assertThat(testUnit.isEmpty()).isTrue();
     }
   }
 
@@ -61,13 +62,13 @@ final class ServerTest extends StandardTest {
 
     try (final var testUnit = Server.forPort(port)) {
       // setup verification
-      expect(testUnit.isEmpty()).isTrue();
+      assertThat(testUnit.isEmpty()).isTrue();
 
       // execute
       testUnit.clear();
 
       // verify
-      expect(testUnit.isEmpty()).isTrue();
+      assertThat(testUnit.isEmpty()).isTrue();
     }
   }
 
@@ -82,7 +83,7 @@ final class ServerTest extends StandardTest {
       testUnit.close(); // NOSONAR: This test case tests the close method.
 
       // verify
-      expect(testUnit.isClosed()).isTrue();
+      assertThat(testUnit.isClosed()).isTrue();
     }
   }
 
@@ -90,12 +91,12 @@ final class ServerTest extends StandardTest {
   void testCase_forHttpPort() {
     try (final var result = Server.forHttpPort()) {
       // verify
-      expect(result.getPort()).isEqualTo(80);
-      expect(result.getSecurityMode()).is(SecurityMode.NONE);
-      expect(result.getInitialHttpMessage()).is(Server.DEFAULT_INITIAL_HTTP_MESSAGE);
-      expect(result.isOpen()).isTrue();
-      expect(result.isEmpty()).isTrue();
-      expect(result.containsDefaultSlot()).isFalse();
+      assertThat(result.getPort()).isEqualTo(80);
+      assertThat(result.getSecurityMode()).is(SecurityMode.NONE);
+      assertThat(result.getInitialHttpMessage()).is(Server.DEFAULT_INITIAL_HTTP_MESSAGE);
+      assertThat(result.isOpen()).isTrue();
+      assertThat(result.isEmpty()).isTrue();
+      assertThat(result.containsDefaultSlot()).isFalse();
     }
   }
 
@@ -106,12 +107,12 @@ final class ServerTest extends StandardTest {
 
     try (final var result = Server.forPort(port)) {
       // verify
-      expect(result.getPort()).isEqualTo(port);
-      expect(result.getSecurityMode()).is(SecurityMode.NONE);
-      expect(result.getInitialHttpMessage()).is(Server.DEFAULT_INITIAL_HTTP_MESSAGE);
-      expect(result.isOpen());
-      expect(result.isEmpty()).isTrue();
-      expect(result.containsDefaultSlot()).isFalse();
+      assertThat(result.getPort()).isEqualTo(port);
+      assertThat(result.getSecurityMode()).is(SecurityMode.NONE);
+      assertThat(result.getInitialHttpMessage()).is(Server.DEFAULT_INITIAL_HTTP_MESSAGE);
+      assertThat(result.isOpen());
+      assertThat(result.isEmpty()).isTrue();
+      assertThat(result.containsDefaultSlot()).isFalse();
     }
   }
 }

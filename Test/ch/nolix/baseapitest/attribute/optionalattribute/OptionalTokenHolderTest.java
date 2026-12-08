@@ -3,17 +3,18 @@
  */
 package ch.nolix.baseapitest.attribute.optionalattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.optionalattribute.OptionalTokenHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class OptionalTokenHolderTest extends StandardTest {
+final class OptionalTokenHolderTest {
   @Test
   void testCase_hasToken_whenDoesNotHaveAToken() {
     // setup
@@ -25,7 +26,7 @@ final class OptionalTokenHolderTest extends StandardTest {
     final var result = testUnit.hasToken("token");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -40,7 +41,7 @@ final class OptionalTokenHolderTest extends StandardTest {
     final var result = testUnit.hasToken("Token");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -55,6 +56,6 @@ final class OptionalTokenHolderTest extends StandardTest {
     final var result = testUnit.hasToken("token");
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

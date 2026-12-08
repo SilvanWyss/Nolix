@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.resourcecontrol.resourcerequest;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.resourcecontrol.resourcerequest.OpennessRequestable;
 
 /**
  * @author Silvan Wyss
  */
-final class OpennessRequestableTest extends StandardTest {
+final class OpennessRequestableTest {
   @Test
   void testCase_isOpen_whenIsClosed() {
     // setup
@@ -24,7 +25,7 @@ final class OpennessRequestableTest extends StandardTest {
     final var result = testUnit.isOpen();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -38,6 +39,6 @@ final class OpennessRequestableTest extends StandardTest {
     final var result = testUnit.isOpen();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

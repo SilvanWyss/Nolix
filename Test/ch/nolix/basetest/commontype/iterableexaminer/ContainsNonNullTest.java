@@ -3,18 +3,19 @@
  */
 package ch.nolix.basetest.commontype.iterableexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.iterableexaminer.IterableExaminer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ContainsNonNullTest extends StandardTest {
+final class ContainsNonNullTest {
   @Test
   void testCase_containsNonNull_whenGivenIterableContainsNonNullElement() {
     // setup
@@ -26,7 +27,7 @@ final class ContainsNonNullTest extends StandardTest {
     final var result = testUnit.containsNonNull(iterable);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -41,7 +42,7 @@ final class ContainsNonNullTest extends StandardTest {
     final var result = testUnit.containsNonNull(iterable);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -56,7 +57,7 @@ final class ContainsNonNullTest extends StandardTest {
     final var result = testUnit.containsNonNull(iterable);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -69,7 +70,7 @@ final class ContainsNonNullTest extends StandardTest {
     final var result = testUnit.containsNonNull(iterable);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -82,6 +83,6 @@ final class ContainsNonNullTest extends StandardTest {
     final var result = testUnit.containsNonNull(iterable);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.foundation.linkedlist;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.foundation.linkedlist.SimpleLinkedList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class SimpleLinkedListTest extends StandardTest {
+final class SimpleLinkedListTest {
   @Test
   void testCase_withElements() {
     // setup
@@ -22,6 +23,6 @@ final class SimpleLinkedListTest extends StandardTest {
     final var result = SimpleLinkedList.withElements(elements);
 
     // verify
-    expect(result).containsExactlyInSameOrder(elements);
+    assertThat(result).containsExactlyInSameOrder(elements);
   }
 }

@@ -3,17 +3,18 @@
  */
 package ch.nolix.basetest.commontype.stringtool;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.commontype.stringtool.StringToolUnit;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class GetInParenthesesMethodTest extends StandardTest {
+final class GetInParenthesesMethodTest {
   @ParameterizedTest
   @CsvSource({
   "'', '()'", //
@@ -28,7 +29,7 @@ final class GetInParenthesesMethodTest extends StandardTest {
     final var result = testUnit.getInParentheses(string);
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -40,7 +41,7 @@ final class GetInParenthesesMethodTest extends StandardTest {
     final var result = testUnit.getInParentheses("antelope", "baboon", "elephant");
 
     // verify
-    expect(result).isEqualTo("(antelope,baboon,elephant)");
+    assertThat(result).isEqualTo("(antelope,baboon,elephant)");
   }
 
   @Test
@@ -52,7 +53,7 @@ final class GetInParenthesesMethodTest extends StandardTest {
     final var result = testUnit.getInParentheses(null, null, null);
 
     // verify
-    expect(result).isEqualTo("(null,null,null)");
+    assertThat(result).isEqualTo("(null,null,null)");
   }
 
   @Test
@@ -64,6 +65,6 @@ final class GetInParenthesesMethodTest extends StandardTest {
     final var result = testUnit.getInParentheses("antelope", null, "elephant");
 
     // verify
-    expect(result).isEqualTo("(antelope,null,elephant)");
+    assertThat(result).isEqualTo("(antelope,null,elephant)");
   }
 }

@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -16,7 +18,7 @@ import ch.nolix.system.objectdata.model.OptionalReference;
 /**
  * @author Silvan Wyss
  */
-final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
+final class OptionalBackReferenceOnDatabaseTest {
   private static final class Person extends AbstractEntity {
     final OptionalReference<Pet> pet = OptionalReference.forEntityTypes(Pet.class);
 
@@ -53,7 +55,7 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     final var result = loadedGarfield.owner.getStoredBackReferencedEntity();
 
     // verify
-    expect(result.getId()).isEqualTo(john.getId());
+    assertThat(result.getId()).isEqualTo(john.getId());
   }
 
   @Test
@@ -69,7 +71,7 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     final var result = garfield.owner.containsAny();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -88,7 +90,7 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     final var result = garfield.owner.getStoredBackReferencedEntity();
 
     // verify
-    expect(result).is(john);
+    assertThat(result).is(john);
   }
 
   @Test
@@ -106,9 +108,9 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     nodeDataAdapter.insertEntity(john);
 
     // setup step 1 verification
-    expect(john.pet.getStoredReferencedEntity()).is(garfield);
-    expect(garfield.owner.getStoredBackReferencedEntity()).is(john);
-    expect(odie.owner.isEmpty()).isTrue();
+    assertThat(john.pet.getStoredReferencedEntity()).is(garfield);
+    assertThat(garfield.owner.getStoredBackReferencedEntity()).is(john);
+    assertThat(odie.owner.isEmpty()).isTrue();
 
     // setup step 2
     nodeDataAdapter.saveChanges();
@@ -123,9 +125,9 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     // verify
     final var loadedGarfield = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
       .getStoredEntityById(garfield.getId());
-    expect(loadedJohn.pet.getStoredReferencedEntity()).is(loadedOdie);
-    expect(loadedGarfield.owner.isEmpty());
-    expect(loadedOdie.owner.getStoredBackReferencedEntity()).is(loadedJohn);
+    assertThat(loadedJohn.pet.getStoredReferencedEntity()).is(loadedOdie);
+    assertThat(loadedGarfield.owner.isEmpty());
+    assertThat(loadedOdie.owner.getStoredBackReferencedEntity()).is(loadedJohn);
   }
 
   @Test
@@ -148,8 +150,8 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     // verify
     final var loadedGarfield = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
       .getStoredEntityById(garfield.getId());
-    expect(loadedGarfield.owner.isEmpty());
-    expectRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
+    assertThat(loadedGarfield.owner.isEmpty());
+    assertThatRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
   }
 
   @Test
@@ -174,10 +176,10 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     // setup step 2 verification
     final var loadedGarfield = nodeDataAdapter.getStoredTableByEntityType(Pet.class)
       .getStoredEntityById(garfield.getId());
-    expect(loadedGarfield.owner.isEmpty()).isTrue();
+    assertThat(loadedGarfield.owner.isEmpty()).isTrue();
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
+    assertThatRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
   }
 
   @Test
@@ -190,6 +192,6 @@ final class OptionalBackReferenceOnDatabaseTest extends StandardTest {
     nodeDataAdapter.insertEntity(garfield);
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
+    assertThatRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
   }
 }

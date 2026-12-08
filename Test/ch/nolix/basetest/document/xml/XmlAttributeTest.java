@@ -3,23 +3,24 @@
  */
 package ch.nolix.basetest.document.xml;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.xml.XmlAttribute;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class XmlAttributeTest extends StandardTest {
+final class XmlAttributeTest {
   @Test
   void testCase_constructor() {
     // execute
     final var result = XmlAttribute.withNameAndValue("color", "green");
 
     // verify
-    expect(result.getName()).isEqualTo("color");
-    expect(result.getValue()).isEqualTo("green");
+    assertThat(result.getName()).isEqualTo("color");
+    assertThat(result.getValue()).isEqualTo("green");
   }
 
   @Test
@@ -31,6 +32,6 @@ final class XmlAttributeTest extends StandardTest {
     final var result = xmlAttribute.toString();
 
     // verify
-    expect(result).isEqualTo("color='green'");
+    assertThat(result).isEqualTo("color='green'");
   }
 }

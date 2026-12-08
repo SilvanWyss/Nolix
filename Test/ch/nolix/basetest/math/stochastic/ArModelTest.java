@@ -3,15 +3,16 @@
  */
 package ch.nolix.basetest.math.stochastic;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.math.stochastic.ArModel;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ArModelTest extends StandardTest {
+final class ArModelTest {
   @Test
   void testCase_constructor_1() {
     // execute
@@ -19,10 +20,10 @@ final class ArModelTest extends StandardTest {
     final var arModel = ArModel.withOrderAndInputValues(1, inputValues);
 
     // verify
-    expect(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(11.0);
-    expect(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(12.0);
-    expect(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(13.0);
-    expect(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(14.0);
+    assertThat(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(11.0);
+    assertThat(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(12.0);
+    assertThat(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(13.0);
+    assertThat(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(14.0);
   }
 
   @Test
@@ -32,10 +33,10 @@ final class ArModelTest extends StandardTest {
     final var arModel = ArModel.withOrderAndInputValues(2, inputValues);
 
     // verify
-    expect(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(11.0);
-    expect(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(12.0);
-    expect(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(13.0);
-    expect(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(14.0);
+    assertThat(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(11.0);
+    assertThat(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(12.0);
+    assertThat(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(13.0);
+    assertThat(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(14.0);
   }
 
   @Test
@@ -45,10 +46,10 @@ final class ArModelTest extends StandardTest {
     final var arModel = ArModel.withOrderAndInputValues(2, inputValues);
 
     // verify
-    expect(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
-    expect(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(2.0);
   }
 
   @Test
@@ -58,10 +59,10 @@ final class ArModelTest extends StandardTest {
     final var arModel = ArModel.withOrderAndInputValues(3, inputValues);
 
     // verify
-    expect(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
-    expect(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(2.0);
   }
 
   @Test
@@ -71,12 +72,12 @@ final class ArModelTest extends StandardTest {
     final var arModel = ArModel.withOrderAndInputValues(3, inputValues);
 
     // verify
-    expect(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
-    expect(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(3.0);
-    expect(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(5)).withMaxDeviation(0.01).isEqualTo(2.0);
-    expect(arModel.getForecast(6)).withMaxDeviation(0.01).isEqualTo(3.0);
+    assertThat(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(3.0);
+    assertThat(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(5)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(6)).withMaxDeviation(0.01).isEqualTo(3.0);
   }
 
   @Test
@@ -86,11 +87,11 @@ final class ArModelTest extends StandardTest {
     final var arModel = ArModel.withOrderAndInputValues(4, inputValues);
 
     // verify
-    expect(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
-    expect(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(3.0);
-    expect(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(1.0);
-    expect(arModel.getForecast(5)).withMaxDeviation(0.01).isEqualTo(2.0);
-    expect(arModel.getForecast(6)).withMaxDeviation(0.01).isEqualTo(3.0);
+    assertThat(arModel.getForecast(1)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(2)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(3)).withMaxDeviation(0.01).isEqualTo(3.0);
+    assertThat(arModel.getForecast(4)).withMaxDeviation(0.01).isEqualTo(1.0);
+    assertThat(arModel.getForecast(5)).withMaxDeviation(0.01).isEqualTo(2.0);
+    assertThat(arModel.getForecast(6)).withMaxDeviation(0.01).isEqualTo(3.0);
   }
 }

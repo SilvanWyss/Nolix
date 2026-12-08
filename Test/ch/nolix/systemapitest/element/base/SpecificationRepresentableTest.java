@@ -3,18 +3,19 @@
  */
 package ch.nolix.systemapitest.element.base;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.element.base.SpecificationRepresentable;
 
 /**
  * @author Silvan Wyss
  */
-final class SpecificationRepresentableTest extends StandardTest {
+final class SpecificationRepresentableTest {
   @Test
   void testCase_hasEqualSpecificationAsElement_whenGivenElementHasAnEqualSpecification() {
     // setup step 1: create elementMock
@@ -30,7 +31,7 @@ final class SpecificationRepresentableTest extends StandardTest {
     final var result = testUnit.hasEqualSpecificationAsElement(elementMock);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -48,7 +49,7 @@ final class SpecificationRepresentableTest extends StandardTest {
     final var result = testUnit.hasEqualSpecificationAsElement(elementMock);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -62,7 +63,7 @@ final class SpecificationRepresentableTest extends StandardTest {
     final var result = testUnit.hasEqualSpecificationAsElement(null);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -77,6 +78,6 @@ final class SpecificationRepresentableTest extends StandardTest {
     final var result = testUnit.toFormattedString();
 
     // verify
-    expect(result).isEqualTo(specification.toFormattedString());
+    assertThat(result).isEqualTo(specification.toFormattedString());
   }
 }

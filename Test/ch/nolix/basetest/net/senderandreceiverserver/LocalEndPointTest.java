@@ -3,11 +3,13 @@
  */
 package ch.nolix.basetest.net.senderandreceiverserver;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.senderandreceiverserver.LocalEndPoint;
 import ch.nolix.base.net.senderandreceiverserver.LocalServer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ClosedArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
@@ -18,7 +20,7 @@ import ch.nolix.baseapi.net.netproperty.SecurityMode;
 /**
  * @author Silvan Wyss
  */
-final class LocalEndPointTest extends StandardTest {
+final class LocalEndPointTest {
   @Test
   void testCase_sendMessage_whenGivenMessageIsNull() {
     // setup
@@ -26,14 +28,14 @@ final class LocalEndPointTest extends StandardTest {
     final var testUnit = LocalEndPoint.toSlot(slot);
 
     // setup verification
-    expect(slot.getLatestReceivedMessage()).isNull();
+    assertThat(slot.getLatestReceivedMessage()).isNull();
 
     // execute & verify
-    expectRunning(() -> testUnit.sendMessage(null))
+    assertThatRunning(() -> testUnit.sendMessage(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given message is null.");
-    expect(slot.getLatestReceivedMessage()).isNull();
+    assertThat(slot.getLatestReceivedMessage()).isNull();
   }
 
   @Test
@@ -46,18 +48,18 @@ final class LocalEndPointTest extends StandardTest {
       testUnit.close(); // NOSONAR: This test case tests the close method.
 
       // setup verification
-      expect(testUnit.isClosed()).isTrue();
-      expect(slot.getLatestReceivedMessage()).isNull();
+      assertThat(testUnit.isClosed()).isTrue();
+      assertThat(slot.getLatestReceivedMessage()).isNull();
 
       // execute & verify
-      expectRunning(() -> testUnit.sendMessage("my_message"))
+      assertThatRunning(() -> testUnit.sendMessage("my_message"))
         .throwsException()
         .ofType(ClosedArgumentException.class)
         .withMessageThatMatches("The given LocalEndPoint .* is closed.");
     }
 
     // verify
-    expect(slot.getLatestReceivedMessage()).isNull();
+    assertThat(slot.getLatestReceivedMessage()).isNull();
   }
 
   @Test
@@ -70,7 +72,7 @@ final class LocalEndPointTest extends StandardTest {
     testUnit.sendMessage("my_message");
 
     // verify
-    expect(slot.getLatestReceivedMessage()).is("my_message");
+    assertThat(slot.getLatestReceivedMessage()).is("my_message");
   }
 
   @Test
@@ -85,7 +87,7 @@ final class LocalEndPointTest extends StandardTest {
     testUnit.sendMessage("my_message3");
 
     // verify
-    expect(slot.getLatestReceivedMessage()).is("my_message3");
+    assertThat(slot.getLatestReceivedMessage()).is("my_message3");
   }
 
   @Test
@@ -97,15 +99,15 @@ final class LocalEndPointTest extends StandardTest {
     final var result = LocalEndPoint.toSlot(slot);
 
     // verify
-    expect(result.getConnectionType()).is(ConnectionType.LOCAL);
-    expect(result.getPeerType()).is(PeerType.FRONTEND);
-    expect(result.getSecurityMode()).is(SecurityMode.NONE);
+    assertThat(result.getConnectionType()).is(ConnectionType.LOCAL);
+    assertThat(result.getPeerType()).is(PeerType.FRONTEND);
+    assertThat(result.getSecurityMode()).is(SecurityMode.NONE);
   }
 
   @Test
   void testCase_toSlot_whenGivenSlotIsNull() {
     // execute & verify
-    expectRunning(() -> LocalEndPoint.toSlot(null))
+    assertThatRunning(() -> LocalEndPoint.toSlot(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given Slot is null.");
@@ -119,16 +121,16 @@ final class LocalEndPointTest extends StandardTest {
       server.addSlot(slot);
 
       // setup verification
-      expect(server.containsDefaultSlot()).isFalse();
+      assertThat(server.containsDefaultSlot()).isFalse();
 
       // execute
       final var result = LocalEndPoint.toTargetSlotOnServer(server, slot.getName());
 
       // verify
-      expect(result.getCustomTargetSlot()).is(slot.getName());
-      expect(result.getConnectionType()).is(ConnectionType.LOCAL);
-      expect(result.getPeerType()).is(PeerType.FRONTEND);
-      expect(result.getSecurityMode()).is(SecurityMode.NONE);
+      assertThat(result.getCustomTargetSlot()).is(slot.getName());
+      assertThat(result.getConnectionType()).is(ConnectionType.LOCAL);
+      assertThat(result.getPeerType()).is(PeerType.FRONTEND);
+      assertThat(result.getSecurityMode()).is(SecurityMode.NONE);
     }
   }
 
@@ -136,7 +138,7 @@ final class LocalEndPointTest extends StandardTest {
   void testCase_toTargetSlotOnServer_whenGivenTargetSlotIsBlank() {
     try (final var server = new LocalServer()) {
       // execute & verify
-      expectRunning(() -> LocalEndPoint.toTargetSlotOnServer(server, " "))
+      assertThatRunning(() -> LocalEndPoint.toTargetSlotOnServer(server, " "))
         .throwsException()
         .ofType(InvalidArgumentException.class)
         .withMessage("The given custom target slot is blank.");

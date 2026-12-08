@@ -3,23 +3,25 @@
  */
 package ch.nolix.basetest.argumentcaptor.withargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.withargumentcaptor.WithNameCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class WithNameCaptorTest extends StandardTest {
+final class WithNameCaptorTest {
   @Test
   void testCase_getName_whenDoesNotHaveName() {
     // setup
     final var testUnit = new WithNameCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getName).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getName).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 
   @Test
@@ -28,7 +30,7 @@ final class WithNameCaptorTest extends StandardTest {
     final var testUnit = new WithNameCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.withName("john"))
+    assertThatRunning(() -> testUnit.withName("john"))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -46,7 +48,7 @@ final class WithNameCaptorTest extends StandardTest {
     final var result = testUnit.withName(name);
 
     // verify
-    expect(testUnit.getName()).isEqualTo(name);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getName()).isEqualTo(name);
+    assertThat(result).is(andNameCaptor);
   }
 }

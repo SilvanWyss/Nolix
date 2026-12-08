@@ -3,6 +3,8 @@
  */
 package ch.nolix.basetest.environment.license;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import java.util.Objects;
 
 import org.junit.jupiter.api.Test;
@@ -11,13 +13,12 @@ import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.environment.license.AbstractFeature;
 import ch.nolix.base.environment.license.AbstractLicense;
 import ch.nolix.base.environment.license.LicenseManager;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 
 /**
  * @author Silvan Wyss
  */
-final class LicenseManagerTest extends StandardTest {
+final class LicenseManagerTest {
   private static final class TestLicense extends AbstractLicense {
     @Override
     protected boolean acceptsRefinedKey(String key) {
@@ -39,7 +40,7 @@ final class LicenseManagerTest extends StandardTest {
   @Test
   void testCase_requireFeature_whenLicenseIsNotThere() {
     // execute & verify
-    expectRunning(() -> LicenseManager.requireFeature(TestFeature.class)).throwsException();
+    assertThatRunning(() -> LicenseManager.requireFeature(TestFeature.class)).throwsException();
   }
 
   @Test
@@ -50,7 +51,7 @@ final class LicenseManagerTest extends StandardTest {
     LicenseManager.addLicense(testLicense);
 
     // execute & verify
-    expectRunning(() -> LicenseManager.requireFeature(TestFeature.class)).doesNotThrowException();
+    assertThatRunning(() -> LicenseManager.requireFeature(TestFeature.class)).doesNotThrowException();
 
     // cleanup
     LicenseManager.removeLicense(testLicense);

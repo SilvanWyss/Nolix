@@ -3,17 +3,18 @@
  */
 package ch.nolix.baseapitest.attribute.optionalattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.optionalattribute.OptionalIdHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class OptionalIdHolderTest extends StandardTest {
+final class OptionalIdHolderTest {
   @Test
   void testCase_getIdInSingleQuotes() {
     // setup
@@ -26,7 +27,7 @@ final class OptionalIdHolderTest extends StandardTest {
     final var result = testUnit.getIdInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'id'");
+    assertThat(result).isEqualTo("'id'");
   }
 
   @Test
@@ -40,7 +41,7 @@ final class OptionalIdHolderTest extends StandardTest {
     final var result = testUnit.hasId("id");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -55,7 +56,7 @@ final class OptionalIdHolderTest extends StandardTest {
     final var result = testUnit.hasId("Id");
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -70,6 +71,6 @@ final class OptionalIdHolderTest extends StandardTest {
     final var result = testUnit.hasId("id");
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.commontype.characterexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.commontype.characterexaminer.CharacterExaminer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class IsVisibleTest extends StandardTest {
+final class IsVisibleTest {
   @ParameterizedTest
   @ValueSource(chars = { 0, 32, ' ', '\t', '\n' })
   void testCase_isVisible_whenIsNotVisible(final char character) {
@@ -23,7 +24,7 @@ final class IsVisibleTest extends StandardTest {
     final var result = testUnit.isVisible(character);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @ParameterizedTest
@@ -36,6 +37,6 @@ final class IsVisibleTest extends StandardTest {
     final var result = testUnit.isVisible(character);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

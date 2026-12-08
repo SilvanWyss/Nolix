@@ -3,17 +3,18 @@
  */
 package ch.nolix.basetest.commontype.arraytool.arrayiteratortest;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.arraytool.ArrayIterator;
 import ch.nolix.base.foundation.util.VoidObject;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class GetCopyMethodTest extends StandardTest {
+final class GetCopyMethodTest {
   @Test
   void testCase_getCopy_whenIsAtEndIndex() {
     // setup step 1: create array
@@ -33,10 +34,10 @@ final class GetCopyMethodTest extends StandardTest {
     final var result = testUnit.getCopy();
 
     // verify part 1: verify testUnit
-    expect(testUnit.hasNext()).isFalse();
+    assertThat(testUnit.hasNext()).isFalse();
 
     // verify part 2:verify result
-    expect(result.hasNext()).isFalse();
+    assertThat(result.hasNext()).isFalse();
   }
 
   @Test
@@ -58,16 +59,16 @@ final class GetCopyMethodTest extends StandardTest {
     final var result = testUnit.getCopy();
 
     // verify part 1: verify testUnit
-    expect(testUnit.next()).is(element4);
-    expect(testUnit.next()).is(element5);
-    expect(testUnit.next()).is(element6);
-    expect(testUnit.hasNext()).isFalse();
+    assertThat(testUnit.next()).is(element4);
+    assertThat(testUnit.next()).is(element5);
+    assertThat(testUnit.next()).is(element6);
+    assertThat(testUnit.hasNext()).isFalse();
 
     // verify part 2:verify result
-    expect(result.next()).is(element4);
-    expect(result.next()).is(element5);
-    expect(result.next()).is(element6);
-    expect(result.hasNext()).isFalse();
+    assertThat(result.next()).is(element4);
+    assertThat(result.next()).is(element5);
+    assertThat(result.next()).is(element6);
+    assertThat(result.hasNext()).isFalse();
   }
 
   @Test
@@ -88,21 +89,21 @@ final class GetCopyMethodTest extends StandardTest {
     final var result = testUnit.getCopy();
 
     // verify part 1: verify testUnit
-    expect(testUnit.next()).is(element1);
-    expect(testUnit.next()).is(element2);
-    expect(testUnit.next()).is(element3);
-    expect(testUnit.next()).is(element4);
-    expect(testUnit.next()).is(element5);
-    expect(testUnit.next()).is(element6);
-    expect(testUnit.hasNext()).isFalse();
+    assertThat(testUnit.next()).is(element1);
+    assertThat(testUnit.next()).is(element2);
+    assertThat(testUnit.next()).is(element3);
+    assertThat(testUnit.next()).is(element4);
+    assertThat(testUnit.next()).is(element5);
+    assertThat(testUnit.next()).is(element6);
+    assertThat(testUnit.hasNext()).isFalse();
 
     // verify part 2: verify result
-    expect(result.next()).is(element1);
-    expect(result.next()).is(element2);
-    expect(result.next()).is(element3);
-    expect(result.next()).is(element4);
-    expect(result.next()).is(element5);
-    expect(result.next()).is(element6);
-    expect(result.hasNext()).isFalse();
+    assertThat(result.next()).is(element1);
+    assertThat(result.next()).is(element2);
+    assertThat(result.next()).is(element3);
+    assertThat(result.next()).is(element4);
+    assertThat(result.next()).is(element5);
+    assertThat(result.next()).is(element6);
+    assertThat(result.hasNext()).isFalse();
   }
 }

@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.attribute.optionalattribute;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.attribute.optionalattribute.OptionalTitleHolder;
 
 /**
  * @author Silvan Wyss
  */
-final class OptionalTitleHolderTest extends StandardTest {
+final class OptionalTitleHolderTest {
   @Test
   void testCase_getTitleInSingleQuotes() {
     // setup
@@ -25,6 +26,6 @@ final class OptionalTitleHolderTest extends StandardTest {
     final var result = testUnit.getTitleInSingleQuotes();
 
     // verify
-    expect(result).isEqualTo("'title'");
+    assertThat(result).isEqualTo("'title'");
   }
 }

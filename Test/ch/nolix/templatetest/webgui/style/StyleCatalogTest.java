@@ -3,12 +3,13 @@
  */
 package ch.nolix.templatetest.webgui.style;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.system.control.button.Button;
 import ch.nolix.system.control.dropdownmenu.DropdownMenu;
@@ -29,7 +30,7 @@ import ch.nolix.template.webgui.style.StyleCatalog;
 /**
  * @author Silvan Wyss
  */
-final class StyleCatalogTest extends StandardTest {
+final class StyleCatalogTest {
   @MethodSource
   private static ExtendedIterable<Arguments> getStyles() {
     return //
@@ -45,7 +46,7 @@ final class StyleCatalogTest extends StandardTest {
     final var webGuiWithVariousContent = createWebGuiWithVariousContent();
 
     // execute & verify
-    expectRunning(() -> testUnit.applyToElement(webGuiWithVariousContent)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.applyToElement(webGuiWithVariousContent)).doesNotThrowException();
   }
 
   private WebGui createWebGuiWithVariousContent() {

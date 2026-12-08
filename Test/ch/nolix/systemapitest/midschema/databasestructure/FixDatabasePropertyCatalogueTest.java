@@ -3,21 +3,22 @@
  */
 package ch.nolix.systemapitest.midschema.databasestructure;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.systemapi.midschema.databasestructure.FixDatabasePropertyCatalogue;
 
 /**
  * @author Silvan Wyss
  */
-final class FixDatabasePropertyCatalogueTest extends StandardTest {
+final class FixDatabasePropertyCatalogueTest {
   @Test
   void testCase_numberOfEntityFields() {
     // execute
     final var result = FixDatabasePropertyCatalogue.NUMBER_OF_ENTITY_META_FIELDS;
 
     // verify
-    expect(result).isEqualTo(4);
+    assertThat(result).isEqualTo(4);
   }
 }

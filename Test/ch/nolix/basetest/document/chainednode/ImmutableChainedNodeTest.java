@@ -3,10 +3,12 @@
  */
 package ch.nolix.basetest.document.chainednode;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.chainednode.ImmutableChainedNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EmptyArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnrepresentingArgumentException;
@@ -14,7 +16,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnrepresentingArgu
 /**
  * @author Silvan Wyss
  */
-final class ImmutableChainedNodeTest extends StandardTest {
+final class ImmutableChainedNodeTest {
   @Test
   void testCase_equals_whenIsBlankAndAnEqualChainedNodeIsGiven() {
     // setup
@@ -24,7 +26,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.equals(ImmutableChainedNode.fromString(""));
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -36,7 +38,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.equals(ImmutableChainedNode.fromString("a"));
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -45,10 +47,10 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var testUnit = ImmutableChainedNode.fromString("a(b)");
 
     // setup verification
-    expect(testUnit.getChildNodeCount()).isEqualTo(1);
+    assertThat(testUnit.getChildNodeCount()).isEqualTo(1);
 
     // execute & verify
-    expectRunning(testUnit::getSingleChildNodeAsInt)
+    assertThatRunning(testUnit::getSingleChildNodeAsInt)
       .throwsException()
       .ofType(UnrepresentingArgumentException.class);
   }
@@ -59,13 +61,13 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var testUnit = ImmutableChainedNode.fromString("a(10)");
 
     // setup verification
-    expect(testUnit.getChildNodeCount()).isEqualTo(1);
+    assertThat(testUnit.getChildNodeCount()).isEqualTo(1);
 
     // execute
     final var result = testUnit.getSingleChildNodeAsInt();
 
     // verify
-    expect(result).isEqualTo(10);
+    assertThat(result).isEqualTo(10);
   }
 
   @Test
@@ -74,10 +76,10 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var testUnit = ImmutableChainedNode.fromString("a(10, 20)");
 
     // setup verification
-    expect(testUnit.getChildNodeCount()).isEqualTo(2);
+    assertThat(testUnit.getChildNodeCount()).isEqualTo(2);
 
     // execute & verify
-    expectRunning(testUnit::getSingleChildNodeAsInt)
+    assertThatRunning(testUnit::getSingleChildNodeAsInt)
       .throwsException()
       .ofType(InvalidArgumentException.class);
   }
@@ -88,10 +90,10 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var testUnit = ImmutableChainedNode.withHeader("a");
 
     // setup verification
-    expect(testUnit.containsChildNodes()).isFalse();
+    assertThat(testUnit.containsChildNodes()).isFalse();
 
     // execute & verify
-    expectRunning(testUnit::getSingleChildNodeAsInt)
+    assertThatRunning(testUnit::getSingleChildNodeAsInt)
       .throwsException()
       .ofType(EmptyArgumentException.class);
   }
@@ -105,7 +107,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.isBlank();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -117,7 +119,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.isBlank();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -126,7 +128,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var testUnit = ImmutableChainedNode.EMPTY_CHAINED_NODE;
 
     // execute & verify
-    expectRunning(testUnit::toInt)
+    assertThatRunning(testUnit::toInt)
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given ImmutableChainedNode does not represent an Integer.");
@@ -138,7 +140,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var testUnit = ImmutableChainedNode.fromString("100(x)");
 
     // execute & verify
-    expectRunning(testUnit::toInt)
+    assertThatRunning(testUnit::toInt)
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given ImmutableChainedNode '100(x)' does not represent an Integer.");
@@ -153,7 +155,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.toInt();
 
     // verify
-    expect(result).isEqualTo(-100);
+    assertThat(result).isEqualTo(-100);
   }
 
   @Test
@@ -165,7 +167,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.toInt();
 
     // verify
-    expect(result).isEqualTo(100);
+    assertThat(result).isEqualTo(100);
   }
 
   @Test
@@ -177,7 +179,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.toInt();
 
     // verify
-    expect(result).isEqualTo(0);
+    assertThat(result).isEqualTo(0);
   }
 
   @Test
@@ -189,7 +191,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.toNode();
 
     // verify
-    expect(result).hasStringRepresentation("a");
+    assertThat(result).hasStringRepresentation("a");
   }
 
   @Test
@@ -198,7 +200,7 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var testUnit = ImmutableChainedNode.fromString("a.b");
 
     // execute & verify
-    expectRunning(testUnit::toNode)
+    assertThatRunning(testUnit::toNode)
       .throwsException()
       .ofType(UnrepresentingArgumentException.class)
       .withMessage("The given ImmutableChainedNode 'a.b' does not represent a Node.");
@@ -213,6 +215,6 @@ final class ImmutableChainedNodeTest extends StandardTest {
     final var result = testUnit.toNode();
 
     // verify
-    expect(result).hasStringRepresentation("");
+    assertThat(result).hasStringRepresentation("");
   }
 }

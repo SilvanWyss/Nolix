@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.net.ssl;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.net.ssl.SslCertificateKeyReader;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class SslCertificateKeyReaderTest extends StandardTest {
+final class SslCertificateKeyReaderTest {
   @Test
   void testCase_getKeyFromPemFileLines() {
     // setup
@@ -28,6 +29,6 @@ final class SslCertificateKeyReaderTest extends StandardTest {
     final var result = testUnit.getKeyFromPemFileLines(pemFileLines);
 
     // verify
-    expect(result).isEqualTo("AAAAABBBBB");
+    assertThat(result).isEqualTo("AAAAABBBBB");
   }
 }

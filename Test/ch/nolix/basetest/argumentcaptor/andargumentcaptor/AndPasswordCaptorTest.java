@@ -3,24 +3,26 @@
  */
 package ch.nolix.basetest.argumentcaptor.andargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndPasswordCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class AndPasswordCaptorTest extends StandardTest {
+final class AndPasswordCaptorTest {
   @Test
   void testCase_andPassword_whenDoesNotHaveSuccessor() {
     // setup
     final var testUnit = new AndPasswordCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.andPassword("my_password"))
+    assertThatRunning(() -> testUnit.andPassword("my_password"))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -38,8 +40,8 @@ final class AndPasswordCaptorTest extends StandardTest {
     final var result = testUnit.andPassword(password);
 
     // verify
-    expect(testUnit.getPassword()).isEqualTo(password);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getPassword()).isEqualTo(password);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -48,6 +50,6 @@ final class AndPasswordCaptorTest extends StandardTest {
     final var testUnit = new AndPasswordCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getPassword).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getPassword).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

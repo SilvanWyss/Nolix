@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -15,7 +17,7 @@ import ch.nolix.system.objectdata.model.MultiReference;
 /**
  * @author Silvan Wyss
  */
-final class MultiReferenceOnDatabaseTest extends StandardTest {
+final class MultiReferenceOnDatabaseTest {
   private static final class Person extends AbstractEntity {
     final MultiReference<Pet> pets = MultiReference.forEntityTypes(Pet.class);
 
@@ -44,7 +46,7 @@ final class MultiReferenceOnDatabaseTest extends StandardTest {
     john.pets.addEntity(garfield);
 
     // verify
-    expect(garfield.belongsToTable()).isTrue();
+    assertThat(garfield.belongsToTable()).isTrue();
   }
 
   @Test
@@ -65,7 +67,7 @@ final class MultiReferenceOnDatabaseTest extends StandardTest {
     final var loadedJohn = nodeDataAdapter.getStoredTableByEntityType(Person.class).getStoredEntityById(john.getId());
     final var loadedGarfield = //
     nodeDataAdapter.getStoredTableByEntityType(Pet.class).getStoredEntityById(garfield.getId());
-    expect(loadedJohn.pets.getAllStoredReferencedEntities().getStoredSingle()).is(loadedGarfield);
+    assertThat(loadedJohn.pets.getAllStoredReferencedEntities().getStoredSingle()).is(loadedGarfield);
   }
 
   @Test
@@ -82,7 +84,7 @@ final class MultiReferenceOnDatabaseTest extends StandardTest {
     final var loadedJohn = nodeDataAdapter.getStoredTableByEntityType(Person.class).getStoredEntityById(john.getId());
 
     // verify
-    expect(loadedJohn.pets.isEmpty()).isTrue();
+    assertThat(loadedJohn.pets.isEmpty()).isTrue();
   }
 
   @Test
@@ -105,9 +107,9 @@ final class MultiReferenceOnDatabaseTest extends StandardTest {
     final var loadedJohn = nodeDataAdapter.getStoredTableByEntityType(Person.class).getStoredEntityById(john.getId());
 
     // verify
-    expect(loadedJohn.pets.getAllStoredReferencedEntities().getCount()).isEqualTo(2);
-    expect(loadedJohn.pets.getAllStoredReferencedEntities()).contains(p -> p.hasId(garfield.getId()));
-    expect(loadedJohn.pets.getAllStoredReferencedEntities()).contains(p -> p.hasId(odie.getId()));
+    assertThat(loadedJohn.pets.getAllStoredReferencedEntities().getCount()).isEqualTo(2);
+    assertThat(loadedJohn.pets.getAllStoredReferencedEntities()).contains(p -> p.hasId(garfield.getId()));
+    assertThat(loadedJohn.pets.getAllStoredReferencedEntities()).contains(p -> p.hasId(odie.getId()));
   }
 
   @Test
@@ -131,7 +133,7 @@ final class MultiReferenceOnDatabaseTest extends StandardTest {
       .getStoredEntityById(garfield.getId());
 
     // execute & verify
-    expectRunning(loadedGarfield::delete).throwsException();
+    assertThatRunning(loadedGarfield::delete).throwsException();
   }
 
   @Test
@@ -163,6 +165,6 @@ final class MultiReferenceOnDatabaseTest extends StandardTest {
     loadedGarfield2.delete();
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
+    assertThatRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
   }
 }

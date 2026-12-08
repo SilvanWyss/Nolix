@@ -3,17 +3,19 @@
  */
 package ch.nolix.basetest.net.senderandreceiverserver;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.senderandreceiverserver.Server;
 import ch.nolix.base.net.senderandreceiverserver.SocketEndPoint;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class SocketEndPointTest extends StandardTest {
+final class SocketEndPointTest {
   private static final int WAITING_TIME_IN_MILLISECONDS = 100;
 
   @Test
@@ -27,7 +29,7 @@ final class SocketEndPointTest extends StandardTest {
       server.addDefaultSlot(new MockSlot());
 
       // execute & verify
-      expectRunning(
+      assertThatRunning(
         () -> {
           try (final var _ = SocketEndPoint.toLocalHostAndPortAndDefaultSlot(port)) {
             FlowController.waitForMilliseconds(1);
@@ -53,7 +55,7 @@ final class SocketEndPointTest extends StandardTest {
         FlowController.waitForMilliseconds(WAITING_TIME_IN_MILLISECONDS);
 
         // verify
-        expect(slot.getLatestReceivedMessage()).isEqualTo("MESSAGE");
+        assertThat(slot.getLatestReceivedMessage()).isEqualTo("MESSAGE");
       }
     }
   }

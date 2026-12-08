@@ -3,18 +3,20 @@
  */
 package ch.nolix.basetest.argumentcaptor.andargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNodeDatabaseCaptor;
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class AndNodeDatabaseCaptorTest extends StandardTest {
+final class AndNodeDatabaseCaptorTest {
   @Test
   void testCase_andNodeDatabase_whenDoesNotHaveSuccessor() {
     // define test parameters
@@ -24,7 +26,7 @@ final class AndNodeDatabaseCaptorTest extends StandardTest {
     final var testUnit = new AndNodeDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.andNodeDatabase(nodeDatabase))
+    assertThatRunning(() -> testUnit.andNodeDatabase(nodeDatabase))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -42,8 +44,8 @@ final class AndNodeDatabaseCaptorTest extends StandardTest {
     final var result = testUnit.andNodeDatabase(nodeDatabase);
 
     // verify
-    expect(testUnit.getStoredNodeDatabase()).is(nodeDatabase);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getStoredNodeDatabase()).is(nodeDatabase);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -52,7 +54,7 @@ final class AndNodeDatabaseCaptorTest extends StandardTest {
     final var testUnit = new AndNodeDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::andTemporaryInMemoryNodeDatabase)
+    assertThatRunning(testUnit::andTemporaryInMemoryNodeDatabase)
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -67,8 +69,8 @@ final class AndNodeDatabaseCaptorTest extends StandardTest {
     final var result = testUnit.andTemporaryInMemoryNodeDatabase();
 
     // verify
-    expect(testUnit.getStoredNodeDatabase()).isOfType(MutableNode.class);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getStoredNodeDatabase()).isOfType(MutableNode.class);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -77,7 +79,7 @@ final class AndNodeDatabaseCaptorTest extends StandardTest {
     final var testUnit = new AndNodeDatabaseCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getStoredNodeDatabase)
+    assertThatRunning(testUnit::getStoredNodeDatabase)
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }

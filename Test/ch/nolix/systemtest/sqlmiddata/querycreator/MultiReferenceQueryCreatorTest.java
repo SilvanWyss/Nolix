@@ -3,15 +3,16 @@
  */
 package ch.nolix.systemtest.sqlmiddata.querycreator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.sqlmiddata.querycreator.MultiReferenceQueryCreator;
 
 /**
  * @author Silvan Wyss
  */
-final class MultiReferenceQueryCreatorTest extends StandardTest {
+final class MultiReferenceQueryCreatorTest {
   @Test
   void testCase_createQueryToLoadMultiReferenceEntries() {
     // setup
@@ -28,6 +29,6 @@ final class MultiReferenceQueryCreatorTest extends StandardTest {
     + "AND MultiReferenceColumnId = 'my_column_id';";
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

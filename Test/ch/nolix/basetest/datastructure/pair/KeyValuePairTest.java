@@ -3,16 +3,18 @@
  */
 package ch.nolix.basetest.datastructure.pair;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.pair.KeyValuePair;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 
 /**
  * @author Silvan Wyss
  */
-final class KeyValuePairTest extends StandardTest {
+final class KeyValuePairTest {
   @Test
   void testCase_toString() {
     // test parameters
@@ -23,7 +25,7 @@ final class KeyValuePairTest extends StandardTest {
     final var result = KeyValuePair.withKeyAndValue(key, value);
 
     // verify
-    expect(result).hasStringRepresentation("(France;Paris)");
+    assertThat(result).hasStringRepresentation("(France;Paris)");
   }
 
   @Test
@@ -36,8 +38,8 @@ final class KeyValuePairTest extends StandardTest {
     final var result = KeyValuePair.withKeyAndValue(key, value);
 
     // verify
-    expect(result.getKey()).is(key);
-    expect(result.getStoredValue()).is(value);
+    assertThat(result.getKey()).is(key);
+    assertThat(result.getStoredValue()).is(value);
   }
 
   @Test
@@ -47,7 +49,7 @@ final class KeyValuePairTest extends StandardTest {
     final String value = "Paris";
 
     // execute & verify
-    expectRunning(() -> KeyValuePair.withKeyAndValue(key, value))
+    assertThatRunning(() -> KeyValuePair.withKeyAndValue(key, value))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given key is null.");
@@ -60,7 +62,7 @@ final class KeyValuePairTest extends StandardTest {
     final String value = null;
 
     // execute & verify
-    expectRunning(() -> KeyValuePair.withKeyAndValue(key, value))
+    assertThatRunning(() -> KeyValuePair.withKeyAndValue(key, value))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given value is null.");

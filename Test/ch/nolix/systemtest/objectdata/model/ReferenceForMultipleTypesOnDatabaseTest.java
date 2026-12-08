@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -15,7 +16,7 @@ import ch.nolix.system.objectdata.model.Reference;
 /**
  * @author Silvan Wyss
  */
-final class ReferenceForMultipleTypesOnDatabaseTest extends StandardTest {
+final class ReferenceForMultipleTypesOnDatabaseTest {
   private abstract static class Pet extends AbstractEntity {
     // This class is a sub class without additional methods.
   }
@@ -53,7 +54,7 @@ final class ReferenceForMultipleTypesOnDatabaseTest extends StandardTest {
     final var result = john.pet.getStoredReferencedEntity();
 
     // verify
-    expect(result).is(garfield);
+    assertThat(result).is(garfield);
   }
 
   @Test
@@ -86,6 +87,6 @@ final class ReferenceForMultipleTypesOnDatabaseTest extends StandardTest {
     NodeDataAdapter.forNodeDatabase(nodeDatabase).withName("database").andSchema(entityTypeSet);
     final var step3John = step3NodeDataAdapter.getStoredEntityByTypeAndId(Person.class, step1John.getId());
     final var step3Odie = step3John.pet.getStoredReferencedEntity();
-    expect(step3Odie.getId()).isEqualTo(step2Odie.getId());
+    assertThat(step3Odie.getId()).isEqualTo(step2Odie.getId());
   }
 }

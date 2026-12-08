@@ -3,6 +3,9 @@
  */
 package ch.nolix.basetest.sql.sqltool;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -10,7 +13,6 @@ import org.mockito.Mockito;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.sql.sqltool.SqlCollector;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.baseapi.generalcatalog.textcatalog.StringCatalog;
@@ -19,7 +21,7 @@ import ch.nolix.baseapi.sql.connection.ISqlConnection;
 /**
  * @author Silvan Wyss
  */
-final class SqlCollectorTest extends StandardTest {
+final class SqlCollectorTest {
   @Test
   void testCase_addSqlStatement() {
     // setup
@@ -33,7 +35,7 @@ final class SqlCollectorTest extends StandardTest {
 
     // verify
     final var actualSqlStatements = testUnit.getSqlStatements();
-    expect(actualSqlStatements).containsExactlyInSameOrder(sqlStatement1, sqlStatement2);
+    assertThat(actualSqlStatements).containsExactlyInSameOrder(sqlStatement1, sqlStatement2);
   }
 
   @ParameterizedTest
@@ -43,7 +45,7 @@ final class SqlCollectorTest extends StandardTest {
     final var testUnit = new SqlCollector();
 
     // execute & verify
-    expectRunning(() -> testUnit.addSqlStatement(sqlStatement))
+    assertThatRunning(() -> testUnit.addSqlStatement(sqlStatement))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given SQL statement is blank.");
@@ -56,7 +58,7 @@ final class SqlCollectorTest extends StandardTest {
     final var testUnit = new SqlCollector();
 
     // execute & verify
-    expectRunning(() -> testUnit.addSqlStatement(sqlStatement))
+    assertThatRunning(() -> testUnit.addSqlStatement(sqlStatement))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given SQL statement is null.");
@@ -75,7 +77,7 @@ final class SqlCollectorTest extends StandardTest {
 
     // verify
     final var actualSqlStatements = testUnit.getSqlStatements();
-    expect(actualSqlStatements).containsExactlyInSameOrder(sqlStatement1, sqlStatement2);
+    assertThat(actualSqlStatements).containsExactlyInSameOrder(sqlStatement1, sqlStatement2);
   }
 
   @Test
@@ -84,8 +86,8 @@ final class SqlCollectorTest extends StandardTest {
     final var result = new SqlCollector();
 
     // verify
-    expect(result.isEmpty()).isTrue();
-    expect(result.getSqlStatements()).isEmpty();
+    assertThat(result.isEmpty()).isTrue();
+    assertThat(result.getSqlStatements()).isEmpty();
   }
 
   @Test
@@ -100,7 +102,7 @@ final class SqlCollectorTest extends StandardTest {
     testUnit.executeAndClearUsingConnection(sqlConnectionMock);
 
     // verify
-    expect(testUnit.isEmpty()).isTrue();
+    assertThat(testUnit.isEmpty()).isTrue();
     Mockito.verify(sqlConnectionMock).executeStatements(testUnit.getSqlStatements());
   }
 }

@@ -3,16 +3,17 @@
  */
 package ch.nolix.baseapitest.generalstate.staterequest;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.generalstate.staterequest.CompletenessRequestable;
 
 /**
  * @author Silvan Wyss
  */
-final class CompletenessRequestableTest extends StandardTest {
+final class CompletenessRequestableTest {
   @Test
   void testCase_isIncomplete_whenIsComplete() {
     // setup
@@ -24,7 +25,7 @@ final class CompletenessRequestableTest extends StandardTest {
     final var result = testUnit.isIncomplete();
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -38,6 +39,6 @@ final class CompletenessRequestableTest extends StandardTest {
     final var result = testUnit.isIncomplete();
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

@@ -3,19 +3,20 @@
  */
 package ch.nolix.systemtest.nodemiddata.nodeexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.nodemiddata.nodeexaminer.TableNodeExaminer;
 
 /**
  * @author Silvan Wyss
  */
-final class TableNodeExaminerTest extends StandardTest {
+final class TableNodeExaminerTest {
   @ParameterizedTest
   @CsvSource({
   "3, Donald, id1, false",
@@ -71,6 +72,6 @@ final class TableNodeExaminerTest extends StandardTest {
       ImmutableList.withElements(ignoredEntityId));
 
     // verify
-    expect(Boolean.valueOf(result)).isEqualTo(expectedResult);
+    assertThat(Boolean.valueOf(result)).isEqualTo(expectedResult);
   }
 }

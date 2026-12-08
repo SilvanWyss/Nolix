@@ -3,12 +3,13 @@
  */
 package ch.nolix.systemapitest.database.databaseproperty;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.systemapi.database.databaseproperty.BaseCardinality;
 import ch.nolix.systemapi.database.databaseproperty.Cardinality;
@@ -16,7 +17,7 @@ import ch.nolix.systemapi.database.databaseproperty.Cardinality;
 /**
  * @author Silvan Wyss
  */
-final class CardinalityTest extends StandardTest {
+final class CardinalityTest {
   @MethodSource
   private static ExtendedIterable<Arguments> getCardinalitysAndTheirBaseCardinality() {
     return //
@@ -33,6 +34,6 @@ final class CardinalityTest extends StandardTest {
     final var result = testUnit.getBaseCardinality();
 
     // verify
-    expect(result).is(expectedBaseCardinality);
+    assertThat(result).is(expectedBaseCardinality);
   }
 }

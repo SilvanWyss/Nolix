@@ -3,9 +3,10 @@
  */
 package ch.nolix.basetest.validation.object;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.object.StringMediator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EmptyArgumentException;
@@ -16,14 +17,14 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.NonEmptyArgumentEx
 /**
  * @author Silvan Wyss
  */
-final class StringMediatorTest extends StandardTest {
+final class StringMediatorTest {
   @Test
   void testCase_hasLength_whenGivenArgumentHasTheGivenLength() {
     // setup
     final var testUnit = StringMediator.forArgumentAndArgumentName("aaaa", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.hasLength(4)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.hasLength(4)).doesNotThrowException();
   }
 
   @Test
@@ -32,7 +33,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("aaaaa", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.hasLength(4))
+    assertThatRunning(() -> testUnit.hasLength(4))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given string 'aaaaa' does not have the length 4.");
@@ -44,7 +45,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(null, "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.hasLength(4))
+    assertThatRunning(() -> testUnit.hasLength(4))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given string is null.");
@@ -56,7 +57,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("aaa", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.hasLength(4))
+    assertThatRunning(() -> testUnit.hasLength(4))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given string 'aaa' does not have the length 4.");
@@ -68,7 +69,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("aaa", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.hasLength(-1))
+    assertThatRunning(() -> testUnit.hasLength(-1))
       .throwsException()
       .ofType(NegativeArgumentException.class)
       .withMessage("The given length '-1' is negative.");
@@ -80,7 +81,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(" ", "string");
 
     // execute & verify
-    expectRunning(testUnit::isEmpty)
+    assertThatRunning(testUnit::isEmpty)
       .throwsException()
       .ofType(NonEmptyArgumentException.class)
       .withMessage("The given string is not empty.");
@@ -92,7 +93,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("aaa", "string");
 
     // execute & verify
-    expectRunning(testUnit::isEmpty)
+    assertThatRunning(testUnit::isEmpty)
       .throwsException()
       .ofType(NonEmptyArgumentException.class)
       .withMessage("The given string 'aaa' is not empty.");
@@ -104,7 +105,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("", "string");
 
     // execute & verify
-    expectRunning(testUnit::isEmpty).doesNotThrowException();
+    assertThatRunning(testUnit::isEmpty).doesNotThrowException();
   }
 
   @Test
@@ -113,7 +114,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(null, "string");
 
     // execute & verify
-    expectRunning(testUnit::isEmpty)
+    assertThatRunning(testUnit::isEmpty)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given string is null.");
@@ -125,7 +126,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("a", "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotBlank).doesNotThrowException();
+    assertThatRunning(testUnit::isNotBlank).doesNotThrowException();
   }
 
   @Test
@@ -134,7 +135,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(" ", "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotBlank)
+    assertThatRunning(testUnit::isNotBlank)
       .throwsException()
       .ofType(InvalidArgumentException.class);
   }
@@ -145,7 +146,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("", "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotBlank)
+    assertThatRunning(testUnit::isNotBlank)
       .throwsException()
       .ofType(InvalidArgumentException.class);
   }
@@ -156,7 +157,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(null, "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotBlank)
+    assertThatRunning(testUnit::isNotBlank)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given string is null.");
@@ -168,7 +169,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("a", "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotEmpty).doesNotThrowException();
+    assertThatRunning(testUnit::isNotEmpty).doesNotThrowException();
   }
 
   @Test
@@ -177,7 +178,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(" ", "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotEmpty).doesNotThrowException();
+    assertThatRunning(testUnit::isNotEmpty).doesNotThrowException();
   }
 
   @Test
@@ -186,7 +187,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("", "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotEmpty)
+    assertThatRunning(testUnit::isNotEmpty)
       .throwsException()
       .ofType(EmptyArgumentException.class)
       .withMessage("The given string is empty.");
@@ -198,7 +199,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(null, "string");
 
     // execute & verify
-    expectRunning(testUnit::isNotEmpty)
+    assertThatRunning(testUnit::isNotEmpty)
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given string is null.");
@@ -210,7 +211,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("lorem ipsu", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.isNotLongerThan(10)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isNotLongerThan(10)).doesNotThrowException();
   }
 
   @Test
@@ -220,7 +221,7 @@ final class StringMediatorTest extends StandardTest {
       "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.isNotLongerThan(10))
+    assertThatRunning(() -> testUnit.isNotLongerThan(10))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given string 'lorem ipsum dolor' is longer than 10.");
@@ -232,7 +233,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("lorem", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.isNotLongerThan(10)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.isNotLongerThan(10)).doesNotThrowException();
   }
 
   @Test
@@ -241,7 +242,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("lorem", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.matches("...."))
+    assertThatRunning(() -> testUnit.matches("...."))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given string 'lorem' does not match the regular expression '....'.");
@@ -253,7 +254,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("lore", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.matches("....")).doesNotThrowException();
+    assertThatRunning(() -> testUnit.matches("....")).doesNotThrowException();
   }
 
   @Test
@@ -262,7 +263,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("Madagascar", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.startsWith("mada"))
+    assertThatRunning(() -> testUnit.startsWith("mada"))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given string 'Madagascar' does not start with the prefix 'mada'.");
@@ -274,7 +275,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("Madagascar", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.startsWith("Madu"))
+    assertThatRunning(() -> testUnit.startsWith("Madu"))
       .throwsException()
       .ofType(InvalidArgumentException.class)
       .withMessage("The given string 'Madagascar' does not start with the prefix 'Madu'.");
@@ -286,7 +287,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("Madagascar", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.startsWith("Madagascar")).doesNotThrowException();
+    assertThatRunning(() -> testUnit.startsWith("Madagascar")).doesNotThrowException();
   }
 
   @Test
@@ -295,7 +296,7 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName(null, "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.startsWith("Mada"))
+    assertThatRunning(() -> testUnit.startsWith("Mada"))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given string is null.");
@@ -307,6 +308,6 @@ final class StringMediatorTest extends StandardTest {
     final var testUnit = StringMediator.forArgumentAndArgumentName("Madagascar", "string");
 
     // execute & verify
-    expectRunning(() -> testUnit.startsWith("Mada")).doesNotThrowException();
+    assertThatRunning(() -> testUnit.startsWith("Mada")).doesNotThrowException();
   }
 }

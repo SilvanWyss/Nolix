@@ -3,15 +3,16 @@
  */
 package ch.nolix.basetest.net.websocket;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.net.websocket.UnsignedByte;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class UnsignedByteTest extends StandardTest {
+final class UnsignedByteTest {
   @Test
   void testCase_getBitAtAsInt_1A() {
     // setup
@@ -28,14 +29,14 @@ final class UnsignedByteTest extends StandardTest {
     final var resultBit8 = testUnit.getBitAtAsInt(8);
 
     // verify
-    expect(resultBit1).isEqualTo(0);
-    expect(resultBit2).isEqualTo(0);
-    expect(resultBit3).isEqualTo(0);
-    expect(resultBit4).isEqualTo(0);
-    expect(resultBit5).isEqualTo(0);
-    expect(resultBit6).isEqualTo(0);
-    expect(resultBit7).isEqualTo(0);
-    expect(resultBit8).isEqualTo(0);
+    assertThat(resultBit1).isEqualTo(0);
+    assertThat(resultBit2).isEqualTo(0);
+    assertThat(resultBit3).isEqualTo(0);
+    assertThat(resultBit4).isEqualTo(0);
+    assertThat(resultBit5).isEqualTo(0);
+    assertThat(resultBit6).isEqualTo(0);
+    assertThat(resultBit7).isEqualTo(0);
+    assertThat(resultBit8).isEqualTo(0);
   }
 
   @Test
@@ -54,14 +55,14 @@ final class UnsignedByteTest extends StandardTest {
     final var resultBit8 = testUnit.getBitAtAsInt(8);
 
     // verify
-    expect(resultBit1).isEqualTo(0);
-    expect(resultBit2).isEqualTo(0);
-    expect(resultBit3).isEqualTo(0);
-    expect(resultBit4).isEqualTo(0);
-    expect(resultBit5).isEqualTo(0);
-    expect(resultBit6).isEqualTo(1);
-    expect(resultBit7).isEqualTo(1);
-    expect(resultBit8).isEqualTo(1);
+    assertThat(resultBit1).isEqualTo(0);
+    assertThat(resultBit2).isEqualTo(0);
+    assertThat(resultBit3).isEqualTo(0);
+    assertThat(resultBit4).isEqualTo(0);
+    assertThat(resultBit5).isEqualTo(0);
+    assertThat(resultBit6).isEqualTo(1);
+    assertThat(resultBit7).isEqualTo(1);
+    assertThat(resultBit8).isEqualTo(1);
   }
 
   @Test
@@ -80,14 +81,14 @@ final class UnsignedByteTest extends StandardTest {
     final var resultBit8 = testUnit.getBitAtAsInt(8);
 
     // verify
-    expect(resultBit1).isEqualTo(1);
-    expect(resultBit2).isEqualTo(1);
-    expect(resultBit3).isEqualTo(1);
-    expect(resultBit4).isEqualTo(0);
-    expect(resultBit5).isEqualTo(0);
-    expect(resultBit6).isEqualTo(0);
-    expect(resultBit7).isEqualTo(0);
-    expect(resultBit8).isEqualTo(0);
+    assertThat(resultBit1).isEqualTo(1);
+    assertThat(resultBit2).isEqualTo(1);
+    assertThat(resultBit3).isEqualTo(1);
+    assertThat(resultBit4).isEqualTo(0);
+    assertThat(resultBit5).isEqualTo(0);
+    assertThat(resultBit6).isEqualTo(0);
+    assertThat(resultBit7).isEqualTo(0);
+    assertThat(resultBit8).isEqualTo(0);
   }
 
   @Test
@@ -106,14 +107,14 @@ final class UnsignedByteTest extends StandardTest {
     final var resultBit8 = testUnit.getBitAtAsInt(8);
 
     // verify
-    expect(resultBit1).isEqualTo(1);
-    expect(resultBit2).isEqualTo(1);
-    expect(resultBit3).isEqualTo(1);
-    expect(resultBit4).isEqualTo(1);
-    expect(resultBit5).isEqualTo(1);
-    expect(resultBit6).isEqualTo(1);
-    expect(resultBit7).isEqualTo(1);
-    expect(resultBit8).isEqualTo(1);
+    assertThat(resultBit1).isEqualTo(1);
+    assertThat(resultBit2).isEqualTo(1);
+    assertThat(resultBit3).isEqualTo(1);
+    assertThat(resultBit4).isEqualTo(1);
+    assertThat(resultBit5).isEqualTo(1);
+    assertThat(resultBit6).isEqualTo(1);
+    assertThat(resultBit7).isEqualTo(1);
+    assertThat(resultBit8).isEqualTo(1);
   }
 
   @Test
@@ -126,7 +127,7 @@ final class UnsignedByteTest extends StandardTest {
       final var result = testUnit.toByte();
 
       // verify
-      expect(result).isEqualTo(i - 128);
+      assertThat(result).isEqualTo(i - 128);
     }
   }
 
@@ -139,7 +140,7 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toInt();
 
     // verify
-    expect(result).isEqualTo(0);
+    assertThat(result).isEqualTo(0);
   }
 
   @Test
@@ -151,7 +152,7 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toInt();
 
     // verify
-    expect(result).isEqualTo(7);
+    assertThat(result).isEqualTo(7);
   }
 
   @Test
@@ -163,7 +164,7 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toInt();
 
     // verify
-    expect(result).isEqualTo(224);
+    assertThat(result).isEqualTo(224);
   }
 
   @Test
@@ -175,7 +176,7 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toInt();
 
     // verify
-    expect(result).isEqualTo(255);
+    assertThat(result).isEqualTo(255);
   }
 
   @Test
@@ -187,7 +188,7 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("00000000");
+    assertThat(result).isEqualTo("00000000");
   }
 
   @Test
@@ -199,7 +200,7 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("00000111");
+    assertThat(result).isEqualTo("00000111");
   }
 
   @Test
@@ -211,7 +212,7 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("11100000");
+    assertThat(result).isEqualTo("11100000");
   }
 
   @Test
@@ -223,6 +224,6 @@ final class UnsignedByteTest extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("11111111");
+    assertThat(result).isEqualTo("11111111");
   }
 }

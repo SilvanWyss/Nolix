@@ -3,17 +3,18 @@
  */
 package ch.nolix.basetest.commontype.iterableexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.commontype.iterableexaminer.IterableExaminer;
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.foundation.util.VoidObject;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class ContainsTest extends StandardTest {
+final class ContainsTest {
   @Test
   void testCase_contains_whenGivenIterableContainsGivenObject() {
     // setup
@@ -25,7 +26,7 @@ final class ContainsTest extends StandardTest {
     final var result = testUnit.contains(iterable, object);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -44,7 +45,7 @@ final class ContainsTest extends StandardTest {
     final var result = testUnit.contains(iterable, object4);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @Test
@@ -63,7 +64,7 @@ final class ContainsTest extends StandardTest {
     final var result = testUnit.contains(iterable, object4);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -77,7 +78,7 @@ final class ContainsTest extends StandardTest {
     final var result = testUnit.contains(iterable, object);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @Test
@@ -91,6 +92,6 @@ final class ContainsTest extends StandardTest {
     final var result = testUnit.contains(iterable, object);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 }

@@ -3,10 +3,11 @@
  */
 package ch.nolix.basetest.web.htmlmodel;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.web.htmlmodel.HtmlAttribute;
 import ch.nolix.base.web.htmlmodel.HtmlElement;
 import ch.nolix.base.web.htmlmodel.HtmlElementStringRepresentator;
@@ -14,7 +15,7 @@ import ch.nolix.base.web.htmlmodel.HtmlElementStringRepresentator;
 /**
  * @author Silvan Wyss
  */
-final class HtmlElementStringRepresentatorTest extends StandardTest {
+final class HtmlElementStringRepresentatorTest {
   @Test
   void testCase_toString() {
     // setup
@@ -24,7 +25,7 @@ final class HtmlElementStringRepresentatorTest extends StandardTest {
     final var result = HtmlElementStringRepresentator.toString(htmlElement);
 
     // verify
-    expect(result).isEqualTo("<div />");
+    assertThat(result).isEqualTo("<div />");
   }
 
   @Test
@@ -40,7 +41,7 @@ final class HtmlElementStringRepresentatorTest extends StandardTest {
     final var result = HtmlElementStringRepresentator.toString(htmlElement);
 
     // verify
-    expect(result).isEqualTo("<div class=\"my_class\" title=\"my_title\" />");
+    assertThat(result).isEqualTo("<div class=\"my_class\" title=\"my_title\" />");
   }
 
   @Test
@@ -59,7 +60,7 @@ final class HtmlElementStringRepresentatorTest extends StandardTest {
     final var result = HtmlElementStringRepresentator.toString(htmlElement);
 
     // verify
-    expect(result).isEqualTo("<div class=\"my_class\" title=\"my_title\"><h1 /><p /></div>");
+    assertThat(result).isEqualTo("<div class=\"my_class\" title=\"my_title\"><h1 /><p /></div>");
   }
 
   @Test
@@ -77,7 +78,7 @@ final class HtmlElementStringRepresentatorTest extends StandardTest {
     final var result = HtmlElementStringRepresentator.toString(htmlElement);
 
     // verify
-    expect(result).isEqualTo("<div class=\"my_class\" title=\"my_title\">my_content</div>");
+    assertThat(result).isEqualTo("<div class=\"my_class\" title=\"my_title\">my_content</div>");
   }
 
   @Test
@@ -93,7 +94,7 @@ final class HtmlElementStringRepresentatorTest extends StandardTest {
     final var result = HtmlElementStringRepresentator.toString(htmlElement);
 
     // verify
-    expect(result).isEqualTo("<div><h1 /><p /></div>");
+    assertThat(result).isEqualTo("<div><h1 /><p /></div>");
   }
 
   @Test
@@ -105,6 +106,6 @@ final class HtmlElementStringRepresentatorTest extends StandardTest {
     final var result = HtmlElementStringRepresentator.toString(htmlElement);
 
     // verify
-    expect(result).isEqualTo("<div>my_content</div>");
+    assertThat(result).isEqualTo("<div>my_content</div>");
   }
 }

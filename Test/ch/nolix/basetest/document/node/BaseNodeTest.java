@@ -3,13 +3,15 @@
  */
 package ch.nolix.basetest.document.node;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.document.node.AbstractNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsOutOfRangeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EmptyArgumentException;
 
@@ -18,7 +20,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.EmptyArgumentExcep
  * @param <N> the type of the tested {@link AbstractNode}s of a
  *            {@link BaseNodeTest}
  */
-abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
+abstract class BaseNodeTest<N extends AbstractNode<N>> {
   protected abstract N createBlankNode();
 
   protected abstract N createNodeWithHeader(String header);
@@ -44,7 +46,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final var result = testUnit.getHeader();
 
     // verify
-    expect(result).isEqualTo(header);
+    assertThat(result).isEqualTo(header);
   }
 
   @Test
@@ -58,18 +60,18 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final N result3 = testUnit.getStoredChildNodeAtOneBasedIndex(3);
 
     // verify part 1
-    expect(result1.toString()).isEqualTo("b");
-    expect(result2.toString()).isEqualTo("c");
-    expect(result3.toString()).isEqualTo("d");
+    assertThat(result1.toString()).isEqualTo("b");
+    assertThat(result2.toString()).isEqualTo("c");
+    assertThat(result3.toString()).isEqualTo("d");
 
     // verify part 2
-    expectRunning(
+    assertThatRunning(
       () -> testUnit.getStoredChildNodeAtOneBasedIndex(-1)).throwsException()
       .ofType(ArgumentIsOutOfRangeException.class);
-    expectRunning(
+    assertThatRunning(
       () -> testUnit.getStoredChildNodeAtOneBasedIndex(0)).throwsException()
       .ofType(ArgumentIsOutOfRangeException.class);
-    expectRunning(
+    assertThatRunning(
       () -> testUnit.getStoredChildNodeAtOneBasedIndex(4)).throwsException()
       .ofType(ArgumentIsOutOfRangeException.class);
   }
@@ -83,7 +85,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final N result = testUnit.getStoredSingleChildNode();
 
     // verify
-    expect(result.toString()).isEqualTo("b");
+    assertThat(result.toString()).isEqualTo("b");
   }
 
   @Test
@@ -92,7 +94,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final N testUnit = createBlankNode();
 
     // execute
-    expectRunning(testUnit::getStoredSingleChildNode).throwsException().ofType(EmptyArgumentException.class);
+    assertThatRunning(testUnit::getStoredSingleChildNode).throwsException().ofType(EmptyArgumentException.class);
   }
 
   @Test
@@ -104,7 +106,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final N result = testUnit.getStoredSingleChildNode();
 
     // verify
-    expect(result).hasStringRepresentation("b");
+    assertThat(result).hasStringRepresentation("b");
   }
 
   @Test
@@ -113,7 +115,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final N testUnit = createNodeWithHeaderAndChildNodes("a");
 
     // execute & verify
-    expectRunning(testUnit::getStoredSingleChildNode).throwsException().ofType(EmptyArgumentException.class);
+    assertThatRunning(testUnit::getStoredSingleChildNode).throwsException().ofType(EmptyArgumentException.class);
   }
 
   @Test
@@ -125,7 +127,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo("a(b,c,d)");
+    assertThat(result).isEqualTo("a(b,c,d)");
   }
 
   @ParameterizedTest
@@ -142,6 +144,6 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> extends StandardTest {
     final var result = testUnit.toString();
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }

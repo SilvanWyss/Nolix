@@ -3,11 +3,12 @@
  */
 package ch.nolix.systemtest.style.model;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.graphic.color.X11ColorCatalog;
 import ch.nolix.system.style.model.DeepSelectingStyle;
 import ch.nolix.system.style.model.SelectingStyle;
@@ -17,7 +18,7 @@ import ch.nolix.system.webgui.main.WebGui;
 /**
  * @author Silvan Wyss
  */
-final class StyleTest extends StandardTest {
+final class StyleTest {
   @Test
   void testCase_fromSpecification_whenContainsAttachingAttributesAndSubStyles() {
     // setup
@@ -34,10 +35,10 @@ final class StyleTest extends StandardTest {
     final var result = Style.fromSpecification(specification);
 
     // verify
-    expect(result.getAttachingAttributes().toStrings()).containsExactlyEqualing(
+    assertThat(result.getAttachingAttributes().toStrings()).containsExactlyEqualing(
       "test_attaching_attribute_1",
       "test_attaching_attribute_2");
-    expect(result.getSubStyles()).containsExactlyEqualing(
+    assertThat(result.getSubStyles()).containsExactlyEqualing(
       SelectingStyle.EMPTY,
       DeepSelectingStyle.EMPTY);
   }
@@ -51,8 +52,8 @@ final class StyleTest extends StandardTest {
     final var result = Style.fromSpecification(specification);
 
     // verify
-    expect(result.getAttachingAttributes()).isEmpty();
-    expect(result.getSubStyles()).isEmpty();
+    assertThat(result.getAttachingAttributes()).isEmpty();
+    assertThat(result.getSubStyles()).isEmpty();
   }
 
   @Test
@@ -70,8 +71,8 @@ final class StyleTest extends StandardTest {
     testUnit.applyToElement(webGui);
 
     // verify
-    expect(webGui.getTitle()).isEqualTo("my_title");
-    expect(webGui.getBackgroundColor()).isEqualTo(X11ColorCatalog.BLUE);
+    assertThat(webGui.getTitle()).isEqualTo("my_title");
+    assertThat(webGui.getBackgroundColor()).isEqualTo(X11ColorCatalog.BLUE);
   }
 
   @Test
@@ -83,13 +84,13 @@ final class StyleTest extends StandardTest {
     final var result = testUnit.withAttachingAttributes("p3(v3)", "p4(v4)");
 
     // verify
-    expect(result.getAttachingAttributes().toStrings())
+    assertThat(result.getAttachingAttributes().toStrings())
       .containsExactlyEqualing(
         "p1(v1)",
         "p2(v2)",
         "p3(v3)",
         "p4(v4)");
-    expect(result.getSubStyles()).isEmpty();
+    assertThat(result.getSubStyles()).isEmpty();
   }
 
   @Test
@@ -101,10 +102,10 @@ final class StyleTest extends StandardTest {
     final var result = testUnit.withAttachingAttributes("p1(v1)", "p2(v2)");
 
     // verify
-    expect(result.getAttachingAttributes()
+    assertThat(result.getAttachingAttributes()
       .toStrings())
       .containsExactlyEqualing("p1(v1)", "p2(v2)");
-    expect(result.getSubStyles()).isEmpty();
+    assertThat(result.getSubStyles()).isEmpty();
   }
 
   @Test
@@ -120,13 +121,13 @@ final class StyleTest extends StandardTest {
     final var result = testUnit.withAdditionalSubStyles(subStyle3, subStyle4);
 
     // verify
-    expect(result.getAttachingAttributes()).isEmpty();
+    assertThat(result.getAttachingAttributes()).isEmpty();
     final var subStyles = result.getSubStyles();
-    expect(subStyles).hasElementCount(4);
-    expect(subStyles.getStoredAtOneBasedIndex(1)).is(subStyle1);
-    expect(subStyles.getStoredAtOneBasedIndex(2)).is(subStyle2);
-    expect(subStyles.getStoredAtOneBasedIndex(3)).is(subStyle3);
-    expect(subStyles.getStoredAtOneBasedIndex(4)).is(subStyle4);
+    assertThat(subStyles).hasElementCount(4);
+    assertThat(subStyles.getStoredAtOneBasedIndex(1)).is(subStyle1);
+    assertThat(subStyles.getStoredAtOneBasedIndex(2)).is(subStyle2);
+    assertThat(subStyles.getStoredAtOneBasedIndex(3)).is(subStyle3);
+    assertThat(subStyles.getStoredAtOneBasedIndex(4)).is(subStyle4);
   }
 
   @Test
@@ -140,10 +141,10 @@ final class StyleTest extends StandardTest {
     final var result = testUnit.withAdditionalSubStyles(subStyle1, subStyle2);
 
     // verify
-    expect(result.getAttachingAttributes()).isEmpty();
+    assertThat(result.getAttachingAttributes()).isEmpty();
     final var subStyles = result.getSubStyles();
-    expect(subStyles).hasElementCount(2);
-    expect(subStyles.getStoredAtOneBasedIndex(1)).is(subStyle1);
-    expect(subStyles.getStoredAtOneBasedIndex(2)).is(subStyle2);
+    assertThat(subStyles).hasElementCount(2);
+    assertThat(subStyles.getStoredAtOneBasedIndex(1)).is(subStyle1);
+    assertThat(subStyles.getStoredAtOneBasedIndex(2)).is(subStyle2);
   }
 }

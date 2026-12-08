@@ -3,24 +3,26 @@
  */
 package ch.nolix.basetest.argumentcaptor.withargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.withargumentcaptor.WithHostCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class WithHostCaptorTest extends StandardTest {
+final class WithHostCaptorTest {
   @Test
   void testCase_getHost_whenDoesNotHaveHost() {
     // setup
     final var testUnit = new WithHostCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 
   @Test
@@ -29,7 +31,7 @@ final class WithHostCaptorTest extends StandardTest {
     final var testUnit = new WithHostCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.withHost("nolix.ch"))
+    assertThatRunning(() -> testUnit.withHost("nolix.ch"))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -47,7 +49,7 @@ final class WithHostCaptorTest extends StandardTest {
     final var result = testUnit.withHost(host);
 
     // verify
-    expect(testUnit.getHost()).isEqualTo(host);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getHost()).isEqualTo(host);
+    assertThat(result).is(andNameCaptor);
   }
 }

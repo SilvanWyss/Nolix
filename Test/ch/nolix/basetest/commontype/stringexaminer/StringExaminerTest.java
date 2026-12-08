@@ -3,16 +3,17 @@
  */
 package ch.nolix.basetest.commontype.stringexaminer;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import ch.nolix.base.commontype.stringexaminer.StringExaminer;
-import ch.nolix.base.testing.standardtest.StandardTest;
 
 /**
  * @author Silvan Wyss
  */
-final class StringExaminerTest extends StandardTest {
+final class StringExaminerTest {
   @ParameterizedTest
   @CsvSource({
   "''", //
@@ -29,7 +30,7 @@ final class StringExaminerTest extends StandardTest {
     final var result = testUnit.isLowerCase(string);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 
   @ParameterizedTest
@@ -48,7 +49,7 @@ final class StringExaminerTest extends StandardTest {
     final var result = testUnit.isLowerCase(string);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @ParameterizedTest
@@ -113,7 +114,7 @@ final class StringExaminerTest extends StandardTest {
     final var result = testUnit.startsWithIgnoringCase(string, prefix);
 
     // verify
-    expect(result).isFalse();
+    assertThat(result).isFalse();
   }
 
   @ParameterizedTest
@@ -154,6 +155,6 @@ final class StringExaminerTest extends StandardTest {
     final var result = testUnit.startsWithIgnoringCase(string, prefix);
 
     // verify
-    expect(result).isTrue();
+    assertThat(result).isTrue();
   }
 }

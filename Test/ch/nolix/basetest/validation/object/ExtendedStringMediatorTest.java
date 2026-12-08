@@ -3,15 +3,16 @@
  */
 package ch.nolix.basetest.validation.object;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.base.validation.object.NamableStringMediator;
 
 /**
  * @author Silvan Wyss
  */
-final class ExtendedStringMediatorTest extends StandardTest {
+final class ExtendedStringMediatorTest {
   @Test
   void testCase_thatIsNamed() {
     // setup
@@ -22,7 +23,7 @@ final class ExtendedStringMediatorTest extends StandardTest {
     final var result = testUnit.thatIsNamed("name");
 
     // verify
-    expectRunning(() -> result.isNotShorterThan(4))
+    assertThatRunning(() -> result.isNotShorterThan(4))
       .throwsException()
       .withMessage("The given name 'Tom' has the length 3 and is therefore shorter than 4.");
   }

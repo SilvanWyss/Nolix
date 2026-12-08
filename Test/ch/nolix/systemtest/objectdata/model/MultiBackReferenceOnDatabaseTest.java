@@ -3,10 +3,12 @@
  */
 package ch.nolix.systemtest.objectdata.model;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.document.node.MutableNode;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.objectdata.adapter.NodeDataAdapter;
 import ch.nolix.system.objectdata.model.AbstractEntity;
 import ch.nolix.system.objectdata.model.EntityTypeSet;
@@ -16,7 +18,7 @@ import ch.nolix.system.objectdata.model.Reference;
 /**
  * @author Silvan Wyss
  */
-final class MultiBackReferenceOnDatabaseTest extends StandardTest {
+final class MultiBackReferenceOnDatabaseTest {
   private static final class Plane extends AbstractEntity {
     public final MultiBackReference<Flight> flights = //
     MultiBackReference.forBackReferencedFieldNameAndBackReferenceableEntityTypes("plane", Flight.class);
@@ -57,7 +59,7 @@ final class MultiBackReferenceOnDatabaseTest extends StandardTest {
     final var result = loaded320.flights.getAllBackReferencedEntityIds();
 
     // verify
-    expect(result).containsExactlyEqualing(fx2650.getId(), fx2651.getId());
+    assertThat(result).containsExactlyEqualing(fx2650.getId(), fx2651.getId());
   }
 
   @Test
@@ -75,7 +77,7 @@ final class MultiBackReferenceOnDatabaseTest extends StandardTest {
     final var result = a320.flights.getAllStoredBackReferencedEntities();
 
     // verify
-    expect(result).isEmpty();
+    assertThat(result).isEmpty();
   }
 
   @Test
@@ -99,7 +101,7 @@ final class MultiBackReferenceOnDatabaseTest extends StandardTest {
     final var result = a320.flights.getAllStoredBackReferencedEntities();
 
     // verify
-    expect(result).containsExactly(fx2650, fx2651);
+    assertThat(result).containsExactly(fx2650, fx2651);
   }
 
   @Test
@@ -123,7 +125,7 @@ final class MultiBackReferenceOnDatabaseTest extends StandardTest {
     loadedFx2650.delete();
 
     // verify
-    expectRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
+    assertThatRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
   }
 
   @Test
@@ -138,9 +140,9 @@ final class MultiBackReferenceOnDatabaseTest extends StandardTest {
     nodeDataAdapter.insertEntity(a320);
 
     // setup verification
-    expect(a320.flights.isEmpty()).isTrue();
+    assertThat(a320.flights.isEmpty()).isTrue();
 
     // execute & verify
-    expectRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
+    assertThatRunning(nodeDataAdapter::saveChanges).doesNotThrowException();
   }
 }

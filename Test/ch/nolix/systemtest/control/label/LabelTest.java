@@ -3,6 +3,9 @@
  */
 package ch.nolix.systemtest.control.label;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
@@ -30,13 +33,13 @@ final class LabelTest extends ControlTest<ILabel> {
     testUnit.setRole(LabelRole.TITLE);
 
     // setup verification
-    expect(testUnit.hasRole()).isTrue();
+    assertThat(testUnit.hasRole()).isTrue();
 
     // execute
     testUnit.removeRole();
 
     // verify
-    expect(testUnit.hasRole()).isFalse();
+    assertThat(testUnit.hasRole()).isFalse();
   }
 
   @Test
@@ -45,14 +48,14 @@ final class LabelTest extends ControlTest<ILabel> {
     final var testUnit = new Label();
 
     // setup verification
-    expect(testUnit.hasRole()).isFalse();
+    assertThat(testUnit.hasRole()).isFalse();
 
     // execute
     final var result = testUnit.setRole(LabelRole.TITLE);
 
     // verify
-    expect(result).is(testUnit);
-    expect(testUnit.getRole()).is(LabelRole.TITLE);
+    assertThat(result).is(testUnit);
+    assertThat(testUnit.getRole()).is(LabelRole.TITLE);
   }
 
   @Test
@@ -61,13 +64,13 @@ final class LabelTest extends ControlTest<ILabel> {
     final var testUnit = new Label();
 
     // setup verification
-    expect(testUnit.getText()).isEqualTo("-");
+    assertThat(testUnit.getText()).isEqualTo("-");
 
     // execute
     testUnit.setText("Lorem Ipsum");
 
     // verify
-    expect(testUnit.getText()).isEqualTo("Lorem Ipsum");
+    assertThat(testUnit.getText()).isEqualTo("Lorem Ipsum");
   }
 
   @Test
@@ -79,7 +82,7 @@ final class LabelTest extends ControlTest<ILabel> {
     testUnit.setText("");
 
     // verify
-    expect(testUnit.getText()).isEqualTo("");
+    assertThat(testUnit.getText()).isEqualTo("");
   }
 
   @Test
@@ -89,12 +92,12 @@ final class LabelTest extends ControlTest<ILabel> {
     testUnit.setText("Lorem Ipsum");
 
     // execute & verify
-    expectRunning(() -> testUnit.setText(null))
+    assertThatRunning(() -> testUnit.setText(null))
       .throwsException()
       .ofType(ArgumentIsNullException.class)
       .withMessage("The given text is null.");
 
     // verify
-    expect(testUnit.getText()).isEqualTo("Lorem Ipsum");
+    assertThat(testUnit.getText()).isEqualTo("Lorem Ipsum");
   }
 }

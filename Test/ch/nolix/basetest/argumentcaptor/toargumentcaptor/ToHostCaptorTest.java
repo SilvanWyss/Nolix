@@ -3,24 +3,26 @@
  */
 package ch.nolix.basetest.argumentcaptor.toargumentcaptor;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.argumentcaptor.andargumentcaptor.AndNameCaptor;
 import ch.nolix.base.argumentcaptor.toargumentcaptor.ToHostCaptor;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 
 /**
  * @author Silvan Wyss
  */
-final class ToHostCaptorTest extends StandardTest {
+final class ToHostCaptorTest {
   @Test
   void testCase_getHost_whenDoesNotHaveHost() {
     // setup
     final var testUnit = new ToHostCaptor<>();
 
     // execute & verify
-    expectRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getHost).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 
   @Test
@@ -29,7 +31,7 @@ final class ToHostCaptorTest extends StandardTest {
     final var testUnit = new ToHostCaptor<>();
 
     // execute & verify
-    expectRunning(() -> testUnit.toHost("nolix.ch"))
+    assertThatRunning(() -> testUnit.toHost("nolix.ch"))
       .throwsException()
       .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
@@ -47,8 +49,8 @@ final class ToHostCaptorTest extends StandardTest {
     final var result = testUnit.toHost(domain);
 
     // verify
-    expect(testUnit.getHost()).isEqualTo(domain);
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getHost()).isEqualTo(domain);
+    assertThat(result).is(andNameCaptor);
   }
 
   @Test
@@ -61,7 +63,7 @@ final class ToHostCaptorTest extends StandardTest {
     final var result = testUnit.toLocalHost();
 
     // verify
-    expect(testUnit.getHost()).isEqualTo("127.0.0.1");
-    expect(result).is(andNameCaptor);
+    assertThat(testUnit.getHost()).isEqualTo("127.0.0.1");
+    assertThat(result).is(andNameCaptor);
   }
 }

@@ -3,9 +3,11 @@
  */
 package ch.nolix.systemtest.webgui.mainvalidator;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentBelongsToParentException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotBelongToParentException;
 import ch.nolix.system.webgui.main.Layer;
@@ -15,7 +17,7 @@ import ch.nolix.system.webgui.mainvalidator.LayerValidator;
 /**
  * @author Silvan Wyss
  */
-final class LayerValidatorTest extends StandardTest {
+final class LayerValidatorTest {
   @Test
   void testCase_assertBelongsToGui_whenGivenLayerBelongsToAGui() {
     // setup
@@ -24,10 +26,10 @@ final class LayerValidatorTest extends StandardTest {
     final var testUnit = new LayerValidator();
 
     // setup verification
-    expect(layer.belongsToGui()).isTrue();
+    assertThat(layer.belongsToGui()).isTrue();
 
     // execute & verify
-    expectRunning(() -> testUnit.assertBelongsToGui(layer)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.assertBelongsToGui(layer)).doesNotThrowException();
   }
 
   @Test
@@ -37,10 +39,10 @@ final class LayerValidatorTest extends StandardTest {
     final var testUnit = new LayerValidator();
 
     // setup verification
-    expect(layer.belongsToGui()).isFalse();
+    assertThat(layer.belongsToGui()).isFalse();
 
     // execute & verify
-    expectRunning(() -> testUnit.assertBelongsToGui(layer))
+    assertThatRunning(() -> testUnit.assertBelongsToGui(layer))
       .throwsException()
       .ofType(ArgumentDoesNotBelongToParentException.class);
   }
@@ -53,10 +55,10 @@ final class LayerValidatorTest extends StandardTest {
     final var testUnit = new LayerValidator();
 
     // setup verification
-    expect(layer.belongsToGui()).isTrue();
+    assertThat(layer.belongsToGui()).isTrue();
 
     // execute & verify
-    expectRunning(() -> testUnit.assertDoesNotBelongToGui(layer))
+    assertThatRunning(() -> testUnit.assertDoesNotBelongToGui(layer))
       .throwsException()
       .ofType(ArgumentBelongsToParentException.class);
   }
@@ -68,9 +70,9 @@ final class LayerValidatorTest extends StandardTest {
     final var testUnit = new LayerValidator();
 
     // setup verification
-    expect(layer.belongsToGui()).isFalse();
+    assertThat(layer.belongsToGui()).isFalse();
 
     // execute & verify
-    expectRunning(() -> testUnit.assertDoesNotBelongToGui(layer)).doesNotThrowException();
+    assertThatRunning(() -> testUnit.assertDoesNotBelongToGui(layer)).doesNotThrowException();
   }
 }

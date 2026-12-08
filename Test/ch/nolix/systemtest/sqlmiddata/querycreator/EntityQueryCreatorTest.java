@@ -3,10 +3,11 @@
  */
 package ch.nolix.systemtest.sqlmiddata.querycreator;
 
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.immutablelist.ImmutableList;
-import ch.nolix.base.testing.standardtest.StandardTest;
 import ch.nolix.system.sqlmiddata.querycreator.EntityQueryCreator;
 import ch.nolix.systemapi.database.databaseproperty.DataType;
 import ch.nolix.systemapi.midschema.fieldproperty.FieldType;
@@ -16,7 +17,7 @@ import ch.nolix.systemapi.midschemainfo.model.TableInfoDto;
 /**
  * @author Silvan Wyss
  */
-final class EntityQueryCreatorTest extends StandardTest {
+final class EntityQueryCreatorTest {
   @Test
   void testCase_createQueryToCountEntitiesWithGivenValueAtGivenColumn() {
     // setup
@@ -28,7 +29,7 @@ final class EntityQueryCreatorTest extends StandardTest {
 
     // verify
     final var expectedResult = "SELECT COUNT(MyColumn) FROM MyTable WHERE MyColumn = 'my_value';";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -47,7 +48,7 @@ final class EntityQueryCreatorTest extends StandardTest {
 
     // verify
     final var expectedResult = "SELECT Id, SaveStamp, name, year_of_birth FROM Cat;";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -66,7 +67,7 @@ final class EntityQueryCreatorTest extends StandardTest {
 
     // verify
     final var expectedResult = "SELECT Id, SaveStamp, name, year_of_birth FROM Cat WHERE Id = 'eeeeeee1';";
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test
@@ -81,6 +82,6 @@ final class EntityQueryCreatorTest extends StandardTest {
     final var expectedResult = "SELECT Value_ FROM DatabaseProperty WHERE Key_ = 'SchemaTimestamp';";
 
     // verify
-    expect(result).isEqualTo(expectedResult);
+    assertThat(result).isEqualTo(expectedResult);
   }
 }
