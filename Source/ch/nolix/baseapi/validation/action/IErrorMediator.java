@@ -8,14 +8,14 @@ package ch.nolix.baseapi.validation.action;
  */
 public interface IErrorMediator {
   /**
-   * Generates an error if the exception of the current
-   * {@link IErrorMediator} does not have a message.
+   * Generates an error if the exception of the current {@link IErrorMediator}
+   * does not have a message.
    */
   void withMessage();
 
   /**
-   * Generates an error if the exception of the current
-   * {@link IErrorMediator} does not have the given message.
+   * Generates an error if the exception of the current {@link IErrorMediator}
+   * does not have the given message.
    *
    * @param message
    * @throws RuntimeException if the given message is null
@@ -23,9 +23,8 @@ public interface IErrorMediator {
   void withMessage(String message);
 
   /**
-   * Generates an error if the exception of the current
-   * {@link IErrorMediator} does not have a message that matches the
-   * given regex
+   * Generates an error if the exception of the current {@link IErrorMediator}
+   * does not have a message that matches the given regex
    *
    * @param regex
    * @throws RuntimeException if the given regex is null
@@ -33,8 +32,8 @@ public interface IErrorMediator {
   void withMessageThatMatches(String regex);
 
   /**
-   * Generates an error if the exception of the current
-   * {@link IErrorMediator} has a message.
+   * Generates an error if the exception of the current {@link IErrorMediator} has
+   * a message.
    */
   void withoutMessage();
 }

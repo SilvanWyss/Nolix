@@ -84,8 +84,8 @@ public interface IDoubleMediator {
   /**
    * @param value
    * @throws RuntimeException if the argument of the current
-   *                          {@link IDoubleMediator} is not smaller than the given
-   *                          value
+   *                          {@link IDoubleMediator} is not smaller than the
+   *                          given value
    */
   void isSmallerThan(double value);
 

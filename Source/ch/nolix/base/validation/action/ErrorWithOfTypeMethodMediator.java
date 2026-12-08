@@ -17,8 +17,7 @@ import ch.nolix.baseapi.validation.action.IErrorWithOfTypeMethodMediator;
 public final class ErrorWithOfTypeMethodMediator extends AbstractErrorMediator
 implements IErrorWithOfTypeMethodMediator {
   /**
-   * Creates a new {@link ErrorWithOfTypeMethodMediator} for the given
-   * exception.
+   * Creates a new {@link ErrorWithOfTypeMethodMediator} for the given exception.
    * 
    * @param exception
    * @throws RuntimeException if the given exception is null

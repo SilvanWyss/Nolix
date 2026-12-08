@@ -20,6 +20,7 @@ final class ForSqlDatabaseEngineCaptorTest {
     final var testUnit = new ForSqlDatabaseEngineCaptor<>();
 
     // execute & verify
-    assertThatRunning(testUnit::getSqlDatabaseEngine).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::getSqlDatabaseEngine).throwsException()
+      .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

@@ -42,6 +42,7 @@ final class PopCurrentSessionTest {
     final var testUnit = BackendClientSessionManager.forClient(mockBackendClient);
 
     // execute & verify
-    assertThatRunning(testUnit::popCurrentSession).throwsException().ofType(ArgumentDoesNotHaveAttributeException.class);
+    assertThatRunning(testUnit::popCurrentSession).throwsException()
+      .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

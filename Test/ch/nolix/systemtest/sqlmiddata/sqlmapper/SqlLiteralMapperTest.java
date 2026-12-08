@@ -22,7 +22,8 @@ final class SqlLiteralMapperTest {
   "a, '\''a'\''",
   "text, '\''text'\''"
   })
-  void testCase_mapNullableValueStringToSqlLiteral_whenGivenNullableValueIsNotNull(final String optionalValue, final String expectedResult) {
+  void testCase_mapNullableValueStringToSqlLiteral_whenGivenNullableValueIsNotNull(final String optionalValue,
+    final String expectedResult) {
     // setup
     final var testUnit = new SqlLiteralMapper();
 

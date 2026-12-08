@@ -6,10 +6,9 @@ package ch.nolix.base.validation.action;
 /**
  * A {@link ErrorMediator} is not mutable.
  * 
- * A {@link ErrorMediator} does not need to have an exception. In the
- * case an exception was expected, but not thrown, a
- * {@link ErrorMediator} must be created, but an exception cannot be
- * given to it.
+ * A {@link ErrorMediator} does not need to have an exception. In the case an
+ * exception was expected, but not thrown, a {@link ErrorMediator} must be
+ * created, but an exception cannot be given to it.
  * 
  * @author Silvan Wyss
  */

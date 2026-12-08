@@ -13,9 +13,9 @@ public interface IErrorWithOfTypeMethodMediator extends IErrorMediator {
    * 
    * @param type
    * @param <E>  is the given {@link Exception} type
-   * @return a new {@link IErrorMediator} that belongs to the test of
-   *         the current {@link IErrorWithOfTypeMethodMediator} and is for the
-   *         exception of the current {@link IErrorWithOfTypeMethodMediator}
+   * @return a new {@link IErrorMediator} that belongs to the test of the current
+   *         {@link IErrorWithOfTypeMethodMediator} and is for the exception of
+   *         the current {@link IErrorWithOfTypeMethodMediator}
    * @throws RuntimeException if the given type is null
    */
   <E extends Exception> IErrorMediator ofType(Class<E> type);

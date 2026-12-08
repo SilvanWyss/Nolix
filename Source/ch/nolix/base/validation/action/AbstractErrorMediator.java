@@ -23,8 +23,7 @@ public abstract class AbstractErrorMediator implements IErrorMediator {
   }
 
   /**
-   * Creates a new {@link AbstractErrorMediator} for the given
-   * exception.
+   * Creates a new {@link AbstractErrorMediator} for the given exception.
    * 
    * @param exception
    * @throws RuntimeException if the given exception is null
@@ -160,8 +159,8 @@ public abstract class AbstractErrorMediator implements IErrorMediator {
   }
 
   /**
-   * @return true if the current {@link AbstractErrorMediator} has an
-   *         exception, false otherwise
+   * @return true if the current {@link AbstractErrorMediator} has an exception,
+   *         false otherwise
    */
   protected final boolean hasException() {
     return optionalError != null;

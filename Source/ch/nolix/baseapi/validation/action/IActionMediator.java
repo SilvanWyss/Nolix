@@ -14,8 +14,8 @@ public interface IActionMediator {
   void doesNotThrowException();
 
   /**
-   * Generates an error if the closure of the current {@link IActionMediator}
-   * does not throw an exception.
+   * Generates an error if the closure of the current {@link IActionMediator} does
+   * not throw an exception.
    * 
    * @return a new {@link IErrorWithOfTypeMethodMediator}
    */

@@ -27,6 +27,7 @@ final class ConfirmCookieDialogBuilderTest {
     // verify
     assertThat(result.getRole()).is(LayerRole.DIALOG_LAYER);
     final var controls = result.getStoredControls();
-    assertThat(controls).contains(c -> c instanceof final IButton button && button.getRole() == ButtonRole.CONFIRM_BUTTON);
+    assertThat(controls)
+      .contains(c -> c instanceof final IButton button && button.getRole() == ButtonRole.CONFIRM_BUTTON);
   }
 }

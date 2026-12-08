@@ -26,7 +26,8 @@ final class ForArgumentTest {
     assertThat(result.getArgumentName()).isEqualTo("ImmutableNode");
     assertThat(result.getStoredArgument()).is(node);
     assertThat(result.getErrorPredicate()).isEqualTo("is not valid");
-    assertThat(result.getMessage()).isEqualTo("The given ImmutableNode 'Parking(Slot(Id(A)),Slot(Id(B)))' is not valid.");
+    assertThat(result.getMessage())
+      .isEqualTo("The given ImmutableNode 'Parking(Slot(Id(A)),Slot(Id(B)))' is not valid.");
   }
 
   @Test
