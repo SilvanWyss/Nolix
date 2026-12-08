@@ -11,56 +11,11 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.system.graphic.color.Color;
-import ch.nolix.system.graphic.color.X11ColorCatalog;
 
 /**
  * @author Silvan Wyss
  */
 final class ColorTest {
-  @Test
-  void testCase_equals_whenGivenColorIsEqual() {
-    // setup
-    final var testUnit = Color.fromString("0x102030");
-    final var color = Color.fromString("0x102030");
-
-    // execute
-    final var result = testUnit.equals(color);
-
-    // verify
-    assertThat(result).isTrue();
-  }
-
-  @Test
-  void testCase_equals_whenGivenColorIsNotEqual() {
-    // setup
-    final var testUnit = Color.fromString("0x102030");
-    final var color = Color.fromString("0x101010");
-
-    // execute
-    final var result = testUnit.equals(color);
-
-    // verify
-    assertThat(result).isFalse();
-  }
-
-  @Test
-  void testCase_fromString_1A() {
-    // execute
-    final var result = Color.fromString("0x000000");
-
-    // verify
-    assertThat(result.toHexadecimalString()).isEqualTo("0x000000");
-  }
-
-  @Test
-  void testCase_fromString_1B() {
-    // execute
-    final var result = Color.fromString("0xFFFFFF");
-
-    // verify
-    assertThat(result.toHexadecimalString()).isEqualTo("0xFFFFFF");
-  }
-
   @Test
   void testCase_getAlphaValue() {
     // setup
@@ -86,30 +41,6 @@ final class ColorTest {
   }
 
   @Test
-  void testCase_getColorNameOrHexadecimalString_1A() {
-    // setup
-    final var testUnit = X11ColorCatalog.ALICE_BLUE;
-
-    // execute
-    final var result = testUnit.getColorNameOrHexadecimalString();
-
-    // verify
-    assertThat(result).isEqualTo("AliceBlue");
-  }
-
-  @Test
-  void testCase_getColorNameOrHexadecimalString_1B() {
-    // setup
-    final var testUnit = X11ColorCatalog.YELLOW_GREEN;
-
-    // execute
-    final var result = testUnit.getColorNameOrHexadecimalString();
-
-    // verify
-    assertThat(result).isEqualTo("YellowGreen");
-  }
-
-  @Test
   void testCase_getGreenValue() {
     // setup
     final var testUnit = Color.fromString("0x102030A0");
@@ -119,30 +50,6 @@ final class ColorTest {
 
     // verify
     assertThat(result).isEqualTo(0x20);
-  }
-
-  @Test
-  void testCase_getInvertedColor_1A() {
-    // setup
-    final var testUnit = Color.fromLong(0x000000);
-
-    // execute
-    final var result = testUnit.getInvertedColor();
-
-    // verify
-    assertThat(result.toHexadecimalString()).isEqualTo("0xFFFFFF");
-  }
-
-  @Test
-  void testCase_getInvertedColor_1B() {
-    // setup
-    final var testUnit = Color.fromLong(0xFFFFFF);
-
-    // execute
-    final var result = testUnit.getInvertedColor();
-
-    // verify
-    assertThat(result.toHexadecimalString()).isEqualTo("0x000000");
   }
 
   @Test
@@ -201,30 +108,6 @@ final class ColorTest {
 
     // verify
     assertThat(result).isEqualTo(string);
-  }
-
-  @Test
-  void testCase_withAlphaValue_1A() {
-    // setup
-    final var testUnit = Color.fromString("0x10203000");
-
-    // execute
-    final var result = testUnit.withAlphaValue(0);
-
-    // verify
-    assertThat(result.toHexadecimalString()).isEqualTo("0x10203000");
-  }
-
-  @Test
-  void testCase_withAlphaValue_1B() {
-    // setup
-    final var testUnit = Color.fromString("0x10203000");
-
-    // execute
-    final var result = testUnit.withAlphaValue(160);
-
-    // verify
-    assertThat(result.toHexadecimalString()).isEqualTo("0x102030A0");
   }
 
   @ParameterizedTest

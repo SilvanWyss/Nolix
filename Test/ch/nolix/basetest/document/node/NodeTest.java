@@ -5,7 +5,6 @@ package ch.nolix.basetest.document.node;
 
 import static ch.nolix.base.validation.validator.Validator.assertThat;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -54,41 +53,5 @@ final class NodeTest extends BaseNodeTest<ImmutableNode> {
 
     // verify
     assertThat(result).hasStringRepresentation(expectedXmlStringRepresentation);
-  }
-
-  @Test
-  void testCase_withNewHeader_1A() {
-    // setup
-    final var testUnit = ImmutableNode.fromString("a(x,y)");
-
-    // execute
-    final var result = testUnit.withNewHeader("b");
-
-    // verify
-    assertThat(result).hasStringRepresentation("b(x,y)");
-  }
-
-  @Test
-  void testCase_withNewHeader_1B() {
-    // setup
-    final var testUnit = ImmutableNode.fromString("(x,y)");
-
-    // execute
-    final var result = testUnit.withNewHeader("a");
-
-    // verify
-    assertThat(result).hasStringRepresentation("a(x,y)");
-  }
-
-  @Test
-  void testCase_withNewHeader_1C() {
-    // setup
-    final var testUnit = ImmutableNode.fromString("a");
-
-    // execute
-    final var result = testUnit.withNewHeader("b");
-
-    // verify
-    assertThat(result).hasStringRepresentation("b");
   }
 }

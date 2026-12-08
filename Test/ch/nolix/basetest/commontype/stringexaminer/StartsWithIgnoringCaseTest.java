@@ -1,0 +1,122 @@
+/*
+ * Copyright © by Silvan Wyss. All rights reserved.
+ */
+package ch.nolix.basetest.commontype.stringexaminer;
+
+import static ch.nolix.base.validation.validator.Validator.assertThat;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import ch.nolix.base.commontype.stringexaminer.StringExaminer;
+
+/**
+ * @author Silvan Wyss
+ */
+final class StartsWithIgnoringCaseTest {
+  @ParameterizedTest
+  @CsvSource({
+  ", ''", //
+  ", c", //
+  ", ch", //
+  ", che", //
+  ", chee", //
+  ", chees", //
+  ", cheese", //
+  ", cheeseb", //
+  ", cheesebu", //
+  ", cheesebur", //
+  ", cheeseburg", //
+  ", cheeseburge", //
+  ", cheeseburger", //
+  ",", //
+  "c,", //
+  "ch,", //
+  "che,", //
+  "chee,", //
+  "chees,", //
+  "cheese,", //
+  "cheeseb,", //
+  "cheesebu,", //
+  "cheesebur,", //
+  "cheeseburg,", //
+  "cheeseburge,", //
+  "cheeseburger,", //
+  "cheeseburger, h", //
+  "cheeseburger, he", //
+  "cheeseburger, hee", //
+  "cheeseburger, hees", //
+  "cheeseburger, heese", //
+  "cheeseburger, heeseb", //
+  "cheeseburger, heesebu", //
+  "cheeseburger, heesebur", //
+  "cheeseburger, heeseburg", //
+  "cheeseburger, heeseburge", //
+  "cheeseburger, heeseburger", //
+  "'', c", //
+  "'', ch", //
+  "'', che", //
+  "'', chee", //
+  "'', chees", //
+  "'', cheese", //
+  "'', cheeseb", //
+  "'', cheesebu", //
+  "'', cheesebur", //
+  "'', cheeseburg", //
+  "'', cheeseburge", //
+  "'', cheeseburger" //
+  })
+  void testCase_startsWithIgnoringCase_whenGivenStringDoesNotStartWithTheGivenPrefix(
+    final String string,
+    final String prefix) {
+    // setup
+    final var testUnit = new StringExaminer();
+
+    // execute
+    final var result = testUnit.startsWithIgnoringCase(string, prefix);
+
+    // verify
+    assertThat(result).isFalse();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+  "cheeseburger, ''", //
+  "cheeseburger, c", //
+  "cheeseburger, ch", //
+  "cheeseburger, che", //
+  "cheeseburger, chee", //
+  "cheeseburger, chees", //
+  "cheeseburger, cheese", //
+  "cheeseburger, cheeseb", //
+  "cheeseburger, cheesebu", //
+  "cheeseburger, cheesebur", //
+  "cheeseburger, cheeseburg", //
+  "cheeseburger, cheeseburge", //
+  "cheeseburger, cheeseburger", //
+  "cheeseburger, C", //
+  "cheeseburger, cH", //
+  "cheeseburger, chE", //
+  "cheeseburger, cheE", //
+  "cheeseburger, cheeS", //
+  "cheeseburger, cheesE", //
+  "cheeseburger, cheeseB", //
+  "cheeseburger, cheesebU", //
+  "cheeseburger, cheesebuR", //
+  "cheeseburger, cheeseburG", //
+  "cheeseburger, cheeseburgE", //
+  "cheeseburger, cheeseburgeR" //
+  })
+  void testCase_startsWithIgnoringCase_whenGivenStringStartsWithTheGivenPrefix(
+    final String string,
+    final String prefix) {
+    // setup
+    final var testUnit = new StringExaminer();
+
+    // execute
+    final var result = testUnit.startsWithIgnoringCase(string, prefix);
+
+    // verify
+    assertThat(result).isTrue();
+  }
+}
