@@ -3,83 +3,87 @@
  */
 package ch.nolix.baseperformancetest.container.linkedlist;
 
+import static ch.nolix.base.validation.validator.PerformanceValidator.assertThatOnAnObjectFrom;
+
 import org.junit.jupiter.api.Test;
 
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.foundation.util.FunctionService;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
-import ch.nolix.base.testing.performancetest.PerformanceTest;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
 import ch.nolix.baseapi.datastructure.list.ILinkedList;
 
 /**
  * @author Silvan Wyss
  */
-final class LinkedListPerformanceTest extends PerformanceTest {
+final class LinkedListPerformanceTest {
   @Test
   void testCase_addAtBegin() {
-    expectOnAnObjectFrom(this::createLinkedList).running(ll -> ll.addAtBegin(66)).hasConstantOrLowerTimeComplexity();
+    assertThatOnAnObjectFrom(this::createLinkedList).running(ll -> ll.addAtBegin(66))
+      .hasConstantOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_addAtEnd() {
-    expectOnAnObjectFrom(this::createLinkedList).running(ll -> ll.addAtEnd(66)).hasConstantOrLowerTimeComplexity();
+    assertThatOnAnObjectFrom(this::createLinkedList).running(ll -> ll.addAtEnd(66)).hasConstantOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_getCount() {
-    expectOnAnObjectFrom(this::createLinkedList).running(ExtendedIterable::getCount).hasConstantOrLowerTimeComplexity();
+    assertThatOnAnObjectFrom(this::createLinkedList).running(ExtendedIterable::getCount)
+      .hasConstantOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_getMax() {
-    expectOnAnObjectFrom(this::createLinkedList)
+    assertThatOnAnObjectFrom(this::createLinkedList)
       .running(l -> l.getMax(FunctionService::getSelf))
       .hasLinearOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_getMedian() {
-    expectOnAnObjectFrom(this::createLinkedList)
+    assertThatOnAnObjectFrom(this::createLinkedList)
       .running(l -> l.getMedian(FunctionService::getSelf))
       .hasQuadraticOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_getMin() {
-    expectOnAnObjectFrom(this::createLinkedList)
+    assertThatOnAnObjectFrom(this::createLinkedList)
       .running(l -> l.getMin(FunctionService::getSelf))
       .hasLinearOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_getViewOfStoredSelected() {
-    expectOnAnObjectFrom(this::createLinkedList)
+    assertThatOnAnObjectFrom(this::createLinkedList)
       .running(l -> l.getViewOfStoredSelected(n -> n % 3 == 0))
       .hasConstantOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_removeFirst() {
-    expectOnAnObjectFrom(this::createLinkedList).running(ILinkedList::removeFirst).hasConstantOrLowerTimeComplexity();
+    assertThatOnAnObjectFrom(this::createLinkedList).running(ILinkedList::removeFirst)
+      .hasConstantOrLowerTimeComplexity();
 
   }
 
   @Test
   void testCase_removeLast() {
-    expectOnAnObjectFrom(this::createLinkedList).running(ILinkedList::removeLast).hasLinearOrLowerTimeComplexity();
+    assertThatOnAnObjectFrom(this::createLinkedList).running(ILinkedList::removeLast).hasLinearOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_toIntArray() {
-    expectOnAnObjectFrom(this::createLinkedList)
+    assertThatOnAnObjectFrom(this::createLinkedList)
       .running(l -> l.toIntArray(i -> (i / 2) + 3))
       .hasLinearOrLowerTimeComplexity();
   }
 
   @Test
   void testCase_toOrdered() {
-    expectOnAnObjectFrom(this::createLinkedList)
+    assertThatOnAnObjectFrom(this::createLinkedList)
       .running(l -> l.toOrdered(FunctionService::getSelf))
       .hasGivenOrLowerTimeComplexity(
         n -> {

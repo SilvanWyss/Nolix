@@ -9,7 +9,7 @@ import java.util.function.LongToDoubleFunction;
 
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.base.validation.performanceanalysis.PerformanceAnalyzer;
-import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.validation.performance.IActionMediator;
 import ch.nolix.baseapi.validation.performanceanalysis.TimeComplexityFunctionCatalog;
@@ -33,8 +33,13 @@ public final class ActionMediator<O> implements IActionMediator {
    * @param action
    */
   private ActionMediator(final IntFunction<O> objectSupplier, final Consumer<O> action) {
-    Validator.assertThat(objectSupplier).thatIsNamed("object supplier").isNotNull();
-    Validator.assertThat(action).thatIsNamed(LowerCaseVariableNameCatalog.ACTION).isNotNull();
+    if (objectSupplier == null) {
+      throw ArgumentIsNullException.forArgumentName("object supplier");
+    }
+
+    if (action == null) {
+      throw ArgumentIsNullException.forArgumentName(LowerCaseVariableNameCatalog.ACTION);
+    }
 
     this.objectSupplier = objectSupplier;
     this.action = action;

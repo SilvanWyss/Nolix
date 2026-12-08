@@ -6,7 +6,7 @@ package ch.nolix.base.validation.performance;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 
-import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.validation.performance.IActionMediator;
 import ch.nolix.baseapi.validation.performance.IObjectSupplierMediator;
 
@@ -24,7 +24,9 @@ public final class ObjectSupplierMediator<O> implements IObjectSupplierMediator<
    * @param objectSupplier
    */
   private ObjectSupplierMediator(final IntFunction<O> objectSupplier) {
-    Validator.assertThat(objectSupplier).thatIsNamed("object supplier").isNotNull();
+    if (objectSupplier == null) {
+      throw ArgumentIsNullException.forArgumentName("object supplier");
+    }
 
     this.objectSupplier = objectSupplier;
   }
