@@ -35,7 +35,7 @@ final class StringToolTest {
   "cheeseburger, 11, c", //
   "cheeseburger, 12, ''", //
   })
-  void testCase_createStringWithoutLastCharacters(
+  void testCase_getWithoutLastCharacters(
     final String string,
     final int lastCharacterCount,
     final String expectedResult) {
@@ -100,7 +100,7 @@ final class StringToolTest {
   }
 
   @Test
-  void testCase_getInInBraces_whenGivenObjectIsNull() {
+  void testCase_getInBraces_whenGivenObjectIsNull() {
     // setup
     final var testUnit = new StringToolUnit();
 

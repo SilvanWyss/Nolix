@@ -101,7 +101,7 @@ final class NodeDataAdapterTest {
   }
 
   @Test
-  void testCase_getEmptyCopy_whenHasChanges() {
+  void testCase_createEmptyCopy_whenHasChanges() {
     // setup
     final var nodeDatabase = MutableNode.createEmpty();
     final var schema = EntityTypeSet.withEntityType(Pet.class);
@@ -120,7 +120,7 @@ final class NodeDataAdapterTest {
   }
 
   @Test
-  void testCase_saveChangesAndReset_whenDoesNotHaveChanges() {
+  void testCase_saveChanges_whenDoesNotHaveChanges() {
     // setup
     final var nodeDatabase = MutableNode.createEmpty();
     final var schema = EntityTypeSet.withEntityType(Pet.class);
@@ -135,7 +135,7 @@ final class NodeDataAdapterTest {
   }
 
   @Test
-  void testCase_saveChangesAndReset_whenHasChanges() {
+  void testCase_saveChanges_whenHasChanges() {
     // setup
     final var nodeDatabase = MutableNode.createEmpty();
     final var schema = EntityTypeSet.withEntityType(Pet.class);
@@ -151,7 +151,7 @@ final class NodeDataAdapterTest {
   }
 
   @Test
-  void testCase_saveChangesAndReset_whenHasChangesAndSchemaWasChangedInTheMeanwhile() {
+  void testCase_saveChanges_whenHasChangesAndSchemaWasChangedInTheMeanwhile() {
     // setup step 1: create a database
     final var nodeDatabase = MutableNode.createEmpty();
     final var schema = EntityTypeSet.withEntityType(Pet.class);

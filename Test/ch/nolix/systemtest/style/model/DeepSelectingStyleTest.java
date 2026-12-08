@@ -75,7 +75,7 @@ final class DeepSelectingStyleTest {
   }
 
   @Test
-  void testCase_withSelectorTokens() {
+  void testCase_withAdditionalSelectorTokens() {
     // setup
     final var testUnit = //
     DeepSelectingStyle.EMPTY

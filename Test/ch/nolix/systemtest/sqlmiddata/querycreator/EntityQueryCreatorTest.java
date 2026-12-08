@@ -33,7 +33,7 @@ final class EntityQueryCreatorTest {
   }
 
   @Test
-  void testCase_createQueryToLoadEntitiesOfTable() {
+  void testCase_createQueryToLoadEntitiesByTable() {
     // setup
     final var testUnit = new EntityQueryCreator();
     final var tableView = new TableInfoDto(
@@ -52,7 +52,7 @@ final class EntityQueryCreatorTest {
   }
 
   @Test
-  void testCase_createQueryToLoadEntity() {
+  void testCase_createQueryToLoadEntityByTableAndId() {
     // setup
     final var testUnit = new EntityQueryCreator();
     final var tableView = new TableInfoDto(

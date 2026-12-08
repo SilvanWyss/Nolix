@@ -17,7 +17,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHav
  */
 final class ToDatabaseNameCaptorTest {
   @Test
-  void testCase_getDatabaseName_whenDoesNotHaveDatabaseName() {
+  void testCase_getDatabase_whenDoesNotHaveDatabaseName() {
     // setup
     final var testUnit = new ToDatabaseCaptor<>();
 
@@ -37,7 +37,7 @@ final class ToDatabaseNameCaptorTest {
   }
 
   @Test
-  void testCase_toDatabaseName_whenHasSuccessor() {
+  void testCase_toDatabase_whenHasSuccessor() {
     // define test parameters
     final var databaseName = "my_database";
 

@@ -49,14 +49,6 @@ final class LocalServerTest {
   }
 
   @Test
-  void testCase_asTarget() {
-    try (final var testUnit = new LocalServer()) {
-      // verify & execution
-      assertThatRunning(testUnit::toTarget).throwsException().ofType(ArgumentDoesNotSupportMethodException.class);
-    }
-  }
-
-  @Test
   void testCase_constructor() {
     try (final var testUnit = new LocalServer()) {
       // verify
@@ -64,6 +56,14 @@ final class LocalServerTest {
       assertThat(testUnit.isEmpty()).isTrue();
       assertThat(testUnit.containsDefaultApplication()).isFalse();
       assertThat(testUnit.hasClientConnected()).isFalse();
+    }
+  }
+
+  @Test
+  void testCase_toTarget() {
+    try (final var testUnit = new LocalServer()) {
+      // verify & execution
+      assertThatRunning(testUnit::toTarget).throwsException().ofType(ArgumentDoesNotSupportMethodException.class);
     }
   }
 }

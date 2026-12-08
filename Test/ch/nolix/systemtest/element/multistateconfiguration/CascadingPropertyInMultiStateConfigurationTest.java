@@ -43,7 +43,7 @@ final class CascadingPropertyInMultiStateConfigurationTest {
   }
 
   @Test
-  void testCase_getValueOfState_whenDefinesValueForGivenState() {
+  void testCase_getValueWhenHasState_whenDefinesValueForGivenState() {
     // setup
     final var multiStateConfiguration = new CustomMultiStateConfiguration();
     multiStateConfiguration.testUnit.setValueForState(CustomState.C, X11ColorCatalog.RED);
@@ -56,7 +56,7 @@ final class CascadingPropertyInMultiStateConfigurationTest {
   }
 
   @Test
-  void testCase_getValueOfState_whenDoesNotDefineValueForGivenState() {
+  void testCase_getValueWhenHasState_whenDoesNotDefineValueForGivenState() {
     // setup
     final var multiStateConfiguration = new CustomMultiStateConfiguration();
     multiStateConfiguration.testUnit.setUndefinedForState(CustomState.C);
@@ -69,7 +69,7 @@ final class CascadingPropertyInMultiStateConfigurationTest {
   }
 
   @Test
-  void testCase_getValueOfState_whenDoesNotDefineValueForGivenStateAndDefinesValueForBaseState() {
+  void testCase_getValueWhenHasState_whenDoesNotDefineValueForGivenStateAndDefinesValueForBaseState() {
     // setup
     final var multiStateConfiguration = new CustomMultiStateConfiguration();
     multiStateConfiguration.testUnit.setValueForState(CustomState.A, X11ColorCatalog.RED);
@@ -83,7 +83,7 @@ final class CascadingPropertyInMultiStateConfigurationTest {
   }
 
   @Test
-  void testCase_getValueOfState_whenDoesNotDefineValueForGivenStateAndGetsValueFromParent() {
+  void testCase_getValueWhenHasState_whenDoesNotDefineValueForGivenStateAndGetsValueFromParent() {
     // setup
     final var parentMultiStateConfiguration = new CustomMultiStateConfiguration();
     parentMultiStateConfiguration.testUnit.setValueForState(CustomState.C, X11ColorCatalog.RED);

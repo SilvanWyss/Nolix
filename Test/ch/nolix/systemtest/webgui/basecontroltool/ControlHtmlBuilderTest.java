@@ -25,7 +25,7 @@ public abstract class ControlHtmlBuilderTest<B extends IControlHtmlBuilder<C>, C
   protected abstract String getExpectedStringRepresentationOfCreatedHtmlElementForNewControl();
 
   @Test
-  final void testCase_createHtmlElementForNewControl() {
+  final void testCase_createHtmlElementForControl() {
     // setup
     final B testUnit = createTestUnit();
 

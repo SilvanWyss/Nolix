@@ -18,21 +18,6 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.UnrepresentingArgu
  */
 final class MatrixTest {
   @Test
-  void testCase_add() {
-    // setup
-    final var testUnit = Matrix.withRowCountAndColumnCount(2, 3).setValues(1.0, 1.0, 1.0, 2.0, 2.0, 2.0);
-    final var matrix = Matrix.withRowCountAndColumnCount(2, 3).setValues(5.0, 5.0, 5.0, 6.0, 6, 6.0);
-
-    // execute
-    final var result = testUnit.getSum(matrix);
-
-    // verify
-    final var expectedResult = Matrix.withRowCountAndColumnCount(2, 3).setValues(6.0, 6.0, 6.0, 8.0, 8.0,
-      8.0);
-    assertThat(result).isEqualTo(expectedResult);
-  }
-
-  @Test
   void testCase_appendAtBottom() {
     // setup
     final var testUnit = Matrix.withRowCountAndColumnCount(2, 3).setValues(10, 11.0, 12.0, 20.0, 21.0,
@@ -212,6 +197,21 @@ final class MatrixTest {
     assertThat(result[0]).isEqualTo(1.0);
     assertThat(result[1]).isEqualTo(1.0);
     assertThat(result[2]).isEqualTo(1.0);
+  }
+
+  @Test
+  void testCase_getSum() {
+    // setup
+    final var testUnit = Matrix.withRowCountAndColumnCount(2, 3).setValues(1.0, 1.0, 1.0, 2.0, 2.0, 2.0);
+    final var matrix = Matrix.withRowCountAndColumnCount(2, 3).setValues(5.0, 5.0, 5.0, 6.0, 6, 6.0);
+
+    // execute
+    final var result = testUnit.getSum(matrix);
+
+    // verify
+    final var expectedResult = Matrix.withRowCountAndColumnCount(2, 3).setValues(6.0, 6.0, 6.0, 8.0, 8.0,
+      8.0);
+    assertThat(result).isEqualTo(expectedResult);
   }
 
   @Test

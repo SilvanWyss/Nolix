@@ -42,7 +42,7 @@ final class ImmutableChainedNodeTest {
   }
 
   @Test
-  void testCase_getOneAttributeAsInt_whenContainsOneAttributeThatDoesNotRepresentAnInt() {
+  void testCase_getSingleChildNodeAsInt_whenContainsOneAttributeThatDoesNotRepresentAnInt() {
     // setup
     final var testUnit = ImmutableChainedNode.fromString("a(b)");
 
@@ -56,7 +56,7 @@ final class ImmutableChainedNodeTest {
   }
 
   @Test
-  void testCase_getOneAttributeAsInt_whenContainsOneAttributeThatRepresentsAnInt() {
+  void testCase_getSingleChildNodeAsInt_whenContainsOneAttributeThatRepresentsAnInt() {
     // setup
     final var testUnit = ImmutableChainedNode.fromString("a(10)");
 
@@ -71,7 +71,7 @@ final class ImmutableChainedNodeTest {
   }
 
   @Test
-  void testCase_getOneAttributeAsInt_whenContainsSeveralAttributes() {
+  void testCase_getSingleChildNodeAsInt_whenContainsSeveralAttributes() {
     // setup
     final var testUnit = ImmutableChainedNode.fromString("a(10, 20)");
 
@@ -85,7 +85,7 @@ final class ImmutableChainedNodeTest {
   }
 
   @Test
-  void testCase_getOneAttributeAsInt_whenDoesNotContainAttributes() {
+  void testCase_getSingleChildNodeAsInt_whenDoesNotContainAttributes() {
     // setup
     final var testUnit = ImmutableChainedNode.withHeader("a");
 

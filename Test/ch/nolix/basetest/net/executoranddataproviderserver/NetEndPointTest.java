@@ -39,7 +39,7 @@ final class NetEndPointTest {
   }
 
   @Test
-  void testCase_getData() {
+  void testCase_getDataForRequest() {
     // define test parameters
     final var port = 50000;
 

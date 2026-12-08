@@ -64,7 +64,7 @@ final class EntityStatementCreatorTest {
   }
 
   @Test
-  void testCase_createStatementToInsertNewEntity() {
+  void testCase_createStatementToInsertEntity() {
     // setup
     final var testUnit = new EntityStatementCreator();
     final var newEntityDto = new EntityCreationDto(

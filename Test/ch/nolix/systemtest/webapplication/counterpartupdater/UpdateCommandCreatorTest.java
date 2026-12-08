@@ -17,7 +17,7 @@ import ch.nolix.system.webgui.main.WebGui;
  */
 final class UpdateCommandCreatorTest {
   @Test
-  void testCase_createSetCssCommandFromWebGui() {
+  void testCase_createSetCssCommandForWebGui() {
     // setup
     final var webGui = new WebGui();
     final var testUnit = new UpdateCommandCreator();
@@ -42,7 +42,7 @@ final class UpdateCommandCreatorTest {
   }
 
   @Test
-  void testCase_createSetTitleCommandFromWebGui() {
+  void testCase_createSetTitleCommandForWebGui() {
     // setup
     final var webGui = new WebGui().setTitle("my_title");
     final var testUnit = new UpdateCommandCreator();
@@ -55,7 +55,7 @@ final class UpdateCommandCreatorTest {
   }
 
   @Test
-  void testCase_createSetUserInputFunctionsCommandFromWebGui_whenGivenWebGuiContainsAButton() {
+  void testCase_createSetUserInputFunctionsCommandForWebGui_whenGivenWebGuiContainsAButton() {
     // setup
     final var button = new Button();
     final var webGui = new WebGui().pushLayerWithRootControl(button);
@@ -69,7 +69,7 @@ final class UpdateCommandCreatorTest {
   }
 
   @Test
-  void testCase_createSetUserInputFunctionsCommandFromWebGui_whenGivenWebGuiContainsATextbox() {
+  void testCase_createSetUserInputFunctionsCommandForWebGui_whenGivenWebGuiContainsATextbox() {
     // setup
     final var textbox = new Textbox();
     final var webGui = new WebGui().pushLayerWithRootControl(textbox);
@@ -84,7 +84,7 @@ final class UpdateCommandCreatorTest {
   }
 
   @Test
-  void testCase_createSetUserInputFunctionsCommandFromWebGui_whenGivenWebGuiIsEmpty() {
+  void testCase_createSetUserInputFunctionsCommandForWebGui_whenGivenWebGuiIsEmpty() {
     // setup
     final var webGui = new WebGui();
     final var testUnit = new UpdateCommandCreator();

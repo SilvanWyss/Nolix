@@ -45,7 +45,7 @@ final class ForHostCaptorTest {
   }
 
   @Test
-  void testCase_forLocalAddress_whenHasSuccessor() {
+  void testCase_forLocalHost_whenHasSuccessor() {
     // setup
     final var andNameCaptor = new AndNameCaptor<>();
     final var testUnit = new ForHostCaptor<>(andNameCaptor);

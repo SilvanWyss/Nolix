@@ -29,7 +29,7 @@ final class CardinalityTest {
 
   @ParameterizedTest
   @MethodSource("getCardinalitysAndTheirBaseCardinality")
-  void testCase_fromSpecification(final Cardinality testUnit, final BaseCardinality expectedBaseCardinality) {
+  void testCase_getBaseCardinality(final Cardinality testUnit, final BaseCardinality expectedBaseCardinality) {
     // execute
     final var result = testUnit.getBaseCardinality();
 

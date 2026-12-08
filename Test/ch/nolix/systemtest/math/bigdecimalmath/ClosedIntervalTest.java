@@ -218,7 +218,7 @@ final class ClosedIntervalTest {
   }
 
   @Test
-  void testCase_getMidpoint_1A() {
+  void testCase_getMidPoint_1A() {
     // define test parameters
     final var scale = 20;
 
@@ -233,7 +233,7 @@ final class ClosedIntervalTest {
   }
 
   @Test
-  void testCase_getMidpoint_1B() {
+  void testCase_getMidPoint_1B() {
     // define test parameters
     final var scale = 20;
 
@@ -248,7 +248,7 @@ final class ClosedIntervalTest {
   }
 
   @Test
-  void testCase_getMidpoint_whenHasLength0() {
+  void testCase_getMidPoint_whenHasLength0() {
     // define test parameters
     final var scale = 20;
 
@@ -272,7 +272,7 @@ final class ClosedIntervalTest {
   "-1.0, 0.25, true", //When the given ClosedInterval only intersects with the min.
   "0.75, 2.0, true", //When the given ClosedInterval only intersects with the max.
   })
-  void testCase_intersectsWith(final double min, final double max, final boolean expectedResult) {
+  void testCase_intersectsWithClosedInterval(final double min, final double max, final boolean expectedResult) {
     // setup
     final var closedInterval = ClosedInterval.withMinAndMax(0.0, 1.0);
     final var testUnit = ClosedInterval.withMinAndMax(min, max);

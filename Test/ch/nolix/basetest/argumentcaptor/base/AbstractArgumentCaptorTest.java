@@ -54,21 +54,7 @@ final class AbstractArgumentCaptorTest {
   }
 
   @Test
-  void testCase_nxtArgCpt_whenDoesNotHaveNextArgumentCaptor() {
-    // setup
-    final var testUnit = //
-    new AbstractArgumentCaptor<String, VoidObject>() {
-      // This class is a sub class without additional methods.
-    };
-
-    // execute & verify
-    assertThatRunning(testUnit::suArCa)
-      .throwsException()
-      .ofType(ArgumentDoesNotHaveAttributeException.class);
-  }
-
-  @Test
-  void testCase_setBuilder_whenGivenBuilderIsNull() {
+  void testCase_publicSetBuilder_whenGivenBuilderIsNull() {
     // setup
     final var testUnit = new AbstractArgumentCaptor<String, VoidObject>() {
       public void publicSetBuilder(final Supplier<VoidObject> builder) {
@@ -84,7 +70,7 @@ final class AbstractArgumentCaptorTest {
   }
 
   @Test
-  void testCase_setBuilder_whenHasAlreadyBuilder() {
+  void testCase_publicSetBuilder_whenHasAlreadyBuilder() {
     // setup
     final var testUnit = new AbstractArgumentCaptor<String, VoidObject>() {
       public void publicSetBuilder(final Supplier<VoidObject> builder) {
@@ -97,5 +83,19 @@ final class AbstractArgumentCaptorTest {
     assertThatRunning(() -> testUnit.publicSetBuilder(VoidObject::new))
       .throwsException()
       .ofType(ArgumentHasAttributeException.class);
+  }
+
+  @Test
+  void testCase_suArCa_whenDoesNotHaveNextArgumentCaptor() {
+    // setup
+    final var testUnit = //
+    new AbstractArgumentCaptor<String, VoidObject>() {
+      // This class is a sub class without additional methods.
+    };
+
+    // execute & verify
+    assertThatRunning(testUnit::suArCa)
+      .throwsException()
+      .ofType(ArgumentDoesNotHaveAttributeException.class);
   }
 }

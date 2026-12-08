@@ -37,7 +37,7 @@ final class NetEndPointTest {
   }
 
   @Test
-  void testCase_sendAndGetReply() {
+  void testCase_getReplyForMessage() {
     // define test parameters
     final var port = 50000;
 

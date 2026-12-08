@@ -16,7 +16,19 @@ import ch.nolix.system.style.model.SelectingStyle;
  */
 final class SelectingStyleTest {
   @Test
-  void testCase_selects_whenHasSelectorIdAndTheGivenElementDoesNotHaveId() {
+  void testCase_selectsChildElements() {
+    // setup
+    final var testUnit = SelectingStyle.EMPTY;
+
+    // execute
+    final var result = testUnit.selectsChildElements();
+
+    // verify
+    assertThat(result).isFalse();
+  }
+
+  @Test
+  void testCase_selectsElement_whenHasSelectorIdAndTheGivenElementDoesNotHaveId() {
     // setup mockStylableElement
     final var mockStylableElement = new MockStylableElement();
 
@@ -34,7 +46,7 @@ final class SelectingStyleTest {
   }
 
   @Test
-  void testCase_selects_whenHasSelectorIdAndTheGivenElementHasOtherId() {
+  void testCase_selectsElement_whenHasSelectorIdAndTheGivenElementHasOtherId() {
     // setup mockStylableElement
     final var mockStylableElement = new MockStylableElement();
     mockStylableElement.setId("x");
@@ -53,7 +65,7 @@ final class SelectingStyleTest {
   }
 
   @Test
-  void testCase_selects_whenHasSelectorIdAndTheGivenElementHasThatId() {
+  void testCase_selectsElement_whenHasSelectorIdAndTheGivenElementHasThatId() {
     // setup mockStylableElement
     final var mockStylableElement = new MockStylableElement();
     mockStylableElement.setId("x");
@@ -72,22 +84,7 @@ final class SelectingStyleTest {
   }
 
   @Test
-  void testCase_selects_whenHasSelectorTypeAndTheGivenElementIsOfAnotherType() {
-    // setup mockStylableElement
-    final var mockStylableElement = new MockStylableElement();
-
-    // setup testUnit
-    final var testUnit = SelectingStyle.EMPTY.withSelectorType(ImmutableImage.class);
-
-    // execute
-    final var result = testUnit.selectsElement(mockStylableElement);
-
-    // verify
-    assertThat(result).isFalse();
-  }
-
-  @Test
-  void testCase_selects_whenHasSelectorTypeAndTheGivenElementIsOfASubType() {
+  void testCase_selectsElement_whenHasSelectorTypeAndTheGivenElementIsOfASubType() {
     // setup mockStylableElement
     final var mockStylableElement = new MockStylableElement();
 
@@ -102,7 +99,22 @@ final class SelectingStyleTest {
   }
 
   @Test
-  void testCase_selects_whenHasSelectorTypeAndTheGivenElementIsOfTheSameType() {
+  void testCase_selectsElement_whenHasSelectorTypeAndTheGivenElementIsOfAnotherType() {
+    // setup mockStylableElement
+    final var mockStylableElement = new MockStylableElement();
+
+    // setup testUnit
+    final var testUnit = SelectingStyle.EMPTY.withSelectorType(ImmutableImage.class);
+
+    // execute
+    final var result = testUnit.selectsElement(mockStylableElement);
+
+    // verify
+    assertThat(result).isFalse();
+  }
+
+  @Test
+  void testCase_selectsElement_whenHasSelectorTypeAndTheGivenElementIsOfTheSameType() {
     // setup mockStylableElement
     final var mockStylableElement = new MockStylableElement();
 
@@ -114,18 +126,6 @@ final class SelectingStyleTest {
 
     // verify
     assertThat(result).isTrue();
-  }
-
-  @Test
-  void testCase_selectsChildElements() {
-    // setup
-    final var testUnit = SelectingStyle.EMPTY;
-
-    // execute
-    final var result = testUnit.selectsChildElements();
-
-    // verify
-    assertThat(result).isFalse();
   }
 
   @Test

@@ -15,7 +15,7 @@ import ch.nolix.system.time.main.Time;
  */
 final class DatabaseInitializerSqlStatementCreatorTest {
   @Test
-  void testCase_createSqlStatementToCreateSchemaTimestampEntry() {
+  void testCase_createStatementToCreateSchemaTimestampEntry() {
     // setup
     final var time = Time.withYear(2025);
     final var testUnit = new DatabaseInitializationStatementCreator();

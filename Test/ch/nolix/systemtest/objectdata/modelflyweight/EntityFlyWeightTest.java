@@ -17,7 +17,7 @@ import ch.nolix.system.objectdata.modelflyweight.EntityFlyWeight;
  */
 final class EntityFlyWeightTest {
   @Test
-  void testCase_noteInsert() {
+  void testCase_noteInsertIntoDatabase() {
     // setup
     final var insertAction = Mockito.mock(Runnable.class);
     final var testUnit = EntityFlyWeight.withInsertAction(insertAction);

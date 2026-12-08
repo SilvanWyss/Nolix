@@ -33,7 +33,7 @@ final class ExtendedIterableViewTest extends ExtendedIterableTest {
   }
 
   @Test
-  void testCase_containsEqualing() {
+  void testCase_containsEqual() {
     // setup
     final String[] array1 = { "apple", "banana", "cerish" };
     final String[] array2 = { "antelope", "baboon", "lion" };

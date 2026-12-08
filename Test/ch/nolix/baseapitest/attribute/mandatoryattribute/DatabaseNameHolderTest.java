@@ -15,7 +15,7 @@ import ch.nolix.baseapi.attribute.mandatoryattribute.DatabaseNameHolder;
  */
 final class DatabaseNameHolderTest {
   @Test
-  void testCase_getNameInSingleQuotes() {
+  void testCase_getDatabaseNameInSingleQuotes() {
     // setup
     final var testUnit = Mockito.mock(DatabaseNameHolder.class);
     Mockito.when(testUnit.getDatabaseNameInSingleQuotes()).thenCallRealMethod();

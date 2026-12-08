@@ -20,6 +20,25 @@ import ch.nolix.system.webgui.main.WebGui;
  */
 final class StyleTest {
   @Test
+  void testCase_applyToElement() {
+    // setup step 1: create WebGui
+    final var webGui = new WebGui();
+
+    // setup step 2: create testUnit
+    final var testUnit = //
+    Style.withAttachingAttributesAndSubStyles(
+      ImmutableList.withElements("Title(my_title)", "Background(Color(Blue))"),
+      ImmutableList.createEmpty());
+
+    // execute
+    testUnit.applyToElement(webGui);
+
+    // verify
+    assertThat(webGui.getTitle()).isEqualTo("my_title");
+    assertThat(webGui.getBackgroundColor()).isEqualTo(X11ColorCatalog.BLUE);
+  }
+
+  @Test
   void testCase_fromSpecification_whenContainsAttachingAttributesAndSubStyles() {
     // setup
     final var specification = ImmutableNode
@@ -57,59 +76,7 @@ final class StyleTest {
   }
 
   @Test
-  void testCase_styleElement() {
-    // setup step 1: create WebGui
-    final var webGui = new WebGui();
-
-    // setup step 2: create testUnit
-    final var testUnit = //
-    Style.withAttachingAttributesAndSubStyles(
-      ImmutableList.withElements("Title(my_title)", "Background(Color(Blue))"),
-      ImmutableList.createEmpty());
-
-    // execute
-    testUnit.applyToElement(webGui);
-
-    // verify
-    assertThat(webGui.getTitle()).isEqualTo("my_title");
-    assertThat(webGui.getBackgroundColor()).isEqualTo(X11ColorCatalog.BLUE);
-  }
-
-  @Test
-  void testCase_withAttachingAttribute_whenContainsAny() {
-    // setup
-    final var testUnit = Style.EMPTY.withAttachingAttributes("p1(v1)", "p2(v2)");
-
-    // execute
-    final var result = testUnit.withAttachingAttributes("p3(v3)", "p4(v4)");
-
-    // verify
-    assertThat(result.getAttachingAttributes().toStrings())
-      .containsExactlyEqualing(
-        "p1(v1)",
-        "p2(v2)",
-        "p3(v3)",
-        "p4(v4)");
-    assertThat(result.getSubStyles()).isEmpty();
-  }
-
-  @Test
-  void testCase_withAttachingAttribute_whenIsEmpty() {
-    // setup
-    final var testUnit = Style.EMPTY;
-
-    // execute
-    final var result = testUnit.withAttachingAttributes("p1(v1)", "p2(v2)");
-
-    // verify
-    assertThat(result.getAttachingAttributes()
-      .toStrings())
-      .containsExactlyEqualing("p1(v1)", "p2(v2)");
-    assertThat(result.getSubStyles()).isEmpty();
-  }
-
-  @Test
-  void testCase_withSubStyle_whenContainsAny() {
+  void testCase_withAdditionalSubStyles_whenContainsAny() {
     // setup
     final var subStyle1 = SelectingStyle.EMPTY;
     final var subStyle2 = SelectingStyle.EMPTY;
@@ -131,7 +98,7 @@ final class StyleTest {
   }
 
   @Test
-  void testCase_withSubStyle_whenIsEmpty() {
+  void testCase_withAdditionalSubStyles_whenIsEmpty() {
     // setup
     final var subStyle1 = SelectingStyle.EMPTY;
     final var subStyle2 = SelectingStyle.EMPTY;
@@ -146,5 +113,38 @@ final class StyleTest {
     assertThat(subStyles).hasElementCount(2);
     assertThat(subStyles.getStoredAtOneBasedIndex(1)).is(subStyle1);
     assertThat(subStyles.getStoredAtOneBasedIndex(2)).is(subStyle2);
+  }
+
+  @Test
+  void testCase_withAttachingAttributes_whenContainsAny() {
+    // setup
+    final var testUnit = Style.EMPTY.withAttachingAttributes("p1(v1)", "p2(v2)");
+
+    // execute
+    final var result = testUnit.withAttachingAttributes("p3(v3)", "p4(v4)");
+
+    // verify
+    assertThat(result.getAttachingAttributes().toStrings())
+      .containsExactlyEqualing(
+        "p1(v1)",
+        "p2(v2)",
+        "p3(v3)",
+        "p4(v4)");
+    assertThat(result.getSubStyles()).isEmpty();
+  }
+
+  @Test
+  void testCase_withAttachingAttributes_whenIsEmpty() {
+    // setup
+    final var testUnit = Style.EMPTY;
+
+    // execute
+    final var result = testUnit.withAttachingAttributes("p1(v1)", "p2(v2)");
+
+    // verify
+    assertThat(result.getAttachingAttributes()
+      .toStrings())
+      .containsExactlyEqualing("p1(v1)", "p2(v2)");
+    assertThat(result.getSubStyles()).isEmpty();
   }
 }

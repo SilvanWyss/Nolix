@@ -15,7 +15,7 @@ import ch.nolix.base.net.websocket.WebSocketHandShakeRequest;
  */
 final class WebSocketHandShakeRequestTest {
   @Test
-  void testCase() {
+  void testCase_getSecWebSocketKey() {
     // setup
     final var lines = LinkedList.withElement("Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==");
     final var testUnit = WebSocketHandShakeRequest.fromLines(lines);

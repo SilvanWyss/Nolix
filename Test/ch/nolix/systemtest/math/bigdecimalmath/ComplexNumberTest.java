@@ -257,7 +257,7 @@ final class ComplexNumberTest {
   }
 
   @Test
-  void testCase_inDecimalPlaces() {
+  void testCase_withDecimalPlaceCount() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponentAndDecimalPlaceCount(3.0, 2.0, 10);
 

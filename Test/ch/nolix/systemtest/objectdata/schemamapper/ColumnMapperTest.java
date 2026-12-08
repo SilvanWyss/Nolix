@@ -16,7 +16,7 @@ import ch.nolix.system.objectdata.schemamapper.ColumnMapper;
  */
 final class ColumnMapperTest {
   @Test
-  void testCase_whenGivenFieldIsNull() {
+  void testCase_mapFieldToColumn_whenGivenFieldIsNull() {
     // setup
     final var testUnit = new ColumnMapper();
 

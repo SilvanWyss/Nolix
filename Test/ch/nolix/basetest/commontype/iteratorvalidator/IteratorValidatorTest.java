@@ -20,7 +20,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullExce
  */
 final class IteratorValidatorTest {
   @Test
-  void testCase_whenGivenIteratorDoesNotHaveNext() {
+  void testCase_assertHasNext_whenGivenIteratorDoesNotHaveNext() {
     // setup
     final var iterator = //
     new Iterator<VoidObject>() {
@@ -43,7 +43,7 @@ final class IteratorValidatorTest {
   }
 
   @Test
-  void testCase_whenGivenIteratorHasNext() {
+  void testCase_assertHasNext_whenGivenIteratorHasNext() {
     // setup
     final var iterator = //
     new Iterator<VoidObject>() {
@@ -64,7 +64,7 @@ final class IteratorValidatorTest {
   }
 
   @Test
-  void testCase_whenGivenIteratorIsNull() {
+  void testCase_assertHasNext_whenGivenIteratorIsNull() {
     // setup
     final var testUnit = new IteratorValidator();
 

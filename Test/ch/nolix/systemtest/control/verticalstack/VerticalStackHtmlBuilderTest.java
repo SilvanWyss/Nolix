@@ -43,7 +43,7 @@ final class VerticalStackHtmlBuilderTest extends ControlHtmlBuilderTest<Vertical
   }
 
   @Test
-  void testCase_createHtmlElement_whenContainsChildControls() {
+  void testCase_createHtmlElementForControl_whenContainsChildControls() {
     // setup control
     final var control = createControl().addControls(new Label(), new Label(), new Label());
 

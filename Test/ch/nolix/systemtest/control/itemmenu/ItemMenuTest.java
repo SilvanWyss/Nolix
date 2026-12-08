@@ -42,7 +42,7 @@ public abstract class ItemMenuTest<M extends IItemMenu<M, S>, S extends IItemMen
   }
 
   @Test
-  final void testCase_addItemWithText() {
+  final void testCase_addItems() {
     // setup
     final M testUnit = createTestUnit();
 

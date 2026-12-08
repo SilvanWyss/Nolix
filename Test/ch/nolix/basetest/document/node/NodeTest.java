@@ -39,42 +39,6 @@ final class NodeTest extends BaseNodeTest<ImmutableNode> {
     return ImmutableNode.withHeaderAndChildNodes(header, childNodes);
   }
 
-  @Test
-  void testCase_asWithHeader_1A() {
-    // setup
-    final var testUnit = ImmutableNode.fromString("a(x,y)");
-
-    // execute
-    final var result = testUnit.withNewHeader("b");
-
-    // verify
-    assertThat(result).hasStringRepresentation("b(x,y)");
-  }
-
-  @Test
-  void testCase_asWithHeader_1B() {
-    // setup
-    final var testUnit = ImmutableNode.fromString("(x,y)");
-
-    // execute
-    final var result = testUnit.withNewHeader("a");
-
-    // verify
-    assertThat(result).hasStringRepresentation("a(x,y)");
-  }
-
-  @Test
-  void testCase_asWithHeader_1C() {
-    // setup
-    final var testUnit = ImmutableNode.fromString("a");
-
-    // execute
-    final var result = testUnit.withNewHeader("b");
-
-    // verify
-    assertThat(result).hasStringRepresentation("b");
-  }
-
   @ParameterizedTest
   @CsvSource({
   "a, <a></a>",
@@ -90,5 +54,41 @@ final class NodeTest extends BaseNodeTest<ImmutableNode> {
 
     // verify
     assertThat(result).hasStringRepresentation(expectedXmlStringRepresentation);
+  }
+
+  @Test
+  void testCase_withNewHeader_1A() {
+    // setup
+    final var testUnit = ImmutableNode.fromString("a(x,y)");
+
+    // execute
+    final var result = testUnit.withNewHeader("b");
+
+    // verify
+    assertThat(result).hasStringRepresentation("b(x,y)");
+  }
+
+  @Test
+  void testCase_withNewHeader_1B() {
+    // setup
+    final var testUnit = ImmutableNode.fromString("(x,y)");
+
+    // execute
+    final var result = testUnit.withNewHeader("a");
+
+    // verify
+    assertThat(result).hasStringRepresentation("a(x,y)");
+  }
+
+  @Test
+  void testCase_withNewHeader_1C() {
+    // setup
+    final var testUnit = ImmutableNode.fromString("a");
+
+    // execute
+    final var result = testUnit.withNewHeader("b");
+
+    // verify
+    assertThat(result).hasStringRepresentation("b");
   }
 }

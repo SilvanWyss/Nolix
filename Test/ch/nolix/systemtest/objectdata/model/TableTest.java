@@ -37,7 +37,7 @@ final class TableTest {
   }
 
   @Test
-  void testCase_getStoredAllEntities() {
+  void testCase_getStoredEntities() {
     // setup step 1
     final var nodeDatabase = MutableNode.createEmpty();
     final var schema = EntityTypeSet.withEntityType(Person.class);
@@ -63,7 +63,7 @@ final class TableTest {
   }
 
   @Test
-  void testCase_getStoredAllEntities_whenIsEmpty() {
+  void testCase_getStoredEntities_whenIsEmpty() {
     // setup
     final var nodeDatabase = MutableNode.createEmpty();
     final var schema = EntityTypeSet.withEntityType(Person.class);

@@ -41,7 +41,7 @@ final class StyleCatalogTest {
 
   @ParameterizedTest
   @MethodSource("getStyles")
-  void testCase_styles(final IStyle testUnit) {
+  void testCase_applyToElement(final IStyle testUnit) {
     // setup
     final var webGuiWithVariousContent = createWebGuiWithVariousContent();
 

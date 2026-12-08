@@ -30,38 +30,6 @@ public abstract class ExtendedIterableTest {
   protected abstract <E> ExtendedIterable<E> createEmptyContainerForType(Class<E> type);
 
   @Test
-  final void testCase_contains_whenContainsTheGivenElement() {
-    // setup
-    final var antelope = "antelope";
-    final var baboon = "baboon";
-    final var elephant = "elephant";
-    final var lion = "lion";
-    final var testUnit = createContainerWithElements(antelope, baboon, elephant, lion);
-
-    // execute
-    final var result = testUnit.contains(lion);
-
-    // verify
-    assertThat(result).isTrue();
-  }
-
-  @Test
-  final void testCase_contains_whenDoesNotContainTheGivenElement() {
-    // setup
-    final var antelope = "antelope";
-    final var baboon = "baboon";
-    final var elephant = "elephant";
-    final var lion = "lion";
-    final var testUnit = createContainerWithElements(antelope, baboon, elephant);
-
-    // execute
-    final var result = testUnit.contains(lion);
-
-    // verify
-    assertThat(result).isFalse();
-  }
-
-  @Test
   final void testCase_containsAll_forIterable_whenContainsAllTheGivenElements() {
     // setup
     final var antelope = "antelope";
@@ -161,7 +129,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsAnyOf_whenContainsGivenElementsAndMore() {
+  final void testCase_containsAny_whenContainsGivenElementsAndMore() {
     // setup
     final var element1 = "x";
     final var element2 = "xx";
@@ -177,7 +145,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsAnyOf_whenContainsOtherElementsOnly() {
+  final void testCase_containsAny_whenContainsOtherElementsOnly() {
     // setup
     final var element1 = "x";
     final var element2 = "xx";
@@ -193,7 +161,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsAnyOf_whenIsEmpty() {
+  final void testCase_containsAny_whenIsEmpty() {
     // setup
     final var element1 = "x";
     final var element2 = "xx";
@@ -296,6 +264,30 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
+  final void testCase_containsOneMatching_ElementTakerBooleanGetter1A() {
+    // setup
+    final var testUnit = createContainerWithElements("x", "xx", "xx", "xx", "xx", "xx");
+
+    // execute
+    final var result = testUnit.containsOneMatching(e -> e.equals("x"));
+
+    // verify
+    assertThat(result).isTrue();
+  }
+
+  @Test
+  final void testCase_containsOneMatching_ElementTakerBooleanGetter1B() {
+    // setup
+    final var testUnit = createContainerWithElements("x", "x", "xx", "xx", "xx", "xx");
+
+    // execute
+    final var result = testUnit.containsOneMatching(e -> e.equals("x"));
+
+    // verify
+    assertThat(result).isFalse();
+  }
+
+  @Test
   final void testCase_containsOne_1A() {
     // setup
     final var testUnit = createEmptyContainerForType(String.class);
@@ -332,24 +324,32 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsOne_ElementTakerBooleanGetter1A() {
+  final void testCase_contains_whenContainsTheGivenElement() {
     // setup
-    final var testUnit = createContainerWithElements("x", "xx", "xx", "xx", "xx", "xx");
+    final var antelope = "antelope";
+    final var baboon = "baboon";
+    final var elephant = "elephant";
+    final var lion = "lion";
+    final var testUnit = createContainerWithElements(antelope, baboon, elephant, lion);
 
     // execute
-    final var result = testUnit.containsOneMatching(e -> e.equals("x"));
+    final var result = testUnit.contains(lion);
 
     // verify
     assertThat(result).isTrue();
   }
 
   @Test
-  final void testCase_containsOne_ElementTakerBooleanGetter1B() {
+  final void testCase_contains_whenDoesNotContainTheGivenElement() {
     // setup
-    final var testUnit = createContainerWithElements("x", "x", "xx", "xx", "xx", "xx");
+    final var antelope = "antelope";
+    final var baboon = "baboon";
+    final var elephant = "elephant";
+    final var lion = "lion";
+    final var testUnit = createContainerWithElements(antelope, baboon, elephant);
 
     // execute
-    final var result = testUnit.containsOneMatching(e -> e.equals("x"));
+    final var result = testUnit.contains(lion);
 
     // verify
     assertThat(result).isFalse();
@@ -369,45 +369,6 @@ public abstract class ExtendedIterableTest {
     for (var i = 1; i <= 6; i++) {
       assertThat(testUnit.getStoredAtOneBasedIndex(i)).isEqualTo(list.getStoredAtOneBasedIndex(i));
     }
-  }
-
-  @Test
-  final void testCase_from() {
-    // setup
-    final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
-
-    // execute
-    final var result = testUnit.getViewFromOneBasedStartIndex(4);
-
-    // verify
-    assertThat(result.getCount()).isEqualTo(3);
-    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("xxxx");
-    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("xxxxx");
-    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxxxxx");
-  }
-
-  @Test
-  final void testCase_getAverage_whenContainsAny() {
-    // setup
-    final var testUnit = createContainerWithElements(5.0, 10.0, 15.0, 20.0, 25.0, 30.0);
-
-    // execute
-    final var result = testUnit.getAverage(FunctionService::getSelf);
-
-    // verify
-    assertThat(result).isEqualTo(17.5);
-  }
-
-  @Test
-  final void testCase_getAverage_whenIsEmpty() {
-    // setup
-    final var testUnit = createEmptyContainerForType(Double.class);
-
-    // execute & verify
-    assertThatRunning(() -> testUnit.getAverage(FunctionService::getSelf))
-      .throwsException()
-      .ofType(EmptyArgumentException.class)
-      .withMessage("The given " + testUnit.getClass().getSimpleName() + " is empty.");
   }
 
   @Test
@@ -434,6 +395,30 @@ public abstract class ExtendedIterableTest {
     assertThat(result).isEqualTo(0.0);
   }
 
+  @Test
+  final void testCase_getAverage_whenContainsAny() {
+    // setup
+    final var testUnit = createContainerWithElements(5.0, 10.0, 15.0, 20.0, 25.0, 30.0);
+
+    // execute
+    final var result = testUnit.getAverage(FunctionService::getSelf);
+
+    // verify
+    assertThat(result).isEqualTo(17.5);
+  }
+
+  @Test
+  final void testCase_getAverage_whenIsEmpty() {
+    // setup
+    final var testUnit = createEmptyContainerForType(Double.class);
+
+    // execute & verify
+    assertThatRunning(() -> testUnit.getAverage(FunctionService::getSelf))
+      .throwsException()
+      .ofType(EmptyArgumentException.class)
+      .withMessage("The given " + testUnit.getClass().getSimpleName() + " is empty.");
+  }
+
   @ParameterizedTest
   @CsvSource({
   "0, 10",
@@ -458,7 +443,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getElementCount() {
+  final void testCase_getCount_whenContainsElements() {
     // setup
     final var testUnit = createContainerWithElements("x", "x", "x", "x", "x", "x");
 
@@ -467,7 +452,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getElementCount_whenLinkedListIsEmpty() {
+  final void testCase_getCount_whenLinkedListIsEmpty() {
     // setup
     final var testUnit = createEmptyContainerForType(String.class);
 
@@ -768,7 +753,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredFirst() {
+  final void testCase_getStoredFirstNonNull() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
@@ -780,7 +765,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredFirst_whenLinkedListIsEmpty() {
+  final void testCase_getStoredFirstNonNull_whenLinkedListIsEmpty() {
     // setup
     final var testUnit = createEmptyContainerForType(String.class);
 
@@ -792,7 +777,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredGroups_1A() {
+  final void testCase_getStoredInGroups_1A() {
     // setup
     final var testUnit = createContainerWithElements("x", "y", "x", "y", "x", "y");
 
@@ -805,7 +790,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredGroups_1B() {
+  final void testCase_getStoredInGroups_1B() {
     // setup
     final var testUnit = createContainerWithElements("x", "y", "xx", "yy", "xxx", "yyy");
 
@@ -820,7 +805,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredGroups_whenIsEmpty() {
+  final void testCase_getStoredInGroups_whenIsEmpty() {
     // setup
     final var testUnit = createEmptyContainerForType(String.class);
 
@@ -857,7 +842,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredOne_whenContainsOneMatchingElement() {
+  final void testCase_getStoredSingle_whenContainsOneMatchingElement() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
@@ -869,7 +854,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredOne_whenContainsSeveralMatchingElements() {
+  final void testCase_getStoredSingle_whenContainsSeveralMatchingElements() {
     // setup
     final var testUnit = createContainerWithElements("x", "y", "xx", "yy", "xxx", "yyy");
 
@@ -884,7 +869,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredOne_whenDoesNotContainAMatchingElement() {
+  final void testCase_getStoredSingle_whenDoesNotContainAMatchingElement() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
@@ -938,7 +923,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getSumByInt_whenIsEmpty() {
+  final void testCase_getSum_whenIsEmpty() {
     // setup
     final var testUnit = createEmptyContainerForType(String.class);
 
@@ -1182,7 +1167,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_until() {
+  final void testCase_getViewToOneBasedEndIndex() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
@@ -1213,7 +1198,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_withoutFirst() {
+  final void testCase_getViewWithoutFirst() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
@@ -1227,5 +1212,20 @@ public abstract class ExtendedIterableTest {
     assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxxx");
     assertThat(result.getStoredAtOneBasedIndex(4)).isEqualTo("xxxxx");
     assertThat(result.getStoredAtOneBasedIndex(5)).isEqualTo("xxxxxx");
+  }
+
+  @Test
+  final void testCase_getViewFromOneBasedStartIndex() {
+    // setup
+    final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
+
+    // execute
+    final var result = testUnit.getViewFromOneBasedStartIndex(4);
+
+    // verify
+    assertThat(result.getCount()).isEqualTo(3);
+    assertThat(result.getStoredAtOneBasedIndex(1)).isEqualTo("xxxx");
+    assertThat(result.getStoredAtOneBasedIndex(2)).isEqualTo("xxxxx");
+    assertThat(result.getStoredAtOneBasedIndex(3)).isEqualTo("xxxxxx");
   }
 }
