@@ -5,7 +5,6 @@ package ch.nolix.base.math.algebra;
 
 import ch.nolix.base.commontype.doubletool.DoubleTool;
 import ch.nolix.base.foundation.math.NumberComparator;
-import ch.nolix.base.math.basic.BasicCalculator;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.math.algebra.IPolynom;
@@ -27,8 +26,6 @@ public final class Polynom implements IPolynom {
   public static final Polynom ZERO_POLYNOM = new Polynom();
 
   public static final String DEFAULT_PARAMETER_SYMBOL = "x";
-
-  private static final BasicCalculator BASIC_CALCULATOR = new BasicCalculator();
 
   private static final DoubleTool DOUBLE_TOOL = new DoubleTool();
 
@@ -324,17 +321,21 @@ public final class Polynom implements IPolynom {
       return this;
     }
 
-    final var derivedDegree = BASIC_CALCULATOR.getMax(0, memberDegree - deriveCount);
-    final var derivedCoefficients = new double[derivedDegree + 1];
+    if (deriveCount > memberDegree) {
+      return ZERO_POLYNOM;
+    }
 
-    for (var derivedCoefficientIndex = 0; derivedCoefficientIndex <= derivedDegree; derivedCoefficientIndex++) {
-      var derivedCoefficient = coefficients[derivedCoefficientIndex];
+    final var derivedCoefficients = new double[coefficients.length - deriveCount];
 
-      for (var j = memberDegree - derivedCoefficientIndex; j > derivedDegree - derivedCoefficientIndex; j--) {
-        derivedCoefficient *= j;
+    for (var i = 0; i < derivedCoefficients.length; i++) {
+      var derivedCoeffient = coefficients[i];
+      final var exponent = memberDegree - i;
+
+      for (var step = 0; step < deriveCount; step++) {
+        derivedCoeffient *= exponent - step;
       }
 
-      derivedCoefficients[derivedCoefficientIndex] = derivedCoefficient;
+      derivedCoefficients[i] = derivedCoeffient;
     }
 
     return new Polynom(derivedCoefficients);
