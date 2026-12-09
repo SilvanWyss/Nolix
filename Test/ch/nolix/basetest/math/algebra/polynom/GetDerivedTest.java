@@ -16,45 +16,45 @@ final class GetDerivedTest {
   @Test
   void testCase_getDerived_1A() {
     // setup
-    final var testUnit = Polynom.withCoefficients(3.0, 0.0, 0.0);
+    final var testUnit = Polynom.withCoefficients(10.0, 0.0, 0.0, 0.0);
 
     // setup verification
-    assertThat(testUnit).hasStringRepresentation("x->3.0x^2");
+    assertThat(testUnit).hasStringRepresentation("x->10.0x^3");
 
     // execute
     final var result = testUnit.getDerived();
 
     // verify
-    assertThat(result).hasStringRepresentation("x->6.0x");
+    assertThat(result).hasStringRepresentation("x->30.0x^2");
   }
 
   @Test
   void testCase_getDerived_1B() {
     // setup
-    final var testUnit = Polynom.withCoefficients(3.0, 3.0, 3.0);
+    final var testUnit = Polynom.withCoefficients(10.0, 10.0, 10.0, 10.0);
 
     // setup verification
-    assertThat(testUnit).hasStringRepresentation("x->3.0x^2+3.0x+3.0");
+    assertThat(testUnit).hasStringRepresentation("x->10.0x^3+10.0x^2+10.0x+10.0");
 
     // execute
     final var result = testUnit.getDerived();
 
     // verify
-    assertThat(result).hasStringRepresentation("x->6.0x+3.0");
+    assertThat(result).hasStringRepresentation("x->30.0x^2+20.0x+10.0");
   }
 
   @Test
   void testCase_getDerived_1C() {
     // setup
-    final var testUnit = Polynom.withCoefficients(3.0, 2.0, 1.0);
+    final var testUnit = Polynom.withCoefficients(10.0, 9.0, 8.0, 7.0);
 
     // setup verification
-    assertThat(testUnit).hasStringRepresentation("x->3.0x^2+2.0x+1.0");
+    assertThat(testUnit).hasStringRepresentation("x->10.0x^3+9.0x^2+8.0x+7.0");
 
     // execute
     final var result = testUnit.getDerived();
 
     // verify
-    assertThat(result).hasStringRepresentation("x->6.0x+2.0");
+    assertThat(result).hasStringRepresentation("x->30.0x^2+18.0x+8.0");
   }
 }
