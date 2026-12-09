@@ -77,7 +77,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> {
   }
 
   @Test
-  void testCase_getStoredSingleChildNode_1A() {
+  void testCase_getStoredSingleChildNode_1a() {
     // setup
     final N testUnit = createNodeWithHeaderAndChildNodes("a", "b");
 
@@ -89,7 +89,7 @@ abstract class BaseNodeTest<N extends AbstractNode<N>> {
   }
 
   @Test
-  void testCase_getStoredSingleChildNode_1B() {
+  void testCase_getStoredSingleChildNode_1b() {
     // setup
     final N testUnit = createBlankNode();
 

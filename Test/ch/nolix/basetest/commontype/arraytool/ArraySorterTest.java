@@ -16,7 +16,7 @@ import ch.nolix.base.foundation.util.FunctionService;
  */
 final class ArraySorterTest {
   @Test
-  final void testCase_sortArray_1A() {
+  final void testCase_sortArray_1a() {
     // setup
     final var array = new String[] { "x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx" };
 
@@ -33,7 +33,7 @@ final class ArraySorterTest {
   }
 
   @Test
-  final void testCase_sortArray_1B() {
+  final void testCase_sortArray_1b() {
     // setup
     final var array = new String[] { "xxxxxx", "xxxxx", "xxxx", "xxx", "xx", "x" };
 

@@ -14,7 +14,7 @@ import ch.nolix.system.graphic.color.Color;
  */
 final class WithAlphaValueTest {
   @Test
-  void testCase_withAlphaValue_1A() {
+  void testCase_withAlphaValue_1a() {
     // setup
     final var testUnit = Color.fromString("0x10203000");
 
@@ -26,7 +26,7 @@ final class WithAlphaValueTest {
   }
 
   @Test
-  void testCase_withAlphaValue_1B() {
+  void testCase_withAlphaValue_1b() {
     // setup
     final var testUnit = Color.fromString("0x10203000");
 

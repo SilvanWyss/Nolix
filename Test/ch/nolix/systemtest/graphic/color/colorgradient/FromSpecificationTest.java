@@ -17,7 +17,7 @@ import ch.nolix.systemapi.graphic.graphicproperty.Direction;
  */
 final class FromSpecificationTest {
   @Test
-  void testCase_fromSpecification_1A() {
+  void testCase_fromSpecification_1a() {
     // setup
     final var specification = ImmutableNode.fromString("ColorGradient(0x000000,0xFFFFFF)");
 
@@ -31,7 +31,7 @@ final class FromSpecificationTest {
   }
 
   @Test
-  void testCase_fromSpecification_1B() {
+  void testCase_fromSpecification_1b() {
     // setup
     final var specification = ImmutableNode.fromString("ColorGradient(HORIZONTAL,0x000000,0xFFFFFF)");
 

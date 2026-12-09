@@ -14,7 +14,7 @@ import ch.nolix.base.net.websocket.UnsignedByte;
  */
 final class ToStringTest {
   @Test
-  void testCase_toString_1A() {
+  void testCase_toString_1a() {
     // setup
     final var testUnit = UnsignedByte.withBits(0, 0, 0, 0, 0, 0, 0, 0);
 
@@ -26,7 +26,7 @@ final class ToStringTest {
   }
 
   @Test
-  void testCase_toString_1B() {
+  void testCase_toString_1b() {
     // setup
     final var testUnit = UnsignedByte.withBits(0, 0, 0, 0, 0, 1, 1, 1);
 
@@ -38,7 +38,7 @@ final class ToStringTest {
   }
 
   @Test
-  void testCase_toString_1C() {
+  void testCase_toString_1c() {
     // setup
     final var testUnit = UnsignedByte.withBits(1, 1, 1, 0, 0, 0, 0, 0);
 
@@ -50,7 +50,7 @@ final class ToStringTest {
   }
 
   @Test
-  void testCase_toString_1D() {
+  void testCase_toString_1d() {
     // setup
     final var testUnit = UnsignedByte.withBits(1, 1, 1, 1, 1, 1, 1, 1);
 

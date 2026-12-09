@@ -14,7 +14,7 @@ import ch.nolix.system.math.bigdecimalmath.ComplexNumber;
  */
 final class GetSumTest {
   @Test
-  void testCase_getSum_1A() {
+  void testCase_getSum_1a() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(-1.0, -1.0);
 
@@ -40,7 +40,7 @@ final class GetSumTest {
   }
 
   @Test
-  void testCase_getSum_1B() {
+  void testCase_getSum_1b() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0);
 
@@ -66,7 +66,7 @@ final class GetSumTest {
   }
 
   @Test
-  void testCase_getSum_1C() {
+  void testCase_getSum_1c() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0);
 

@@ -16,7 +16,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentExc
  */
 final class GetSumTest {
   @Test
-  void testCase_getSum_1A() {
+  void testCase_getSum_1a() {
     // setup
     final var testUnit = Vector.withValues(2.0, 5.0, 10.0, -3.0, -8.0, 0.0);
     final var addend = Vector.withValues(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
@@ -29,7 +29,7 @@ final class GetSumTest {
   }
 
   @Test
-  void testCase_getSum_1B() {
+  void testCase_getSum_1b() {
     // setup
     final var testUnit = Vector.withValues(2.0, 5.0, 10.0, -3.0, -8.0, 0.0);
     final var addend = Vector.withValues(1.0, 1.0, 1.0, 1.0, 1.0, 1.0);

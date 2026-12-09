@@ -14,7 +14,7 @@ import ch.nolix.system.math.bigdecimalmath.ComplexNumber;
  */
 final class GetProductTest {
   @Test
-  void testCase_getProduct_1A() {
+  void testCase_getProduct_1a() {
     // define test parameters
     final var factor = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0);
 
@@ -29,7 +29,7 @@ final class GetProductTest {
   }
 
   @Test
-  void testCase_getProduct_1B() {
+  void testCase_getProduct_1b() {
     // define test parameters
     final var factor = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0);
 

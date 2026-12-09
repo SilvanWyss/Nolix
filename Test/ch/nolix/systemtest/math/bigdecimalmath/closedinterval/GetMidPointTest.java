@@ -16,7 +16,7 @@ import ch.nolix.system.math.bigdecimalmath.ClosedInterval;
  */
 final class GetMidPointTest {
   @Test
-  void testCase_getMidPoint_1A() {
+  void testCase_getMidPoint_1a() {
     // define test parameters
     final var scale = 20;
 
@@ -31,7 +31,7 @@ final class GetMidPointTest {
   }
 
   @Test
-  void testCase_getMidPoint_1B() {
+  void testCase_getMidPoint_1b() {
     // define test parameters
     final var scale = 20;
 

@@ -27,7 +27,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_1A() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_1a() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();
@@ -40,7 +40,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_1B() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_1b() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();
@@ -53,7 +53,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_2A() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_2a() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();
@@ -66,7 +66,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_2B() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_2b() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();
@@ -79,7 +79,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_3A() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_3a() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();
@@ -92,7 +92,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_3B() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_3b() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();
@@ -105,7 +105,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_4A() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_4a() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();
@@ -118,7 +118,7 @@ final class FieldExaminerTest {
   }
 
   @Test
-  void testCase_canStoreValueOfTypeOrSuperType_4B() throws NoSuchFieldException {
+  void testCase_canStoreValueOfTypeOrSuperType_4b() throws NoSuchFieldException {
     // setup
     final var studentsField = Lecture.class.getField("students");
     final var testUnit = new FieldExaminer();

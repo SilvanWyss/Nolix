@@ -16,7 +16,7 @@ import ch.nolix.system.math.bigdecimalmath.ClosedInterval;
  */
 final class GetHalfsTest {
   @Test
-  void testCase_getHalfs_1A() {
+  void testCase_getHalfs_1a() {
     // define test parameters
     final var scale = 20;
 
@@ -34,7 +34,7 @@ final class GetHalfsTest {
   }
 
   @Test
-  void testCase_getHalfs_1B() {
+  void testCase_getHalfs_1b() {
     // define test parameters
     final var scale = 20;
 

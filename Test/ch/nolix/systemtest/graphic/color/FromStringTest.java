@@ -14,7 +14,7 @@ import ch.nolix.system.graphic.color.Color;
  */
 final class FromStringTest {
   @Test
-  void testCase_fromString_1A() {
+  void testCase_fromString_1a() {
     // execute
     final var result = Color.fromString("0x000000");
 
@@ -23,7 +23,7 @@ final class FromStringTest {
   }
 
   @Test
-  void testCase_fromString_1B() {
+  void testCase_fromString_1b() {
     // execute
     final var result = Color.fromString("0xFFFFFF");
 

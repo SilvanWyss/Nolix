@@ -15,7 +15,7 @@ import ch.nolix.base.datastructure.sequencesearch.SequencePattern;
  */
 final class SequencePatternTest {
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_1A() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_1a() {
     // setup
     final var letters = ImmutableList.withElements("A", "B", "C", "A", "B", "C", "A", "B", "C", "A", "B", "C");
     final var testUnit = //
@@ -36,7 +36,7 @@ final class SequencePatternTest {
   }
 
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_1B() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_1b() {
     // setup
     final var letters = ImmutableList.withElements("A", "B", "C", "A", "B", "C", "A", "B", "C", "A", "B", "C");
     final var testUnit = //
@@ -57,7 +57,7 @@ final class SequencePatternTest {
   }
 
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_2A() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_2a() {
     // setup
     final var letters = ImmutableList.withElements("A", "B", "C", "A", "B", "C", "A", "B", "C", "A", "B", "C");
     final var testUnit = //
@@ -79,7 +79,7 @@ final class SequencePatternTest {
   }
 
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_2B() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerContainsMatchingSequences_2b() {
     // setup
     final var letters = ImmutableList.withElements("A", "B", "C", "A", "B", "C", "A", "B", "C", "A", "B", "C");
     final var testUnit = //
@@ -101,7 +101,7 @@ final class SequencePatternTest {
   }
 
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_1A() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_1a() {
     // setup
     final var letters = ImmutableList.withElements("A", "A", "C", "A", "A", "C", "A", "A", "C", "A", "A", "C");
     final var testUnit = //
@@ -118,7 +118,7 @@ final class SequencePatternTest {
   }
 
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_1B() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_1b() {
     // setup
     final var letters = ImmutableList.withElements("A", "A", "C", "A", "A", "C", "A", "A", "C", "A", "A", "C");
     final var testUnit = //
@@ -135,7 +135,7 @@ final class SequencePatternTest {
   }
 
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_2A() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_2a() {
     // setup
     final var letters = ImmutableList.withElements("A", "B", "C", "A", "B", "C", "A", "B", "C", "A", "B", "C");
     final var testUnit = //
@@ -153,7 +153,7 @@ final class SequencePatternTest {
   }
 
   @Test
-  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_2B() {
+  void testCase_getMatchingSequencesFrom_whenGivenContainerDoesNotContainMatchinSequences_2b() {
     // setup
     final var letters = ImmutableList.withElements("A", "B", "C", "A", "B", "C", "A", "B", "C", "A", "B", "C");
     final var testUnit = //

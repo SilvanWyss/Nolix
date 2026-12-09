@@ -17,7 +17,7 @@ import ch.nolix.system.math.bigdecimalmath.ComplexNumber;
  */
 final class ConstructorTest {
   @Test
-  void testCase_constructor_1A() {
+  void testCase_constructor_1a() {
     // execute
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0);
 
@@ -27,7 +27,7 @@ final class ConstructorTest {
   }
 
   @Test
-  void testCase_constructor_1B() {
+  void testCase_constructor_1b() {
     // execute
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0);
 
@@ -37,7 +37,7 @@ final class ConstructorTest {
   }
 
   @Test
-  void testCase_constructor_1C() {
+  void testCase_constructor_1c() {
     // execute
     final var result = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0);
 
@@ -47,7 +47,7 @@ final class ConstructorTest {
   }
 
   @Test
-  void testCase_constructor_2A() {
+  void testCase_constructor_2a() {
     // execute
     final var realComponent = new BigDecimal("3.14159265359").setScale(5, RoundingMode.HALF_UP);
     final var imaginaryComponent = new BigDecimal("2.71828182846").setScale(10, RoundingMode.HALF_UP);
@@ -62,7 +62,7 @@ final class ConstructorTest {
   }
 
   @Test
-  void testCase_constructor_2B() {
+  void testCase_constructor_2b() {
     // execute
     final var realComponent = new BigDecimal("3.14159265359").setScale(10, RoundingMode.HALF_UP);
     final var imaginaryComponent = new BigDecimal("2.71828182846").setScale(5, RoundingMode.HALF_UP);

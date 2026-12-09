@@ -42,7 +42,7 @@ final class AddOrChangeAttributeTest {
   }
 
   @Test
-  void testCase_addOrChangeAttribute_1A() {
+  void testCase_addOrChangeAttribute_1a() {
     // setup
     final var testUnit = new CustomFormatElement();
 
@@ -54,7 +54,7 @@ final class AddOrChangeAttributeTest {
   }
 
   @Test
-  void testCase_addOrChangeAttribute_1B() {
+  void testCase_addOrChangeAttribute_1b() {
     // setup
     final var testUnit = new CustomFormatElement();
 
@@ -66,7 +66,7 @@ final class AddOrChangeAttributeTest {
   }
 
   @Test
-  void testCase_addOrChangeAttribute_1C() {
+  void testCase_addOrChangeAttribute_1c() {
     // setup
     final var testUnit = new CustomFormatElement();
 
@@ -78,7 +78,7 @@ final class AddOrChangeAttributeTest {
   }
 
   @Test
-  void testCase_addOrChangeAttribute_1D() {
+  void testCase_addOrChangeAttribute_1d() {
     // setup
     final var testUnit = new CustomFormatElement();
 

@@ -14,7 +14,7 @@ import ch.nolix.base.document.node.ImmutableNode;
  */
 final class WithNewHeaderTest {
   @Test
-  void testCase_withNewHeader_1A() {
+  void testCase_withNewHeader_1a() {
     // setup
     final var testUnit = ImmutableNode.fromString("a(x,y)");
 
@@ -26,7 +26,7 @@ final class WithNewHeaderTest {
   }
 
   @Test
-  void testCase_withNewHeader_1B() {
+  void testCase_withNewHeader_1b() {
     // setup
     final var testUnit = ImmutableNode.fromString("(x,y)");
 
@@ -38,7 +38,7 @@ final class WithNewHeaderTest {
   }
 
   @Test
-  void testCase_withNewHeader_1C() {
+  void testCase_withNewHeader_1c() {
     // setup
     final var testUnit = ImmutableNode.fromString("a");
 

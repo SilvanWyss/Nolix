@@ -14,7 +14,7 @@ import ch.nolix.system.graphic.color.Color;
  */
 final class GetInvertedColorTest {
   @Test
-  void testCase_getInvertedColor_1A() {
+  void testCase_getInvertedColor_1a() {
     // setup
     final var testUnit = Color.fromLong(0x000000);
 
@@ -26,7 +26,7 @@ final class GetInvertedColorTest {
   }
 
   @Test
-  void testCase_getInvertedColor_1B() {
+  void testCase_getInvertedColor_1b() {
     // setup
     final var testUnit = Color.fromLong(0xFFFFFF);
 

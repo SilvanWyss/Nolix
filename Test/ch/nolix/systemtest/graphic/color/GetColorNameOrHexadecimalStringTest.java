@@ -14,7 +14,7 @@ import ch.nolix.system.graphic.color.X11ColorCatalog;
  */
 final class GetColorNameOrHexadecimalStringTest {
   @Test
-  void testCase_getColorNameOrHexadecimalString_1A() {
+  void testCase_getColorNameOrHexadecimalString_1a() {
     // setup
     final var testUnit = X11ColorCatalog.ALICE_BLUE;
 
@@ -26,7 +26,7 @@ final class GetColorNameOrHexadecimalStringTest {
   }
 
   @Test
-  void testCase_getColorNameOrHexadecimalString_1B() {
+  void testCase_getColorNameOrHexadecimalString_1b() {
     // setup
     final var testUnit = X11ColorCatalog.YELLOW_GREEN;
 

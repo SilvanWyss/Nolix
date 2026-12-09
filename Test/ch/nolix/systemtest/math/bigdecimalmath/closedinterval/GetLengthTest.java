@@ -16,7 +16,7 @@ import ch.nolix.system.math.bigdecimalmath.ClosedInterval;
  */
 final class GetLengthTest {
   @Test
-  void testCase_getLength_1A() {
+  void testCase_getLength_1a() {
     // define test parameters
     final var scale = 20;
 
@@ -31,7 +31,7 @@ final class GetLengthTest {
   }
 
   @Test
-  void testCase_getLength_1B() {
+  void testCase_getLength_1b() {
     // define test parameters
     final var scale = 20;
 
@@ -46,7 +46,7 @@ final class GetLengthTest {
   }
 
   @Test
-  void testCase_getLength_1C() {
+  void testCase_getLength_1c() {
     // define test parameters
     final var scale = 20;
 

@@ -14,7 +14,7 @@ import ch.nolix.system.math.bigdecimalmath.ComplexNumber;
  */
 final class GetConjugateTest {
   @Test
-  void testCase_getConjugate_1A() {
+  void testCase_getConjugate_1a() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 0.0);
 
@@ -26,7 +26,7 @@ final class GetConjugateTest {
   }
 
   @Test
-  void testCase_getConjugate_1B() {
+  void testCase_getConjugate_1b() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(0.0, 1.0);
 
@@ -38,7 +38,7 @@ final class GetConjugateTest {
   }
 
   @Test
-  void testCase_getConjugate_1C() {
+  void testCase_getConjugate_1c() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 0.0);
 
@@ -50,7 +50,7 @@ final class GetConjugateTest {
   }
 
   @Test
-  void testCase_getConjugate_1D() {
+  void testCase_getConjugate_1d() {
     // setup
     final var testUnit = ComplexNumber.withRealComponentAndImaginaryComponent(1.0, 1.0);
 

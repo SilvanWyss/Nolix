@@ -264,7 +264,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsOneMatching_ElementTakerBooleanGetter1A() {
+  final void testCase_containsOneMatching_ElementTakerBooleanGetter1a() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xx", "xx", "xx", "xx");
 
@@ -276,7 +276,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsOneMatching_ElementTakerBooleanGetter1B() {
+  final void testCase_containsOneMatching_ElementTakerBooleanGetter1b() {
     // setup
     final var testUnit = createContainerWithElements("x", "x", "xx", "xx", "xx", "xx");
 
@@ -288,7 +288,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsOne_1A() {
+  final void testCase_containsOne_1a() {
     // setup
     final var testUnit = createEmptyContainerForType(String.class);
 
@@ -300,7 +300,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsOne_1B() {
+  final void testCase_containsOne_1b() {
     // setup
     final var testUnit = createContainerWithElements("x");
 
@@ -312,7 +312,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_containsOne_1C() {
+  final void testCase_containsOne_1c() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx");
 
@@ -777,7 +777,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredInGroups_1A() {
+  final void testCase_getStoredInGroups_1a() {
     // setup
     final var testUnit = createContainerWithElements("x", "y", "x", "y", "x", "y");
 
@@ -790,7 +790,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredInGroups_1B() {
+  final void testCase_getStoredInGroups_1b() {
     // setup
     final var testUnit = createContainerWithElements("x", "y", "xx", "yy", "xxx", "yyy");
 
@@ -884,7 +884,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredSelected_1A() {
+  final void testCase_getStoredSelected_1a() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 
@@ -899,7 +899,7 @@ public abstract class ExtendedIterableTest {
   }
 
   @Test
-  final void testCase_getStoredSelected_1B() {
+  final void testCase_getStoredSelected_1b() {
     // setup
     final var testUnit = createContainerWithElements("x", "xx", "xxx", "xxxx", "xxxxx", "xxxxxx");
 

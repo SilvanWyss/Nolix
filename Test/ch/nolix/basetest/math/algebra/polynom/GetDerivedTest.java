@@ -14,7 +14,7 @@ import ch.nolix.base.math.algebra.Polynom;
  */
 final class GetDerivedTest {
   @Test
-  void testCase_getDerived_1A() {
+  void testCase_getDerived_1a() {
     // setup
     final var testUnit = Polynom.withCoefficients(10.0, 0.0, 0.0, 0.0);
 
@@ -29,7 +29,7 @@ final class GetDerivedTest {
   }
 
   @Test
-  void testCase_getDerived_1B() {
+  void testCase_getDerived_1b() {
     // setup
     final var testUnit = Polynom.withCoefficients(10.0, 10.0, 10.0, 10.0);
 
@@ -44,7 +44,7 @@ final class GetDerivedTest {
   }
 
   @Test
-  void testCase_getDerived_1C() {
+  void testCase_getDerived_1c() {
     // setup
     final var testUnit = Polynom.withCoefficients(10.0, 9.0, 8.0, 7.0);
 

@@ -14,7 +14,7 @@ import ch.nolix.base.math.algebra.Polynom;
  */
 final class EqualsTest {
   @Test
-  void testCase_equals_whenGivenObjectDoesNotEqual_1A() {
+  void testCase_equals_whenGivenObjectDoesNotEqual_1a() {
     // setup
     final var testUnit = Polynom.withCoefficients(1.0, 2.0, 3.0, 4.0, 5.0, 6.0);
     final var object = Polynom.withCoefficients(1.0, 2.0, 3.0, 4.0, 5.0);
@@ -27,7 +27,7 @@ final class EqualsTest {
   }
 
   @Test
-  void testCase_equals_whenGivenObjectDoesNotEqual_1B() {
+  void testCase_equals_whenGivenObjectDoesNotEqual_1b() {
     // setup
     final var testUnit = Polynom.withCoefficients(1.0, 2.0, 3.0, 4.0, 5.0, 6.0);
     final var object = Polynom.withCoefficients(1.0, 2.0, 3.0, 4.0, 5.0, 7.0);

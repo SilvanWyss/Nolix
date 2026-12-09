@@ -14,7 +14,7 @@ import ch.nolix.base.math.algebra.Polynom;
  */
 final class GetIntegratedTest {
   @Test
-  void testCase_getIntegrated_1A() {
+  void testCase_getIntegrated_1a() {
     // setup
     final var testUnit = Polynom.withCoefficients(3.0, 0.0, 0.0);
 
@@ -29,7 +29,7 @@ final class GetIntegratedTest {
   }
 
   @Test
-  void testCase_getIntegrated_1B() {
+  void testCase_getIntegrated_1b() {
     // setup
     final var testUnit = Polynom.withCoefficients(3.0, 2.0, 1.0);
 
