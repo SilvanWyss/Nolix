@@ -3,9 +3,15 @@
  */
 package ch.nolix.base.net.senderandreplierserver;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
+import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.net.baseendpoint.AbstractBaseEndPoint;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
@@ -18,22 +24,16 @@ import ch.nolix.baseapi.net.senderandreplierserver.EndPoint;
 public abstract class AbstractEndPoint extends AbstractBaseEndPoint implements EndPoint {
   private static final long REPLIER_GETTING_DELAY_IN_MILLISECONDS = 5000;
 
-  private Function<String, String> replier;
+  private final CompletableFuture<Void> replierSetting = new CompletableFuture<>();
+
+  private final AtomicReference<Function<String, String>> memberReplier = new AtomicReference<>();
 
   /**
    * {@inheritDoc}
    */
   @Override
   public final boolean hasReplier() {
-    return replier != null;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public final void noteClose() {
-    // Does nothing.
+    return memberReplier.get() != null;
   }
 
   /**
@@ -45,7 +45,10 @@ public abstract class AbstractEndPoint extends AbstractBaseEndPoint implements E
     Validator.assertThat(replier).thatIsNamed("replier").isNotNull();
 
     // Sets the replier of this end point.
-    this.replier = replier;
+    memberReplier.set(replier);
+
+    // Wakes up all threads that wait to the replier.
+    replierSetting.complete(null);
   }
 
   /**
@@ -63,19 +66,18 @@ public abstract class AbstractEndPoint extends AbstractBaseEndPoint implements E
    *                                               a replier
    */
   protected final Function<String, String> getStoredReplier() {
-    final long startTimeInMilliseconds = System.currentTimeMillis();
-
-    // This loop suffers from being optimized away by the compiler or the JVM.
-    while (!hasReplier()) {
-      // The following statement, that is actually unnecessary,
-      // makes that the current loop is not optimized away.
-      System.out.flush(); // NOSONAR: This statement is used to keep the loop.
-
-      if (System.currentTimeMillis() - startTimeInMilliseconds > REPLIER_GETTING_DELAY_IN_MILLISECONDS) {
-        throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "replier");
-      }
+    try {
+      // Blocks until the replier is set or the delay is over.
+      replierSetting.get(REPLIER_GETTING_DELAY_IN_MILLISECONDS, TimeUnit.MILLISECONDS);
+    } catch (final TimeoutException _) {
+      throw ArgumentDoesNotHaveAttributeException.forArgumentAndAttributeName(this, "replier");
+    } catch (final InterruptedException interruptedException) {
+      Thread.currentThread().interrupt();
+      throw WrapperException.forError(interruptedException);
+    } catch (final ExecutionException executionException) {
+      throw WrapperException.forError(executionException);
     }
 
-    return replier;
+    return memberReplier.get();
   }
 }

@@ -3,8 +3,15 @@
  */
 package ch.nolix.base.net.senderandreplierserver;
 
-import ch.nolix.base.datastructure.linkedlist.LinkedList;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
+
 import ch.nolix.base.errorcontrol.generalexception.GeneralException;
+import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
@@ -22,11 +29,15 @@ import ch.nolix.baseapi.net.senderandreplierserverprotocol.MessageRole;
  * @author Silvan Wyss
  */
 public final class NetEndPoint extends AbstractEndPoint {
-  private int nextSentPackageIndex = 1;
+  private static final int WAITING_FOR_REPLY_TIMEOUT_IN_MILLISECONDS = 1000;
+
+  private final AtomicInteger nextSentPackageIndex = new AtomicInteger(1);
 
   private final EndPoint memberInternalEndPoint;
 
-  private final LinkedList<Package> receivedPackages = LinkedList.createEmpty();
+  private final ConcurrentHashMap<Integer, CompletableFuture<Package>> pendingReplies = new ConcurrentHashMap<>();
+
+  private volatile boolean closeWasNoted;
 
   /**
    * Creates a new {@link NetEndPoint} that will connect to the default slot on
@@ -200,6 +211,8 @@ public final class NetEndPoint extends AbstractEndPoint {
    * @param message
    * @return the reply to the given message if the current {@link NetEndPoint}
    *         stays connected, null otherwise
+   * @throws RuntimeException if the current {@link NetEndPoint} does not receive
+   *                          a reply within the timeout
    */
   @Override
   public String getReplyForMessage(final String message) {
@@ -223,6 +236,17 @@ public final class NetEndPoint extends AbstractEndPoint {
   }
 
   /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void noteClose() {
+    closeWasNoted = true;
+
+    // Wakes up all threads that wait to a reply.
+    pendingReplies.values().forEach(pr -> pr.complete(null));
+  }
+
+  /**
    * @return the internal end point of the current {@link NetEndPoint}
    */
   EndPoint getStoredInternalEndPoint() {
@@ -239,25 +263,21 @@ public final class NetEndPoint extends AbstractEndPoint {
   }
 
   /**
-   * @return the received packages of the current {@link NetEndPoint}
-   */
-  LinkedList<Package> getStoredReceivedPackages() {
-    return receivedPackages;
-  }
-
-  /**
    * @return the index of the next sent package. of the current
    *         {@link NetEndPoint}
    */
   int getNextSentPackageIndex() {
-    // Resets the index of the text sent package if it has reached the maximum
-    // value.
-    if (nextSentPackageIndex == Integer.MAX_VALUE) {
-      nextSentPackageIndex = 0;
-    }
+    // Returns and increments the next sent package index. Resets the next sent
+    // package index before it reaches the maximum value.
+    return //
+    nextSentPackageIndex.getAndUpdate(
+      (final int index) -> {
+        if (index == Integer.MAX_VALUE - 1) {
+          return 0;
+        }
 
-    // Returns and increments the next sent package index.
-    return nextSentPackageIndex++;
+        return index + 1;
+      });
   }
 
   /**
@@ -272,30 +292,22 @@ public final class NetEndPoint extends AbstractEndPoint {
         receiveResponseExpectingMessage(paramPackage);
         break;
       default:
-        getStoredReceivedPackages().addAtEnd(paramPackage);
+        receiveResponse(paramPackage);
     }
   }
 
   /**
-   * Lets the current {@link NetEndPoint} return and remove the received package
-   * with the given index.
-   * 
-   * @param index
-   * @return the reply with the given index
-   * @throws RuntimeException if the current {@link NetEndPoint} has not received
-   *                          a package with the given index
+   * Lets the current {@link NetEndPoint} receive a response which is in the
+   * given package. A response no thread waits to is ignored.
+   *
+   * @param paramPackage
    */
-  private Package getAndRemoveReceivedPackage(final int index) {
-    return getStoredReceivedPackages().removeAndGetStoredFirst(rp -> rp.hasIndex(index));
-  }
+  private void receiveResponse(final Package paramPackage) {
+    final var pendingReply = pendingReplies.remove(paramPackage.getIndex());
 
-  /**
-   * @param index
-   * @return true if the current {@link NetEndPoint} has received a package with
-   *         the given index, false otherwise
-   */
-  private boolean receivedPackage(final int index) {
-    return getStoredReceivedPackages().containsMatching(rp -> rp.hasIndex(index));
+    if (pendingReply != null) {
+      pendingReply.complete(paramPackage);
+    }
   }
 
   /**
@@ -337,53 +349,68 @@ public final class NetEndPoint extends AbstractEndPoint {
    * @param message
    * @return the reply to the given message if the current {@link NetEndPoint}
    *         stays connected, null otherwise
+   * @throws RuntimeException if the current {@link NetEndPoint} does not receive
+   *                          a reply within the timeout
    */
   private String sendAndWaitToReply(final String message) {
     final var index = getNextSentPackageIndex();
-    final var messagePackage = //
-    Package.withIndexAndMessageRoleAndMessage(index, MessageRole.RESPONSE_EXPECTING_MESSAGE, message);
+    final var pendingReply = new CompletableFuture<Package>();
 
-    send(messagePackage);
-    final var response = waitToAndGetAndRemoveReceivedPackage(index);
+    // Registers the pending reply before sending, so that a fast reply cannot get
+    // lost.
+    pendingReplies.put(index, pendingReply);
 
-    if (response == null) {
-      return null;
-    }
-
-    return //
-    switch (response.getMessageRole()) {
-      case SUCCESS_RESPONSE ->
-        response.getStoredContent();
-      case ERROR_RESPONSE ->
-        throw GeneralException.withErrorMessage(response.getStoredContent());
-      default ->
-        throw InvalidArgumentException.forArgumentAndArgumentName(response, LowerCaseVariableNameCatalog.REPLY);
-    };
-  }
-
-  /**
-   * Lets the current {@link NetEndPoint} wait to and return and remove the
-   * received package with the given index.
-   * 
-   * @param index
-   * @return the received package with the given index
-   * @throws RuntimeException if the current {@link NetEndPoint} reaches its
-   *                          timeout before it receives a package with the given
-   *                          index
-   */
-  private Package waitToAndGetAndRemoveReceivedPackage(final int index) {
-    // This loop suffers from being optimized away by the compiler or the JVM.
-    while (!receivedPackage(index)) {
+    try {
       // Handles the case that the current NetEndPoint is closed.
-      if (isClosed()) {
+      if (closeWasNoted || isClosed()) {
         return null;
       }
 
-      // This statement, which is theoretically unnecessary, makes that the current
-      // loop is not optimized away.
-      System.err.flush(); // NOSONAR: This statement is used to keep the loop.
-    }
+      final var messagePackage = //
+      Package.withIndexAndMessageRoleAndMessage(index, MessageRole.RESPONSE_EXPECTING_MESSAGE, message);
 
-    return getAndRemoveReceivedPackage(index);
+      send(messagePackage);
+
+      final var response = waitToReply(pendingReply);
+
+      if (response == null) {
+        return null;
+      }
+
+      return //
+      switch (response.getMessageRole()) {
+        case SUCCESS_RESPONSE ->
+          response.getStoredContent();
+        case ERROR_RESPONSE ->
+          throw GeneralException.withErrorMessage(response.getStoredContent());
+        default ->
+          throw InvalidArgumentException.forArgumentAndArgumentName(response, LowerCaseVariableNameCatalog.REPLY);
+      };
+    } finally {
+      pendingReplies.remove(index);
+    }
+  }
+
+  /**
+   * Lets the current {@link NetEndPoint} wait until the given pending reply is
+   * received or the current {@link NetEndPoint} is closed.
+   *
+   * @param pendingReply
+   * @return the received reply if the current {@link NetEndPoint} stays
+   *         connected, null otherwise
+   * @throws RuntimeException if the current {@link NetEndPoint} does not receive
+   *                          the reply within the timeout
+   */
+  private Package waitToReply(final CompletableFuture<Package> pendingReply) {
+    try {
+      return pendingReply.get(WAITING_FOR_REPLY_TIMEOUT_IN_MILLISECONDS, TimeUnit.MILLISECONDS);
+    } catch (final TimeoutException _) {
+      throw InvalidArgumentException.forArgumentAndErrorPredicate(this, "reached timeout before receiving a reply");
+    } catch (final InterruptedException interruptedException) {
+      Thread.currentThread().interrupt();
+      throw WrapperException.forError(interruptedException);
+    } catch (final ExecutionException executionException) {
+      throw WrapperException.forError(executionException);
+    }
   }
 }

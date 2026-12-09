@@ -167,6 +167,14 @@ public final class LocalEndPoint extends AbstractEndPoint {
   }
 
   /**
+   * {@inheritDoc}
+   */
+  @Override
+  public void noteClose() {
+    // Does nothing.
+  }
+
+  /**
    * Lets this local end point send the given message.
    * 
    * @param message
