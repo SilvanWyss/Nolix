@@ -217,9 +217,7 @@ public final class Database implements IDatabase {
    */
   @Override
   public void noteClose() {
-    for (final var t : tables) {
-      t.close();
-    }
+    tables.forEach(Table::close);
 
     midDataAdapterAndSchemaReader.close();
   }
