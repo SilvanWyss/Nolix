@@ -24,8 +24,8 @@ import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
 
 import ch.nolix.base.environment.filesystem.FileSystemAccessor;
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.net.ssl.SslCertificateKeyReader;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.net.ssl.ISslCertificate;
 import io.netty.handler.ssl.SslContext;
 import io.netty.handler.ssl.SslContextBuilder;

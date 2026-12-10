@@ -7,7 +7,7 @@ import static ch.nolix.base.validation.validator.Validator.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 
 /**
  * @author Silvan Wyss

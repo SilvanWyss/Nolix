@@ -3,7 +3,7 @@
  */
 package ch.nolix.base.validation.action;
 
-import ch.nolix.base.errorcontrol.generalexception.GeneralException;
+import ch.nolix.baseapi.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsNullException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.validation.action.IErrorMediator;

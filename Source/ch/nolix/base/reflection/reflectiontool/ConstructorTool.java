@@ -6,7 +6,7 @@ package ch.nolix.base.reflection.reflectiontool;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.reflection.reflectiontool.IConstructorTool;
 
 /**

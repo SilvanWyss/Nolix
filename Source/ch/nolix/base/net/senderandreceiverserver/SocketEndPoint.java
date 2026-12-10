@@ -9,8 +9,8 @@ import java.io.OutputStream;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.net.netcatalog.IpV6Catalog;
 import ch.nolix.baseapi.net.netcatalog.PortCatalog;

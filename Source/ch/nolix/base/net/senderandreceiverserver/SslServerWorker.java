@@ -3,9 +3,9 @@
  */
 package ch.nolix.base.net.senderandreceiverserver;
 
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.programcontrol.worker.AbstractWorker;
 import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.net.ssl.ISslCertificate;
 import io.netty.bootstrap.ServerBootstrap;

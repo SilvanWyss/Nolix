@@ -3,7 +3,7 @@
  */
 package ch.nolix.system.midschema.databaseinitializer;
 
-import ch.nolix.base.errorcontrol.generalexception.GeneralException;
+import ch.nolix.baseapi.errorcontrol.generalexception.GeneralException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.InvalidArgumentException;
 import ch.nolix.system.time.main.Time;
 import ch.nolix.systemapi.midschema.databaseinitializer.IDatabaseInitializer;

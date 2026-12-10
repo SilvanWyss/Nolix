@@ -9,8 +9,8 @@ import java.net.URI;
 import java.net.URISyntaxException;
 
 import ch.nolix.base.datastructure.extendediterableview.ExtendedIterableView;
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.net.netcatalog.IpV4Catalog;
 import ch.nolix.baseapi.net.netcatalog.PortCatalog;

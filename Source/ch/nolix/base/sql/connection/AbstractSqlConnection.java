@@ -9,10 +9,10 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 import ch.nolix.base.datastructure.extendediterableview.ExtendedIterableView;
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.resourcecontrol.closecontroller.CloseController;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.net.netcatalog.IpV4Catalog;
 import ch.nolix.baseapi.resourcecontrol.closecontroller.ICloseController;
 import ch.nolix.baseapi.sql.connection.ISqlConnection;

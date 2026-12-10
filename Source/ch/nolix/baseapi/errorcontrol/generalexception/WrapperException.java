@@ -1,7 +1,7 @@
 /*
  * Copyright © by Silvan Wyss. All rights reserved.
  */
-package ch.nolix.base.errorcontrol.generalexception;
+package ch.nolix.baseapi.errorcontrol.generalexception;
 
 @SuppressWarnings("serial")
 public final class WrapperException extends RuntimeException {

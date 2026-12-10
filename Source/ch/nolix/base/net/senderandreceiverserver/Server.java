@@ -6,8 +6,8 @@ package ch.nolix.base.net.senderandreceiverserver;
 import java.io.IOException;
 import java.net.ServerSocket;
 
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.validation.validator.Validator;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.net.netcatalog.PortCatalog;
 import ch.nolix.baseapi.net.netproperty.SecurityMode;
 

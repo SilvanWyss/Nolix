@@ -7,7 +7,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.nolix.base.environment.filesystem.FolderAccessor;
-import ch.nolix.base.errorcontrol.generalexception.GeneralException;
+import ch.nolix.baseapi.errorcontrol.generalexception.GeneralException;
 
 /**
  * @author Silvan Wyss

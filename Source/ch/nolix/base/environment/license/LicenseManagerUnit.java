@@ -7,8 +7,6 @@ import java.lang.reflect.InvocationTargetException;
 
 import ch.nolix.base.datastructure.linkedlist.LinkedList;
 import ch.nolix.base.environment.filesystem.FolderAccessor;
-import ch.nolix.base.errorcontrol.generalexception.GeneralException;
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
 import ch.nolix.base.reflection.reflectiontool.ReflectionTool;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.baseapi.datastructure.extendediterable.ExtendedIterable;
@@ -17,6 +15,8 @@ import ch.nolix.baseapi.environment.license.ILicenseManagerUnit;
 import ch.nolix.baseapi.environment.license.ILongMediator;
 import ch.nolix.baseapi.environment.license.License;
 import ch.nolix.baseapi.environment.nolixenvironment.NolixDirectoryAndFileCatalog;
+import ch.nolix.baseapi.errorcontrol.generalexception.GeneralException;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentDoesNotHaveAttributeException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 

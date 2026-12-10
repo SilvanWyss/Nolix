@@ -4,9 +4,9 @@
 package ch.nolix.system.nodemiddata.datawriter;
 
 import ch.nolix.base.document.node.ImmutableNode;
-import ch.nolix.base.errorcontrol.generalexception.ChangedResourceException;
 import ch.nolix.baseapi.document.node.IMutableNode;
 import ch.nolix.baseapi.document.node.Node;
+import ch.nolix.baseapi.errorcontrol.generalexception.ChangedResourceException;
 import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentHasAttributeException;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.LowerCaseVariableNameCatalog;
 import ch.nolix.baseapi.generalcatalog.variablenamecatalog.PluralLowerCaseVariableNameCatalog;

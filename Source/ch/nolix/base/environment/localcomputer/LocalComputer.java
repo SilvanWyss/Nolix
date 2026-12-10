@@ -6,7 +6,7 @@ package ch.nolix.base.environment.localcomputer;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
-import ch.nolix.base.errorcontrol.generalexception.WrapperException;
+import ch.nolix.baseapi.errorcontrol.generalexception.WrapperException;
 
 /**
  * @author Silvan Wyss

@@ -7,9 +7,9 @@ import static ch.nolix.base.validation.validator.Validator.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import ch.nolix.base.errorcontrol.generalexception.GeneralException;
 import ch.nolix.base.foundation.util.FunctionService;
 import ch.nolix.base.programcontrol.flowcontrol.FlowController;
+import ch.nolix.baseapi.errorcontrol.generalexception.GeneralException;
 
 /**
  * @author Silvan Wyss
