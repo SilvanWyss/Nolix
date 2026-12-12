@@ -42,7 +42,11 @@ final class SslServerChannelInboundHandler extends SimpleChannelInboundHandler<W
    */
   @Override
   public void channelInactive(final ChannelHandlerContext channelHandlerContext) throws Exception {
-    parentWebSocketServerEndPoint.close();
+    if (parentWebSocketServerEndPoint != null) {
+      parentWebSocketServerEndPoint.close();
+    }
+
+    super.channelInactive(channelHandlerContext);
   }
 
   /**
