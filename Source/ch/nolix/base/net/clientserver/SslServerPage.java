@@ -104,7 +104,7 @@ public final class SslServerPage implements ISslServerPage {
   private String getStartScript() {
     return //
     "<script>\n"
-    + "require(['System/Application/WebApplication/FrontendWebClient'], function (FrontendWebClient_) {"
+    + "require(['system/application/web-application/frontend-web-client'], function (FrontendWebClient_) {"
     + "var client = FrontendWebClient_.FrontendWebClient.toIpAndPortAndApplicationFromURLOnSecureWebSocket("
     + getServerDomainInQuotes()
     + ", "
