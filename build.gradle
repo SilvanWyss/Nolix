@@ -16,9 +16,9 @@ repositories {
 
 dependencies {
   // dependencies for implementations
-  implementation 'com.microsoft.sqlserver:mssql-jdbc:13.4.0.jre11'
-  implementation 'com.tngtech.archunit:archunit:1.5.0'
-  implementation 'io.netty:netty-all:4.2.17.Final'
+  implementation 'com.microsoft.sqlserver:mssql-jdbc:13.6.3.jre11'
+  implementation 'com.tngtech.archunit:archunit:1.5.1'
+  implementation 'io.netty:netty-all:4.2.21.Final'
 
   // dependencies for tests
   testImplementation 'net.bytebuddy:byte-buddy:1.18.11'
