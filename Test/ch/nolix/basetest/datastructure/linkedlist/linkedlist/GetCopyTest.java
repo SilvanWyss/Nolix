@@ -12,7 +12,7 @@ import ch.nolix.base.datastructure.linkedlist.LinkedList;
 /**
  * @author Silvan Wyss
  */
-final class GetCopyMethodTest {
+final class GetCopyTest {
   @Test
   void testCase_getCopy_whenContainsAny() {
     // setup

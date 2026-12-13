@@ -14,7 +14,7 @@ import ch.nolix.base.programcontrol.flowcontrol.FlowController;
 /**
  * @author Silvan Wyss
  */
-final class GetCopyMethodTest {
+final class GetCopyTest {
   @Test
   void testCase_getCopy_whenIsAtEndIndex() {
     // setup step 1: create array

@@ -14,7 +14,7 @@ import ch.nolix.base.math.algebra.Matrix;
 /**
  * @author Silvan Wyss
  */
-final class ToStringMethodTest {
+final class ToStringTest {
   @ParameterizedTest
   @CsvSource({
   "1, '[1.0]'",

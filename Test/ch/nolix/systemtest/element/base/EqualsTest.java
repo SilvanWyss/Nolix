@@ -17,7 +17,7 @@ import ch.nolix.system.element.base.AbstractElement;
 /**
  * @author Silvan Wyss
  */
-final class EqualsMethodTest {
+final class EqualsTest {
   @Test
   void testCase_equals_whenGivenObjectIsAVoidObject() {
     // setup

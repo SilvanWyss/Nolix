@@ -14,7 +14,7 @@ import ch.nolix.base.commontype.stringtool.StringToolUnit;
 /**
  * @author Silvan Wyss
  */
-final class GetInParenthesesMethodTest {
+final class GetInParenthesesTest {
   @ParameterizedTest
   @CsvSource({
   "'', '()'", //

@@ -15,7 +15,7 @@ import ch.nolix.baseapi.errorcontrol.invalidargumentexception.ArgumentIsOutOfRan
 /**
  * @author Silvan Wyss
  */
-final class GetValueAtOneBasedIndexMethodTest {
+final class GetValueAtOneBasedIndexTest {
   @ParameterizedTest
   @CsvSource({
   "1, 2.0",
