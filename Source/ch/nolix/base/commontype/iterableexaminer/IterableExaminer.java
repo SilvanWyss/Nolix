@@ -405,7 +405,7 @@ public final class IterableExaminer implements IIterableExaminer {
    */
   @Override
   public boolean containsOnly(final Iterable<?> iterable, final Object object) {
-    if (iterable != null) {
+    if (iterable != null && containsAny(iterable)) {
       for (final var e : iterable) {
         if (e != object) {
           return false;
