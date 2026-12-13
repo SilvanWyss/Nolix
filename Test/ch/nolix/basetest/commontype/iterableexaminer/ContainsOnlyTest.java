@@ -18,7 +18,7 @@ final class ContainsOnlyTest {
   void testCase_containsOnly_whenContainGivenElementAndOtherElements() {
     // setup
     final var zebra = "zebra";
-    final Iterable<String> iterable = SimpleLinkedList.withElements("antelope", "crocodile", "elephant", "lion", zebra);
+    final var iterable = SimpleLinkedList.withElements("antelope", "crocodile", "elephant", "lion", zebra);
     final var testUnit = new IterableExaminer();
 
     // execute
@@ -32,12 +32,12 @@ final class ContainsOnlyTest {
   void testCase_containsOnly_whenContainGivenElementOnly() {
     // setup
     final var zebra = "zebra";
-    final Iterable<String> iterable = SimpleLinkedList.withElements(zebra, zebra, zebra, zebra, zebra);
+    final var iterable = SimpleLinkedList.withElements(zebra, zebra, zebra, zebra, zebra);
     final var testUnit = new IterableExaminer();
-  
+
     // execute
     final var result = testUnit.containsOnly(iterable, zebra);
-  
+
     // verify
     assertThat(result).isTrue();
   }
@@ -46,12 +46,12 @@ final class ContainsOnlyTest {
   void testCase_containsOnly_whenDoesNotContainGivenElement() {
     // setup
     final var zebra = "zebra";
-    final Iterable<String> iterable = SimpleLinkedList.withElements("antelope", "crocodile", "elephant", "lion");
+    final var iterable = SimpleLinkedList.withElements("antelope", "crocodile", "elephant", "lion");
     final var testUnit = new IterableExaminer();
-  
+
     // execute
     final var result = testUnit.containsOnly(iterable, zebra);
-  
+
     // verify
     assertThat(result).isFalse();
   }
