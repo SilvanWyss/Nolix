@@ -297,8 +297,8 @@ public final class NetEndPoint extends AbstractEndPoint {
   }
 
   /**
-   * Lets the current {@link NetEndPoint} receive a response which is in the
-   * given package. A response no thread waits to is ignored.
+   * Lets the current {@link NetEndPoint} receive a response which is in the given
+   * package. A response no thread waits to is ignored.
    *
    * @param paramPackage
    */
