@@ -15,7 +15,7 @@ public final class TableNodeValidator implements ITableNodeValidator {
   private static final TableNodeExaminer TABLE_NODE_EXAMINER = new TableNodeExaminer();
 
   /**
-   * {@inheritDoc}n
+   * {@inheritDoc}
    */
   @Override
   public void assertTableNodeContainsEntityWithId(final IMutableNode<?> tableNode, final String entityId) {
@@ -29,7 +29,7 @@ public final class TableNodeValidator implements ITableNodeValidator {
   }
 
   /**
-   * {@inheritDoc}n
+   * {@inheritDoc}
    */
   @Override
   public void assertTableNodeDoesNotContainEntityWithId(final IMutableNode<?> tableNode, final String entityId) {
