@@ -3,6 +3,7 @@
  */
 package ch.nolix.systemtest.objectdata.valuemapper;
 
+import static ch.nolix.base.validation.validator.ActionValidator.assertThatRunning;
 import static ch.nolix.base.validation.validator.Validator.assertThat;
 
 import org.junit.jupiter.api.Test;
@@ -15,6 +16,15 @@ import ch.nolix.systemapi.database.databaseproperty.DataType;
  * @author Silvan Wyss
  */
 final class ValueMapperTest {
+  @Test
+  void testCase_mapStringToValue_whenGivenDataTypeIsNull() {
+    // setup
+    final var testUnit = new ValueMapper();
+
+    // execute & verify
+    assertThatRunning(() -> testUnit.mapStringToValue("25", null)).throwsException();
+  }
+
   @Test
   void testCase_mapStringToValue_whenGivenStringRepresentsABlob() {
     // setup
