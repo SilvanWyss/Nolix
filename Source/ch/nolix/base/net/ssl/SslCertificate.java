@@ -5,7 +5,6 @@ package ch.nolix.base.net.ssl;
 
 import ch.nolix.baseapi.net.ssl.ISslCertificate;
 
-//record
 public record SslCertificate(String publicKeyPemFilePath, String privateKeyPemFilePath) implements ISslCertificate {
   /**
    * {@inheritDoc}

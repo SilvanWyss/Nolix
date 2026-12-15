@@ -6,7 +6,6 @@ package ch.nolix.system.webgui.html;
 import ch.nolix.base.validation.validator.Validator;
 import ch.nolix.systemapi.webgui.html.IHtmlElementEvent;
 
-//record
 public record HtmlElementEvent(String htmlElementId, String htmlEvent) implements IHtmlElementEvent {
   /**
    * @param htmlElementId
