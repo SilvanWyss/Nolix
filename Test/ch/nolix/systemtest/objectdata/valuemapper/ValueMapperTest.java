@@ -7,6 +7,7 @@ import static ch.nolix.base.validation.validator.Validator.assertThat;
 
 import org.junit.jupiter.api.Test;
 
+import ch.nolix.system.database.blob.Blob;
 import ch.nolix.system.objectdata.valuemapper.ValueMapper;
 import ch.nolix.systemapi.database.databaseproperty.DataType;
 
@@ -14,6 +15,19 @@ import ch.nolix.systemapi.database.databaseproperty.DataType;
  * @author Silvan Wyss
  */
 final class ValueMapperTest {
+  @Test
+  void testCase_mapStringToValue_whenGivenStringRepresentsABlob() {
+    // setup
+    final var testUnit = new ValueMapper();
+
+    // execute
+    final var result = testUnit.mapStringToValue("data", DataType.BLOB);
+
+    // verify
+    final var expectedResult = Blob.fromString("data");
+    assertThat(result).isEqualTo(expectedResult);
+  }
+
   @Test
   void testCase_mapStringToValue_whenGivenStringRepresentsABoolean() {
     // setup
