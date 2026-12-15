@@ -15,7 +15,7 @@ public final class ColorGradientCatalog {
   ColorGradient.withDirectionAndColors(Direction.VERTICAL, X11ColorCatalog.BLACK, X11ColorCatalog.WHITE);
 
   public static final ColorGradient VERTICAL_GREY_WHITE_COLOR_GRADIENT = //
-  ColorGradient.withDirectionAndColors(Direction.VERTICAL, X11ColorCatalog.BLACK, X11ColorCatalog.GREY);
+  ColorGradient.withDirectionAndColors(Direction.VERTICAL, X11ColorCatalog.GREY, X11ColorCatalog.WHITE);
 
   public static final ColorGradient VERTICAL_RED_WHITE_COLOR_GRADIENT = //
   ColorGradient.withDirectionAndColors(Direction.VERTICAL, X11ColorCatalog.RED, X11ColorCatalog.WHITE);
