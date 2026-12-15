@@ -41,7 +41,7 @@ final class ArrayListCapacityCalculatorTest {
     final int expectedResult) {
     // execute
     final var result = //
-    ArrayListCapacityCalculator.calculateTargetCapacityForActualCapacityAndRequiredCapacity(
+    ArrayListCapacityCalculator.calculateTargetCapacityForCurrentCapacityAndRequiredCapacity(
       actualCapacity,
       requiredCapacity);
 

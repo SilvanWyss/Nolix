@@ -30,32 +30,32 @@ public final class ArrayListCapacityCalculator {
   }
 
   /**
-   * @param actualCapacity
+   * @param currentCapacity
    * @param requiredCapacity
-   * @return the target capacity for an array list with the given actualCapacity
+   * @return the target capacity for an array list with the given currentCapacity
    *         and the given requiredCapacity
-   * @throws RuntimeException if the given requiredCapacity is not bigger or does
-   *                          not equal the given actualCapacity
+   * @throws RuntimeException if the given currentCapacity is negative
+   * @throws RuntimeException if the given requiredCapacity is negative
    */
-  public static int calculateTargetCapacityForActualCapacityAndRequiredCapacity(
-    final int actualCapacity,
+  public static int calculateTargetCapacityForCurrentCapacityAndRequiredCapacity(
+    final int currentCapacity,
     final int requiredCapacity) {
-    Validator.assertThat(actualCapacity).thatIsNamed("actial capacity").isNotNegative();
+    Validator.assertThat(currentCapacity).thatIsNamed("actial capacity").isNotNegative();
     Validator.assertThat(requiredCapacity).thatIsNamed("required capacity").isNotNegative();
 
-    if (actualCapacity > requiredCapacity) {
-      if (actualCapacity / 3 > requiredCapacity) {
+    if (currentCapacity > requiredCapacity) {
+      if (currentCapacity / 3 > requiredCapacity) {
         return 2 * requiredCapacity;
       }
 
-      return actualCapacity;
+      return currentCapacity;
     }
 
     if (requiredCapacity > IntCatalog.BILLION) {
       return Integer.MAX_VALUE;
     }
 
-    return getMax(requiredCapacity, 2 * actualCapacity);
+    return getMax(requiredCapacity, 2 * currentCapacity);
   }
 
   /**

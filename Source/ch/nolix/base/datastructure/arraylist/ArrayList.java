@@ -293,7 +293,7 @@ public final class ArrayList<E> extends AbstractExtendedIterable<E> implements I
    */
   private int calculateTargetCapacityForRequiredCapacityWhenNeedsToGrowForIt(final int requiredCapacity) {
     return //
-    ArrayListCapacityCalculator.calculateTargetCapacityForActualCapacityAndRequiredCapacity(
+    ArrayListCapacityCalculator.calculateTargetCapacityForCurrentCapacityAndRequiredCapacity(
       getCapacity(),
       requiredCapacity);
   }
