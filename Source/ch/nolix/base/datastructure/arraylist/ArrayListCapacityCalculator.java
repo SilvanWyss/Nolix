@@ -43,6 +43,10 @@ public final class ArrayListCapacityCalculator {
     Validator.assertThat(currentCapacity).thatIsNamed("actial capacity").isNotNegative();
     Validator.assertThat(requiredCapacity).thatIsNamed("required capacity").isNotNegative();
 
+    if (currentCapacity == requiredCapacity) {
+      return currentCapacity;
+    }
+
     if (currentCapacity > requiredCapacity) {
       if (currentCapacity / 3 > requiredCapacity) {
         return 2 * requiredCapacity;
