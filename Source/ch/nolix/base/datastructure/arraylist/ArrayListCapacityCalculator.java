@@ -20,13 +20,13 @@ public final class ArrayListCapacityCalculator {
   }
 
   /**
-   * @param capacity
+   * @param currentCapacity
    * @param requiredCapacity
-   * @return true if an array list with the given capacity needs to grow to reach
-   *         the given requiredCapacity, false otherwise
+   * @return true if an array list with the given currentCapacity needs to grow to
+   *         reach the given requiredCapacity, false otherwise
    */
-  public static boolean arrayListNeedsToGrowForRequiredCapacity(final int capacity, final int requiredCapacity) {
-    return requiredCapacity > capacity;
+  public static boolean arrayListNeedsToGrowForRequiredCapacity(final int currentCapacity, final int requiredCapacity) {
+    return requiredCapacity > currentCapacity;
   }
 
   /**
