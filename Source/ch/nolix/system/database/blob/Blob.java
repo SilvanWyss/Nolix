@@ -13,7 +13,7 @@ import ch.nolix.systemapi.database.blob.IBlob;
  * @author Silvan Wyss
  */
 public final class Blob implements IBlob {
-  private final byte[] bytes;
+  private final byte[] memberBytes;
 
   /**
    * Creates a new {@link Blob} with the given bytes. The invoker is responsible
@@ -25,7 +25,31 @@ public final class Blob implements IBlob {
   private Blob(final byte[] bytes) {
     Validator.assertThat(bytes).thatIsNamed(PluralLowerCaseVariableNameCatalog.BYTES).isNotNull();
 
-    this.bytes = bytes; // NOSONAR: The current Blob operates on the given original bytes.
+    memberBytes = bytes; // NOSONAR: The current Blob operates on the given original bytes.
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public boolean equals(final Object obj) {
+    if (obj instanceof final IBlob blob) {
+      final var bytes = blob.getStoredBytes();
+
+      if (memberBytes.length != bytes.length) {
+        return false;
+      }
+
+      for (var i = 0; i < memberBytes.length; i++) {
+        if (memberBytes[i] != bytes[i]) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    return false;
   }
 
   /**
@@ -55,7 +79,7 @@ public final class Blob implements IBlob {
    */
   @Override
   public int getSizeInBytes() {
-    return bytes.length;
+    return memberBytes.length;
   }
 
   /**
@@ -63,7 +87,15 @@ public final class Blob implements IBlob {
    */
   @Override
   public byte[] getStoredBytes() {
-    return bytes.clone();
+    return memberBytes.clone();
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  @Override
+  public int hashCode() {
+    return memberBytes.hashCode();
   }
 
   //For a better performance, this implementation does not use all available comfort methods.
@@ -72,6 +104,6 @@ public final class Blob implements IBlob {
    */
   @Override
   public String toString() {
-    return new String(bytes, StandardCharsets.UTF_8);
+    return new String(memberBytes, StandardCharsets.UTF_8);
   }
 }
